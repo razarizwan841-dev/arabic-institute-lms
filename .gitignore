@@ -10,3 +10,8 @@ server/.env
 server/.env.test
 server/.env.example
 .env.example
+
+server/tests/
+client/tests/
+
+*.test.js
