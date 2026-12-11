@@ -1,0 +1,213 @@
+/* AdminBooks.css */
+.admin-books {
+  padding-block: 32px 56px;
+}
+
+.admin-books-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-books-card {
+  /* .glass-card */
+}
+
+.admin-books-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-books-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-books-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-books-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-books-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.admin-books-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.admin-books-checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.admin-books-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-books-uploading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* R2-S1 – direct R2 upload progress */
+.admin-books-progress {
+  position: relative;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.admin-books-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.75), rgba(6, 182, 212, 0.75));
+  transition: width 0.2s ease;
+}
+
+.admin-books-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* R2-S1 – uploaded books list */
+.admin-books-list-section {
+  margin-block-start: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-books-list-title {
+  font-size: 18px;
+  margin-block: 0 12px;
+}
+
+.admin-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-books-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.admin-books-item-hidden {
+  opacity: 0.6;
+}
+
+.admin-books-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-books-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.admin-books-item-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.admin-books-status {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--muted);
+}
+
+.admin-books-status-ready {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.admin-books-status-uploading {
+  color: #06b6d4;
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+.admin-books-status-rejected {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.admin-books-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-books-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .admin-books-container {
+    padding-inline: 24px;
+  }
+
+  .admin-books-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .admin-books-container {
+    max-width: 860px;
+  }
+}

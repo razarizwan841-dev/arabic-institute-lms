@@ -1,0 +1,258 @@
+/* ============================================================
+   Aurora Glass — shared styles (M6)
+   Source of truth: docs/MILESTONE_PROMPTS.md + docs/UI_DECISIONS.md
+   Mobile-first: base = 360px mobile, then @media min-width 768px, then 1024px.
+   Shared classes only; no page-level prefix (TECHNICAL_STANDARDS 7).
+   ============================================================ */
+
+:root {
+  --base: #030712;
+  --emerald: #10b981;
+  --cyan: #06b6d4;
+  --gold: #f59e0b;
+
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --nav-bg: rgba(3, 7, 18, 0.72);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', sans-serif;
+}
+
+[data-theme='light'] {
+  --base: #f6f8f7;
+  --surface: rgba(15, 23, 42, 0.04);
+  --surface-strong: rgba(15, 23, 42, 0.08);
+  --border: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+  --nav-bg: rgba(246, 248, 247, 0.8);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+
+[lang='ar'] body { font-family: var(--font-arabic); }
+[lang='ar'] button, [lang='ar'] input, [lang='ar'] textarea, [lang='ar'] select { font-family: var(--font-arabic); }
+
+[lang='ur'] body { font-family: var(--font-arabic); }
+[lang='ur'] h1, [lang='ur'] h2, [lang='ur'] h3, [lang='ur'] h4, [lang='ur'] h5, [lang='ur'] h6 { font-family: var(--font-urdu); }
+
+@media (min-width: 1024px) {
+  [lang='ur'] body { font-family: var(--font-urdu); }
+}
+
+/* ---------- Glass surfaces ---------- */
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+/* Hover lift only on laptop (1024px+). */
+@media (min-width: 1024px) {
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.4);
+    background: var(--surface-strong);
+  }
+}
+
+/* ---------- Nav ---------- */
+
+.nav-glass {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--emerald);
+  border-color: transparent;
+  color: #022c22;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---------- Chip ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Banner ---------- */
+
+.banner {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+/* ---------- Aurora blob ---------- */
+
+.aurora-blob {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.45), rgba(6, 182, 212, 0.3));
+  filter: blur(70px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-up { transform: translateY(16px); }
+.reveal-up.is-visible { transform: translateY(0); }
+.reveal-left { transform: translateX(-16px); }
+.reveal-left.is-visible { transform: translateX(0); }
+.reveal-right { transform: translateX(16px); }
+.reveal-right.is-visible { transform: translateX(0); }
+
+/* RTL: reveals come from the correct side. */
+[dir='rtl'] .reveal-left { transform: translateX(16px); }
+[dir='rtl'] .reveal-left.is-visible { transform: translateX(0); }
+[dir='rtl'] .reveal-right { transform: translateX(-16px); }
+[dir='rtl'] .reveal-right.is-visible { transform: translateX(0); }
+
+/* ---------- Portal shell ---------- */
+
+.portal-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+.portal-sidebar { display: none; }
+
+.portal-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 90;
+  display: flex;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .glass-card { padding: 24px; }
+  .banner { padding: 20px; }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .aurora-blob { top: -140px; right: -140px; width: 420px; height: 420px; filter: blur(100px); opacity: 0.45; }
+
+  .portal-shell { flex-direction: row; }
+
+  .portal-sidebar {
+    display: block;
+    position: sticky;
+    top: 0;
+    flex: 0 0 264px;
+    height: 100vh;
+    padding: 20px;
+    background: var(--surface);
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .portal-bottom-bar { display: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

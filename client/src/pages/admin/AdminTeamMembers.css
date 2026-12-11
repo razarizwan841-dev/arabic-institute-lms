@@ -1,0 +1,105 @@
+/* AdminTeamMembers.css */
+.admin-team-members {
+  padding-block: 32px 56px;
+}
+
+.admin-team-members-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-team-members-card {
+  /* .glass-card */
+}
+
+.admin-team-members-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-team-members-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-team-members-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-team-members-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-team-members-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.admin-team-members-checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.admin-team-members-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-team-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.admin-team-members-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.admin-team-members-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.admin-team-members-item-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-team-members-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .admin-team-members-container {
+    padding-inline: 24px;
+  }
+}

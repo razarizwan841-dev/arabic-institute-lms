@@ -1,0 +1,179 @@
+/* TeacherAssignments.css — C2
+   Teacher assignments: create form + list + submissions view. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.teacher-assignments {
+  padding-block: 32px 56px;
+}
+
+.teacher-assignments-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-assignments-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.teacher-assignments-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.teacher-assignments-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-assignments-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-assignments-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-assignments-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.teacher-assignments-submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+.teacher-assignments-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-assignments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+.teacher-assignments-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-assignments-item-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.teacher-assignments-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.teacher-assignments-view {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.teacher-assignments-submissions {
+  margin-block: 16px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.teacher-assignments-submissions-title {
+  font-size: 20px;
+  margin-block: 0 12px;
+}
+
+.teacher-assignments-submissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-assignments-submission {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-assignments-submission-actions {
+  display: flex;
+  gap: 8px;
+  margin-block: 8px 0;
+}
+
+.teacher-assignments-submission-actions .btn {
+  flex: 1;
+}
+
+.teacher-assignments-feedback-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-assignments-back {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+.teacher-assignments-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .teacher-assignments {
+    padding-block: 40px 64px;
+  }
+
+  .teacher-assignments-container {
+    padding-inline: 24px;
+  }
+
+  .teacher-assignments-card {
+    padding: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .teacher-assignments-container {
+    max-width: 820px;
+  }
+}

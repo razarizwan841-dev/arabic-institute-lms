@@ -1,0 +1,78 @@
+/* TeacherRecordings.css */
+.teacher-recordings {
+  padding-block: 32px 56px;
+}
+
+.teacher-recordings-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-recordings-card {
+  /* .glass-card */
+}
+
+.teacher-recordings-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.teacher-recordings-filter {
+  margin-block: 0 16px;
+}
+
+.teacher-recordings-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.teacher-recordings-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.teacher-recordings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.teacher-recordings-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.teacher-recordings-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.teacher-recordings-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .teacher-recordings-container {
+    padding-inline: 24px;
+  }
+}

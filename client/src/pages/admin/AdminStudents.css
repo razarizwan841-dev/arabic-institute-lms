@@ -1,0 +1,143 @@
+/* AdminStudents.css — M7.3
+   Admin students list (read-only). Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.admin-students {
+  padding-block: 32px 56px;
+}
+
+.admin-students-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-students-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.admin-students-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-students-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.admin-students-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-students-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-students-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-students-item-name {
+  font-size: 18px;
+  margin-block: 0;
+}
+
+.admin-students-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-students-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+.admin-students-actions {
+  margin-block: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-students-level {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 1 1 220px;
+}
+
+.admin-students-level-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-students-level-select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.admin-students-level-save {
+  min-height: 44px;
+}
+
+.admin-students-lock-btn {
+  min-height: 44px;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .admin-students {
+    padding-block: 40px 64px;
+  }
+
+  .admin-students-container {
+    padding-inline: 24px;
+  }
+
+  .admin-students-card {
+    padding: 24px;
+  }
+
+  .admin-students-list {
+    gap: 16px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .admin-students-container {
+    max-width: 820px;
+  }
+}

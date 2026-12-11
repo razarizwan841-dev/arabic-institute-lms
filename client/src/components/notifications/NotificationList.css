@@ -1,0 +1,108 @@
+/* NotificationList.css — N3 */
+.notification-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  z-index: 50;
+}
+
+.notification-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notification-list-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.notification-list-mark-all {
+  border: none;
+  background: transparent;
+  color: var(--primary, #2563eb);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.notification-list-mark-all:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.notification-list-loading {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.notification-list-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notification-list-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.notification-list-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notification-list-item {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.notification-list-item:last-child {
+  border-bottom: none;
+}
+
+.notification-list-item.is-unread {
+  background: var(--primary-soft, rgba(59, 130, 246, 0.08));
+}
+
+.notification-list-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.notification-list-item-message {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.notification-list-item-time {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.notification-list-item-sender {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}

@@ -1,0 +1,106 @@
+/* TeacherMyLeave.css */
+.teacher-my-leave {
+  padding-block: 32px 56px;
+}
+
+.teacher-my-leave-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-my-leave-card {
+  /* .glass-card */
+}
+
+.teacher-my-leave-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.teacher-my-leave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-my-leave-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-my-leave-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-my-leave-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.teacher-my-leave-submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+.teacher-my-leave-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.teacher-my-leave-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.teacher-my-leave-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.teacher-my-leave-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.teacher-my-leave-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .teacher-my-leave-container {
+    padding-inline: 24px;
+  }
+}

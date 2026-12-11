@@ -1,0 +1,118 @@
+/* SignUp.css — M6.8
+   Sign Up page: 3-step OTP flow. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.signup {
+  padding-block: 32px 56px;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.signup-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.signup-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.signup-input,
+.signup-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.signup-select {
+  appearance: none;
+}
+
+.signup-input:focus,
+.signup-select:focus {
+  outline: none;
+  border-color: var(--emerald);
+}
+
+.signup-input[aria-invalid='true'],
+.signup-select[aria-invalid='true'] {
+  border-color: #ef4444;
+}
+
+.signup-error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 13px;
+}
+
+.signup-submit {
+  width: 100%;
+}
+
+.signup-resend,
+.signup-change-email {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-resend:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.signup-change-email {
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .signup {
+    padding-block: 40px 64px;
+  }
+
+  .signup-container {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .signup-container {
+    max-width: 520px;
+  }
+}

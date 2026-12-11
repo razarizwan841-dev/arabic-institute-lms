@@ -1,0 +1,131 @@
+/* AboutInstitute.css — M6.10
+   About Us page: intro + mission/values cards. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.about-institute {
+  padding-block: 32px 56px;
+}
+
+.about-institute-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.about-institute-title {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-block: 0 20px;
+}
+
+.about-intro {
+  margin-block: 0 24px;
+}
+
+.about-intro-text {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-institute-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.about-institute-card-title {
+  font-size: 18px;
+  margin-block: 0 8px;
+}
+
+.about-institute-card-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .about-institute {
+    padding-block: 40px 64px;
+  }
+
+  .about-institute-container {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .about-institute-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Team section ---------- */
+
+.about-institute-team {
+  margin-block: 32px 0;
+}
+
+.about-institute-team-title {
+  font-size: 24px;
+  margin-block: 0 16px;
+}
+
+.about-institute-team-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.about-institute-team-card {
+  position: relative;
+  text-align: center;
+}
+
+.about-institute-team-card-founder {
+  border: 2px solid var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.about-institute-team-founder-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.about-institute-team-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-inline: auto;
+  display: block;
+}
+
+.about-institute-team-name {
+  font-size: 18px;
+  margin-block: 8px 4px;
+}
+
+.about-institute-team-role {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.about-institute-team-bio {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}

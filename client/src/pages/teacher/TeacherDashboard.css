@@ -1,0 +1,136 @@
+/* TeacherDashboard.css — M8.1
+   Teacher dashboard: protected base page with own salary + salary records. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.teacher-dashboard {
+  padding-block: 32px 56px;
+}
+
+.teacher-dashboard-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-dashboard-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.teacher-dashboard-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.teacher-dashboard-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-dashboard-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.teacher-dashboard-salary {
+  margin-block: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-dashboard-salary-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.teacher-dashboard-salary-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.teacher-dashboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+/* O2O-2 – 1-to-1 / group sub-sections inside Class Schedule (scoped) */
+.teacher-dashboard-class-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.teacher-dashboard-class-group-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.teacher-dashboard-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-dashboard-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+.teacher-dashboard-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+/* SCH4 – Class Schedule section (scoped margin/gap only; items reuse .teacher-dashboard-item cards) */
+.teacher-dashboard-schedule {
+  margin-block: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-dashboard-schedule .teacher-dashboard-list {
+  margin: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .teacher-dashboard {
+    padding-block: 40px 64px;
+  }
+
+  .teacher-dashboard-container {
+    padding-inline: 24px;
+  }
+
+  .teacher-dashboard-card {
+    padding: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .teacher-dashboard-container {
+    max-width: 820px;
+  }
+}

@@ -1,0 +1,115 @@
+/* Contact.css — M6.5
+   Contact page: info cards + WhatsApp button + message form.
+   Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.contact {
+  padding-block: 32px 56px;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-info-card h3 {
+  font-size: 17px;
+  margin-block: 0 8px;
+}
+
+.contact-info-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-whatsapp {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.contact-form-title {
+  font-size: 22px;
+  margin-block: 0 16px;
+}
+
+.contact-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.contact-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  outline: none;
+  border-color: var(--emerald);
+}
+
+.contact-input[aria-invalid='true'],
+.contact-textarea[aria-invalid='true'] {
+  border-color: #ef4444;
+}
+
+.contact-error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 13px;
+}
+
+.contact-submit {
+  width: 100%;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .contact {
+    padding-block: 40px 64px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

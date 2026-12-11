@@ -1,0 +1,113 @@
+/* AdminSentNotifications.css */
+.admin-sent-notifications {
+  padding-block: 32px 56px;
+}
+
+.admin-sent-notifications-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-sent-notifications-card {
+  /* .glass-card */
+}
+
+.admin-sent-notifications-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-sent-notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.admin-sent-notifications-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.admin-sent-notifications-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.admin-sent-notifications-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-sent-notifications-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.admin-sent-notifications-reauth {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+  margin-block: 16px 0;
+}
+
+.admin-sent-notifications-reauth-title {
+  font-size: 18px;
+  margin-block: 0 8px;
+}
+
+.admin-sent-notifications-reauth-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin-block: 0 12px;
+}
+
+.admin-sent-notifications-reauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-sent-notifications-reauth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-sent-notifications-reauth-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-sent-notifications-reauth-input {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.admin-sent-notifications-reauth-verify,
+.admin-sent-notifications-reauth-cancel {
+  align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+  .admin-sent-notifications-container {
+    padding-inline: 24px;
+  }
+}

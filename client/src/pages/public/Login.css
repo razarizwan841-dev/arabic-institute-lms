@@ -1,0 +1,115 @@
+/* Login.css — M6.7b
+   Login page: OTP flow. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.login {
+  padding-block: 32px 56px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.login-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.login-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: var(--emerald);
+}
+
+.login-input[aria-invalid='true'] {
+  border-color: #ef4444;
+}
+
+.login-error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 13px;
+}
+
+.login-submit {
+  width: 100%;
+}
+
+.login-resend {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-resend:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-change-email {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .login {
+    padding-block: 40px 64px;
+  }
+
+  .login-container {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .login-container {
+    max-width: 520px;
+  }
+}

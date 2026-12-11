@@ -1,0 +1,72 @@
+/* Admission.css */
+.admission {
+  padding-block: 32px 56px;
+}
+
+.admission-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admission-card {
+  /* .glass-card */
+}
+
+.admission-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admission-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admission-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admission-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.admission-error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 13px;
+}
+
+.admission-submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  .admission-container {
+    padding-inline: 24px;
+  }
+}

@@ -1,0 +1,41 @@
+// Student Review Controller (API_CONTRACT.md section 3, M5b)
+const { Review } = require('../../models');
+const AppError = require('../../utils/AppError');
+
+// POST /api/student/reviews
+async function submitReview(req, res) {
+  const rating = req.body.rating !== undefined ? Number(req.body.rating) : 5;
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    throw new AppError('VALIDATION', 'Invalid rating', 400, [
+      { field: 'rating', message: 'Must be between 1 and 5' }
+    ]);
+  }
+
+  const comment = String(req.body.comment || '').trim();
+  if (!comment) {
+    throw new AppError('VALIDATION', 'Comment is required', 400, [
+      { field: 'comment', message: 'Required' }
+    ]);
+  }
+
+  const review = await Review.create({
+    userId: req.user._id,
+    studentName: req.user.name,
+    rating,
+    comment,
+    isApprovedForSite: false
+  });
+
+  res.status(201).json({
+    data: {
+      id: review._id,
+      rating: review.rating,
+      comment: review.comment,
+      isApprovedForSite: review.isApprovedForSite
+    }
+  });
+}
+
+module.exports = {
+  submitReview
+};

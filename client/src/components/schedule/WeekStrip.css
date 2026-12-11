@@ -1,0 +1,77 @@
+/* WeekStrip.css — WK2
+   Weekly Sun–Sat strip for student/teacher dashboards. Scoped .weekstrip-* only,
+   reuses existing vars from index.css (--border, --surface, --muted, --radius-md, --accent). */
+
+.weekstrip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekstrip-cells {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekstrip-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: center;
+}
+
+.weekstrip-cell--class {
+  background: rgba(170, 59, 255, 0.12);
+  border-color: rgba(170, 59, 255, 0.45);
+}
+
+.weekstrip-cell--today {
+  border: 2px solid var(--accent, #aa3bff);
+}
+
+.weekstrip-cell-day {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.weekstrip-cell-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.weekstrip-cell-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.weekstrip-aaj {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 420px) {
+  .weekstrip-cells {
+    gap: 4px;
+  }
+
+  .weekstrip-cell-day {
+    font-size: 10px;
+  }
+
+  .weekstrip-cell-date {
+    font-size: 13px;
+  }
+}

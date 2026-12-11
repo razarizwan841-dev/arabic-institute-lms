@@ -1,0 +1,74 @@
+/* Courses.css — M6.6
+   Courses page: public API list. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.courses {
+  padding-block: 32px 56px;
+}
+
+.courses-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.courses-title {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-block: 0 20px;
+}
+
+.courses-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.courses-card-title {
+  font-size: 18px;
+  margin-block: 0 8px;
+}
+
+.courses-card-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.courses-card-meta {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin-block: 0;
+}
+
+.courses-empty {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.courses-empty p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .courses {
+    padding-block: 40px 64px;
+  }
+
+  .courses-container {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

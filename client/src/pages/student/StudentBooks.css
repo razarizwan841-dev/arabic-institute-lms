@@ -1,0 +1,93 @@
+/* StudentBooks.css – R2-S1
+   Student books list + Open (signed URL, 300s). Mobile-first: 360px -> 768px -> 1024px. */
+
+.student-books {
+  padding-block: 32px 56px;
+}
+
+.student-books-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.student-books-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.student-books-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.student-books-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.student-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-start: 16px;
+}
+
+.student-books-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.student-books-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.student-books-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.student-books-item-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .student-books {
+    padding-block: 40px 64px;
+  }
+
+  .student-books-container {
+    padding-inline: 24px;
+  }
+
+  .student-books-card {
+    padding: 24px;
+  }
+
+  .student-books-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .student-books-item-info {
+    width: auto;
+  }
+}

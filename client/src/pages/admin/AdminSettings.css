@@ -1,0 +1,66 @@
+/* AdminSettings.css */
+.admin-settings {
+  padding-block: 32px 56px;
+}
+
+.admin-settings-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-settings-card {
+  /* .glass-card */
+}
+
+.admin-settings-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-settings-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-settings-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.admin-settings-submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  .admin-settings-container {
+    padding-inline: 24px;
+  }
+}

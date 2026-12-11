@@ -1,0 +1,166 @@
+// Admin Teacher Controller (M5a) – API_CONTRACT.md section 6 & WORKFLOW.md section 5
+const { User, Batch } = require('../../models');
+const { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } = require('../../config/constants');
+const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+const AppError = require('../../utils/AppError');
+
+// GET /api/admin/teachers – list teachers (monthlySalary never leaves the server)
+async function getTeachers(req, res) {
+  const { page, limit, skip } = getPagination(req.query);
+  const filter = { role: ROLES.TEACHER };
+
+  if (req.query.search) {
+    const regex = new RegExp(req.query.search.trim(), 'i');
+    filter.$or = [{ name: regex }, { email: regex }, { phone: regex }];
+  }
+
+  const [items, total] = await Promise.all([
+    User.find(filter)
+      .select('-teacherProfile')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+    User.countDocuments(filter)
+  ]);
+
+  res.status(200).json(formatPaginatedResponse(items, total, page, limit));
+}
+
+// GET /api/admin/teachers/:id – teacher details without salary
+async function getTeacherById(req, res) {
+  const teacher = await User.findOne({ _id: req.params.id, role: ROLES.TEACHER }).select('-teacherProfile').lean();
+  if (!teacher) {
+    throw new AppError('NOT_FOUND', 'Teacher not found', 404);
+  }
+
+  res.status(200).json({
+    data: teacher
+  });
+}
+
+// GET /api/admin/teachers/options – teacher options for notify dropdown (id + name only)
+async function listTeacherOptions(req, res) {
+  const teachers = await User.find({ role: ROLES.TEACHER, accountStatus: ACCOUNT_STATUS.ACTIVE })
+    .select('_id name')
+    .sort({ name: 1 })
+    .lean();
+
+  const data = teachers.map((teacher) => ({ id: String(teacher._id), name: teacher.name }));
+  res.status(200).json({ data });
+}
+
+// POST /api/admin/teachers – create teacher. monthlySalary in body -> FORBIDDEN (founder only).
+async function createTeacher(req, res) {
+  const { name, email, phone, specialization, teachingModes, monthlySalary } = req.body;
+
+  if (monthlySalary !== undefined) {
+    throw new AppError('FORBIDDEN', 'Admins cannot set a teacher monthly salary', 403);
+  }
+
+  const existingTeacher = await User.findOne({ email });
+  if (existingTeacher) {
+    throw new AppError('ACCOUNT_EXISTS', 'Teacher email is already in use', 409);
+  }
+
+  const teacher = await User.create({
+    email,
+    role: ROLES.TEACHER,
+    name,
+    phone,
+    specialization,
+    teachingModes: teachingModes || [],
+    accountStatus: ACCOUNT_STATUS.ACTIVE,
+    emailVerified: true
+  });
+
+  res.status(201).json({
+    data: teacher
+  });
+}
+
+// PATCH /api/admin/teachers/:id – edit teacher info. monthlySalary in body -> FORBIDDEN (founder only).
+async function updateTeacher(req, res) {
+  const teacher = await User.findOne({ _id: req.params.id, role: ROLES.TEACHER });
+  if (!teacher) {
+    throw new AppError('NOT_FOUND', 'Teacher not found', 404);
+  }
+
+  const { name, phone, specialization, teachingModes } = req.body;
+
+  if (req.body.monthlySalary !== undefined) {
+    throw new AppError('FORBIDDEN', 'Admins cannot set a teacher monthly salary', 403);
+  }
+
+  if (name !== undefined) {
+    teacher.name = name;
+  }
+  if (phone !== undefined) {
+    teacher.phone = phone;
+  }
+  if (specialization !== undefined) {
+    teacher.teacherProfile = teacher.teacherProfile || {};
+    teacher.teacherProfile.specialization = specialization;
+  }
+  if (teachingModes !== undefined) {
+    teacher.teacherProfile = teacher.teacherProfile || {};
+    teacher.teacherProfile.teachingModes = teachingModes;
+  }
+
+  await teacher.save();
+
+  res.status(200).json({
+    data: teacher
+  });
+}
+
+// GET /api/admin/teachers/summary – ATS-S1 teacher-wise active-batch summary.
+// Privacy: teachers expose only id + name; batch items only id/name/classMode/
+// studentCount – student ids/names, email and phone never leave the server.
+async function getTeacherSummary(req, res) {
+  const [batches, teachers] = await Promise.all([
+    Batch.find({ status: BATCH_STATUS.ACTIVE })
+      .select('teacherId name classMode students')
+      .sort({ name: 1 })
+      .lean(),
+    User.find({ role: ROLES.TEACHER, accountStatus: ACCOUNT_STATUS.ACTIVE })
+      .select('_id name')
+      .sort({ name: 1 })
+      .lean()
+  ]);
+
+  const byTeacher = {};
+  batches.forEach((batch) => {
+    const key = String(batch.teacherId);
+    if (!byTeacher[key]) byTeacher[key] = [];
+    byTeacher[key].push({
+      id: String(batch._id),
+      name: batch.name,
+      classMode: batch.classMode,
+      studentCount: Array.isArray(batch.students) ? batch.students.length : 0
+    });
+  });
+
+  const data = teachers.map((teacher) => {
+    const teacherBatches = byTeacher[String(teacher._id)] || [];
+    return {
+      id: String(teacher._id),
+      name: teacher.name,
+      batchCount: teacherBatches.length,
+      groupCount: teacherBatches.filter((batch) => batch.classMode === CLASS_MODES.GROUP).length,
+      oneToOneCount: teacherBatches.filter((batch) => batch.classMode === CLASS_MODES.ONE_TO_ONE).length,
+      batches: teacherBatches
+    };
+  });
+
+  res.status(200).json({ data });
+}
+
+module.exports = {
+  getTeacherSummary,
+  getTeachers,
+  getTeacherById,
+  listTeacherOptions,
+  createTeacher,
+  updateTeacher
+};

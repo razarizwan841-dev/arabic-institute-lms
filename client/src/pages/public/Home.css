@@ -1,0 +1,67 @@
+/* Home.css — M6.4c
+   Home page: hero + why us. Mobile-first: base = 360px mobile, then tablet 768px, laptop 1024px. */
+
+.home-hero {
+  text-align: center;
+  padding-block: 48px 24px;
+}
+
+.home-hero-title {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-block: 0 12px;
+}
+
+.home-hero-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 460px;
+  margin: 0 auto 20px;
+}
+
+.home-hero-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.home-why {
+  padding-block: 24px 56px;
+}
+
+.home-why-title {
+  font-size: 22px;
+  margin-block: 0 16px;
+}
+
+.home-why-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.home-why-card h3 {
+  font-size: 17px;
+  margin-block: 0 8px;
+}
+
+.home-why-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .home-why-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .home-hero {
+    padding-block: 72px 40px;
+  }
+}

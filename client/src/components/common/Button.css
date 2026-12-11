@@ -1,0 +1,13 @@
+/* Button.css — M6.4b
+   Base .btn aur variants (.btn-primary, .btn-ghost) styles/aurora-glass.css se aate hain.
+   Mobile-first; yahan sirf component state styles hain. */
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}

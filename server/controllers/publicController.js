@@ -1,0 +1,220 @@
+// Public Controller (API_CONTRACT.md section 2, M5b Public-site backend)
+// Public content only: no auth, no internal ids, no staff phone numbers.
+
+const Level = require('../models/Level');
+const SampleLecture = require('../models/SampleLecture');
+const TeamMember = require('../models/TeamMember');
+const Review = require('../models/Review');
+const UpcomingBatch = require('../models/UpcomingBatch');
+const Batch = require('../models/Batch');
+const AdmissionInquiry = require('../models/AdmissionInquiry');
+const ContactMessage = require('../models/ContactMessage');
+const { ADMISSION_INQUIRY_STATUS } = require('../config/constants');
+const { verifyTurnstileToken } = require('../services/turnstileService');
+const AppError = require('../utils/AppError');
+
+function toPublicLevel(level) {
+  const data = level.toObject ? level.toObject() : { ...level };
+  return {
+    _id: data._id,
+    course: data.course,
+    number: data.number,
+    category: data.category,
+    fee: data.fee,
+    title: {
+      en: data.title ? data.title.en : undefined,
+      ur: data.title ? data.title.ur : undefined,
+      ar: data.title ? data.title.ar : undefined
+    },
+    description: data.description,
+    syllabus: data.syllabus || []
+  };
+}
+
+async function getCourses(req, res) {
+  const levels = await Level.find({ isPublished: true }).sort({ number: 1 });
+  res.status(200).json({ data: levels.map(toPublicLevel) });
+}
+
+async function getSampleLectures(req, res) {
+  const lectures = await SampleLecture.find({ isPublic: true }).sort({ order: 1 });
+  res.status(200).json({
+    data: lectures.map((lecture) => ({
+      _id: lecture._id,
+      title: {
+        en: lecture.title ? lecture.title.en : undefined,
+        ur: lecture.title ? lecture.title.ur : undefined,
+        ar: lecture.title ? lecture.title.ar : undefined
+      },
+      description: lecture.description,
+      videoUrl: lecture.videoUrl,
+      order: lecture.order
+    }))
+  });
+}
+
+async function getTeam(req, res) {
+  const members = await TeamMember.find({ isVisible: true }).sort({ isFounder: -1, order: 1, createdAt: 1 });
+  res.status(200).json({
+    data: members.map((member) => ({
+      _id: member._id,
+      name: {
+        en: member.name ? member.name.en : undefined,
+        ur: member.name ? member.name.ur : undefined,
+        ar: member.name ? member.name.ar : undefined
+      },
+      roleTitle: {
+        en: member.roleTitle ? member.roleTitle.en : undefined,
+        ur: member.roleTitle ? member.roleTitle.ur : undefined,
+        ar: member.roleTitle ? member.roleTitle.ar : undefined
+      },
+      bio: member.bio,
+      photoUrl: member.photoUrl,
+      isFounder: member.isFounder,
+      order: member.order
+    }))
+  });
+}
+
+async function getReviews(req, res) {
+  const reviews = await Review.find({ isApprovedForSite: true }).sort({ createdAt: -1 });
+  res.status(200).json({
+    data: reviews.map((review) => ({
+      _id: review._id,
+      studentName: review.studentName,
+      rating: review.rating,
+      comment: review.comment,
+      isApprovedForSite: review.isApprovedForSite
+    }))
+  });
+}
+
+async function getUpcomingBatch(req, res) {
+  const batch = await UpcomingBatch.findOne({ isActive: true }).sort({ startDate: 1 });
+  res.status(200).json({
+    data: batch
+      ? {
+          _id: batch._id,
+          title: {
+            en: batch.title ? batch.title.en : undefined,
+            ur: batch.title ? batch.title.ur : undefined,
+            ar: batch.title ? batch.title.ar : undefined
+          },
+          levelId: batch.levelId,
+          startDate: batch.startDate,
+          isActive: batch.isActive
+        }
+      : null
+  });
+}
+
+// GET /api/public/batches?levelId=1..8
+async function getBatchesByLevel(req, res) {
+  const levelNumber = Number(req.query.levelId);
+  if (!Number.isInteger(levelNumber) || levelNumber < 1 || levelNumber > 8) {
+    throw new AppError('VALIDATION', 'levelId must be between 1 and 8', 400, [
+      { field: 'levelId', message: 'Must be an integer between 1 and 8' }
+    ]);
+  }
+
+  const level = await Level.findOne({ number: levelNumber }).select('_id').lean();
+  if (!level) {
+    return res.status(200).json({ data: [] });
+  }
+
+  const batches = await Batch.find({ levelId: level._id, status: 'active' })
+    .select('name nameIsAuto levelId schedule classMode')
+    .sort({ name: 1 })
+    .lean();
+
+  const data = batches.map((batch) => ({
+    id: batch._id,
+    // O2O-1: never expose a student's name on the unauthenticated public endpoint
+    name: batch.nameIsAuto ? '1-to-1' : batch.name,
+    levelId: batch.levelId,
+    classMode: batch.classMode,
+    schedule: batch.schedule
+  }));
+
+  res.status(200).json({ data });
+}
+
+async function verifyPublicTurnstile(req) {
+  const token = req.body ? req.body.turnstileToken : undefined;
+  if (!token) {
+    throw new AppError('VALIDATION', 'Captcha verification is required', 400, [
+      { field: 'turnstileToken', message: 'Turnstile token is required' }
+    ]);
+  }
+  const ok = await verifyTurnstileToken(token, req.ip);
+  if (!ok) {
+    throw new AppError('VALIDATION', 'Captcha verification failed, please try again', 400, [
+      { field: 'turnstileToken', message: 'Invalid captcha challenge' }
+    ]);
+  }
+}
+
+async function createPreRegister(req, res) {
+  await verifyPublicTurnstile(req);
+
+  const { name, phone, email, selectedLevel, batchId } = req.body || {};
+
+  let inquiryBatchId = null;
+  if (batchId) {
+    const batchIdString = String(batchId);
+    if (!/^[0-9a-fA-F]{24}$/.test(batchIdString)) {
+      throw new AppError('VALIDATION', 'batchId must be a valid id', 400, [
+        { field: 'batchId', message: 'Must be a valid id' }
+      ]);
+    }
+    const batch = await Batch.findById(batchIdString).select('levelId');
+    if (!batch) {
+      throw new AppError('VALIDATION', 'Batch not found', 400, [
+        { field: 'batchId', message: 'Must be a valid batch' }
+      ]);
+    }
+    const level = await Level.findOne({ number: Number(selectedLevel) }).select('_id').lean();
+    if (!level || String(batch.levelId) !== String(level._id)) {
+      throw new AppError('VALIDATION', 'batchId does not match selectedLevel', 400, [
+        { field: 'batchId', message: 'Must match selected level' }
+      ]);
+    }
+    inquiryBatchId = batch._id;
+  }
+
+  const inquiry = await AdmissionInquiry.create({
+    name,
+    phone,
+    email,
+    selectedLevel,
+    batchId: inquiryBatchId,
+    status: ADMISSION_INQUIRY_STATUS.NEW
+  });
+
+  const data = inquiry.toObject ? inquiry.toObject() : { ...inquiry };
+  delete data.phone;
+  res.status(201).json({ data });
+}
+
+async function createContact(req, res) {
+  await verifyPublicTurnstile(req);
+
+  const { name, email, phone, subject, message } = req.body || {};
+
+  const contact = await ContactMessage.create({ name, email, phone, subject, message });
+
+  const data = contact.toObject ? contact.toObject() : { ...contact };
+  delete data.phone;
+  res.status(201).json({ data });
+}
+
+module.exports = {
+  getCourses,
+  getBatchesByLevel,
+  getSampleLectures,
+  getTeam,
+  getReviews,
+  getUpcomingBatch,
+  createPreRegister,
+  createContact
+};

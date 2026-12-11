@@ -1,0 +1,396 @@
+{
+  "term.teacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ur_female": "استانی",
+    "ar": "مدرّس",
+    "ar_female": "مدرّسة"
+  },
+  "term.student": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ur_female": "طالبہ",
+    "ar": "طالب",
+    "ar_female": "طالبة"
+  },
+  "term.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "طلاب"
+  },
+  "term.admin": {
+    "en": "Admin",
+    "ur": "ایڈمن",
+    "ar": "مسؤول"
+  },
+  "term.founder": {
+    "en": "Founder",
+    "ur": "بانی",
+    "ar": "المؤسس"
+  },
+  "term.course": {
+    "en": "Course",
+    "ur": "کورس",
+    "ar": "دورة"
+  },
+  "term.category": {
+    "en": "Category",
+    "ur": "قسم",
+    "ar": "المرحلة"
+  },
+  "term.level": {
+    "en": "Level",
+    "ur": "لیول",
+    "ar": "مستوى"
+  },
+  "term.syllabus": {
+    "en": "Syllabus",
+    "ur": "نصاب",
+    "ar": "المنهج"
+  },
+  "term.chapter": {
+    "en": "Chapter",
+    "ur": "باب",
+    "ar": "باب"
+  },
+  "term.lesson": {
+    "en": "Lesson",
+    "ur": "سبق",
+    "ar": "درس"
+  },
+  "term.book": {
+    "en": "Book",
+    "ur": "کتاب",
+    "ar": "كتاب"
+  },
+  "term.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "term.class": {
+    "en": "Class",
+    "ur": "کلاس",
+    "ar": "حصة"
+  },
+  "term.classMode": {
+    "en": "Class Mode",
+    "ur": "کلاس کا طریقہ",
+    "ar": "نوع الحصة"
+  },
+  "mode.group": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "حصة جماعية"
+  },
+  "action.joinClass": {
+    "en": "Join Class",
+    "ur": "کلاس جوائن کریں",
+    "ar": "انضم إلى الحصة"
+  },
+  "term.myClasses": {
+    "en": "My Classes",
+    "ur": "میری کلاسیں",
+    "ar": "حصصي"
+  },
+  "term.classSchedule": {
+    "en": "Class Schedule",
+    "ur": "کلاس شیڈول",
+    "ar": "جدول الحصص"
+  },
+  "term.roster": {
+    "en": "Roster",
+    "ur": "طلبہ کی فہرست",
+    "ar": "قائمة الطلاب"
+  },
+  "term.upcomingBatch": {
+    "en": "Upcoming Batch",
+    "ur": "آنے والا بیچ",
+    "ar": "الدفعة القادمة"
+  },
+  "action.enroll": {
+    "en": "Enroll (Admin)",
+    "ur": "بیچ میں شامل کریں",
+    "ar": "إضافة إلى الدفعة"
+  },
+  "term.attendance": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "attendance.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "attendance.absent": {
+    "en": "Absent",
+    "ur": "غیر حاضر",
+    "ar": "غائب"
+  },
+  "attendance.leave": {
+    "en": "Leave",
+    "ur": "چھٹی",
+    "ar": "إجازة"
+  },
+  "term.leaveRequest": {
+    "en": "Leave Request",
+    "ur": "چھٹی کی درخواست",
+    "ar": "طلب إجازة"
+  },
+  "term.assignment": {
+    "en": "Assignment",
+    "ur": "اسائنمنٹ",
+    "ar": "واجب"
+  },
+  "term.submission": {
+    "en": "Submission",
+    "ur": "جمع شدہ کام",
+    "ar": "التسليم"
+  },
+  "term.progress": {
+    "en": "Progress",
+    "ur": "پیش رفت",
+    "ar": "التقدّم"
+  },
+  "term.sampleLecture": {
+    "en": "Sample Lecture",
+    "ur": "سیمپل لیکچر",
+    "ar": "محاضرة تجريبية"
+  },
+  "term.recording": {
+    "en": "Recording",
+    "ur": "ریکارڈنگ",
+    "ar": "تسجيل الحصة"
+  },
+  "term.fee": {
+    "en": "Fee",
+    "ur": "فیس",
+    "ar": "الرسوم"
+  },
+  "term.monthlyFee": {
+    "en": "Monthly Fee",
+    "ur": "ماہانہ فیس",
+    "ar": "الرسوم الشهرية"
+  },
+  "term.feeVoucher": {
+    "en": "Fee Voucher",
+    "ur": "فیس چالان",
+    "ar": "قسيمة الرسوم"
+  },
+  "term.receipt": {
+    "en": "Receipt",
+    "ur": "رسید",
+    "ar": "إيصال"
+  },
+  "term.payment": {
+    "en": "Payment",
+    "ur": "ادائیگی",
+    "ar": "المدفوعات"
+  },
+  "term.dueDate": {
+    "en": "Due Date",
+    "ur": "آخری تاریخ",
+    "ar": "تاريخ الاستحقاق"
+  },
+  "term.gracePeriod": {
+    "en": "Grace Period",
+    "ur": "مہلت",
+    "ar": "فترة السماح"
+  },
+  "term.salary": {
+    "en": "Salary",
+    "ur": "تنخواہ",
+    "ar": "الراتب"
+  },
+  "term.deduction": {
+    "en": "Deduction",
+    "ur": "کٹوتی",
+    "ar": "الخصم"
+  },
+  "term.payroll": {
+    "en": "Payroll",
+    "ur": "تنخواہیں",
+    "ar": "الرواتب"
+  },
+  "salary.paid": {
+    "en": "Paid",
+    "ur": "ادا شدہ",
+    "ar": "مدفوع"
+  },
+  "salary.unpaid": {
+    "en": "Unpaid",
+    "ur": "ادا نہیں ہوئی",
+    "ar": "غير مدفوع"
+  },
+  "status.pending": {
+    "en": "Pending",
+    "ur": "زیرِ غور",
+    "ar": "قيد المراجعة"
+  },
+  "status.approved": {
+    "en": "Approved",
+    "ur": "منظور",
+    "ar": "مقبول"
+  },
+  "status.rejected": {
+    "en": "Rejected",
+    "ur": "نامنظور",
+    "ar": "مرفوض"
+  },
+  "account.locked": {
+    "en": "Locked",
+    "ur": "لاک",
+    "ar": "مقيّد"
+  },
+  "account.suspended": {
+    "en": "Suspended",
+    "ur": "معطل",
+    "ar": "موقوف"
+  },
+  "account.deactivated": {
+    "en": "Deactivated",
+    "ur": "غیر فعال",
+    "ar": "معطّل"
+  },
+  "status.active": {
+    "en": "Active",
+    "ur": "جاری",
+    "ar": "نشط"
+  },
+  "status.inactive": {
+    "en": "Inactive",
+    "ur": "غیر جاری",
+    "ar": "غير نشط"
+  },
+  "status.completed": {
+    "en": "Completed",
+    "ur": "مکمل",
+    "ar": "مكتمل"
+  },
+  "status.verified": {
+    "en": "Verified (email)",
+    "ur": "تصدیق شدہ",
+    "ar": "موثّق"
+  },
+  "status.confirmed": {
+    "en": "Confirmed (level)",
+    "ur": "کنفرم",
+    "ar": "مؤكَّد"
+  },
+  "action.signUp": {
+    "en": "Sign Up",
+    "ur": "اکاؤنٹ بنائیں",
+    "ar": "إنشاء حساب"
+  },
+  "action.login": {
+    "en": "Login",
+    "ur": "لاگ ان",
+    "ar": "تسجيل الدخول"
+  },
+  "action.logout": {
+    "en": "Logout",
+    "ur": "لاگ آؤٹ",
+    "ar": "تسجيل الخروج"
+  },
+  "term.profile": {
+    "en": "Profile",
+    "ur": "پروفائل",
+    "ar": "الملف الشخصي"
+  },
+  "action.admissionNow": {
+    "en": "Admission Now",
+    "ur": "داخلہ لیں",
+    "ar": "سجّل الآن"
+  },
+  "term.admissionInquiry": {
+    "en": "Admission Inquiry",
+    "ur": "داخلہ انکوائری",
+    "ar": "استفسار عن التسجيل"
+  },
+  "term.portal": {
+    "en": "Portal",
+    "ur": "پورٹل",
+    "ar": "بوابة"
+  },
+  "term.dashboard": {
+    "en": "Dashboard",
+    "ur": "ڈیش بورڈ",
+    "ar": "لوحة التحكم"
+  },
+  "term.settings": {
+    "en": "Settings",
+    "ur": "سیٹنگز",
+    "ar": "الإعدادات"
+  },
+  "term.notifications": {
+    "en": "Notifications",
+    "ur": "نوٹیفکیشنز",
+    "ar": "الإشعارات"
+  },
+  "term.studentSuccess": {
+    "en": "Student Success",
+    "ur": "طلبہ کی کامیابیاں",
+    "ar": "قصص نجاح الطلاب"
+  },
+  "term.review": {
+    "en": "Review",
+    "ur": "رائے",
+    "ar": "تقييم"
+  },
+  "term.team": {
+    "en": "Team",
+    "ur": "ٹیم",
+    "ar": "الفريق"
+  },
+  "term.contactUs": {
+    "en": "Contact Us",
+    "ur": "رابطہ کریں",
+    "ar": "اتصل بنا"
+  },
+  "menu.home": {
+    "en": "Home",
+    "ur": "ہوم",
+    "ar": "الرئيسية"
+  },
+  "menu.aboutUs": {
+    "en": "About Us",
+    "ur": "ہمارے بارے میں",
+    "ar": "من نحن"
+  },
+  "menu.institute": {
+    "en": "Institute",
+    "ur": "ادارہ",
+    "ar": "المعهد"
+  },
+  "menu.courses": {
+    "en": "Courses",
+    "ur": "کورسز",
+    "ar": "الدورات"
+  },
+  "menu.sampleLectures": {
+    "en": "Sample Lectures",
+    "ur": "سیمپل لیکچرز",
+    "ar": "محاضرات تجريبية"
+  },
+  "term.search": {
+    "en": "Search",
+    "ur": "تلاش",
+    "ar": "بحث"
+  },
+  "term.language": {
+    "en": "Language",
+    "ur": "زبان",
+    "ar": "اللغة"
+  },
+  "term.darkMode": {
+    "en": "Dark mode",
+    "ur": "ڈارک موڈ",
+    "ar": "الوضع الداكن"
+  },
+  "term.lightMode": {
+    "en": "Light mode",
+    "ur": "لائٹ موڈ",
+    "ar": "الوضع الفاتح"
+  }
+}

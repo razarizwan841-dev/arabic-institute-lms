@@ -1,0 +1,167 @@
+/* FounderAdmins.css */
+.founder-admins {
+  padding-block: 32px 56px;
+}
+
+.founder-admins-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.founder-admins-card {
+  /* .glass-card */
+}
+
+.founder-admins-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.founder-admins-form,
+.founder-admins-action {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.founder-admins-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.founder-admins-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.founder-admins-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.founder-admins-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.founder-admins-reauth {
+  margin-block: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.founder-admins-reauth-title {
+  font-size: 18px;
+  margin-block: 0 8px;
+}
+
+.founder-admins-reauth-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-block: 0 12px;
+}
+
+.founder-admins-reauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.founder-admins-reauth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.founder-admins-reauth-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.founder-admins-reauth-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.founder-admins-reauth-verify,
+.founder-admins-reauth-cancel {
+  justify-self: start;
+}
+
+.founder-admins-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.founder-admins-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.founder-admins-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.founder-admins-item-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.founder-admins-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.founder-admins-item-status {
+  align-self: flex-start;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.founder-admins-error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 13px;
+}
+
+@media (min-width: 768px) {
+  .founder-admins-container {
+    padding-inline: 24px;
+  }
+}

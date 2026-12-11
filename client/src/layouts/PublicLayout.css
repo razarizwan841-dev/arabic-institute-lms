@@ -1,0 +1,94 @@
+/* PublicLayout.css — M6.4b
+   Public site shell: Navbar (nav-glass) + main (Outlet) + Footer.
+   Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.public-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.public-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.public-footer {
+  flex: 0 0 auto;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding-block: 24px;
+}
+
+.public-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.public-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.public-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.public-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--emerald), var(--cyan));
+}
+
+.public-brand-name {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.public-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-footer-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .public-container {
+    padding-inline: 24px;
+  }
+
+  .public-nav {
+    padding-block: 16px;
+  }
+
+  .public-footer {
+    padding-block: 32px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .public-container {
+    max-width: 1200px;
+  }
+}

@@ -1,0 +1,78 @@
+/* AdminContactMessages.css */
+.admin-contact-messages {
+  padding-block: 32px 56px;
+}
+
+.admin-contact-messages-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-contact-messages-card {
+  /* .glass-card */
+}
+
+.admin-contact-messages-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-contact-messages-filter {
+  margin-block: 0 16px;
+}
+
+.admin-contact-messages-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.admin-contact-messages-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.admin-contact-messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.admin-contact-messages-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.admin-contact-messages-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.admin-contact-messages-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .admin-contact-messages-container {
+    padding-inline: 24px;
+  }
+}

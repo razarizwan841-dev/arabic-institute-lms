@@ -1,0 +1,6 @@
+{
+  "scripts": {"test": "node --test"},
+  "dependencies": {
+    "multer": "^2.5.0"
+  }
+}

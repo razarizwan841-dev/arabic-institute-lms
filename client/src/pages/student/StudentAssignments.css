@@ -1,0 +1,136 @@
+/* StudentAssignments.css — C2
+   Student assignments: status filter + list + submit. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.student-assignments {
+  padding-block: 32px 56px;
+}
+
+.student-assignments-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.student-assignments-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.student-assignments-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.student-assignments-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-block: 16px;
+}
+
+.student-assignments-filter-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.student-assignments-filter-btn-active {
+  border-color: var(--text);
+  font-weight: 700;
+}
+
+.student-assignments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+.student-assignments-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.student-assignments-item-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.student-assignments-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.student-assignments-submit {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-assignments-submit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.student-assignments-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.student-assignments-submit-btn {
+  min-height: 48px;
+  width: 100%;
+}
+
+.student-assignments-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .student-assignments {
+    padding-block: 40px 64px;
+  }
+
+  .student-assignments-container {
+    padding-inline: 24px;
+  }
+
+  .student-assignments-card {
+    padding: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .student-assignments-container {
+    max-width: 820px;
+  }
+}

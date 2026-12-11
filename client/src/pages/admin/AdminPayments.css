@@ -1,0 +1,233 @@
+/* AdminPayments.css — M7.4
+   Admin fee payments list + approve/reject. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+
+.admin-payments {
+  padding-block: 32px 56px;
+}
+
+.admin-payments-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-payments-card {
+  /* .glass-card from aurora-glass.css */
+}
+
+.admin-payments-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-payments-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-block: 0 16px;
+}
+
+.admin-payments-filter-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-payments-filter-btn-active {
+  background: var(--emerald);
+  border-color: transparent;
+  color: #022c22;
+}
+
+.admin-payments-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.admin-payments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-payments-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-payments-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-payments-item-name {
+  font-size: 18px;
+  margin-block: 0;
+}
+
+.admin-payments-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-payments-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+.admin-payments-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+
+.admin-payments-approve,
+.admin-payments-reject {
+  min-height: 44px;
+}
+
+.admin-payments-reject-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-payments-reject-input {
+  flex: 1 1 160px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.admin-payments-reject-cancel {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-payments-reauth {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.admin-payments-reauth-title {
+  font-size: 18px;
+  margin-block: 0 8px;
+}
+
+.admin-payments-reauth-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-block: 0 12px;
+}
+
+.admin-payments-reauth-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-payments-reauth-field {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-payments-reauth-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-payments-reauth-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.admin-payments-reauth-verify {
+  width: 100%;
+  min-height: 44px;
+}
+
+.admin-payments-reauth-cancel {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .admin-payments {
+    padding-block: 40px 64px;
+  }
+
+  .admin-payments-container {
+    padding-inline: 24px;
+  }
+
+  .admin-payments-card {
+    padding: 24px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .admin-payments-container {
+    max-width: 820px;
+  }
+}

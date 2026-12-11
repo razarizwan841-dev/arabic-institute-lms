@@ -1,0 +1,566 @@
+/* Navbar.css — M6.4d
+   Navbar: logo + brand + links + actions. Mobile-first: base = 360px mobile, then tablet 768px, laptop 1024px. */
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  padding-block: 12px;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-brand-ar {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+}
+
+.navbar-brand-en {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.navbar-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.navbar-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* UX-S1: mobile par actions drawer mein chale jate hain (header sirf logo + Admission + hamburger) */
+.navbar-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.navbar-search-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.navbar-language {
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding-inline: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar-theme-toggle {
+  min-height: 48px;
+  padding-inline: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navbar-auth {
+  display: flex;
+  gap: 8px;
+}
+
+.navbar-link {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: 8px;
+}
+
+.navbar-link:hover {
+  color: var(--text);
+}
+
+.navbar-links {
+  display: none;
+  padding: 4px 16px 16px;
+}
+
+.navbar-links-open {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- UX-S1: mobile public header (logo icon · Admission Now · hamburger) ---------- */
+
+/* Mobile par brand sirf icon (UI_DECISIONS.md section 3) */
+.navbar-brand-text {
+  display: none;
+}
+
+.navbar-admission {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 12px;
+  border-radius: var(--radius-md);
+  background: var(--emerald);
+  color: #022c22;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Drawer ke upar Language */
+.navbar-drawer-lang {
+  display: block;
+  padding-block: 4px 8px;
+}
+
+.navbar-drawer-lang .navbar-language {
+  width: 100%;
+}
+
+/* Drawer mein theme + notifications + auth (header ki jagah mobile par) */
+.navbar-drawer-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.navbar-drawer-extra .navbar-auth {
+  flex-wrap: wrap;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .navbar-inner {
+    padding-block: 14px;
+  }
+
+  .navbar-toggle {
+    display: none;
+  }
+
+  .navbar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding: 0;
+  }
+
+  .navbar-admission {
+    display: none;
+  }
+
+  .navbar-brand-text {
+    display: flex;
+  }
+
+  .navbar-actions {
+    display: flex;
+  }
+
+  .navbar-drawer-lang,
+  .navbar-drawer-extra {
+    display: none;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  .navbar-inner {
+    padding-block: 16px;
+  }
+}
+
+/* ============================================================
+   UX-S1: Portal navigation (UI_DECISIONS.md section 2)
+   Base = 360px mobile (header + neeche 4 buttons + More),
+   768px tablet (wahi bottom nav), 1024px laptop (left sidebar).
+   ============================================================ */
+
+body.portal-nav {
+  --portal-head-h: 59px;
+}
+
+/* ---------- Portal header (back button + notification bell) ---------- */
+
+.portal-head-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 10px 16px;
+}
+
+.portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.portal-brand-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.portal-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.portal-back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.portal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Mobile bottom nav: 4 buttons + More ---------- */
+
+.portal-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  display: flex;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.portal-bottom-item {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 60px;
+  padding: 6px 2px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.portal-bottom-item.is-active {
+  color: var(--emerald);
+}
+
+.portal-bottom-label {
+  line-height: 1.15;
+  text-align: center;
+}
+
+.portal-ico {
+  width: 22px;
+  height: 22px;
+}
+
+/* Bottom nav ke liye content ko neeche jagah */
+body.portal-nav .public-shell {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- More sheet (bottom nav ka 5th button) ---------- */
+
+.portal-more {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+}
+
+.portal-more-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: rgba(3, 7, 18, 0.5);
+  cursor: pointer;
+}
+
+.portal-more-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 72vh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.portal-more-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.portal-more-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-inline: 8px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portal-more-item.is-active {
+  background: var(--surface);
+  color: var(--emerald);
+}
+
+/* ---------- Laptop sidebar (1024+) ---------- */
+
+.portal-side {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  /* Bottom nav ki jagah left sidebar */
+  .portal-bottom {
+    display: none;
+  }
+
+  body.portal-nav .public-shell {
+    padding-bottom: 0;
+  }
+
+  .portal-side {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--portal-head-h);
+    bottom: 0;
+    left: max(0px, calc((100vw - 1126px) / 2));
+    width: 240px;
+    z-index: 94;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    transition: width 0.2s ease;
+  }
+
+  .portal-side.is-collapsed {
+    width: 68px;
+  }
+
+  body.portal-nav .public-main,
+  body.portal-nav .public-footer {
+    padding-left: 240px;
+  }
+
+  body.portal-nav.portal-nav-collapsed .public-main,
+  body.portal-nav.portal-nav-collapsed .public-footer {
+    padding-left: 68px;
+  }
+
+  .portal-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .portal-side-name {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .portal-side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    padding: 12px 10px;
+  }
+
+  .portal-side-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .portal-side-item:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .portal-side-item.is-active {
+    background: var(--surface-strong);
+    color: var(--emerald);
+  }
+
+  .portal-side-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .portal-side-sep {
+    display: block;
+    height: 1px;
+    margin: 8px 6px;
+    background: var(--border);
+  }
+
+  .portal-side-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 10px;
+    width: calc(100% - 20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .portal-side.is-collapsed .portal-side-brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .portal-side.is-collapsed .portal-side-item {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .portal-side.is-collapsed .portal-side-label {
+    display: none;
+  }
+}
+
+/* ---------- Public website: floating WhatsApp button ---------- */
+
+.whatsapp-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+}

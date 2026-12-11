@@ -1,0 +1,117 @@
+/* TeacherNotify.css */
+.teacher-notify {
+  padding-block: 32px 56px;
+}
+
+.teacher-notify-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-notify-card {
+  /* .glass-card */
+}
+
+.teacher-notify-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.teacher-notify-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-notify-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-notify-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-notify-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.teacher-notify-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .teacher-notify-container {
+    padding-inline: 24px;
+  }
+}
+
+.teacher-notify-sent {
+  margin-block: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teacher-notify-sent-title {
+  font-size: 18px;
+  text-align: center;
+  margin-block: 0;
+}
+
+.teacher-notify-sent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-notify-sent-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.teacher-notify-sent-item-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.teacher-notify-sent-item-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.teacher-notify-sent-item-recall {
+  margin: 0;
+  color: var(--danger, #dc2626);
+  font-size: 13px;
+  font-weight: 600;
+}

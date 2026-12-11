@@ -1,0 +1,62 @@
+/* StudentSuccess.css */
+.student-success {
+  padding-block: 32px 56px;
+}
+
+.student-success-container {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.student-success-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.student-success-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+.student-success-card {
+  padding: 16px;
+}
+
+.student-success-name {
+  font-size: 18px;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+
+.student-success-rating {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.student-success-comment {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.student-success-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .student-success-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .student-success-container {
+    padding-inline: 24px;
+  }
+}

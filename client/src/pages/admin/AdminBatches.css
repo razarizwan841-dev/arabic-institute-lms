@@ -1,0 +1,227 @@
+/* AdminBatches.css – SCH3 batch schedule management */
+.admin-batches {
+  padding-block: 32px 56px;
+}
+
+.admin-batches-container {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.admin-batches-title {
+  font-size: 26px;
+  text-align: center;
+  margin-block: 0 16px;
+}
+
+.admin-batches-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 8px;
+}
+
+/* Batch list */
+.admin-batches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 16px 0;
+}
+
+.admin-batches-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-batches-item--selected {
+  border-color: var(--accent, var(--border));
+}
+
+.admin-batches-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-batches-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.admin-batches-item-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+/* Manage panel */
+.admin-batches-panel {
+  margin-block-start: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-batches-panel-title {
+  font-size: 18px;
+  margin: 0;
+}
+
+.admin-batches-form,
+.admin-batches-subpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-batches-subpanel {
+  border-top: 1px dashed var(--border);
+  padding-block-start: 16px;
+}
+
+.admin-batches-subpanel-title {
+  font-size: 15px;
+  margin: 0;
+}
+
+.admin-batches-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-batches-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-batches-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-batches-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.admin-batches-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-batches-field--action {
+  justify-content: flex-end;
+}
+
+.admin-batches-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-batches-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+/* BT-C1 – warning list inside the warning banner */
+.admin-batches-warnings {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.admin-batches-field-error {
+  color: #d64545;
+  font-size: 13px;
+  margin: 0;
+}
+
+.admin-batches-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Chips (cancelled dates / substitutions) */
+.admin-batches-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 6px;
+}
+
+.admin-batches-chips-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-batches-chip {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.admin-batches-chip--cancelled {
+  border-color: #d64545;
+  color: #d64545;
+}
+
+@media (min-width: 640px) {
+  .admin-batches-field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .admin-batches-container {
+    padding-inline: 24px;
+  }
+
+  .admin-batches-field-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

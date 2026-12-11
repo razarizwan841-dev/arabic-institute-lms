@@ -1,0 +1,17 @@
+/* STEP EMAIL-S2: clickable typo suggestion inside an email field error message */
+.email-field-error-suggestion {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.email-field-error-suggestion:hover,
+.email-field-error-suggestion:focus-visible {
+  opacity: 0.8;
+}

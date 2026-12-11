@@ -1,0 +1,24 @@
+/* Banner.css — M6.4b
+   Base .banner styles/aurora-glass.css se aate hain.
+   Type ke hisaab se background aur border; mobile-first. */
+
+.banner-info {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16));
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.banner-error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.banner-success {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+/* R2-S1 – free-tier warning (80%+) */
+.banner-warning {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+}
