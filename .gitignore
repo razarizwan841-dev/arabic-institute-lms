@@ -8,5 +8,5 @@ coverage/
 .env.*.local
 server/.env
 server/.env.test
-!server/.env.example
-!.env.example
+server/.env.example
+.env.example
