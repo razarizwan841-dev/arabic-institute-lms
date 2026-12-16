@@ -1,6 +1,6 @@
 // Assignment Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { ASSIGNMENT_TARGET_TYPES, ASSIGNMENT_SUBMISSION_STATUS } = require('../config/constants');
+import mongoose from 'mongoose';
+import { ASSIGNMENT_TARGET_TYPES, ASSIGNMENT_SUBMISSION_STATUS } from '../config/constants.js';
 
 const submissionSchema = new mongoose.Schema(
   {
@@ -72,4 +72,4 @@ assignmentSchema.index({ 'submissions.studentId': 1 });
 
 const Assignment = mongoose.model('Assignment', assignmentSchema);
 
-module.exports = Assignment;
+export default Assignment;

@@ -1,12 +1,12 @@
 // Student Dashboard Controller (M5a) – API_CONTRACT.md section 3 & WORKFLOW.md section 3
-const { User, Progress, Level, Attendance, Assignment, Batch } = require('../../models');
-const {
+import { User, Progress, Level, Attendance, Assignment, Batch } from '../../models/index.js';
+import {
   ATTENDANCE_STATUS,
   ASSIGNMENT_SUBMISSION_STATUS,
   BATCH_STATUS
-} = require('../../config/constants');
-const { isStudentLocked, getGraceDays } = require('../../services/lockService');
-const { addDays } = require('../../utils/dates');
+} from '../../config/constants.js';
+import { isStudentLocked, getGraceDays } from '../../services/lockService.js';
+import { addDays } from '../../utils/dates.js';
 
 function countTotalLessons(level) {
   let totalLessons = 0;
@@ -125,7 +125,7 @@ function getNextOccurrence(batch, from = new Date()) {
 }
 
 // GET /api/student/dashboard – progress, attendance, pending assignments and next class + fee banner state
-exports.getDashboard = async (req, res) => {
+export const getDashboard = async (req, res) => {
   const student = req.user;
   const lock = await isStudentLocked(student._id);
   const graceDays = await getGraceDays();

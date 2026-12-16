@@ -1,5 +1,5 @@
 // TeamMember Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const teamMemberSchema = new mongoose.Schema(
   {
@@ -44,4 +44,4 @@ teamMemberSchema.index({ isVisible: 1, order: 1 });
 
 const TeamMember = mongoose.model('TeamMember', teamMemberSchema);
 
-module.exports = TeamMember;
+export default TeamMember;

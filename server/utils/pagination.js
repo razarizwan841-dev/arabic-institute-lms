@@ -1,5 +1,5 @@
 // Standard Pagination Utility (TECHNICAL_STANDARDS.md section 3 & 5)
-const { DEFAULTS } = require('../config/constants');
+import { DEFAULTS } from '../config/constants.js';
 
 function getPagination(query = {}) {
   const page = Math.max(1, parseInt(query.page, 10) || DEFAULTS.PAGINATION_PAGE);
@@ -24,7 +24,7 @@ function formatPaginatedResponse(items = [], total = 0, page = 1, limit = 20) {
   };
 }
 
-module.exports = {
+export {
   getPagination,
   formatPaginatedResponse
 };

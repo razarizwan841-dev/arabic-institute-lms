@@ -1,5 +1,5 @@
 // Admin Level Controller
-const { Level } = require('../../models');
+import { Level } from '../../models/index.js';
 
 // GET /api/admin/levels
 async function listLevels(req, res) {
@@ -12,6 +12,6 @@ async function listLevels(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   listLevels
 };

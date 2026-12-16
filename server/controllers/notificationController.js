@@ -1,9 +1,9 @@
 // Notification Controller (API_CONTRACT.md section 5)
-const crypto = require('crypto');
-const notificationService = require('../services/notificationService');
-const { User, Batch, Notification } = require('../models');
-const { ROLES, ACCOUNT_STATUS } = require('../config/constants');
-const AppError = require('../utils/AppError');
+import crypto from 'crypto';
+import * as notificationService from '../services/notificationService.js';
+import { User, Batch, Notification } from '../models/index.js';
+import { ROLES, ACCOUNT_STATUS } from '../config/constants.js';
+import AppError from '../utils/AppError.js';
 
 async function sendNotification(req, res) {
   const { target, title, message } = req.body;
@@ -142,7 +142,7 @@ async function markAllAsRead(req, res) {
   });
 }
 
-module.exports = {
+export {
   getNotifications,
   markAsRead,
   markAllAsRead,

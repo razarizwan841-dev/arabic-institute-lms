@@ -1,20 +1,20 @@
 // M3 Class Controller (API_CONTRACT.md sections 3-4, WORKFLOW.md sections 3-5)
 // Classes are Batches (Naming Overrides): Batch + Attendance models only.
 
-const Batch = require('../../models/Batch');
-const Attendance = require('../../models/Attendance');
-const Level = require('../../models/Level');
-const User = require('../../models/User');
-const AppError = require('../../utils/AppError');
-const { isStudentLocked } = require('../../services/lockService');
-const { findOverlapWarnings, findStudentOverlapWarnings } = require('../../utils/scheduleOverlap');
-const {
+import Batch from '../../models/Batch.js';
+import Attendance from '../../models/Attendance.js';
+import Level from '../../models/Level.js';
+import User from '../../models/User.js';
+import AppError from '../../utils/AppError.js';
+import { isStudentLocked } from '../../services/lockService.js';
+import { findOverlapWarnings, findStudentOverlapWarnings } from '../../utils/scheduleOverlap.js';
+import {
   ROLES,
   BATCH_STATUS,
   CLASS_MODES,
   ATTENDANCE_STATUS,
   LEAVE_STATUS
-} = require('../../config/constants');
+} from '../../config/constants.js';
 
 const STAFF_ROLES = [ROLES.ADMIN, ROLES.FOUNDER];
 
@@ -119,7 +119,7 @@ function assertStaffOwner(batch, user) {
 }
 
 // POST /api/classes
-exports.createClass = async (req, res) => {
+export const createClass = async (req, res) => {
   const { name, levelId, teacherId, students, schedule, classMode } = req.body;
   const ownerId = req.user.role === ROLES.TEACHER ? req.user._id : teacherId;
 
@@ -172,7 +172,7 @@ exports.createClass = async (req, res) => {
 };
 
 // GET /api/classes
-exports.listClasses = async (req, res) => {
+export const listClasses = async (req, res) => {
   let filter = {};
 
   if (req.user.role === ROLES.TEACHER) {
@@ -197,7 +197,7 @@ exports.listClasses = async (req, res) => {
 };
 
 // GET /api/classes/:id
-exports.getClass = async (req, res) => {
+export const getClass = async (req, res) => {
   const batch = await findBatchOrThrow(req.params.id);
   assertBatchAccess(batch, req.user);
 
@@ -212,7 +212,7 @@ exports.getClass = async (req, res) => {
 // POST /api/classes/:id/join
 // Student: lock check + batch membership -> joinUrl.
 // Teacher: batch teacher/substitute -> startUrl.
-exports.joinClass = async (req, res) => {
+export const joinClass = async (req, res) => {
   const batch = await findBatchOrThrow(req.params.id);
 
   if (req.user.role === ROLES.STUDENT) {
@@ -246,7 +246,7 @@ exports.joinClass = async (req, res) => {
 };
 
 // GET /api/classes/:id/roster
-exports.getRoster = async (req, res) => {
+export const getRoster = async (req, res) => {
   const batch = await findBatchOrThrow(req.params.id);
   assertStaffOwner(batch, req.user);
 
@@ -260,7 +260,7 @@ exports.getRoster = async (req, res) => {
 };
 
 // POST /api/classes/:id/attendance
-exports.recordAttendance = async (req, res) => {
+export const recordAttendance = async (req, res) => {
   const batch = await findBatchOrThrow(req.params.id);
   assertStaffOwner(batch, req.user);
 
@@ -311,7 +311,7 @@ exports.recordAttendance = async (req, res) => {
 
 // POST /api/classes/:id/leave
 // Student: request a leave (pending). Staff with `decision`: approve/reject once.
-exports.recordLeave = async (req, res) => {
+export const recordLeave = async (req, res) => {
   const batch = await findBatchOrThrow(req.params.id);
   const isStudent = req.user.role === ROLES.STUDENT;
 
@@ -380,12 +380,3 @@ exports.recordLeave = async (req, res) => {
   res.status(201).json({ data: leave });
 };
 
-module.exports = {
-  createClass: exports.createClass,
-  listClasses: exports.listClasses,
-  getClass: exports.getClass,
-  joinClass: exports.joinClass,
-  getRoster: exports.getRoster,
-  recordAttendance: exports.recordAttendance,
-  recordLeave: exports.recordLeave
-};

@@ -1,7 +1,7 @@
 // Teacher Attendance Controller (API_CONTRACT.md section 4, M4/M3)
-const { Batch, Attendance } = require('../../models');
-const AppError = require('../../utils/AppError');
-const { ATTENDANCE_STATUS } = require('../../config/constants');
+import { Batch, Attendance } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
+import { ATTENDANCE_STATUS } from '../../config/constants.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -56,7 +56,7 @@ function assertAccess(batch, teacherId, date) {
 }
 
 // GET /api/teacher/batches/:id/attendance?date=YYYY-MM-DD
-exports.getAttendanceSheet = async (req, res) => {
+export const getAttendanceSheet = async (req, res) => {
   const batch = await getBatchOrThrow(req.params.id);
   const date = normalizeDate(req.query.date);
   assertAccess(batch, req.user._id, date);
@@ -76,7 +76,7 @@ exports.getAttendanceSheet = async (req, res) => {
 
 // PUT /api/teacher/batches/:id/attendance
 // body: { date, records: [{ studentId, status }] }
-exports.recordAttendance = async (req, res) => {
+export const recordAttendance = async (req, res) => {
   const batch = await getBatchOrThrow(req.params.id);
   const date = normalizeDate(req.body.date);
   assertAccess(batch, req.user._id, date);
@@ -124,7 +124,7 @@ exports.recordAttendance = async (req, res) => {
   res.status(200).json({ data: { saved } });
 };
 
-exports.getMyAttendance = async (req, res) => {
+export const getMyAttendance = async (req, res) => {
   const records = await Attendance.find({ userId: req.user._id })
     .sort({ date: -1 })
     .lean();

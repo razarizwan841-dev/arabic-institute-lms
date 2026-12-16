@@ -1,7 +1,7 @@
 // Last-Founder Protection (AUTH_OTP_SPEC.md & TECHNICAL_STANDARDS.md)
-const { User, Session } = require('../models');
-const AppError = require('../utils/AppError');
-const { ROLES, ACCOUNT_STATUS } = require('../config/constants');
+import { User, Session } from '../models/index.js';
+import AppError from '../utils/AppError.js';
+import { ROLES, ACCOUNT_STATUS } from '../config/constants.js';
 
 let founderLock = Promise.resolve();
 
@@ -43,6 +43,6 @@ async function deactivateFounderSafely(targetUserId) {
   return currentOp;
 }
 
-module.exports = {
+export {
   deactivateFounderSafely
 };

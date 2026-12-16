@@ -1,6 +1,6 @@
 // Teacher Recording Controller (API_CONTRACT.md section 4, M4)
-const { Batch, Recording } = require('../../models');
-const AppError = require('../../utils/AppError');
+import { Batch, Recording } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -66,6 +66,6 @@ async function listRecordings(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   listRecordings
 };

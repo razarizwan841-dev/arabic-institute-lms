@@ -1,8 +1,8 @@
 // Student Leave Controller (API_CONTRACT.md section 3, M3/M4)
-const { Batch, Attendance } = require('../../models');
-const AppError = require('../../utils/AppError');
-const { ATTENDANCE_STATUS, LEAVE_STATUS, BATCH_STATUS } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import { Batch, Attendance } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
+import { ATTENDANCE_STATUS, LEAVE_STATUS, BATCH_STATUS } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 function normalizeDate(value) {
   const date = value ? new Date(value) : new Date();
@@ -59,7 +59,7 @@ async function listMyLeaves(req, res) {
   res.status(200).json(formatPaginatedResponse(leaves, total, page, limit));
 }
 
-module.exports = {
+export {
   createMyLeave,
   listMyLeaves
 };

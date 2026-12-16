@@ -1,5 +1,5 @@
 // Notification Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const notificationSchema = new mongoose.Schema(
   {
@@ -73,4 +73,4 @@ notificationSchema.index({ createdAt: 1 }, { expireAfterSeconds: 180 * 24 * 60 *
 
 const Notification = mongoose.model('Notification', notificationSchema);
 
-module.exports = Notification;
+export default Notification;

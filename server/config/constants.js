@@ -132,7 +132,7 @@ const DEFAULTS = Object.freeze({
   BOOK_MAX_BYTES // 100 MB
 });
 
-module.exports = {
+export {
   ROLES,
   ACCOUNT_STATUS,
   LEVEL_CATEGORIES,

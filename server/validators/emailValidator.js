@@ -3,8 +3,8 @@
 // (server/validators/common.js sirf isi file ka alias hai.)
 // EMAIL-S2/EMAIL-S3: common domain typos (TYPO_DOMAINS, source: server/shared/emailTypos.js)
 // reject + zod error par suggestion message. Client par isi list ki copy hai (sync note wahan).
-const { z } = require('zod');
-const { TYPO_DOMAINS } = require('../shared/emailTypos');
+import { z } from 'zod';
+import { TYPO_DOMAINS } from '../shared/emailTypos.js';
 
 const EMAIL_MAX_LENGTH = 254;
 
@@ -138,7 +138,7 @@ function emailSchema(options = {}) {
 // Convenience: default required email field
 const emailField = emailSchema();
 
-module.exports = {
+export {
   EMAIL_MAX_LENGTH,
   EMAIL_REGEX,
   EMAIL_INVALID_MESSAGE,

@@ -154,6 +154,6 @@ function getOtpEmailContent({ code, purpose = 'login', lang = 'en' }) {
   };
 }
 
-module.exports = {
+export {
   getOtpEmailContent
 };

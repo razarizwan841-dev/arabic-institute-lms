@@ -1,5 +1,5 @@
 // Strict CORS configuration (FUNC-S1: CLIENT_ORIGIN comma-separated list)
-const cors = require('cors');
+import cors from 'cors';
 
 // "https://a.com, https://b.com" -> ['https://a.com', 'https://b.com'] (trim + empty hatao)
 function parseAllowedOrigins(value) {
@@ -30,4 +30,4 @@ function getCorsOptions() {
   });
 }
 
-module.exports = getCorsOptions;
+export default getCorsOptions;

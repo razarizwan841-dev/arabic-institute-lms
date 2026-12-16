@@ -1,7 +1,7 @@
 // Fee Lock Check Middleware (API_CONTRACT.md section 3 & WORKFLOW.md section 0)
-const { isStudentLocked } = require('../services/lockService');
-const AppError = require('../utils/AppError');
-const { ROLES } = require('../config/constants');
+import { isStudentLocked } from '../services/lockService.js';
+import AppError from '../utils/AppError.js';
+import { ROLES } from '../config/constants.js';
 
 async function checkLock(req, res, next) {
   try {
@@ -25,4 +25,4 @@ async function checkLock(req, res, next) {
   }
 }
 
-module.exports = checkLock;
+export default checkLock;

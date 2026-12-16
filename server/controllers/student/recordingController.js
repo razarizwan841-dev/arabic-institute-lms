@@ -1,9 +1,9 @@
 // Student Recording Controller (API_CONTRACT.md section 3, M4)
-const Recording = require('../../models/Recording');
-const Batch = require('../../models/Batch');
-const AppError = require('../../utils/AppError');
-const driveService = require('../../services/driveService');
-const { isStudentLocked } = require('../../services/lockService');
+import Recording from '../../models/Recording.js';
+import Batch from '../../models/Batch.js';
+import AppError from '../../utils/AppError.js';
+import * as driveService from '../../services/driveService.js';
+import { isStudentLocked } from '../../services/lockService.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -90,6 +90,6 @@ async function streamLecture(req, res, next) {
   result.stream.pipe(res);
 }
 
-module.exports = {
+export {
   streamLecture
 };

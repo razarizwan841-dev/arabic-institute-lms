@@ -1,10 +1,10 @@
 // Public Routes (API_CONTRACT.md section 2, M5b Public-site backend) – no auth
-const express = require('express');
-const publicController = require('../controllers/publicController');
-const validate = require('../middleware/validate');
-const { publicLimiter } = require('../middleware/rateLimiter');
-const asyncHandler = require('../utils/asyncHandler');
-const { createPreRegisterSchema, createContactSchema } = require('../validators/adminValidator');
+import express from 'express';
+import * as publicController from '../controllers/publicController.js';
+import validate from '../middleware/validate.js';
+import { publicLimiter } from '../middleware/rateLimiter.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { createPreRegisterSchema, createContactSchema } from '../validators/adminValidator.js';
 
 const router = express.Router();
 
@@ -31,4 +31,4 @@ router.post(
   asyncHandler(publicController.createContact)
 );
 
-module.exports = router;
+export default router;

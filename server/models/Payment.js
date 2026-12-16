@@ -1,6 +1,6 @@
 // Payment Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { PAYMENT_STATUS } = require('../config/constants');
+import mongoose from 'mongoose';
+import { PAYMENT_STATUS } from '../config/constants.js';
 
 const paymentSchema = new mongoose.Schema(
   {
@@ -75,4 +75,4 @@ paymentSchema.index(
 
 const Payment = mongoose.model('Payment', paymentSchema);
 
-module.exports = Payment;
+export default Payment;

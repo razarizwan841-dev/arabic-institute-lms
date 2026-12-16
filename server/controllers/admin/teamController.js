@@ -1,6 +1,6 @@
 // Admin TeamMember Controller (M5b Public-site backend – Admin CRUD)
-const TeamMember = require('../../models/TeamMember');
-const AppError = require('../../utils/AppError');
+import TeamMember from '../../models/TeamMember.js';
+import AppError from '../../utils/AppError.js';
 
 async function listTeamMembers(req, res) {
   const members = await TeamMember.find().sort({ order: 1, createdAt: 1 });
@@ -49,7 +49,7 @@ async function deleteTeamMember(req, res) {
   res.status(200).json({ data: { id: member._id } });
 }
 
-module.exports = {
+export {
   listTeamMembers,
   getTeamMember,
   createTeamMember,

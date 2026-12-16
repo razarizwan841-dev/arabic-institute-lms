@@ -1,6 +1,6 @@
 // Role-based Access Control Middleware (API_CONTRACT.md section 1 & TECHNICAL_STANDARDS.md)
-const AppError = require('../utils/AppError');
-const { ROLES } = require('../config/constants');
+import AppError from '../utils/AppError.js';
+import { ROLES } from '../config/constants.js';
 
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
@@ -24,4 +24,4 @@ function requireRole(...allowedRoles) {
   };
 }
 
-module.exports = requireRole;
+export default requireRole;

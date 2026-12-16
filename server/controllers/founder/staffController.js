@@ -1,13 +1,13 @@
 // Founder Admins Controller (M5a) – API_CONTRACT.md section 7 & WORKFLOW.md section 6
-const { User } = require("../../models");
-const { ROLES, ACCOUNT_STATUS } = require("../../config/constants");
-const { deactivateFounderSafely } = require("../../utils/founderProtection");
-const sessionService = require("../../services/sessionService");
-const {
+import { User } from '../../models/index.js';
+import { ROLES, ACCOUNT_STATUS } from '../../config/constants.js';
+import { deactivateFounderSafely } from '../../utils/founderProtection.js';
+import * as sessionService from '../../services/sessionService.js';
+import {
   getPagination,
   formatPaginatedResponse,
-} = require("../../utils/pagination");
-const AppError = require("../../utils/AppError");
+} from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
 
 // GET /api/founder/teachers – list teachers (founder only, includes monthlySalary)
 async function getTeachers(req, res) {
@@ -187,7 +187,7 @@ async function deleteAdmin(req, res) {
   });
 }
 
-module.exports = {
+export {
   getTeachers,
   listAdmins,
   createAdmin,

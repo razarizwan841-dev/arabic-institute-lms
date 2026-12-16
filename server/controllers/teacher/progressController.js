@@ -1,8 +1,8 @@
 // Teacher Progress Controller (API_CONTRACT.md section 4, M4)
-const Progress = require('../../models/Progress');
-const Batch = require('../../models/Batch');
-const Level = require('../../models/Level');
-const AppError = require('../../utils/AppError');
+import Progress from '../../models/Progress.js';
+import Batch from '../../models/Batch.js';
+import Level from '../../models/Level.js';
+import AppError from '../../utils/AppError.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -124,7 +124,7 @@ async function completeForStudent(studentId, levelId, lesson) {
 
 // POST /api/teacher/progress/complete
 // body: { lessonId, studentId } OR { lessonId, batchId }
-exports.completeLesson = async (req, res) => {
+export const completeLesson = async (req, res) => {
   const lesson = parseLessonId(req.body.lessonId);
 
   let levelId;

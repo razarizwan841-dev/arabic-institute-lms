@@ -1,8 +1,8 @@
 // Admin Leave Controller (API_CONTRACT.md section 6, M3)
-const { Batch, Attendance, User } = require('../../models');
-const AppError = require('../../utils/AppError');
-const { ATTENDANCE_STATUS, LEAVE_STATUS } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import { Batch, Attendance, User } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
+import { ATTENDANCE_STATUS, LEAVE_STATUS } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 function normalizeDate(value) {
   const date = value ? new Date(value) : new Date();
@@ -93,7 +93,7 @@ async function updateLeaveDecision(req, res) {
   });
 }
 
-module.exports = {
+export {
   listLeaves,
   updateLeaveDecision
 };

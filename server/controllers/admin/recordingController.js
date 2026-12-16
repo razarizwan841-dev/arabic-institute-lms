@@ -1,6 +1,6 @@
 // Admin Recording Controller (API_CONTRACT.md section 6, M4)
-const { Recording } = require('../../models');
-const AppError = require('../../utils/AppError');
+import { Recording } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
 
 // GET /api/admin/recordings?batchId=
 async function listRecordings(req, res) {
@@ -27,6 +27,6 @@ async function listRecordings(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   listRecordings
 };

@@ -74,6 +74,6 @@ function getFeeWarningEmailContent({ student, dueDate, isLocked = false, lang = 
   };
 }
 
-module.exports = {
+export {
   getFeeWarningEmailContent
 };

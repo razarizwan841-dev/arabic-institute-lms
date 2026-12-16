@@ -1,8 +1,9 @@
 // Level Seeding Script: 3 Sample Levels (M6.6b)
-const { connectDB, disconnectDB } = require('../config/db');
-const { envConfig } = require('../config/env');
-const { Level } = require('../models');
-const { LEVEL_CATEGORIES, COURSE_NAME } = require('../config/constants');
+import { pathToFileURL } from 'node:url';
+import { connectDB, disconnectDB } from '../config/db.js';
+import { envConfig } from '../config/env.js';
+import { Level } from '../models/index.js';
+import { LEVEL_CATEGORIES, COURSE_NAME } from '../config/constants.js';
 
 const LEVELS_DATA = [
   {
@@ -78,7 +79,7 @@ async function seedLevels() {
   await disconnectDB();
 }
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   seedLevels()
     .then(() => process.exit(0))
     .catch((err) => {
@@ -87,4 +88,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { seedLevels, LEVELS_DATA };
+export { seedLevels, LEVELS_DATA };

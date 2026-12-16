@@ -1,5 +1,5 @@
 // Recording Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const recordingSchema = new mongoose.Schema(
   {
@@ -47,4 +47,4 @@ recordingSchema.index({ batchId: 1, classDate: -1 });
 
 const Recording = mongoose.model('Recording', recordingSchema);
 
-module.exports = Recording;
+export default Recording;

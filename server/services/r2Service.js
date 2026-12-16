@@ -1,7 +1,7 @@
 // Cloudflare R2 Storage Service (STORAGE_SPEC.md & TECHNICAL_STANDARDS.md)
-const crypto = require('crypto');
-const { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
-const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
+import crypto from 'crypto';
+import { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 let s3Client = null;
 
@@ -166,7 +166,7 @@ async function deleteObject(key) {
   return true;
 }
 
-module.exports = {
+export {
   generateRandomKey,
   uploadPrivateFile,
   getPresignedGetUrl,
@@ -175,3 +175,18 @@ module.exports = {
   getObjectBytes,
   deleteObject
 };
+
+// Mutable object — purane CJS version me bhi yehi ek shared object milta tha,
+// isliye tests isi ko stub karte hain. Sab consumers default import use karte
+// hain (namespace import se stub propagate nahi hota).
+const r2Service = {
+  generateRandomKey,
+  uploadPrivateFile,
+  getPresignedGetUrl,
+  getPresignedPutUrl,
+  headObject,
+  getObjectBytes,
+  deleteObject
+};
+
+export default r2Service;

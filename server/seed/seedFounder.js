@@ -1,9 +1,10 @@
 // Founder Seeding Script (NO PASSWORD, OTP + TOTP only)
-const { connectDB, disconnectDB } = require('../config/db');
-const { envConfig } = require('../config/env');
-const { User } = require('../models');
-const totpService = require('../services/totpService');
-const { ROLES, ACCOUNT_STATUS } = require('../config/constants');
+import { pathToFileURL } from 'node:url';
+import { connectDB, disconnectDB } from '../config/db.js';
+import { envConfig } from '../config/env.js';
+import { User } from '../models/index.js';
+import * as totpService from '../services/totpService.js';
+import { ROLES, ACCOUNT_STATUS } from '../config/constants.js';
 
 async function seedFounder() {
   const email = (process.env.SEED_FOUNDER_EMAIL || envConfig.SEED_FOUNDER_EMAIL || '').toLowerCase().trim();
@@ -67,7 +68,7 @@ async function seedFounder() {
   await disconnectDB();
 }
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   seedFounder()
     .then(() => process.exit(0))
     .catch((err) => {
@@ -76,4 +77,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = seedFounder;
+export default seedFounder;

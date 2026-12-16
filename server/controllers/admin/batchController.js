@@ -1,9 +1,9 @@
 // Admin Batch Controller – N4-UX2 (notify options: active batches)
 // SCH2: batch schedule update + cancelledDates + substitutions writes
-const { Batch, User } = require('../../models');
-const { BATCH_STATUS, ROLES, CLASS_MODES, ACCOUNT_STATUS } = require('../../config/constants');
-const AppError = require('../../utils/AppError');
-const { findOverlapWarnings, findStudentOverlapWarnings } = require('../../utils/scheduleOverlap');
+import { Batch, User } from '../../models/index.js';
+import { BATCH_STATUS, ROLES, CLASS_MODES, ACCOUNT_STATUS } from '../../config/constants.js';
+import AppError from '../../utils/AppError.js';
+import { findOverlapWarnings, findStudentOverlapWarnings } from '../../utils/scheduleOverlap.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -269,7 +269,7 @@ async function updateBatchAssignment(req, res) {
   });
 }
 
-module.exports = {
+export {
   listActiveBatches,
   updateBatchSchedule,
   addCancelledDate,

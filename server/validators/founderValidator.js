@@ -1,6 +1,6 @@
 // Founder Input Validators using Zod (TECHNICAL_STANDARDS.md section 3)
-const { z } = require('zod');
-const { emailSchema } = require('./emailValidator');
+import { z } from 'zod';
+import { emailSchema } from './emailValidator.js';
 
 const monthlySalarySchema = z.number({
   required_error: 'Monthly salary is required',
@@ -37,7 +37,7 @@ const updatePayrollSchema = z.object({
   deductionReason: z.string().optional()
 });
 
-module.exports = {
+export {
   createStaffSchema,
   createFounderTeacherSchema,
   setTeacherSalarySchema,

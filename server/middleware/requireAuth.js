@@ -1,8 +1,8 @@
 // Session and Authentication Middleware (API_CONTRACT.md section 1 & WORKFLOW.md section 0)
-const jwt = require('jsonwebtoken');
-const { Session, User } = require('../models');
-const AppError = require('../utils/AppError');
-const { ACCOUNT_STATUS } = require('../config/constants');
+import jwt from 'jsonwebtoken';
+import { Session, User } from '../models/index.js';
+import AppError from '../utils/AppError.js';
+import { ACCOUNT_STATUS } from '../config/constants.js';
 
 async function requireAuth(req, res, next) {
   try {
@@ -91,4 +91,4 @@ async function requireAuth(req, res, next) {
   }
 }
 
-module.exports = requireAuth;
+export default requireAuth;

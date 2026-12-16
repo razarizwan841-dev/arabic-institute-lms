@@ -1,17 +1,17 @@
 // assignmentController.js – Teacher assignment endpoints (API_CONTRACT.md §4 & M4a)
 // All responses follow TECHNICAL_STANDARDS.md error shape via AppError.
 
-const Assignment = require('../../models/Assignment');
-const { ASSIGNMENT_SUBMISSION_STATUS } = require('../../config/constants');
-const AppError = require('../../utils/AppError');
-const notificationService = require('../../services/notificationService');
+import Assignment from '../../models/Assignment.js';
+import { ASSIGNMENT_SUBMISSION_STATUS } from '../../config/constants.js';
+import AppError from '../../utils/AppError.js';
+import * as notificationService from '../../services/notificationService.js';
 
 /** ---------------------------------------------------------------
  * POST /assignments – create a new assignment (teacher only)
  * Body: { title, details, targetType, targetId, dueDate, fileKey? }
  * Returns the created assignment (data).
  * --------------------------------------------------------------- */
-exports.createAssignment = async (req, res, next) => {
+export const createAssignment = async (req, res, next) => {
   try {
     const { title, details, targetType, targetId, dueDate, fileKey } = req.body;
     // Basic validation – required fields
@@ -37,7 +37,7 @@ exports.createAssignment = async (req, res, next) => {
  * GET /assignments – list teacher's assignments
  * Supports optional pagination (page, limit) – default 1/20.
  * --------------------------------------------------------------- */
-exports.listAssignments = async (req, res, next) => {
+export const listAssignments = async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 20;
@@ -59,7 +59,7 @@ exports.listAssignments = async (req, res, next) => {
 /** ---------------------------------------------------------------
  * GET /assignments/:id/submissions – list all submissions for an assignment
  * --------------------------------------------------------------- */
-exports.getSubmissions = async (req, res, next) => {
+export const getSubmissions = async (req, res, next) => {
   try {
     const assignment = await Assignment.findOne({ _id: req.params.id, teacherId: req.user._id })
       .select('submissions')
@@ -77,7 +77,7 @@ exports.getSubmissions = async (req, res, next) => {
  * PATCH /assignments/:id/submissions/:studentId – teacher reviews a submission
  * Body: { decision: 'Approved'|'Rejected', feedback? }
  * --------------------------------------------------------------- */
-exports.updateSubmission = async (req, res, next) => {
+export const updateSubmission = async (req, res, next) => {
   try {
     const { decision, feedback } = req.body;
     if (!decision || !['Approved', 'Rejected'].includes(decision)) {

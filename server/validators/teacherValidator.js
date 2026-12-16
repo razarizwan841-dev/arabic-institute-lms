@@ -1,6 +1,6 @@
 // Teacher Query Validators using Zod (C4)
 // Used by GET /api/teacher/students and GET /api/teacher/batches.
-const { z } = require('zod');
+import { z } from 'zod';
 
 const teacherListQuerySchema = z.object({
   q: z
@@ -21,6 +21,6 @@ const teacherListQuerySchema = z.object({
     .default(20)
 });
 
-module.exports = {
+export {
   teacherListQuerySchema
 };

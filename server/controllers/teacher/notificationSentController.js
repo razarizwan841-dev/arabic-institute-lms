@@ -1,6 +1,6 @@
 // Teacher Notification Sent Controller (N4-RECALL1-S + N4-GRP1-S group by batchSendId)
-const { Notification } = require('../../models');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import { Notification } from '../../models/index.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 // Group key: batchSendId for new sends, legacy fallback title|ISO-date
 function sentGroupKeyStage() {
@@ -61,4 +61,4 @@ async function listMySentNotifications(req, res) {
   res.status(200).json(formatPaginatedResponse(data, total, page, limit));
 }
 
-module.exports = { listMySentNotifications };
+export { listMySentNotifications };

@@ -1,8 +1,8 @@
 // OTP Generation, Storage and Verification Service (AUTH_OTP_SPEC.md section 2)
-const crypto = require('crypto');
-const { Otp } = require('../models');
-const AppError = require('../utils/AppError');
-const { DEFAULTS } = require('../config/constants');
+import crypto from 'crypto';
+import { Otp } from '../models/index.js';
+import AppError from '../utils/AppError.js';
+import { DEFAULTS } from '../config/constants.js';
 
 function hashOtpCode(code) {
   // P0 PROD-R1-FIX: no weak default fallback – missing OTP_SECRET is a hard error
@@ -158,7 +158,7 @@ async function verifyOtp({ email, purpose, code }) {
   return true;
 }
 
-module.exports = {
+export {
   hashOtpCode,
   generateNumericOtp,
   requestOtp,

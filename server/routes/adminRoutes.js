@@ -1,30 +1,30 @@
 // Admin Routes (API_CONTRACT.md section 6 & WORKFLOW.md section 5)
-const express = require('express');
-const studentController = require('../controllers/admin/studentController');
-const adminDashboardController = require('../controllers/admin/dashboardController');
-const adminTeacherController = require('../controllers/admin/teacherController');
-const batchController = require('../controllers/admin/batchController');
-const paymentController = require('../controllers/admin/paymentController');
-const settingController = require('../controllers/admin/settingController');
-const bookController = require('../controllers/admin/bookController');
-const userController = require('../controllers/admin/userController');
-const upcomingBatchController = require('../controllers/admin/upcomingBatchController');
-const admissionInquiryController = require('../controllers/admin/admissionInquiryController');
-const teamController = require('../controllers/admin/teamController');
-const reviewController = require('../controllers/admin/reviewController');
-const contactMessageController = require('../controllers/admin/contactMessageController');
-const notificationController = require('../controllers/notificationController');
-const notificationModerationController = require('../controllers/admin/notificationModerationController');
-const { sendNotificationSchema } = require('../validators/notificationValidator');
-const leaveController = require('../controllers/admin/leaveController');
-const attendanceController = require('../controllers/admin/attendanceController');
-const recordingController = require('../controllers/admin/recordingController');
-const levelController = require('../controllers/admin/levelController');
-const validate = require('../middleware/validate');
-const requireReauth = require('../middleware/requireReauth');
-const { uploadLimiter } = require('../middleware/rateLimiter');
-const asyncHandler = require('../utils/asyncHandler');
-const {
+import express from 'express';
+import * as studentController from '../controllers/admin/studentController.js';
+import * as adminDashboardController from '../controllers/admin/dashboardController.js';
+import * as adminTeacherController from '../controllers/admin/teacherController.js';
+import * as batchController from '../controllers/admin/batchController.js';
+import * as paymentController from '../controllers/admin/paymentController.js';
+import * as settingController from '../controllers/admin/settingController.js';
+import * as bookController from '../controllers/admin/bookController.js';
+import * as userController from '../controllers/admin/userController.js';
+import * as upcomingBatchController from '../controllers/admin/upcomingBatchController.js';
+import * as admissionInquiryController from '../controllers/admin/admissionInquiryController.js';
+import * as teamController from '../controllers/admin/teamController.js';
+import * as reviewController from '../controllers/admin/reviewController.js';
+import * as contactMessageController from '../controllers/admin/contactMessageController.js';
+import * as notificationController from '../controllers/notificationController.js';
+import * as notificationModerationController from '../controllers/admin/notificationModerationController.js';
+import { sendNotificationSchema } from '../validators/notificationValidator.js';
+import * as leaveController from '../controllers/admin/leaveController.js';
+import * as attendanceController from '../controllers/admin/attendanceController.js';
+import * as recordingController from '../controllers/admin/recordingController.js';
+import * as levelController from '../controllers/admin/levelController.js';
+import validate from '../middleware/validate.js';
+import requireReauth from '../middleware/requireReauth.js';
+import { uploadLimiter } from '../middleware/rateLimiter.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import {
   updateStudentSchema,
   lockStudentSchema,
   rejectPaymentSchema,
@@ -36,7 +36,7 @@ const {
   addSubstitutionSchema,
   updateBatchNameSchema,
   updateBatchAssignmentSchema
-} = require('../validators/adminValidator');
+} from '../validators/adminValidator.js';
 
 const router = express.Router();
 
@@ -156,4 +156,4 @@ router.patch('/notifications/:id/hide', asyncHandler(notificationModerationContr
 router.patch('/notifications/:id/unhide', asyncHandler(notificationModerationController.unhideNotification));
 router.delete('/notifications/:id', requireReauth, asyncHandler(notificationModerationController.deleteNotification));
 
-module.exports = router;
+export default router;

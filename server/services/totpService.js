@@ -1,7 +1,7 @@
 // TOTP 2FA Service using native crypto and RFC 6238 (AUTH_OTP_SPEC.md section 4 & 6)
-const crypto = require('crypto');
-const QRCode = require('qrcode');
-const AppError = require('../utils/AppError');
+import crypto from 'crypto';
+import QRCode from 'qrcode';
+import AppError from '../utils/AppError.js';
 
 // Base32 characters for standard authenticator secrets
 const BASE32_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -173,7 +173,7 @@ function verifyRecoveryCode(plainCode, hashedCodes = []) {
   return { isValid: index !== -1, index, hash };
 }
 
-module.exports = {
+export {
   generateTotpSecret,
   encryptTotpSecret,
   decryptTotpSecret,

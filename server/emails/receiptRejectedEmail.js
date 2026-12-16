@@ -74,6 +74,6 @@ function getReceiptRejectedEmailContent({ student, payment, reason, lang = 'ur' 
   };
 }
 
-module.exports = {
+export {
   getReceiptRejectedEmailContent
 };

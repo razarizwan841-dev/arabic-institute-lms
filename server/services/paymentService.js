@@ -1,16 +1,16 @@
 // Payment Service (API_CONTRACT.md section 3 & 6, WORKFLOW.md sections 5 & 7)
-const { Payment, User, Level, Setting } = require('../models');
-const { PAYMENT_STATUS, ROLES } = require('../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../utils/pagination');
-const { addDays, getMonthString } = require('../utils/dates');
-const { getGraceDays } = require('./lockService');
-const r2Service = require('./r2Service');
-const notificationService = require('./notificationService');
-const mailService = require('./mailService');
-const { getReceiptApprovedEmailContent } = require('../emails/receiptApprovedEmail');
-const { getReceiptRejectedEmailContent } = require('../emails/receiptRejectedEmail');
-const AppError = require('../utils/AppError');
-const { detectFileType } = require('../utils/fileCheck');
+import { Payment, User, Level, Setting } from '../models/index.js';
+import { PAYMENT_STATUS, ROLES } from '../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../utils/pagination.js';
+import { addDays, getMonthString } from '../utils/dates.js';
+import { getGraceDays } from './lockService.js';
+import r2Service from './r2Service.js';
+import * as notificationService from './notificationService.js';
+import * as mailService from './mailService.js';
+import { getReceiptApprovedEmailContent } from '../emails/receiptApprovedEmail.js';
+import { getReceiptRejectedEmailContent } from '../emails/receiptRejectedEmail.js';
+import AppError from '../utils/AppError.js';
+import { detectFileType } from '../utils/fileCheck.js';
 
 async function submitReceipt({
   student,
@@ -321,7 +321,7 @@ async function getReceiptSignedUrl(paymentId, requestingUser) {
   return { signedUrl, expiresInSeconds: 300 };
 }
 
-module.exports = {
+export {
   submitReceipt,
   approvePayment,
   rejectPayment,

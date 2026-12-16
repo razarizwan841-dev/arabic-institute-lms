@@ -1,23 +1,23 @@
 // Student Routes (API_CONTRACT.md section 3 & WORKFLOW.md section 3)
-const express = require('express');
-const studentDashboardController = require('../controllers/student/dashboardController');
-const feeController = require('../controllers/student/feeController');
-const recordingController = require('../controllers/student/recordingController');
-const lectureController = require('../controllers/student/lectureController');
-const assignmentController = require('../controllers/student/assignmentController');
-const bookController = require('../controllers/student/bookController');
-const attendanceController = require('../controllers/student/attendanceController');
-const leaveController = require('../controllers/student/leaveController');
-const reviewController = require('../controllers/student/reviewController');
-const { uploadFile } = require('../middleware/uploadFile');
-const { uploadLimiter } = require('../middleware/rateLimiter');
-const validate = require('../middleware/validate');
-const asyncHandler = require('../utils/asyncHandler');
-const {
+import express from 'express';
+import * as studentDashboardController from '../controllers/student/dashboardController.js';
+import * as feeController from '../controllers/student/feeController.js';
+import * as recordingController from '../controllers/student/recordingController.js';
+import * as lectureController from '../controllers/student/lectureController.js';
+import * as assignmentController from '../controllers/student/assignmentController.js';
+import * as bookController from '../controllers/student/bookController.js';
+import * as attendanceController from '../controllers/student/attendanceController.js';
+import * as leaveController from '../controllers/student/leaveController.js';
+import * as reviewController from '../controllers/student/reviewController.js';
+import { uploadFile } from '../middleware/uploadFile.js';
+import { uploadLimiter } from '../middleware/rateLimiter.js';
+import validate from '../middleware/validate.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import {
   voucherRequestSchema,
   receiptUploadSchema,
   submitReviewSchema
-} = require('../validators/studentValidator');
+} from '../validators/studentValidator.js';
 
 const router = express.Router();
 
@@ -70,4 +70,4 @@ router.get('/leaves', asyncHandler(leaveController.listMyLeaves));
 // Reviews – student submit
 router.post('/reviews', validate(submitReviewSchema), asyncHandler(reviewController.submitReview));
 
-module.exports = router;
+export default router;

@@ -1,6 +1,6 @@
 // Admin Attendance Controller (API_CONTRACT.md section 6, M3)
-const { Batch, Attendance } = require('../../models');
-const AppError = require('../../utils/AppError');
+import { Batch, Attendance } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
 
 function normalizeDate(value) {
   const date = value ? new Date(value) : new Date();
@@ -34,6 +34,6 @@ async function getBatchAttendance(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   getBatchAttendance
 };

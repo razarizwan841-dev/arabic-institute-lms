@@ -59,7 +59,7 @@ function isAllowedFileType(buffer) {
   return true;
 }
 
-module.exports = {
+export {
   detectFileType,
   isAllowedFileType
 };

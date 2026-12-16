@@ -34,7 +34,7 @@ function addDays(date, days) {
   return d;
 }
 
-module.exports = {
+export {
   getDayKey,
   getMonthKey,
   getMonthString,

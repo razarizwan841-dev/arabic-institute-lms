@@ -72,6 +72,6 @@ function getReceiptApprovedEmailContent({ student, payment, lang = 'ur' }) {
   };
 }
 
-module.exports = {
+export {
   getReceiptApprovedEmailContent
 };

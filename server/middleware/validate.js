@@ -1,5 +1,5 @@
 // Request Validation Middleware using Zod (TECHNICAL_STANDARDS.md section 3)
-const AppError = require('../utils/AppError');
+import AppError from '../utils/AppError.js';
 
 function validate(schema, source = 'body') {
   return (req, res, next) => {
@@ -24,4 +24,4 @@ function validate(schema, source = 'body') {
   };
 }
 
-module.exports = validate;
+export default validate;

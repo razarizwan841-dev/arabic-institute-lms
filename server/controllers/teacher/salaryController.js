@@ -1,14 +1,14 @@
 // salaryController.js – Teacher salary endpoints (API_CONTRACT.md §4)
 // Responses follow TECHNICAL_STANDARDS.md error shape via AppError.
 
-const { User, SalaryRecord } = require('../../models');
-const AppError = require('../../utils/AppError');
+import { User, SalaryRecord } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
 
 /** ---------------------------------------------------------------
  * GET /salary – list salary records for the logged‑in teacher (paginated)
  * Query params: page (default 1), limit (default 20)
  * --------------------------------------------------------------- */
-exports.getSalary = async (req, res, next) => {
+export const getSalary = async (req, res, next) => {
   try {
     const page  = Number(req.query.page)  || 1;
     const limit = Number(req.query.limit) || 20;
@@ -32,7 +32,7 @@ exports.getSalary = async (req, res, next) => {
 /** ---------------------------------------------------------------
  * GET /salary/:id/slip – retrieve a single salary slip for the teacher
  * --------------------------------------------------------------- */
-exports.getSalarySlip = async (req, res, next) => {
+export const getSalarySlip = async (req, res, next) => {
   try {
     const slip = await SalaryRecord.findOne({
       _id: req.params.id,
@@ -50,7 +50,7 @@ exports.getSalarySlip = async (req, res, next) => {
 };
 
 // GET /api/teacher/profile/salary – logged-in teacher's own salary profile
-exports.getMySalaryProfile = async (req, res, next) => {
+export const getMySalaryProfile = async (req, res, next) => {
   try {
     const teacher = await User.findById(req.user._id).select('+teacherProfile.monthlySalary');
     res.json({

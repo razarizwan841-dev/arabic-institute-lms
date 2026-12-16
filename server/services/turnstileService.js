@@ -1,5 +1,5 @@
 // Cloudflare Turnstile Captcha Verification Service
-const AppError = require('../utils/AppError');
+import AppError from '../utils/AppError.js';
 
 async function verifyTurnstileToken(token, remoteIp) {
   const secret = process.env.TURNSTILE_SECRET;
@@ -53,6 +53,6 @@ async function verifyTurnstileToken(token, remoteIp) {
   }
 }
 
-module.exports = {
+export {
   verifyTurnstileToken
 };

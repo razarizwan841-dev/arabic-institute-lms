@@ -1,31 +1,31 @@
 // Index exporting all models (Naming Overrides & TECHNICAL_STANDARDS.md)
 
-const User = require('./User');
-const Session = require('./Session');
-const Level = require('./Level');
-const Batch = require('./Batch');
-const Attendance = require('./Attendance');
-const Assignment = require('./Assignment');
-const Progress = require('./Progress');
-const Payment = require('./Payment');
-const SalaryRecord = require('./SalaryRecord');
-const Book = require('./Book');
-const SampleLecture = require('./SampleLecture');
-const Recording = require('./Recording');
-const Notification = require('./Notification');
-const UpcomingBatch = require('./UpcomingBatch');
-const AdmissionInquiry = require('./AdmissionInquiry');
-const ContactMessage = require('./ContactMessage');
-const Review = require('./Review');
-const TeamMember = require('./TeamMember');
-const Setting = require('./Setting');
-const Counter = require('./Counter');
-const Otp = require('./Otp');
-const PendingSignup = require('./PendingSignup');
+import User from './User.js';
+import Session from './Session.js';
+import Level from './Level.js';
+import Batch from './Batch.js';
+import Attendance from './Attendance.js';
+import Assignment from './Assignment.js';
+import Progress from './Progress.js';
+import Payment from './Payment.js';
+import SalaryRecord from './SalaryRecord.js';
+import Book from './Book.js';
+import SampleLecture from './SampleLecture.js';
+import Recording from './Recording.js';
+import Notification from './Notification.js';
+import UpcomingBatch from './UpcomingBatch.js';
+import AdmissionInquiry from './AdmissionInquiry.js';
+import ContactMessage from './ContactMessage.js';
+import Review from './Review.js';
+import TeamMember from './TeamMember.js';
+import Setting from './Setting.js';
+import Counter from './Counter.js';
+import Otp from './Otp.js';
+import PendingSignup from './PendingSignup.js';
 
 
 
-module.exports = {
+export {
   User,
   Session,
   Level,

@@ -1,8 +1,8 @@
 // Student Fee Controller (API_CONTRACT.md section 3 & WORKFLOW.md section 3)
-const voucherService = require('../../services/voucherService');
-const paymentService = require('../../services/paymentService');
-const { isStudentLocked, getGraceDays } = require('../../services/lockService');
-const { addDays } = require('../../utils/dates');
+import * as voucherService from '../../services/voucherService.js';
+import * as paymentService from '../../services/paymentService.js';
+import { isStudentLocked, getGraceDays } from '../../services/lockService.js';
+import { addDays } from '../../utils/dates.js';
 
 async function getFeeStatus(req, res) {
   const student = req.user;
@@ -68,7 +68,7 @@ async function getReceiptDownloadUrl(req, res) {
   });
 }
 
-module.exports = {
+export {
   getFeeStatus,
   generateVoucher,
   submitReceipt,

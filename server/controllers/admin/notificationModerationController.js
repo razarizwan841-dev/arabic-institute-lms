@@ -1,8 +1,8 @@
 // Admin Notification Moderation Controller (N4-MOD1-S + N4-GRP1-S group by batchSendId)
-const { Notification, User } = require('../../models');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const AppError = require('../../utils/AppError');
-const notificationService = require('../../services/notificationService');
+import { Notification, User } from '../../models/index.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
+import * as notificationService from '../../services/notificationService.js';
 
 // Group key: batchSendId for new sends, legacy fallback title|ISO-date
 function sentGroupKeyStage() {
@@ -139,7 +139,7 @@ async function deleteNotification(req, res) {
   });
 }
 
-module.exports = {
+export {
   listSentNotifications,
   hideNotification,
   unhideNotification,

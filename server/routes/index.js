@@ -1,15 +1,15 @@
 // Main API Router (API_CONTRACT.md)
-const express = require('express');
-const authRoutes = require('./authRoutes');
-const studentRoutes = require('./studentRoutes');
-const adminRoutes = require('./adminRoutes');
-const notificationRoutes = require('./notificationRoutes');
-const jobRoutes = require('./jobRoutes');
-const authController = require('../controllers/authController');
-const requireAuth = require('../middleware/requireAuth');
-const requireRole = require('../middleware/requireRole');
-const asyncHandler = require('../utils/asyncHandler');
-const { ROLES } = require('../config/constants');
+import express from 'express';
+import authRoutes from './authRoutes.js';
+import studentRoutes from './studentRoutes.js';
+import adminRoutes from './adminRoutes.js';
+import notificationRoutes from './notificationRoutes.js';
+import jobRoutes from './jobRoutes.js';
+import * as authController from '../controllers/authController.js';
+import requireAuth from '../middleware/requireAuth.js';
+import requireRole from '../middleware/requireRole.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { ROLES } from '../config/constants.js';
 
 const router = express.Router();
 
@@ -31,7 +31,8 @@ router.use('/student', requireAuth, requireRole(ROLES.STUDENT), studentRoutes);
 router.use('/admin', requireAuth, requireRole(ROLES.ADMIN), adminRoutes);
 
 // Mount Teacher routes on /api/teacher (role teacher)
-router.use('/teacher', requireAuth, requireRole(ROLES.TEACHER), require('./teacherRoutes'));
+import teacherRoutes from './teacherRoutes.js';
+router.use('/teacher', requireAuth, requireRole(ROLES.TEACHER), teacherRoutes);
 
 // Shared notifications routes on /api/notifications (any authenticated user)
 router.use('/notifications', notificationRoutes);
@@ -40,14 +41,14 @@ router.use('/notifications', notificationRoutes);
 router.use('/jobs', jobRoutes);
 
 // Class routes for M3 (Classes & Zoom) – auth/roles enforced in classRoutes.
-const classRoutes = require('./classRoutes');
+import classRoutes from './classRoutes.js';
 router.use('/classes', classRoutes);
 
-const founderRoutes = require('./founderRoutes');
+import founderRoutes from './founderRoutes.js';
 router.use('/founder', requireAuth, requireRole(ROLES.FOUNDER), founderRoutes);
 
 // Public routes on /api/public (no auth) – M5b Public-site backend
-const publicRoutes = require('./publicRoutes');
+import publicRoutes from './publicRoutes.js';
 router.use('/public', publicRoutes);
 
 // Health check endpoint
@@ -60,4 +61,4 @@ router.get('/health', (req, res) => {
   });
 });
 
-module.exports = router;
+export default router;

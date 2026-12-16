@@ -1,7 +1,7 @@
 // Student Lecture Controller (API_CONTRACT.md section 3, M4)
-const { Batch, Recording } = require('../../models');
-const AppError = require('../../utils/AppError');
-const { isStudentLocked } = require('../../services/lockService');
+import { Batch, Recording } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
+import { isStudentLocked } from '../../services/lockService.js';
 
 // GET /api/student/lectures
 async function listMyLectures(req, res) {
@@ -40,6 +40,6 @@ async function listMyLectures(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   listMyLectures
 };

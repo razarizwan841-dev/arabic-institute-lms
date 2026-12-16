@@ -1,7 +1,8 @@
 // Sample Lectures Seeding Script (M6.11)
-const { connectDB, disconnectDB } = require('../config/db');
-const { envConfig } = require('../config/env');
-const { SampleLecture } = require('../models');
+import { pathToFileURL } from 'node:url';
+import { connectDB, disconnectDB } from '../config/db.js';
+import { envConfig } from '../config/env.js';
+import { SampleLecture } from '../models/index.js';
 
 const SAMPLE_LECTURES_DATA = [
   {
@@ -76,7 +77,7 @@ async function seedSampleLectures() {
   await disconnectDB();
 }
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   seedSampleLectures()
     .then(() => process.exit(0))
     .catch((err) => {
@@ -85,4 +86,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { seedSampleLectures, SAMPLE_LECTURES_DATA };
+export { seedSampleLectures, SAMPLE_LECTURES_DATA };

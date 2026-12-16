@@ -1,6 +1,6 @@
 // Attendance Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { ATTENDANCE_STATUS, LEAVE_STATUS } = require('../config/constants');
+import mongoose from 'mongoose';
+import { ATTENDANCE_STATUS, LEAVE_STATUS } from '../config/constants.js';
 
 const attendanceSchema = new mongoose.Schema(
   {
@@ -56,4 +56,4 @@ attendanceSchema.index({ leaveStatus: 1, createdAt: 1 });
 
 const Attendance = mongoose.model('Attendance', attendanceSchema);
 
-module.exports = Attendance;
+export default Attendance;

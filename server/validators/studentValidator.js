@@ -1,5 +1,5 @@
 // Student Input Validators using Zod (TECHNICAL_STANDARDS.md section 3)
-const { z } = require('zod');
+import { z } from 'zod';
 
 const voucherRequestSchema = z.object({
   forMonth: z.string().regex(/^\d{4}-\d{2}$/, 'Month format must be YYYY-MM').optional()
@@ -46,7 +46,7 @@ const submitReviewSchema = z.object({
   comment: z.string().trim().min(1, 'Comment is required')
 });
 
-module.exports = {
+export {
   voucherRequestSchema,
   receiptUploadSchema,
   submitReviewSchema

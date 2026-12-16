@@ -1,6 +1,6 @@
 // Teacher Dashboard Controller (M5a) – API_CONTRACT.md section 4 & WORKFLOW.md section 4
-const Batch = require('../../models/Batch');
-const { BATCH_STATUS } = require('../../config/constants');
+import Batch from '../../models/Batch.js';
+import { BATCH_STATUS } from '../../config/constants.js';
 
 function startOfUtcDay(date = new Date()) {
   const start = new Date(date);
@@ -124,7 +124,7 @@ function getNextOccurrence(batch, from = new Date()) {
 }
 
 // GET /api/teacher/dashboard – totals for the teacher's own classes
-exports.getDashboard = async (req, res) => {
+export const getDashboard = async (req, res) => {
   const batches = await Batch.find({ teacherId: req.user._id }).lean();
   const todayDate = startOfUtcDay();
   const now = new Date();

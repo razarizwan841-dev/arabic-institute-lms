@@ -1,7 +1,7 @@
 // AdmissionInquiry Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { ADMISSION_INQUIRY_STATUS } = require('../config/constants');
-const { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } = require('../validators/emailValidator');
+import mongoose from 'mongoose';
+import { ADMISSION_INQUIRY_STATUS } from '../config/constants.js';
+import { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } from '../validators/emailValidator.js';
 
 const admissionInquirySchema = new mongoose.Schema(
   {
@@ -57,4 +57,4 @@ admissionInquirySchema.index({ batchId: 1 });
 
 const AdmissionInquiry = mongoose.model('AdmissionInquiry', admissionInquirySchema);
 
-module.exports = AdmissionInquiry;
+export default AdmissionInquiry;

@@ -1,7 +1,7 @@
 // User Model (TECHNICAL_STANDARDS.md & AUTH_OTP_SPEC.md)
-const mongoose = require('mongoose');
-const { ROLES, ACCOUNT_STATUS, CLASS_MODES, GENDERS, LANGUAGES } = require('../config/constants');
-const { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } = require('../validators/emailValidator');
+import mongoose from 'mongoose';
+import { ROLES, ACCOUNT_STATUS, CLASS_MODES, GENDERS, LANGUAGES } from '../config/constants.js';
+import { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } from '../validators/emailValidator.js';
 
 const userSchema = new mongoose.Schema(
   {
@@ -124,4 +124,4 @@ userSchema.index({ confirmedLevel: 1 });
 
 const User = mongoose.model('User', userSchema);
 
-module.exports = User;
+export default User;

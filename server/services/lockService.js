@@ -1,7 +1,7 @@
 // Lock Service (Single Source of Truth for Lock Decisions - WORKFLOW.md & TECHNICAL_STANDARDS.md)
-const { User, Payment, Setting } = require('../models');
-const { DEFAULTS, PAYMENT_STATUS } = require('../config/constants');
-const { addDays } = require('../utils/dates');
+import { User, Payment, Setting } from '../models/index.js';
+import { DEFAULTS, PAYMENT_STATUS } from '../config/constants.js';
+import { addDays } from '../utils/dates.js';
 
 async function getGraceDays() {
   const setting = await Setting.findOne({ key: 'graceDays' }).lean();
@@ -54,7 +54,7 @@ async function isStudentLocked(studentId, currentDate = new Date()) {
   return { isLocked: true, reason: 'FEE_OVERDUE' };
 }
 
-module.exports = {
+export {
   getGraceDays,
   isStudentLocked
 };

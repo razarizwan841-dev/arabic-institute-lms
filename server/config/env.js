@@ -1,9 +1,9 @@
 // Validates environment variables on startup according to TECHNICAL_STANDARDS.md section 6
-const path = require('path');
-const dotenv = require('dotenv');
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 
 // Load environment variables from server/.env if present
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
 
 const REQUIRED_VARS = [
   'MONGODB_URI',
@@ -195,7 +195,7 @@ if (process.env.NODE_ENV !== 'test') {
   };
 }
 
-module.exports = {
+export {
   envConfig,
   validateEnv
 };

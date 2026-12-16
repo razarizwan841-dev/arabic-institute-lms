@@ -1,6 +1,6 @@
 // Book Model (TECHNICAL_STANDARDS.md section 4, R2-S1 storage status)
-const mongoose = require('mongoose');
-const { BOOK_STATUS } = require('../config/constants');
+import mongoose from 'mongoose';
+import { BOOK_STATUS } from '../config/constants.js';
 
 const bookSchema = new mongoose.Schema(
   {
@@ -54,4 +54,4 @@ bookSchema.index({ status: 1, isHidden: 1 });
 
 const Book = mongoose.model('Book', bookSchema);
 
-module.exports = Book;
+export default Book;

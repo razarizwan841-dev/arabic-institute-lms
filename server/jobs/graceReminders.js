@@ -1,11 +1,11 @@
 // Grace Period and Due Date Reminders Job (API_CONTRACT.md section 8 & WORKFLOW.md section 7 & 8)
-const { User, Payment } = require('../models');
-const { ROLES, ACCOUNT_STATUS, PAYMENT_STATUS } = require('../config/constants');
-const { getGraceDays } = require('../services/lockService');
-const { getStartOfDayUTC, addDays } = require('../utils/dates');
-const mailService = require('../services/mailService');
-const notificationService = require('../services/notificationService');
-const { getFeeWarningEmailContent } = require('../emails/feeWarningEmail');
+import { User, Payment } from '../models/index.js';
+import { ROLES, ACCOUNT_STATUS, PAYMENT_STATUS } from '../config/constants.js';
+import { getGraceDays } from '../services/lockService.js';
+import { getStartOfDayUTC, addDays } from '../utils/dates.js';
+import * as mailService from '../services/mailService.js';
+import * as notificationService from '../services/notificationService.js';
+import { getFeeWarningEmailContent } from '../emails/feeWarningEmail.js';
 
 async function runGraceReminders(currentDate = new Date()) {
   const now = new Date(currentDate);
@@ -92,6 +92,6 @@ async function runGraceReminders(currentDate = new Date()) {
   return results;
 }
 
-module.exports = {
+export {
   runGraceReminders
 };

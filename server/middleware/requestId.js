@@ -1,5 +1,5 @@
 // Request ID Middleware (TECHNICAL_STANDARDS.md section 3)
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 function requestId(req, res, next) {
   // Use existing header or generate a new 8-character hex ID
@@ -13,4 +13,4 @@ function requestId(req, res, next) {
   next();
 }
 
-module.exports = requestId;
+export default requestId;

@@ -1,7 +1,7 @@
 // Input validation schemas for Auth routes using Zod (TECHNICAL_STANDARDS.md section 3)
-const { z } = require('zod');
-const { emailSchema } = require('./emailValidator');
-const { CLASS_MODES, GENDERS, LANGUAGES } = require('../config/constants');
+import { z } from 'zod';
+import { emailSchema } from './emailValidator.js';
+import { CLASS_MODES, GENDERS, LANGUAGES } from '../config/constants.js';
 
 const requestOtpSchema = z.object({
   email: emailSchema({ message: 'Must be a valid email address' }),
@@ -72,7 +72,7 @@ const enable2faSchema = z.object({
   code: z.string({ required_error: 'Verification code is required' }).regex(/^\d{6}$/, 'Verification code must be 6 digits')
 });
 
-module.exports = {
+export {
   requestOtpSchema,
   verifyOtpSchema,
   signupCompleteSchema,

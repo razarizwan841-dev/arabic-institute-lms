@@ -1,8 +1,8 @@
 // Admin Student Controller (API_CONTRACT.md section 6 & WORKFLOW.md section 5)
-const { User, Level } = require('../../models');
-const { ROLES, ACCOUNT_STATUS } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const AppError = require('../../utils/AppError');
+import { User, Level } from '../../models/index.js';
+import { ROLES, ACCOUNT_STATUS } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
 
 async function getStudents(req, res) {
   const { page, limit, skip } = getPagination(req.query);
@@ -135,7 +135,7 @@ async function toggleLock(req, res) {
   });
 }
 
-module.exports = {
+export {
   getStudents,
   listStudentOptions,
   getStudentById,

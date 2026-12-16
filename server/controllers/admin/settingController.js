@@ -1,6 +1,6 @@
 // Admin Settings Controller (API_CONTRACT.md section 6)
-const { Setting } = require('../../models');
-const { DEFAULTS } = require('../../config/constants');
+import { Setting } from '../../models/index.js';
+import { DEFAULTS } from '../../config/constants.js';
 
 async function getSettings(req, res) {
   const [paymentMethodsDoc, graceDaysDoc] = await Promise.all([
@@ -52,7 +52,7 @@ async function updateSettings(req, res) {
   return getSettings(req, res);
 }
 
-module.exports = {
+export {
   getSettings,
   updateSettings
 };

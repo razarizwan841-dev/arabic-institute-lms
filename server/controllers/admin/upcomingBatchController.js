@@ -1,8 +1,8 @@
 // Admin UpcomingBatch Controller (M5b Public-site backend – Admin CRUD)
-const UpcomingBatch = require('../../models/UpcomingBatch');
-const Level = require('../../models/Level');
-const AppError = require('../../utils/AppError');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import UpcomingBatch from '../../models/UpcomingBatch.js';
+import Level from '../../models/Level.js';
+import AppError from '../../utils/AppError.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 async function listUpcomingBatches(req, res) {
   const { page, limit, skip } = getPagination(req.query);
@@ -80,7 +80,7 @@ async function deleteUpcomingBatch(req, res) {
   res.status(200).json({ data: { id: batch._id } });
 }
 
-module.exports = {
+export {
   listUpcomingBatches,
   getUpcomingBatch,
   createUpcomingBatch,

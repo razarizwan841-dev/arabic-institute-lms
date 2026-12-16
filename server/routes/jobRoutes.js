@@ -1,7 +1,7 @@
 // Jobs Routes (API_CONTRACT.md section 8)
-const express = require('express');
-const { executeDailyJob } = require('../jobs/dailyJob');
-const AppError = require('../utils/AppError');
+import express from 'express';
+import { executeDailyJob } from '../jobs/dailyJob.js';
+import AppError from '../utils/AppError.js';
 
 const router = express.Router();
 
@@ -37,4 +37,4 @@ router.post('/daily', (req, res, next) => {
   });
 });
 
-module.exports = router;
+export default router;

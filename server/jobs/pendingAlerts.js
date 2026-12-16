@@ -1,7 +1,7 @@
 // 48h Pending Receipts Alert Job (API_CONTRACT.md section 8 & WORKFLOW.md section 8)
-const { Payment } = require('../models');
-const { PAYMENT_STATUS } = require('../config/constants');
-const notificationService = require('../services/notificationService');
+import { Payment } from '../models/index.js';
+import { PAYMENT_STATUS } from '../config/constants.js';
+import * as notificationService from '../services/notificationService.js';
 
 async function runPendingAlerts() {
   const over48hThreshold = new Date(Date.now() - 48 * 60 * 60 * 1000);
@@ -23,6 +23,6 @@ async function runPendingAlerts() {
   return { pendingOver48h: pendingCount };
 }
 
-module.exports = {
+export {
   runPendingAlerts
 };

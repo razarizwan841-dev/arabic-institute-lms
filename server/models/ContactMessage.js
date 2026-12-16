@@ -1,6 +1,6 @@
 // ContactMessage Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } = require('../validators/emailValidator');
+import mongoose from 'mongoose';
+import { isValidEmail, EMAIL_REGEX, EMAIL_INVALID_MESSAGE } from '../validators/emailValidator.js';
 
 const contactMessageSchema = new mongoose.Schema(
   {
@@ -49,4 +49,4 @@ contactMessageSchema.index({ isRead: 1, createdAt: -1 });
 
 const ContactMessage = mongoose.model('ContactMessage', contactMessageSchema);
 
-module.exports = ContactMessage;
+export default ContactMessage;

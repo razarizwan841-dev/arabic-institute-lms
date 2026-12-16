@@ -1,14 +1,14 @@
 // Express App Configuration (TECHNICAL_STANDARDS.md & API_CONTRACT.md)
-const express = require('express');
-const helmet = require('helmet');
-const cookieParser = require('cookie-parser');
-const getCorsMiddleware = require('./config/cors');
-const requestId = require('./middleware/requestId');
-const notFound = require('./middleware/notFound');
-const errorHandler = require('./middleware/errorHandler');
-const routes = require('./routes');
-const { envConfig } = require('./config/env');
-const { apiLimiter } = require('./middleware/rateLimiter');
+import express from 'express';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import getCorsMiddleware from './config/cors.js';
+import requestId from './middleware/requestId.js';
+import notFound from './middleware/notFound.js';
+import errorHandler from './middleware/errorHandler.js';
+import routes from './routes/index.js';
+import { envConfig } from './config/env.js';
+import { apiLimiter } from './middleware/rateLimiter.js';
 
 const app = express();
 
@@ -42,4 +42,4 @@ app.use(notFound);
 // Central error handler
 app.use(errorHandler);
 
-module.exports = app;
+export default app;

@@ -1,8 +1,8 @@
 // Daily Cron Job Runner (API_CONTRACT.md section 8 & WORKFLOW.md section 8)
-const { runGraceReminders } = require('./graceReminders');
-const { runPendingAlerts } = require('./pendingAlerts');
-const { runBackupCheck } = require('./backupCheck');
-const { syncRecordings } = require('./syncRecordings');
+import { runGraceReminders } from './graceReminders.js';
+import { runPendingAlerts } from './pendingAlerts.js';
+import { runBackupCheck } from './backupCheck.js';
+import { syncRecordings } from './syncRecordings.js';
 
 async function executeDailyJob() {
   console.log('[DAILY JOB] Executing scheduled daily tasks...');
@@ -24,6 +24,6 @@ async function executeDailyJob() {
   return summary;
 }
 
-module.exports = {
+export {
   executeDailyJob
 };

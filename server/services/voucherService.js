@@ -1,7 +1,7 @@
 // Fee Voucher Service (API_CONTRACT.md section 3 & WORKFLOW.md section 3)
-const { Counter, Level, Setting } = require('../models');
-const AppError = require('../utils/AppError');
-const { getMonthString } = require('../utils/dates');
+import { Counter, Level, Setting } from '../models/index.js';
+import AppError from '../utils/AppError.js';
+import { getMonthString } from '../utils/dates.js';
 
 async function generateVoucher(student, requestedMonth) {
   // 1. Verification checks (Acceptance test 10)
@@ -60,6 +60,6 @@ async function generateVoucher(student, requestedMonth) {
   };
 }
 
-module.exports = {
+export {
   generateVoucher
 };

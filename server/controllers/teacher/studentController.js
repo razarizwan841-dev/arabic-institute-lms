@@ -1,9 +1,9 @@
 // Teacher Student Controller — C4
 // GET /api/teacher/students: students of the teacher's own batches only.
 // Privacy: email/phone are never selected or returned.
-const { User, Batch } = require('../../models');
-const { ROLES } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import { User, Batch } from '../../models/index.js';
+import { ROLES } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -63,4 +63,4 @@ async function listStudents(req, res) {
   res.status(200).json(formatPaginatedResponse(data, total, page, limit));
 }
 
-module.exports = { listStudents };
+export { listStudents };

@@ -1,6 +1,6 @@
 // SalaryRecord Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { SALARY_STATUS } = require('../config/constants');
+import mongoose from 'mongoose';
+import { SALARY_STATUS } from '../config/constants.js';
 
 const salaryRecordSchema = new mongoose.Schema(
   {
@@ -53,4 +53,4 @@ salaryRecordSchema.index({ month: 1, status: 1 });
 
 const SalaryRecord = mongoose.model('SalaryRecord', salaryRecordSchema);
 
-module.exports = SalaryRecord;
+export default SalaryRecord;

@@ -1,5 +1,5 @@
 // Admin Payment Controller (API_CONTRACT.md section 6)
-const paymentService = require('../../services/paymentService');
+import * as paymentService from '../../services/paymentService.js';
 
 async function getPayments(req, res) {
   const result = await paymentService.getAdminPayments(req.query);
@@ -37,7 +37,7 @@ async function rejectPayment(req, res) {
   });
 }
 
-module.exports = {
+export {
   getPayments,
   getReceiptDownloadUrl,
   approvePayment,

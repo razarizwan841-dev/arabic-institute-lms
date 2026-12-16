@@ -1,6 +1,6 @@
 // Require Re-authentication Middleware (API_CONTRACT.md section 1 & AUTH_OTP_SPEC.md section 6)
-const jwt = require('jsonwebtoken');
-const AppError = require('../utils/AppError');
+import jwt from 'jsonwebtoken';
+import AppError from '../utils/AppError.js';
 
 function requireReauth(req, res, next) {
   const reauthToken = req.headers['x-reauth'];
@@ -26,4 +26,4 @@ function requireReauth(req, res, next) {
   }
 }
 
-module.exports = requireReauth;
+export default requireReauth;

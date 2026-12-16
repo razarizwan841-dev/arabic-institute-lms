@@ -1,7 +1,7 @@
 // Main Server Entrypoint
-const app = require('./app');
-const { connectDB, disconnectDB } = require('./config/db');
-const { envConfig } = require('./config/env');
+import app from './app.js';
+import { connectDB, disconnectDB } from './config/db.js';
+import { envConfig } from './config/env.js';
 
 const PORT = envConfig.PORT || 5000;
 
@@ -41,4 +41,4 @@ if (process.env.NODE_ENV !== 'test') {
   startServer();
 }
 
-module.exports = { startServer };
+export { startServer };

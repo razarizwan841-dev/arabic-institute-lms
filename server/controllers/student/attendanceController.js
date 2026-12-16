@@ -1,5 +1,5 @@
 // Student Attendance Controller (API_CONTRACT.md section 3, M3/M4)
-const { Attendance, Batch } = require('../../models');
+import { Attendance, Batch } from '../../models/index.js';
 
 // GET /api/student/attendance
 async function getMyAttendance(req, res) {
@@ -34,6 +34,6 @@ async function getMyAttendance(req, res) {
   });
 }
 
-module.exports = {
+export {
   getMyAttendance
 };

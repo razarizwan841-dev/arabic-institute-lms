@@ -1,6 +1,6 @@
 // Batch Model (Naming Overrides & TECHNICAL_STANDARDS.md)
-const mongoose = require('mongoose');
-const { BATCH_STATUS, CLASS_MODES, COURSE_NAME } = require('../config/constants');
+import mongoose from 'mongoose';
+import { BATCH_STATUS, CLASS_MODES, COURSE_NAME } from '../config/constants.js';
 
 const scheduleSchema = new mongoose.Schema(
   {
@@ -87,4 +87,4 @@ batchSchema.index({ status: 1, 'schedule.daysOfWeek': 1 });
 
 const Batch = mongoose.model('Batch', batchSchema);
 
-module.exports = Batch;
+export default Batch;

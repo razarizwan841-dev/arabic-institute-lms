@@ -1,9 +1,9 @@
 // Session Management Service (AUTH_OTP_SPEC.md section 5 & API_CONTRACT.md)
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
-const { Session } = require('../models');
-const { ROLES, DEFAULTS } = require('../config/constants');
-const AppError = require('../utils/AppError');
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import { Session } from '../models/index.js';
+import { ROLES, DEFAULTS } from '../config/constants.js';
+import AppError from '../utils/AppError.js';
 
 function getSessionDurationDays(role) {
   if (role === ROLES.ADMIN || role === ROLES.FOUNDER) {
@@ -111,7 +111,7 @@ function getCookieOptions(role) {
   };
 }
 
-module.exports = {
+export {
   createSession,
   revokeAllUserSessions,
   revokeSession,

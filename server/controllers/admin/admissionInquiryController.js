@@ -1,8 +1,8 @@
 // Admin AdmissionInquiry Controller (M5b Public-site backend – Admin status workflow)
-const AdmissionInquiry = require('../../models/AdmissionInquiry');
-const { ADMISSION_INQUIRY_STATUS } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const AppError = require('../../utils/AppError');
+import AdmissionInquiry from '../../models/AdmissionInquiry.js';
+import { ADMISSION_INQUIRY_STATUS } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
 
 async function listAdmissionInquiries(req, res) {
   const { page, limit, skip } = getPagination(req.query);
@@ -31,7 +31,7 @@ async function updateAdmissionInquiryStatus(req, res) {
   res.status(200).json({ data: inquiry });
 }
 
-module.exports = {
+export {
   listAdmissionInquiries,
   updateAdmissionInquiryStatus
 };

@@ -1,7 +1,7 @@
 // Admin ContactMessage Controller (M5b Public-site backend – Read/Unread inbox)
-const ContactMessage = require('../../models/ContactMessage');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const AppError = require('../../utils/AppError');
+import ContactMessage from '../../models/ContactMessage.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
 
 async function listContactMessages(req, res) {
   const { page, limit, skip } = getPagination(req.query);
@@ -33,7 +33,7 @@ async function setContactMessageRead(req, res) {
   res.status(200).json({ data: message });
 }
 
-module.exports = {
+export {
   listContactMessages,
   setContactMessageRead
 };

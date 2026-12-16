@@ -1,9 +1,9 @@
 // Founder Payroll Controller (M5a) – API_CONTRACT.md section 7 & WORKFLOW.md section 6
-const { User, SalaryRecord } = require('../../models');
-const { ROLES, SALARY_STATUS } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const notificationService = require('../../services/notificationService');
-const AppError = require('../../utils/AppError');
+import { User, SalaryRecord } from '../../models/index.js';
+import { ROLES, SALARY_STATUS } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import * as notificationService from '../../services/notificationService.js';
+import AppError from '../../utils/AppError.js';
 
 // POST /api/founder/payroll/generate – create SalaryRecord (unpaid) for every teacher with a monthlySalary (X-Reauth protected)
 async function generatePayroll(req, res) {
@@ -151,7 +151,7 @@ async function setTeacherSalary(req, res) {
   });
 }
 
-module.exports = {
+export {
   generatePayroll,
   getPayroll,
   updatePayroll,

@@ -1,13 +1,13 @@
 // Student Assignment Controller (API_CONTRACT.md section 3, M4)
-const Assignment = require('../../models/Assignment');
-const Batch = require('../../models/Batch');
-const AppError = require('../../utils/AppError');
-const r2Service = require('../../services/r2Service');
-const { detectFileType } = require('../../utils/fileCheck');
-const {
+import Assignment from '../../models/Assignment.js';
+import Batch from '../../models/Batch.js';
+import AppError from '../../utils/AppError.js';
+import r2Service from '../../services/r2Service.js';
+import { detectFileType } from '../../utils/fileCheck.js';
+import {
   ASSIGNMENT_TARGET_TYPES,
   ASSIGNMENT_SUBMISSION_STATUS
-} = require('../../config/constants');
+} from '../../config/constants.js';
 
 const LIST_STATUSES = new Set(['all', 'pending', 'submitted', 'approved', 'rejected']);
 
@@ -163,7 +163,7 @@ async function submitAssignment(req, res) {
   });
 }
 
-module.exports = {
+export {
   listAssignments,
   submitAssignment
 };

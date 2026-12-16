@@ -1,8 +1,8 @@
 // Notification Routes (API_CONTRACT.md section 5)
-const express = require('express');
-const notificationController = require('../controllers/notificationController');
-const requireAuth = require('../middleware/requireAuth');
-const asyncHandler = require('../utils/asyncHandler');
+import express from 'express';
+import * as notificationController from '../controllers/notificationController.js';
+import requireAuth from '../middleware/requireAuth.js';
+import asyncHandler from '../utils/asyncHandler.js';
 
 const router = express.Router();
 
@@ -12,4 +12,4 @@ router.get('/', asyncHandler(notificationController.getNotifications));
 router.patch('/:id/read', asyncHandler(notificationController.markAsRead));
 router.post('/read-all', asyncHandler(notificationController.markAllAsRead));
 
-module.exports = router;
+export default router;

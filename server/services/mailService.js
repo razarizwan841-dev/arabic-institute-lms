@@ -1,9 +1,9 @@
 // Mail Service with Resend and Cap Guard (AUTH_OTP_SPEC.md section 2 & 7)
-const { Resend } = require('resend');
-const { Counter } = require('../models');
-const { getDayKey, getMonthKey } = require('../utils/dates');
-const AppError = require('../utils/AppError');
-const { getOtpEmailContent } = require('../emails/otpEmail');
+import { Resend } from 'resend';
+import { Counter } from '../models/index.js';
+import { getDayKey, getMonthKey } from '../utils/dates.js';
+import AppError from '../utils/AppError.js';
+import { getOtpEmailContent } from '../emails/otpEmail.js';
 
 let resendClient = null;
 
@@ -106,7 +106,7 @@ async function sendOtpMail({ to, code, purpose, lang = 'en' }) {
   });
 }
 
-module.exports = {
+export {
   checkAndReserveEmailQuota,
   sendMail,
   sendOtpMail

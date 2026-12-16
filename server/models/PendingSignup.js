@@ -1,5 +1,5 @@
 // PendingSignup Model (AUTH_OTP_SPEC.md section 8)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const pendingSignupSchema = new mongoose.Schema(
   {
@@ -33,4 +33,4 @@ pendingSignupSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const PendingSignup = mongoose.model('PendingSignup', pendingSignupSchema);
 
-module.exports = PendingSignup;
+export default PendingSignup;

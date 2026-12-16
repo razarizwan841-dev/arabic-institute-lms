@@ -1,13 +1,13 @@
 // Admin Dashboard Controller (M5a) – API_CONTRACT.md section 6 & WORKFLOW.md section 5
-const { User, Payment, Attendance, Batch, AdmissionInquiry } = require('../../models');
-const {
+import { User, Payment, Attendance, Batch, AdmissionInquiry } from '../../models/index.js';
+import {
   ROLES,
   ACCOUNT_STATUS,
   PAYMENT_STATUS,
   ADMISSION_INQUIRY_STATUS,
   BATCH_STATUS,
   LEAVE_STATUS
-} = require('../../config/constants');
+} from '../../config/constants.js';
 
 function isScheduledToday(batch, date) {
   const daysOfWeek = batch.schedule?.daysOfWeek || [];
@@ -81,6 +81,6 @@ async function getAdminDashboard(req, res) {
   });
 }
 
-module.exports = {
+export {
   getAdminDashboard
 };

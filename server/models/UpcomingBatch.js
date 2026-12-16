@@ -1,5 +1,5 @@
 // UpcomingBatch Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const upcomingBatchSchema = new mongoose.Schema(
   {
@@ -31,4 +31,4 @@ upcomingBatchSchema.index({ isActive: 1, startDate: 1 });
 
 const UpcomingBatch = mongoose.model('UpcomingBatch', upcomingBatchSchema);
 
-module.exports = UpcomingBatch;
+export default UpcomingBatch;

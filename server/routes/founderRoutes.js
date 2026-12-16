@@ -1,22 +1,22 @@
 // Founder Routes (M5a) – API_CONTRACT.md section 7 & WORKFLOW.md section 6
-const express = require("express");
+import express from 'express';
 const router = express.Router();
-const requireAuth = require("../middleware/requireAuth");
-const requireRole = require("../middleware/requireRole");
-const requireReauth = require("../middleware/requireReauth");
-const validate = require("../middleware/validate");
-const asyncHandler = require("../utils/asyncHandler");
-const { ROLES } = require("../config/constants");
-const founderDashboardController = require("../controllers/founder/dashboardController");
-const founderStaffController = require("../controllers/founder/staffController");
-const founderPayrollController = require("../controllers/founder/payrollController");
-const {
+import requireAuth from '../middleware/requireAuth.js';
+import requireRole from '../middleware/requireRole.js';
+import requireReauth from '../middleware/requireReauth.js';
+import validate from '../middleware/validate.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { ROLES } from '../config/constants.js';
+import * as founderDashboardController from '../controllers/founder/dashboardController.js';
+import * as founderStaffController from '../controllers/founder/staffController.js';
+import * as founderPayrollController from '../controllers/founder/payrollController.js';
+import {
   createStaffSchema,
   createFounderTeacherSchema,
   setTeacherSalarySchema,
   generatePayrollSchema,
   updatePayrollSchema,
-} = require("../validators/founderValidator");
+} from '../validators/founderValidator.js';
 
 router.use(requireAuth);
 router.use(requireRole(ROLES.FOUNDER));
@@ -87,4 +87,4 @@ router.post(
   asyncHandler(founderPayrollController.markPaid),
 );
 
-module.exports = router;
+export default router;

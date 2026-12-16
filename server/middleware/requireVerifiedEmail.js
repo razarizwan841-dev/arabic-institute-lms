@@ -1,5 +1,5 @@
 // Require Verified Email Middleware (API_CONTRACT.md Conventions)
-const AppError = require('../utils/AppError');
+import AppError from '../utils/AppError.js';
 
 function requireVerifiedEmail(req, res, next) {
   if (!req.user) {
@@ -13,4 +13,4 @@ function requireVerifiedEmail(req, res, next) {
   next();
 }
 
-module.exports = requireVerifiedEmail;
+export default requireVerifiedEmail;

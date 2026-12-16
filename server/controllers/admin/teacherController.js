@@ -1,8 +1,8 @@
 // Admin Teacher Controller (M5a) – API_CONTRACT.md section 6 & WORKFLOW.md section 5
-const { User, Batch } = require('../../models');
-const { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } = require('../../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
-const AppError = require('../../utils/AppError');
+import { User, Batch } from '../../models/index.js';
+import { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } from '../../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import AppError from '../../utils/AppError.js';
 
 // GET /api/admin/teachers – list teachers (monthlySalary never leaves the server)
 async function getTeachers(req, res) {
@@ -156,7 +156,7 @@ async function getTeacherSummary(req, res) {
   res.status(200).json({ data });
 }
 
-module.exports = {
+export {
   getTeacherSummary,
   getTeachers,
   getTeacherById,

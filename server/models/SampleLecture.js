@@ -1,5 +1,5 @@
 // SampleLecture Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const sampleLectureSchema = new mongoose.Schema(
   {
@@ -36,4 +36,4 @@ sampleLectureSchema.index({ isPublic: 1, order: 1 });
 
 const SampleLecture = mongoose.model('SampleLecture', sampleLectureSchema);
 
-module.exports = SampleLecture;
+export default SampleLecture;

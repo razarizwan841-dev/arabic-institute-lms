@@ -2,12 +2,12 @@
 // Storage % = ready + visible books ka total fileSize / free storage.
 // Class A = har successful presign/confirm/delete par atomic $inc (mahina).
 // Class B = har signed GET URL issue par atomic $inc (roz).
-const Book = require('../models/Book');
-const Counter = require('../models/Counter');
-const AppError = require('../utils/AppError');
-const { envConfig } = require('../config/env');
-const { USAGE_LEVELS, BOOK_STATUS } = require('../config/constants');
-const { getMonthString } = require('../utils/dates');
+import Book from '../models/Book.js';
+import Counter from '../models/Counter.js';
+import AppError from '../utils/AppError.js';
+import { envConfig } from '../config/env.js';
+import { USAGE_LEVELS, BOOK_STATUS } from '../config/constants.js';
+import { getMonthString } from '../utils/dates.js';
 
 const GIGABYTE = 1024 * 1024 * 1024;
 
@@ -176,7 +176,7 @@ function incrementClassB() {
   return incrementCounter(classBKey());
 }
 
-module.exports = {
+export {
   classAKey,
   classBKey,
   getLimits,

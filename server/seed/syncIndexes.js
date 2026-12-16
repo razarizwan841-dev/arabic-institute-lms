@@ -1,7 +1,8 @@
 // Database Index Synchronization Script (TECHNICAL_STANDARDS.md section 4)
-const { connectDB, disconnectDB } = require('../config/db');
-const { envConfig } = require('../config/env');
-const models = require('../models');
+import { pathToFileURL } from 'node:url';
+import { connectDB, disconnectDB } from '../config/db.js';
+import { envConfig } from '../config/env.js';
+import * as models from '../models/index.js';
 
 async function syncAllIndexes() {
   console.log('[INDEXES] Starting database index synchronization...');
@@ -23,7 +24,7 @@ async function syncAllIndexes() {
   console.log('[INDEXES] All model indexes synchronized successfully.');
 }
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   syncAllIndexes()
     .then(async () => {
       await disconnectDB();
@@ -35,4 +36,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = syncAllIndexes;
+export default syncAllIndexes;

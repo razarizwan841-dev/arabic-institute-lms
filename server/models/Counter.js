@@ -1,5 +1,5 @@
 // Counter Model for atomic sequencing and quotas (TECHNICAL_STANDARDS.md section 4 & AUTH_OTP_SPEC.md)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const counterSchema = new mongoose.Schema(
   {
@@ -19,4 +19,4 @@ const counterSchema = new mongoose.Schema(
 
 const Counter = mongoose.model('Counter', counterSchema);
 
-module.exports = Counter;
+export default Counter;

@@ -1,14 +1,14 @@
 // Class Routes – M3 (Classes & Zoom), API_CONTRACT.md sections 3-4
 // Classes are Batches (Naming Overrides); attendance/leave use the Attendance model.
 
-const express = require('express');
+import express from 'express';
 const router = express.Router();
 
-const classController = require('../controllers/teacher/classController');
-const requireAuth = require('../middleware/requireAuth');
-const requireRole = require('../middleware/requireRole');
-const asyncHandler = require('../utils/asyncHandler');
-const { ROLES } = require('../config/constants');
+import * as classController from '../controllers/teacher/classController.js';
+import requireAuth from '../middleware/requireAuth.js';
+import requireRole from '../middleware/requireRole.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { ROLES } from '../config/constants.js';
 
 // Every class route requires an authenticated user.
 router.use(requireAuth);
@@ -26,4 +26,4 @@ router.get('/:id/roster', requireRole(ROLES.ADMIN, ROLES.TEACHER), asyncHandler(
 router.post('/:id/attendance', requireRole(ROLES.ADMIN, ROLES.TEACHER), asyncHandler(classController.recordAttendance));
 router.post('/:id/leave', asyncHandler(classController.recordLeave));
 
-module.exports = router;
+export default router;

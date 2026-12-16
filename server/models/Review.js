@@ -1,5 +1,5 @@
 // Review Model (Naming Overrides & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const reviewSchema = new mongoose.Schema(
   {
@@ -38,4 +38,4 @@ reviewSchema.index({ isApprovedForSite: 1, createdAt: -1 });
 
 const Review = mongoose.model('Review', reviewSchema);
 
-module.exports = Review;
+export default Review;

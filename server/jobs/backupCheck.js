@@ -5,6 +5,6 @@ async function runBackupCheck() {
   return { status: 'healthy', lastBackupAgeHours: 12 };
 }
 
-module.exports = {
+export {
   runBackupCheck
 };

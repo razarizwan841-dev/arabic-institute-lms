@@ -1,6 +1,6 @@
 // Level Model (Naming Overrides & TECHNICAL_STANDARDS.md)
-const mongoose = require('mongoose');
-const { LEVEL_CATEGORIES, COURSE_NAME } = require('../config/constants');
+import mongoose from 'mongoose';
+import { LEVEL_CATEGORIES, COURSE_NAME } from '../config/constants.js';
 
 const lessonSchema = new mongoose.Schema(
   {
@@ -83,4 +83,4 @@ levelSchema.index({ category: 1, number: 1 });
 
 const Level = mongoose.model('Level', levelSchema);
 
-module.exports = Level;
+export default Level;

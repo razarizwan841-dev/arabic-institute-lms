@@ -1,12 +1,12 @@
 // Admin Book Controller (API_CONTRACT.md section 6, R2-S1 direct R2 upload)
 // Flow: presign -> browser PUT (R2) -> confirm (HEAD + magic bytes) -> ready
-const Book = require('../../models/Book');
-const Level = require('../../models/Level');
-const AppError = require('../../utils/AppError');
-const r2Service = require('../../services/r2Service');
-const usageService = require('../../services/usageService');
-const { detectFileType } = require('../../utils/fileCheck');
-const { BOOK_STATUS, BOOK_MAX_BYTES, BOOK_MAX_MB } = require('../../config/constants');
+import Book from '../../models/Book.js';
+import Level from '../../models/Level.js';
+import AppError from '../../utils/AppError.js';
+import r2Service from '../../services/r2Service.js';
+import * as usageService from '../../services/usageService.js';
+import { detectFileType } from '../../utils/fileCheck.js';
+import { BOOK_STATUS, BOOK_MAX_BYTES, BOOK_MAX_MB } from '../../config/constants.js';
 
 // Response mein kabhi fileKey nahi (sirf id/title/status)
 function serializeBook(book, levelNumber) {
@@ -208,7 +208,7 @@ async function setHidden(req, res) {
   });
 }
 
-module.exports = {
+export {
   presignBook,
   confirmBook,
   listBooks,

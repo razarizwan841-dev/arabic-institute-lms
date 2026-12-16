@@ -1,6 +1,6 @@
 // Student Review Controller (API_CONTRACT.md section 3, M5b)
-const { Review } = require('../../models');
-const AppError = require('../../utils/AppError');
+import { Review } from '../../models/index.js';
+import AppError from '../../utils/AppError.js';
 
 // POST /api/student/reviews
 async function submitReview(req, res) {
@@ -36,6 +36,6 @@ async function submitReview(req, res) {
   });
 }
 
-module.exports = {
+export {
   submitReview
 };

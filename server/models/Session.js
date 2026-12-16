@@ -1,5 +1,5 @@
 // Session Model (TECHNICAL_STANDARDS.md section 4 & API_CONTRACT.md)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const sessionSchema = new mongoose.Schema(
   {
@@ -46,4 +46,4 @@ sessionSchema.index({ revokedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 })
 
 const Session = mongoose.model('Session', sessionSchema);
 
-module.exports = Session;
+export default Session;

@@ -1,6 +1,6 @@
 // Otp Model (AUTH_OTP_SPEC.md section 8)
-const mongoose = require('mongoose');
-const { OTP_PURPOSES } = require('../config/constants');
+import mongoose from 'mongoose';
+import { OTP_PURPOSES } from '../config/constants.js';
 
 const otpSchema = new mongoose.Schema(
   {
@@ -46,4 +46,4 @@ otpSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const Otp = mongoose.model('Otp', otpSchema);
 
-module.exports = Otp;
+export default Otp;

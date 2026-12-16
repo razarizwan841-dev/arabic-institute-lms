@@ -1,6 +1,6 @@
 // Glossary helper to read shared/glossary.json (TECHNICAL_STANDARDS.md section 2)
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import { fileURLToPath } from 'node:url';
 
 let cachedGlossary = null;
 
@@ -8,7 +8,7 @@ function loadGlossary() {
   if (cachedGlossary) {
     return cachedGlossary;
   }
-  const glossaryPath = path.resolve(__dirname, '../../shared/glossary.json');
+  const glossaryPath = fileURLToPath(new URL('../../shared/glossary.json', import.meta.url));
   try {
     const rawData = fs.readFileSync(glossaryPath, 'utf8');
     cachedGlossary = JSON.parse(rawData);
@@ -38,7 +38,7 @@ function getTerm(key, lang = 'en', gender = 'male') {
   return entry[lang] || entry.en || key;
 }
 
-module.exports = {
+export {
   loadGlossary,
   getTerm
 };

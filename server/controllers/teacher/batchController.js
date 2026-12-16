@@ -1,8 +1,8 @@
 // batchController.js – teacher batch list + roster placeholder
-const { Batch } = require('../../models');
-const { CLASS_MODES } = require('../../config/constants');
-const AppError = require('../../utils/AppError');
-const { getPagination, formatPaginatedResponse } = require('../../utils/pagination');
+import { Batch } from '../../models/index.js';
+import { CLASS_MODES } from '../../config/constants.js';
+import AppError from '../../utils/AppError.js';
+import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -21,7 +21,7 @@ function toSchedule(schedule) {
 }
 
 // GET /api/teacher/batches – teacher's own batches (search by name, paginated)
-exports.listBatches = async (req, res) => {
+export const listBatches = async (req, res) => {
   const { page, limit, skip } = getPagination(req.query);
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
 
@@ -97,7 +97,7 @@ function isTeacherOfBatch(batch, teacherId, date) {
 }
 
 // GET /api/teacher/batches/:id/roster
-exports.getRoster = async (req, res) => {
+export const getRoster = async (req, res) => {
   const batch = await Batch.findById(req.params.id);
   if (!batch) {
     throw new AppError('NOT_FOUND', 'Batch not found', 404);

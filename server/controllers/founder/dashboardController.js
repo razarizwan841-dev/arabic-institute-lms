@@ -1,14 +1,14 @@
 // Founder Dashboard Controller (M5a) – API_CONTRACT.md section 7 & WORKFLOW.md section 6
-const { User, Payment, SalaryRecord } = require('../../models');
-const {
+import { User, Payment, SalaryRecord } from '../../models/index.js';
+import {
   ROLES,
   ACCOUNT_STATUS,
   PAYMENT_STATUS,
   SALARY_STATUS
-} = require('../../config/constants');
-const { getMonthString } = require('../../utils/dates');
-const usageService = require('../../services/usageService');
-const { envConfig } = require('../../config/env');
+} from '../../config/constants.js';
+import { getMonthString } from '../../utils/dates.js';
+import * as usageService from '../../services/usageService.js';
+import { envConfig } from '../../config/env.js';
 
 // GET /api/founder/dashboard – 4 cards (fee collection, active users, payroll, critical alerts)
 async function getFounderDashboard(req, res) {
@@ -101,7 +101,7 @@ async function getStorage(req, res) {
   });
 }
 
-module.exports = {
+export {
   getFounderDashboard,
   getStorage
 };

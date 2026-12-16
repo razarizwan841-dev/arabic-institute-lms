@@ -1,7 +1,7 @@
 // Recording Sync Job – M4b (Drive folder -> Recording documents)
-const Batch = require('../models/Batch');
-const Recording = require('../models/Recording');
-const driveService = require('../services/driveService');
+import Batch from '../models/Batch.js';
+import Recording from '../models/Recording.js';
+import * as driveService from '../services/driveService.js';
 
 const COMPRESSION_STATUS = 'needs_compression';
 const READY_STATUS = 'ready';
@@ -76,6 +76,6 @@ async function syncRecordings() {
   return summary;
 }
 
-module.exports = {
+export {
   syncRecordings
 };

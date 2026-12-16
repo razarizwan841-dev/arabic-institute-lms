@@ -1,17 +1,17 @@
 // Public Controller (API_CONTRACT.md section 2, M5b Public-site backend)
 // Public content only: no auth, no internal ids, no staff phone numbers.
 
-const Level = require('../models/Level');
-const SampleLecture = require('../models/SampleLecture');
-const TeamMember = require('../models/TeamMember');
-const Review = require('../models/Review');
-const UpcomingBatch = require('../models/UpcomingBatch');
-const Batch = require('../models/Batch');
-const AdmissionInquiry = require('../models/AdmissionInquiry');
-const ContactMessage = require('../models/ContactMessage');
-const { ADMISSION_INQUIRY_STATUS } = require('../config/constants');
-const { verifyTurnstileToken } = require('../services/turnstileService');
-const AppError = require('../utils/AppError');
+import Level from '../models/Level.js';
+import SampleLecture from '../models/SampleLecture.js';
+import TeamMember from '../models/TeamMember.js';
+import Review from '../models/Review.js';
+import UpcomingBatch from '../models/UpcomingBatch.js';
+import Batch from '../models/Batch.js';
+import AdmissionInquiry from '../models/AdmissionInquiry.js';
+import ContactMessage from '../models/ContactMessage.js';
+import { ADMISSION_INQUIRY_STATUS } from '../config/constants.js';
+import { verifyTurnstileToken } from '../services/turnstileService.js';
+import AppError from '../utils/AppError.js';
 
 function toPublicLevel(level) {
   const data = level.toObject ? level.toObject() : { ...level };
@@ -208,7 +208,7 @@ async function createContact(req, res) {
   res.status(201).json({ data });
 }
 
-module.exports = {
+export {
   getCourses,
   getBatchesByLevel,
   getSampleLectures,

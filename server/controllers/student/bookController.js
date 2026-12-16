@@ -1,11 +1,11 @@
 // Student Book Controller (API_CONTRACT.md section 3, R2-S1 direct R2 download)
-const Book = require('../../models/Book');
-const Batch = require('../../models/Batch');
-const Level = require('../../models/Level');
-const AppError = require('../../utils/AppError');
-const r2Service = require('../../services/r2Service');
-const usageService = require('../../services/usageService');
-const { BOOK_STATUS } = require('../../config/constants');
+import Book from '../../models/Book.js';
+import Batch from '../../models/Batch.js';
+import Level from '../../models/Level.js';
+import AppError from '../../utils/AppError.js';
+import r2Service from '../../services/r2Service.js';
+import * as usageService from '../../services/usageService.js';
+import { BOOK_STATUS } from '../../config/constants.js';
 
 async function resolveStudentLevelId(student) {
   if (student.batchId) {
@@ -88,7 +88,7 @@ async function downloadBook(req, res) {
   });
 }
 
-module.exports = {
+export {
   listBooks,
   downloadBook
 };

@@ -1,14 +1,14 @@
 // Auth Controller (API_CONTRACT.md section 1 & AUTH_OTP_SPEC.md)
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
-const { User, PendingSignup, Notification } = require('../models');
-const otpService = require('../services/otpService');
-const sessionService = require('../services/sessionService');
-const totpService = require('../services/totpService');
-const mailService = require('../services/mailService');
-const turnstileService = require('../services/turnstileService');
-const AppError = require('../utils/AppError');
-const { ROLES, ACCOUNT_STATUS, OTP_PURPOSES, DEFAULTS } = require('../config/constants');
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import { User, PendingSignup, Notification } from '../models/index.js';
+import * as otpService from '../services/otpService.js';
+import * as sessionService from '../services/sessionService.js';
+import * as totpService from '../services/totpService.js';
+import * as mailService from '../services/mailService.js';
+import * as turnstileService from '../services/turnstileService.js';
+import AppError from '../utils/AppError.js';
+import { ROLES, ACCOUNT_STATUS, OTP_PURPOSES, DEFAULTS } from '../config/constants.js';
 
 // POST /api/auth/signup/request-otp
 async function requestSignupOtp(req, res) {
@@ -723,7 +723,7 @@ async function enable2fa(req, res) {
   });
 }
 
-module.exports = {
+export {
   requestSignupOtp,
   verifySignupOtp,
   completeSignup,

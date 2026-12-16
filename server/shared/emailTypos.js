@@ -63,4 +63,4 @@ const TYPO_DOMAINS = {
   'outlook.comm': 'outlook.com'
 };
 
-module.exports = { TYPO_DOMAINS };
+export { TYPO_DOMAINS };

@@ -1,5 +1,5 @@
 // MongoDB Connection configuration using Mongoose
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 async function connectDB(uri) {
   try {
@@ -29,7 +29,7 @@ async function disconnectDB() {
   await mongoose.disconnect();
 }
 
-module.exports = {
+export {
   connectDB,
   disconnectDB
 };

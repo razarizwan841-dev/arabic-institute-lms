@@ -12,7 +12,7 @@
 //   }
 //   `range` is null for a full response, or { start, end } where `end` may be null.
 
-const AppError = require('../utils/AppError');
+import AppError from '../utils/AppError.js';
 
 let implementation = null;
 let listImplementation = null;
@@ -43,7 +43,7 @@ async function listBatchFiles(batch) {
   throw new AppError('INTERNAL', 'Drive listing is not configured', 500);
 }
 
-module.exports = {
+export {
   streamRecording,
   setStreamImplementation,
   listBatchFiles,

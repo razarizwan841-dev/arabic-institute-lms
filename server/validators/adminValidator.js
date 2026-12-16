@@ -1,7 +1,7 @@
 // Admin Input Validators using Zod (TECHNICAL_STANDARDS.md section 3)
-const { z } = require('zod');
-const { emailSchema } = require('./emailValidator');
-const { CLASS_MODES } = require('../config/constants');
+import { z } from 'zod';
+import { emailSchema } from './emailValidator.js';
+import { CLASS_MODES } from '../config/constants.js';
 
 const updateStudentSchema = z.object({
   confirmedLevel: z.number().int().min(1).max(8).optional(),
@@ -119,7 +119,7 @@ const updateBatchAssignmentSchema = z
     message: 'teacherId or students is required'
   });
 
-module.exports = {
+export {
   updateStudentSchema,
   lockStudentSchema,
   rejectPaymentSchema,

@@ -1,5 +1,5 @@
 // Progress Model (TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const completedLessonSchema = new mongoose.Schema(
   {
@@ -34,4 +34,4 @@ progressSchema.index({ studentId: 1, levelId: 1 }, { unique: true });
 
 const Progress = mongoose.model('Progress', progressSchema);
 
-module.exports = Progress;
+export default Progress;

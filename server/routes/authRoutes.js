@@ -1,13 +1,13 @@
 // Authentication Routes (API_CONTRACT.md section 1 & AUTH_OTP_SPEC.md)
-const express = require('express');
-const authController = require('../controllers/authController');
-const validate = require('../middleware/validate');
-const requireAuth = require('../middleware/requireAuth');
-const requireRole = require('../middleware/requireRole');
-const { otpIpLimiter, authLimiter } = require('../middleware/rateLimiter');
-const asyncHandler = require('../utils/asyncHandler');
-const { ROLES } = require('../config/constants');
-const {
+import express from 'express';
+import * as authController from '../controllers/authController.js';
+import validate from '../middleware/validate.js';
+import requireAuth from '../middleware/requireAuth.js';
+import requireRole from '../middleware/requireRole.js';
+import { otpIpLimiter, authLimiter } from '../middleware/rateLimiter.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { ROLES } from '../config/constants.js';
+import {
   requestOtpSchema,
   verifyOtpSchema,
   signupCompleteSchema,
@@ -16,7 +16,7 @@ const {
   changeEmailVerifySchema,
   reauthVerifySchema,
   enable2faSchema
-} = require('../validators/authValidator');
+} from '../validators/authValidator.js';
 
 const router = express.Router();
 
@@ -120,4 +120,4 @@ router.post(
   asyncHandler(authController.enable2fa)
 );
 
-module.exports = router;
+export default router;

@@ -1,32 +1,32 @@
 // Teacher Routes – API_CONTRACT.md section 4
 // Base path: /api/teacher   (mounted in server/routes/index.js)
 
-const express = require('express');
+import express from 'express';
 const router = express.Router();
 
 // Middleware – authentication & role check (already used in index.js, but we keep it here for clarity)
-const requireAuth = require('../middleware/requireAuth');
-const requireRole = require('../middleware/requireRole');
-const validate = require('../middleware/validate');
-const { ROLES } = require('../config/constants');
-const asyncHandler = require('../utils/asyncHandler');
-const { teacherListQuerySchema } = require('../validators/teacherValidator');
+import requireAuth from '../middleware/requireAuth.js';
+import requireRole from '../middleware/requireRole.js';
+import validate from '../middleware/validate.js';
+import { ROLES } from '../config/constants.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { teacherListQuerySchema } from '../validators/teacherValidator.js';
 
 // Controllers – teacher dashboard implementation lives in server/controllers/teacher/dashboardController.js
-const teacherDashboardController = require('../controllers/teacher/dashboardController');
-const classController = require('../controllers/teacher/classController');
-const batchController = require('../controllers/teacher/batchController');
-const leaveController = require('../controllers/teacher/leaveController');
-const attendanceController = require('../controllers/teacher/attendanceController');
-const recordingController = require('../controllers/teacher/recordingController');
-const progressController = require('../controllers/teacher/progressController');
-const studentProgressController = require('../controllers/teacher/studentProgressController');
-const assignmentController = require('../controllers/teacher/assignmentController');
-const salaryController = require('../controllers/teacher/salaryController');
-const studentController = require('../controllers/teacher/studentController');
-const notificationController = require('../controllers/notificationController');
-const teacherNotificationSentController = require('../controllers/teacher/notificationSentController');
-const { sendNotificationSchema } = require('../validators/notificationValidator');
+import * as teacherDashboardController from '../controllers/teacher/dashboardController.js';
+import * as classController from '../controllers/teacher/classController.js';
+import * as batchController from '../controllers/teacher/batchController.js';
+import * as leaveController from '../controllers/teacher/leaveController.js';
+import * as attendanceController from '../controllers/teacher/attendanceController.js';
+import * as recordingController from '../controllers/teacher/recordingController.js';
+import * as progressController from '../controllers/teacher/progressController.js';
+import * as studentProgressController from '../controllers/teacher/studentProgressController.js';
+import * as assignmentController from '../controllers/teacher/assignmentController.js';
+import * as salaryController from '../controllers/teacher/salaryController.js';
+import * as studentController from '../controllers/teacher/studentController.js';
+import * as notificationController from '../controllers/notificationController.js';
+import * as teacherNotificationSentController from '../controllers/teacher/notificationSentController.js';
+import { sendNotificationSchema } from '../validators/notificationValidator.js';
 
 // All routes require an authenticated teacher
 router.use(requireAuth);
@@ -76,4 +76,4 @@ router.post('/notifications', validate(sendNotificationSchema), asyncHandler(not
 router.get('/notifications/sent', asyncHandler(teacherNotificationSentController.listMySentNotifications)); // N4-RECALL1-S
 router.patch('/notifications/:id/hide', asyncHandler(notificationController.recallNotification)); // N4-MOD1-S teacher recall
 
-module.exports = router;
+export default router;

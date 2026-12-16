@@ -1,5 +1,5 @@
 // Notification Validators using Zod (TECHNICAL_STANDARDS.md section 3)
-const { z } = require('zod');
+import { z } from 'zod';
 
 const sendNotificationSchema = z.object({
   target: z.object({
@@ -15,4 +15,4 @@ const sendNotificationSchema = z.object({
   message: z.string().trim().min(1, 'Message is required').max(1000, 'Message must be at most 1000 characters'),
 });
 
-module.exports = { sendNotificationSchema };
+export { sendNotificationSchema };

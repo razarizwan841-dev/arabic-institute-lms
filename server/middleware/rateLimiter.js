@@ -1,6 +1,6 @@
 // Rate Limiting Middleware (TECHNICAL_STANDARDS.md & AUTH_OTP_SPEC.md)
-const rateLimit = require('express-rate-limit');
-const AppError = require('../utils/AppError');
+import rateLimit from 'express-rate-limit';
+import AppError from '../utils/AppError.js';
 
 // Global API limiter (FUNC-S1): 300 requests per 15 minutes per IP (har /api request)
 const apiLimiter = rateLimit({
@@ -57,7 +57,7 @@ const publicLimiter = rateLimit({
   }
 });
 
-module.exports = {
+export {
   apiLimiter,
   uploadLimiter,
   otpIpLimiter,

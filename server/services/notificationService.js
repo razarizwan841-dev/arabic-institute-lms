@@ -1,9 +1,9 @@
 // Notification Service (API_CONTRACT.md section 5 & TECHNICAL_STANDARDS.md section 4)
-const mongoose = require('mongoose');
-const { Notification, User } = require('../models');
-const { ROLES, ACCOUNT_STATUS } = require('../config/constants');
-const { getPagination, formatPaginatedResponse } = require('../utils/pagination');
-const AppError = require('../utils/AppError');
+import mongoose from 'mongoose';
+import { Notification, User } from '../models/index.js';
+import { ROLES, ACCOUNT_STATUS } from '../config/constants.js';
+import { getPagination, formatPaginatedResponse } from '../utils/pagination.js';
+import AppError from '../utils/AppError.js';
 
 async function createNotification({ userId, title, message, type = 'account', link, sentBy, senderName, senderRole }) {
   return Notification.create({
@@ -135,7 +135,7 @@ async function resolveNotificationGroupFilter(param) {
   return { batchSendId: param };
 }
 
-module.exports = {
+export {
   createNotification,
   notifyStudents,
   resolveNotificationGroupFilter,

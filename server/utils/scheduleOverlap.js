@@ -1,6 +1,6 @@
 // Schedule overlap helpers (M3 create-class + BT-S1 admin assignment) – single source of truth.
-const Batch = require('../models/Batch');
-const { BATCH_STATUS } = require('../config/constants');
+import Batch from '../models/Batch.js';
+import { BATCH_STATUS } from '../config/constants.js';
 
 function toMinutes(value) {
   if (typeof value !== 'string' || !value.includes(':')) return null;
@@ -65,7 +65,7 @@ async function findStudentOverlapWarnings(studentIds, schedule, excludeId) {
   return warnings;
 }
 
-module.exports = {
+export {
   toMinutes,
   schedulesOverlap,
   findOverlapWarnings,

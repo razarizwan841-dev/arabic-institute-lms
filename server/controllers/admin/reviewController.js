@@ -1,6 +1,6 @@
 // Admin Review Controller (M5b Public-site backend – Approve/Hide for public list)
-const Review = require('../../models/Review');
-const AppError = require('../../utils/AppError');
+import Review from '../../models/Review.js';
+import AppError from '../../utils/AppError.js';
 
 async function listReviews(req, res) {
   const reviews = await Review.find().sort({ createdAt: -1 });
@@ -43,7 +43,7 @@ async function hideReview(req, res) {
   res.status(200).json({ data: review });
 }
 
-module.exports = {
+export {
   listReviews,
   approveReview,
   hideReview

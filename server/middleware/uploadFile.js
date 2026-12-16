@@ -1,7 +1,7 @@
 // File Upload and Validation Middleware using Multer and Magic Bytes
-const multer = require('multer');
-const AppError = require('../utils/AppError');
-const { isAllowedFileType } = require('../utils/fileCheck');
+import multer from 'multer';
+import AppError from '../utils/AppError.js';
+import { isAllowedFileType } from '../utils/fileCheck.js';
 
 const DEFAULT_MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -47,7 +47,7 @@ function createUploadMiddleware(maxSizeBytes = DEFAULT_MAX_SIZE_BYTES) {
 
 const uploadFile = createUploadMiddleware(DEFAULT_MAX_SIZE_BYTES);
 
-module.exports = {
+export {
   uploadFile,
   createUploadMiddleware
 };
