@@ -40,9 +40,9 @@ import { AdminSettings } from '../pages/admin/AdminSettings';
 import { AdminAdmissionInquiries } from '../pages/admin/AdminAdmissionInquiries';
 import { AdminUpcomingBatches } from '../pages/admin/AdminUpcomingBatches';
 import { AdminBatches } from '../pages/admin/AdminBatches';
+import { AdminBatchEdit } from '../pages/admin/AdminBatchEdit';
 import { AdminTeamMembers } from '../pages/admin/AdminTeamMembers';
-import { AdminNotify } from '../pages/admin/AdminNotify';
-import { AdminSentNotifications } from '../pages/admin/AdminSentNotifications';
+import { AdminNotifications } from '../pages/admin/AdminNotifications';
 import { FounderPayroll } from '../pages/founder/FounderPayroll';
 
 const AppRoutes = () => {
@@ -231,6 +231,15 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
+        {/* UX-S2 – batch edit apni alag page par */}
+        <Route
+          path="/admin/batches/:id/edit"
+          element={
+            <ProtectedRoute roles={['admin', 'founder']}>
+              <AdminBatchEdit />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/admin/upcoming-batches"
           element={
@@ -247,21 +256,19 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
+        {/* NOTIF-UI – create + sent list ek hi page par (purane routes redirect) */}
         <Route
-          path="/admin/notify"
+          path="/admin/notifications"
           element={
-            <ProtectedRoute roles={['admin']}>
-              <AdminNotify />
+            <ProtectedRoute roles={['admin', 'founder']}>
+              <AdminNotifications />
             </ProtectedRoute>
           }
         />
+        <Route path="/admin/notify" element={<Navigate to="/admin/notifications" replace />} />
         <Route
           path="/admin/sent-notifications"
-          element={
-            <ProtectedRoute roles={['admin', 'founder']}>
-              <AdminSentNotifications />
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/admin/notifications" replace />}
         />
 
         {/* Founder routes (BELL-T1 – navbar layout) */}

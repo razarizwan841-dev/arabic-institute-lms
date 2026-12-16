@@ -226,6 +226,12 @@ async function updateBatchAssignment(req, res) {
         { field: 'students', message: '1-to-1 batch needs exactly one student' }
       ]);
     }
+    // BATCH-MIN2 – group batch needs at least 2 (deduped) students
+    if (batch.classMode !== CLASS_MODES.ONE_TO_ONE && ids.length < 2) {
+      throw new AppError('VALIDATION', 'Group batch mein kam az kam 2 students chahiye', 400, [
+        { field: 'students', message: 'Group batch mein kam az kam 2 students chahiye' }
+      ]);
+    }
     batch.students = ids;
     newStudentDocs = docs;
   }

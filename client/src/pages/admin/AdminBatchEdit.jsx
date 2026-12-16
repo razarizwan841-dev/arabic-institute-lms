@@ -1,0 +1,789 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Banner } from '../../components/common/Banner';
+import { Loader } from '../../components/common/Loader';
+import { Button } from '../../components/common/Button';
+import { formatTime12 } from '../../utils/formatTime';
+import { StudentPicker } from '../../components/common/StudentPicker';
+import {
+  listActiveBatches,
+  listTeacherOptions,
+  listStudentOptions,
+  updateBatchSchedule,
+  updateBatchName,
+  addCancelledDate,
+  addSubstitution,
+  updateBatchAssignment,
+} from '../../services/adminService';
+import '../../components/common/Banner.css';
+import '../../components/common/Loader.css';
+import '../../components/common/Button.css';
+// UX-S2-DESIGN – is page ke saare classes admin-batch-edit-* (AdminBatchEdit.css);
+// page ab self-contained hai – AdminBatches.css ki yahan zaroorat nahi.
+import './AdminBatchEdit.css';
+
+// Hardcoded day labels (0 = Sunday ... 6 = Saturday) – matches Batch.schedule.daysOfWeek
+const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+const TIMEZONES = ['Asia/Karachi', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'UTC'];
+
+// UX-S2-FIX – banner ke liye field key -> readable naam (duplicate hata do)
+const FIELD_LABELS = {
+  name: 'Naam',
+  daysOfWeek: 'Din',
+  startTime: 'Timing',
+  endTime: 'Timing',
+  teacherId: 'Teacher',
+  students: 'Students',
+};
+
+const unique = (list) => list.filter((value, index) => list.indexOf(value) === index);
+
+const toMinutes = (value) => {
+  if (!value || !value.includes(':')) return null;
+  const [hours, minutes] = value.split(':').map(Number);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return null;
+  return hours * 60 + minutes;
+};
+
+const formatDateOnly = (value) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return date.toISOString().split('T')[0];
+};
+
+const formatDays = (daysOfWeek = []) => {
+  if (daysOfWeek.length === 0) return '—';
+  return [...daysOfWeek].sort((a, b) => a - b).map((day) => DAY_LABELS[day] || '?').join(', ');
+};
+
+// UX-S2 – batch ka purana inline panel ab yahan apni alag route (/admin/batches/:id/edit) par hai.
+// UX-S2-FIX – teeno alag save buttons ki jagah ek "Save changes": validate -> name -> schedule -> assignment.
+// Service calls aur API signatures bilkul waise hi hain (koi server/service change nahi).
+// UX-S2-DESIGN – sirf visual/structure redesign (client only); state, handlers,
+// validation aur save order bilkul waise hi hain.
+const AdminBatchEdit = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [batches, setBatches] = useState([]);
+  const [teachers, setTeachers] = useState([]);
+  const [studentOptions, setStudentOptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  // Schedule form
+  const [days, setDays] = useState([1, 3]);
+  const [startTime, setStartTime] = useState('18:00');
+  const [endTime, setEndTime] = useState('19:00');
+  const [timezone, setTimezone] = useState('Asia/Karachi');
+  const [classMode, setClassMode] = useState('group');
+  const [saving, setSaving] = useState(false);
+
+  // O2O-2 – one_to_one name
+  const [name, setName] = useState('');
+
+  // Cancelled date
+  const [cancelledDate, setCancelledDate] = useState('');
+  const [cancelling, setCancelling] = useState(false);
+
+  // Substitution
+  const [subDate, setSubDate] = useState('');
+  const [subTeacherId, setSubTeacherId] = useState('');
+  const [assigningSub, setAssigningSub] = useState(false);
+
+  // BT-C1 – teacher + students assignment
+  const [assignTeacherId, setAssignTeacherId] = useState('');
+  const [assignStudents, setAssignStudents] = useState([]);
+
+  // UX-S2-FIX – ek save click ke baad per-section report (name / schedule / assignment)
+  const [saveReport, setSaveReport] = useState(null);
+
+  const selectedBatch = useMemo(
+    () => batches.find((batch) => batch.id === id) || null,
+    [batches, id],
+  );
+
+  const teacherNameById = useMemo(() => {
+    const map = {};
+    teachers.forEach((teacher) => {
+      map[teacher.id] = teacher.name;
+    });
+    return map;
+  }, [teachers]);
+
+  // initial = true sirf first load / id change par (save ke baad silent refresh, form flash nahi)
+  const loadData = async (initial = false) => {
+    if (initial) {
+      setLoading(true);
+      setError(null);
+    }
+    try {
+      const [batchesRes, teachersRes, studentsRes] = await Promise.all([
+        listActiveBatches(),
+        listTeacherOptions(),
+        listStudentOptions(),
+      ]);
+      setBatches(batchesRes?.data || []);
+      setTeachers(teachersRes?.data || []);
+      setStudentOptions(studentsRes?.data || []);
+    } catch (err) {
+      setError(err);
+    } finally {
+      if (initial) setLoading(false);
+    }
+  };
+
+  // Route param badle (ya pehli load) – transient state saaf + fresh load
+  const prefilledIdRef = useRef('');
+  useEffect(() => {
+    prefilledIdRef.current = '';
+    setSaveReport(null);
+    setSuccess(null);
+    setFieldErrors({});
+    loadData(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  // Server state se form prefill – sirf ek baar per batch id.
+  // (Partial save ke baad user ke pending edits wipe na hon.)
+  useEffect(() => {
+    if (!selectedBatch || prefilledIdRef.current === selectedBatch.id) return;
+    prefilledIdRef.current = selectedBatch.id;
+    const schedule = selectedBatch.schedule;
+    setDays(schedule?.daysOfWeek?.length ? [...schedule.daysOfWeek] : []);
+    setStartTime(schedule?.startTime || '18:00');
+    setEndTime(schedule?.endTime || '19:00');
+    setTimezone(schedule?.timezone || 'Asia/Karachi');
+    setClassMode(selectedBatch.classMode || 'group');
+    setName(selectedBatch.name || '');
+    // BT-C1 – assignment prefill (teacherId + student ids)
+    setAssignTeacherId(selectedBatch.teacherId || '');
+    setAssignStudents([...(selectedBatch.students || [])]);
+    setFieldErrors({});
+  }, [selectedBatch]);
+
+  const applyServerError = (err) => {
+    const errors = {};
+    (err?.details || []).forEach((detail) => {
+      if (detail?.field) errors[detail.field] = detail.message;
+    });
+    setFieldErrors(errors);
+    setError(err);
+  };
+
+  const toggleDay = (day) => {
+    setDays((prev) => (prev.includes(day) ? prev.filter((value) => value !== day) : [...prev, day]));
+    setFieldErrors((prev) => ({ ...prev, daysOfWeek: undefined }));
+  };
+
+  // UX-S2-FIX – sirf woh sections jin mein change hua (name -> schedule -> assignment)
+  const changedSections = useMemo(() => {
+    if (!selectedBatch) return [];
+    const changed = [];
+
+    if (
+      selectedBatch.classMode === 'one_to_one'
+      && name.trim() !== (selectedBatch.name || '')
+    ) {
+      changed.push('name');
+    }
+
+    const schedule = selectedBatch.schedule || {};
+    const baseDays = [...(schedule.daysOfWeek || [])].sort((a, b) => a - b).join(',');
+    const nextDays = [...days].sort((a, b) => a - b).join(',');
+    if (
+      baseDays !== nextDays
+      || (schedule.startTime || '18:00') !== startTime
+      || (schedule.endTime || '19:00') !== endTime
+      || (schedule.timezone || 'Asia/Karachi') !== timezone
+      || (selectedBatch.classMode || 'group') !== classMode
+    ) {
+      changed.push('schedule');
+    }
+
+    const baseStudents = [...(selectedBatch.students || [])].sort().join(',');
+    const nextStudents = [...assignStudents].sort().join(',');
+    if (
+      (selectedBatch.teacherId || '') !== assignTeacherId
+      || baseStudents !== nextStudents
+    ) {
+      changed.push('assignment');
+    }
+
+    return changed;
+  }, [selectedBatch, name, days, startTime, endTime, timezone, classMode, assignTeacherId, assignStudents]);
+
+  const hasChanges = changedSections.length > 0;
+
+  // UX-S2-FIX – client validation: koi bhi galat ho to ek bhi API call nahi
+  const validateAll = () => {
+    const errors = {};
+    if (selectedBatch?.classMode === 'one_to_one' && !name.trim()) {
+      errors.name = 'Naam likhna zaroori hai';
+    }
+    if (days.length === 0) {
+      errors.daysOfWeek = 'Kam az kam ek din select karein';
+    }
+    const start = toMinutes(startTime);
+    const end = toMinutes(endTime);
+    if (start === null || end === null) {
+      errors.startTime = 'Start time aur end time dono zaroori hain';
+    } else if (end <= start) {
+      errors.endTime = 'End time, start time ke baad honi chahiye';
+    }
+    if (!assignTeacherId) {
+      errors.teacherId = 'Teacher select karein';
+    }
+    if (selectedBatch?.classMode === 'one_to_one' && assignStudents.length !== 1) {
+      errors.students = '1-to-1 ke liye exactly ek student select karein';
+    }
+    // BATCH-MIN2 – group batch mein kam az kam 2 students (form ka current
+    // mode, kyunki schedule (classMode) save hone se pehle assignment chalta hai)
+    if (classMode !== 'one_to_one' && assignStudents.length < 2) {
+      errors.students = 'Group mein kam az kam 2 students chahiye';
+    }
+    return errors;
+  };
+
+  // Galat fields ka banner (field theek hote hi list se nikal jata hai)
+  const invalidFieldLabels = useMemo(
+    () => unique(
+      Object.keys(fieldErrors)
+        .filter((key) => fieldErrors[key])
+        .map((key) => FIELD_LABELS[key] || key),
+    ),
+    [fieldErrors],
+  );
+
+  // Server se aaye overlap warnings (schedule / assignment dono ke)
+  const reportWarnings = useMemo(
+    () => (saveReport || []).flatMap((step) => step.warnings || []),
+    [saveReport],
+  );
+
+  const handleSave = async (event) => {
+    event.preventDefault();
+    if (!selectedBatch || saving || !hasChanges) return;
+
+    setError(null);
+    setSuccess(null);
+    setSaveReport(null);
+
+    const errors = validateAll();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
+
+    // Save order: name -> schedule -> assignment (sirf changed sections)
+    const steps = [];
+    if (changedSections.includes('name')) {
+      steps.push({
+        key: 'name',
+        label: 'Name',
+        run: () => updateBatchName(selectedBatch.id, { name: name.trim() }),
+      });
+    }
+    if (changedSections.includes('schedule')) {
+      steps.push({
+        key: 'schedule',
+        label: 'Schedule',
+        run: () => updateBatchSchedule(selectedBatch.id, {
+          daysOfWeek: [...days].sort((a, b) => a - b),
+          startTime,
+          endTime,
+          timezone,
+          classMode,
+        }),
+      });
+    }
+    if (changedSections.includes('assignment')) {
+      steps.push({
+        key: 'assignment',
+        label: 'Teacher & Students',
+        run: () => updateBatchAssignment(selectedBatch.id, {
+          teacherId: assignTeacherId,
+          students: assignStudents,
+        }),
+      });
+    }
+    if (steps.length === 0) return;
+
+    setSaving(true);
+    const report = [];
+    // Ek step fail ho to baaki chalti rehti hain – report mein har step ka alag result
+    for (const step of steps) {
+      try {
+        const res = await step.run();
+        report.push({
+          key: step.key,
+          label: step.label,
+          status: 'saved',
+          warnings: Array.isArray(res?.warnings) ? res.warnings : [],
+        });
+      } catch (err) {
+        const details = {};
+        (err?.details || []).forEach((detail) => {
+          if (detail?.field) details[detail.field] = detail.message;
+        });
+        if (Object.keys(details).length > 0) {
+          setFieldErrors((prev) => ({ ...prev, ...details }));
+        }
+        report.push({
+          key: step.key,
+          label: step.label,
+          status: 'failed',
+          message: err?.message || 'Save nahi ho saka. Dobara try karein.',
+        });
+      }
+    }
+    setSaving(false);
+    setSaveReport(report);
+    // Baseline refresh (silently) – failed section ke edits form mein rehte hain
+    await loadData();
+  };
+
+  const handleCancelDate = async () => {
+    if (!selectedBatch || !cancelledDate) return;
+    setError(null);
+    setSuccess(null);
+    setCancelling(true);
+    try {
+      await addCancelledDate(selectedBatch.id, cancelledDate);
+      setSuccess(`Class cancelled on ${cancelledDate}.`);
+      setCancelledDate('');
+      await loadData();
+    } catch (err) {
+      applyServerError(err);
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const handleAssignSubstitute = async (event) => {
+    event.preventDefault();
+    if (!selectedBatch || !subDate || !subTeacherId) return;
+    setError(null);
+    setSuccess(null);
+    setAssigningSub(true);
+    try {
+      await addSubstitution(selectedBatch.id, { date: subDate, substituteTeacherId: subTeacherId });
+      setSuccess('Substitute assigned.');
+      setSubDate('');
+      setSubTeacherId('');
+      await loadData();
+    } catch (err) {
+      applyServerError(err);
+    } finally {
+      setAssigningSub(false);
+    }
+  };
+
+  // Group substitutions by date (UTC calendar day) for display
+  const substitutionsByDate = useMemo(() => {
+    if (!selectedBatch) return [];
+    const groups = {};
+    (selectedBatch.substitutions || []).forEach((entry) => {
+      const key = formatDateOnly(entry.date);
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(entry);
+    });
+    return Object.entries(groups).sort(([a], [b]) => a.localeCompare(b));
+  }, [selectedBatch]);
+
+  const notFound = !loading && !selectedBatch;
+  const saveFailed = Boolean(saveReport && saveReport.some((step) => step.status === 'failed'));
+
+  const invalidClass = (key) => (fieldErrors[key]
+    ? 'admin-batch-edit-input admin-batch-edit-input--error'
+    : 'admin-batch-edit-input');
+  const invalidAttr = (key) => (fieldErrors[key] ? 'true' : undefined);
+
+  return (
+    <section className="admin-batch-edit">
+      <div className="admin-batch-edit-container">
+        {/* UX-S2-DESIGN – header: back + title, neeche batch naam bold + chhota meta row */}
+        <header className="admin-batch-edit-header">
+          <div className="admin-batch-edit-header-row">
+            <Button variant="ghost" className="admin-batch-edit-back" onClick={() => navigate('/admin/batches')}>
+              ← Back
+            </Button>
+            <h1 className="admin-batch-edit-title">Edit batch</h1>
+          </div>
+
+          {selectedBatch ? (
+            <div className="admin-batch-edit-summary">
+              <p className="admin-batch-edit-summary-name">{selectedBatch.name}</p>
+              <div className="admin-batch-edit-meta">
+                <span className="admin-batch-edit-meta-item">
+                  Level: {selectedBatch.levelName || '—'}
+                </span>
+                <span className="admin-batch-edit-meta-item">
+                  Mode: {selectedBatch.classMode === 'one_to_one' ? '1-to-1' : 'Group'}
+                </span>
+                {/* UX-S2-DESIGN – status pill: server ka wahi status (active = emerald,
+                    baaki muted); koi naya status toggle nahi */}
+                <span
+                  className={`admin-batch-edit-pill${selectedBatch.status === 'active'
+                    ? ' admin-batch-edit-pill--active'
+                    : ''}`}
+                >
+                  {selectedBatch.status}
+                </span>
+                <span className="admin-batch-edit-meta-item admin-batch-edit-meta-item--schedule">
+                  Schedule: {formatDays(selectedBatch.schedule?.daysOfWeek)} ·{' '}
+                  {selectedBatch.schedule
+                    ? `${formatTime12(selectedBatch.schedule.startTime)} – ${formatTime12(selectedBatch.schedule.endTime)}`
+                    : '—'} ·{' '}
+                  {selectedBatch.schedule?.timezone || '—'}
+                </span>
+              </div>
+            </div>
+          ) : null}
+        </header>
+
+        {/* UX-S2-DESIGN – saare banners cards ke upar (wahi logic, sirf placement) */}
+        {error ? (
+          <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
+        ) : null}
+
+        {success ? <Banner type="success">{success}</Banner> : null}
+
+        {/* UX-S2-FIX – client validation banner (galat fields ke naam) */}
+        {invalidFieldLabels.length > 0 ? (
+          <Banner type="error">Kuch fields theek karein: {invalidFieldLabels.join(', ')}</Banner>
+        ) : null}
+
+        {/* UX-S2-FIX – har step ka success/fail alag-alag */}
+        {saveReport && saveReport.length > 0 ? (
+          <Banner type={saveFailed ? 'error' : 'success'}>
+            <ul className="admin-batch-edit-list">
+              {saveReport.map((step) => (
+                <li key={step.key}>
+                  {step.status === 'saved'
+                    ? `✓ ${step.label} save ho gaya`
+                    : `✗ ${step.label} save nahi hua — ${step.message}`}
+                </li>
+              ))}
+            </ul>
+          </Banner>
+        ) : null}
+
+        {/* OVL-S1 – overlap warnings (kabhi block nahi karte) */}
+        {reportWarnings.length > 0 ? (
+          <Banner type="warning">
+            <ul className="admin-batch-edit-list">
+              {reportWarnings.map((warning, index) => (
+                <li key={`${warning.code}-${warning.batchId}-${index}`}>
+                  {warning.message}
+                </li>
+              ))}
+            </ul>
+          </Banner>
+        ) : null}
+
+        {loading ? <Loader /> : null}
+
+        {notFound && !error ? (
+          <div className="glass-card admin-batch-edit-card">
+            <Banner type="error">Batch not found.</Banner>
+            <div className="admin-batch-edit-actions">
+              <Button variant="primary" onClick={() => navigate('/admin/batches')}>
+                Back to batches
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {selectedBatch ? (
+          <>
+            {/* UX-S2-DESIGN – main card: edit details + teacher/students + sticky footer */}
+            <div className="glass-card admin-batch-edit-card">
+              {/* UX-S2-FIX – ek hi form, ek hi "Save changes" submit;
+                  save order wahi: name -> schedule -> assignment */}
+              <form className="admin-batch-edit-form" onSubmit={handleSave}>
+                <section className="admin-batch-edit-section">
+                  <h2 className="admin-batch-edit-section-title">Edit details</h2>
+
+                  {selectedBatch.classMode === 'one_to_one' ? (
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="batch-name">Name</label>
+                      <input
+                        id="batch-name"
+                        className={invalidClass('name')}
+                        aria-invalid={invalidAttr('name')}
+                        type="text"
+                        value={name}
+                        onChange={(event) => {
+                          setName(event.target.value);
+                          setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                        }}
+                      />
+                      {fieldErrors.name ? (
+                        <p className="admin-batch-edit-field-error">{fieldErrors.name}</p>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  <fieldset
+                    className={`admin-batch-edit-fieldset${fieldErrors.daysOfWeek ? ' admin-batch-edit-fieldset--error' : ''}`}
+                  >
+                    <legend className="admin-batch-edit-label">Days</legend>
+                    <div className="admin-batch-edit-days">
+                      {/* UX-S2-DAYS – checkbox ki jagah toggle buttons (aria-pressed), wahi toggleDay/state */}
+                      {DAY_LABELS.map((label, index) => (
+                        <button
+                          key={label}
+                          type="button"
+                          className={`admin-batch-edit-day-chip${days.includes(index) ? ' admin-batch-edit-day-chip--selected' : ''}`}
+                          aria-pressed={days.includes(index)}
+                          onClick={() => toggleDay(index)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {fieldErrors.daysOfWeek ? (
+                      <p className="admin-batch-edit-field-error">{fieldErrors.daysOfWeek}</p>
+                    ) : null}
+                  </fieldset>
+
+                  <div className="admin-batch-edit-field-row admin-batch-edit-field-row--timing">
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="batch-start-time">Start Time</label>
+                      <input
+                        id="batch-start-time"
+                        className={invalidClass('startTime')}
+                        aria-invalid={invalidAttr('startTime')}
+                        type="time"
+                        value={startTime}
+                        onChange={(event) => {
+                          setStartTime(event.target.value);
+                          setFieldErrors((prev) => ({ ...prev, startTime: undefined, endTime: undefined }));
+                        }}
+                      />
+                      {fieldErrors.startTime ? (
+                        <p className="admin-batch-edit-field-error">{fieldErrors.startTime}</p>
+                      ) : null}
+                    </div>
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="batch-end-time">End Time</label>
+                      <input
+                        id="batch-end-time"
+                        className={invalidClass('endTime')}
+                        aria-invalid={invalidAttr('endTime')}
+                        type="time"
+                        value={endTime}
+                        onChange={(event) => {
+                          setEndTime(event.target.value);
+                          setFieldErrors((prev) => ({ ...prev, endTime: undefined }));
+                        }}
+                      />
+                      {fieldErrors.endTime ? (
+                        <p className="admin-batch-edit-field-error">{fieldErrors.endTime}</p>
+                      ) : null}
+                    </div>
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="batch-timezone">Timezone</label>
+                      <select
+                        id="batch-timezone"
+                        className="admin-batch-edit-input"
+                        value={timezone}
+                        onChange={(event) => setTimezone(event.target.value)}
+                      >
+                        {TIMEZONES.map((zone) => (
+                          <option key={zone} value={zone}>{zone}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="batch-class-mode">Class Mode</label>
+                      <select
+                        id="batch-class-mode"
+                        className="admin-batch-edit-input"
+                        value={classMode}
+                        onChange={(event) => setClassMode(event.target.value)}
+                      >
+                        <option value="group">Group</option>
+                        <option value="one_to_one">1-to-1</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+
+                {/* BT-C1 – teacher + students assignment */}
+                <section className="admin-batch-edit-section">
+                  <h2 className="admin-batch-edit-section-title">Teacher &amp; Students</h2>
+
+                  <div className="admin-batch-edit-field admin-batch-edit-field--teacher">
+                    <label className="admin-batch-edit-label" htmlFor="assign-teacher">Teacher</label>
+                    <select
+                      id="assign-teacher"
+                      className={invalidClass('teacherId')}
+                      aria-invalid={invalidAttr('teacherId')}
+                      value={assignTeacherId}
+                      onChange={(event) => {
+                        setAssignTeacherId(event.target.value);
+                        setFieldErrors((prev) => ({ ...prev, teacherId: undefined }));
+                      }}
+                    >
+                      <option value="">Select teacher</option>
+                      {teachers.map((teacher) => (
+                        <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
+                      ))}
+                    </select>
+                    {fieldErrors.teacherId ? (
+                      <p className="admin-batch-edit-field-error">{fieldErrors.teacherId}</p>
+                    ) : null}
+                  </div>
+
+                  <fieldset
+                    className={`admin-batch-edit-fieldset${fieldErrors.students ? ' admin-batch-edit-fieldset--error' : ''}`}
+                  >
+                    <legend className="admin-batch-edit-label">Students</legend>
+                    {/* UX-S2-STUDENTS – searchable combobox; wahi assignStudents state + validation */}
+                    <StudentPicker
+                      mode={selectedBatch.classMode === 'one_to_one' ? 'single' : 'multi'}
+                      options={studentOptions}
+                      selected={assignStudents}
+                      invalid={Boolean(fieldErrors.students)}
+                      onChange={(ids) => {
+                        setAssignStudents(ids);
+                        setFieldErrors((prev) => ({ ...prev, students: undefined }));
+                      }}
+                    />
+                    {fieldErrors.students ? (
+                      <p className="admin-batch-edit-field-error">{fieldErrors.students}</p>
+                    ) : null}
+                  </fieldset>
+                </section>
+
+                {/* UX-S2-DESIGN – sticky footer (sirf position: sticky, fixed nahi);
+                    mobile par full width; koi change nahi to disabled */}
+                <div className="admin-batch-edit-footer">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="admin-batch-edit-save"
+                    disabled={saving || !hasChanges}
+                  >
+                    {saving ? 'Saving...' : 'Save changes'}
+                  </Button>
+                </div>
+              </form>
+            </div>
+
+            {/* UX-S2-DESIGN – doosra card: cancelled dates + substitutions (alag subpanels) */}
+            <div className="glass-card admin-batch-edit-card">
+              <section className="admin-batch-edit-section">
+                <h2 className="admin-batch-edit-section-title">Cancel a class date</h2>
+                <div className="admin-batch-edit-field-row">
+                  <div className="admin-batch-edit-field">
+                    <label className="admin-batch-edit-label" htmlFor="cancelled-date">Date</label>
+                    <input
+                      id="cancelled-date"
+                      className="admin-batch-edit-input"
+                      type="date"
+                      value={cancelledDate}
+                      onChange={(event) => setCancelledDate(event.target.value)}
+                    />
+                  </div>
+                  <div className="admin-batch-edit-field admin-batch-edit-field--action">
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="admin-batch-edit-action-btn"
+                      onClick={handleCancelDate}
+                      disabled={cancelling || !cancelledDate}
+                    >
+                      {cancelling ? 'Cancelling...' : 'Cancel class'}
+                    </Button>
+                  </div>
+                </div>
+                {/* UX-S2-DESIGN – cancelled dates ke chips rose tone mein */}
+                {(selectedBatch.cancelledDates || []).length > 0 ? (
+                  <div className="admin-batch-edit-chips">
+                    {selectedBatch.cancelledDates.map((date) => (
+                      <span key={date} className="admin-batch-edit-chip admin-batch-edit-chip--cancelled">
+                        {formatDateOnly(date)}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="admin-batch-edit-empty">No cancelled dates</p>
+                )}
+              </section>
+
+              <section className="admin-batch-edit-section">
+                <h2 className="admin-batch-edit-section-title">Assign substitute teacher</h2>
+                <form onSubmit={handleAssignSubstitute}>
+                  <div className="admin-batch-edit-field-row admin-batch-edit-field-row--three">
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="sub-date">Date</label>
+                      <input
+                        id="sub-date"
+                        className="admin-batch-edit-input"
+                        type="date"
+                        value={subDate}
+                        onChange={(event) => setSubDate(event.target.value)}
+                        required
+                      />
+                    </div>
+                    <div className="admin-batch-edit-field">
+                      <label className="admin-batch-edit-label" htmlFor="sub-teacher">Teacher</label>
+                      <select
+                        id="sub-teacher"
+                        className="admin-batch-edit-input"
+                        value={subTeacherId}
+                        onChange={(event) => setSubTeacherId(event.target.value)}
+                        required
+                      >
+                        <option value="">Select teacher</option>
+                        {teachers.map((teacher) => (
+                          <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="admin-batch-edit-field admin-batch-edit-field--action">
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        className="admin-batch-edit-action-btn"
+                        disabled={assigningSub}
+                      >
+                        {assigningSub ? 'Assigning...' : 'Assign'}
+                      </Button>
+                    </div>
+                  </div>
+                </form>
+                {/* UX-S2-DESIGN – date-wise substitution chips */}
+                {substitutionsByDate.length > 0 ? (
+                  substitutionsByDate.map(([date, entries]) => (
+                    <div key={date} className="admin-batch-edit-chips">
+                      <span className="admin-batch-edit-chips-label">{date}:</span>
+                      {entries.map((entry) => (
+                        <span key={`${date}-${entry.substituteTeacherId}`} className="admin-batch-edit-chip">
+                          {teacherNameById[entry.substituteTeacherId] || 'Unknown teacher'}
+                        </span>
+                      ))}
+                    </div>
+                  ))
+                ) : (
+                  <p className="admin-batch-edit-empty">No substitutions</p>
+                )}
+              </section>
+            </div>
+          </>
+        ) : null}
+      </div>
+    </section>
+  );
+};
+
+export { AdminBatchEdit };
+export default AdminBatchEdit;

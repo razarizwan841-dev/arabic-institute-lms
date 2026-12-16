@@ -133,6 +133,18 @@ exports.createClass = async (req, res) => {
     ]);
   }
 
+  // BATCH-MIN2 – group batch needs at least 2 students (deduped). Batch ka
+  // effective mode classMode ke default (group) se nikalta hai.
+  const batchMode = classMode || CLASS_MODES.GROUP;
+  if (batchMode !== CLASS_MODES.ONE_TO_ONE) {
+    const studentIds = [...new Set((Array.isArray(students) ? students : []).map(String))];
+    if (studentIds.length < 2) {
+      throw new AppError('VALIDATION', 'Group batch mein kam az kam 2 students chahiye', 400, [
+        { field: 'students', message: 'Group batch mein kam az kam 2 students chahiye' }
+      ]);
+    }
+  }
+
   const level = await Level.findById(levelId);
   if (!level) {
     throw new AppError('NOT_FOUND', 'Level not found', 404);

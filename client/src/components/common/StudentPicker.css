@@ -1,0 +1,140 @@
+/* StudentPicker.css — UX-S2-STUDENTS searchable combobox (client-only)
+   Mobile-first: base = 360px. Glass theme variables reuse (aurora-glass.css).
+   Touch target 44px (input, options, chip remove buttons). */
+
+.student-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Multi mode: selected chips ---------- */
+
+.student-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.student-picker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding-inline-start: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.student-picker-chip-name {
+  font-weight: 600;
+}
+
+.student-picker-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.student-picker-chip-remove:hover {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.student-picker-chip-remove:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+
+/* ---------- Search input ---------- */
+
+.student-picker-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.student-picker-input::placeholder {
+  color: var(--muted);
+}
+
+.student-picker-input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Field-error (students) – laal border (AdminBatchEdit.css ke pattern se) */
+.student-picker-input[aria-invalid='true'] {
+  border-color: #d64545;
+}
+
+/* ---------- Results listbox ---------- */
+
+.student-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  max-height: 240px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.student-picker-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  /* Padding StudentCard deta hai – poora option card par click ho (koi dead zone nahi) */
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.student-picker-option:last-child {
+  border-bottom: none;
+}
+
+.student-picker-option.is-active,
+.student-picker-option:hover {
+  background: var(--surface);
+}
+
+.student-picker-option[aria-selected='true'] {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.student-picker-empty {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}

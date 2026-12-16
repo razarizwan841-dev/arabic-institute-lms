@@ -1,0 +1,393 @@
+/* AdminBatchEdit.css – UX-S2-DESIGN (client-only visual redesign)
+   Mobile-first: base = 360px mobile, phir 640px, 768px, 1024px.
+   Saare naye classes admin-batch-edit-* prefix; colors theme variables se
+   (--emerald, --surface, --surface-strong, --border, --text, --muted, --radius-md).
+   Rose/error accents zaroorat par hi (theme mein equivalent nahi) – page scope mein.
+   position: fixed nahi – sticky footer sirf position: sticky. */
+
+.admin-batch-edit {
+  /* Rose (cancelled chips) + error accents – theme variables mein nahi hain */
+  --admin-batch-edit-rose: #e11d48;
+  --admin-batch-edit-rose-soft: rgba(244, 63, 94, 0.12);
+  --admin-batch-edit-rose-border: rgba(244, 63, 94, 0.45);
+  --admin-batch-edit-error: #d64545;
+
+  padding-block: 24px 56px;
+}
+
+.admin-batch-edit-container {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Header: back + title, neeche naam + meta row ---------- */
+
+.admin-batch-edit-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-batch-edit-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-batch-edit-back {
+  flex-shrink: 0;
+}
+
+.admin-batch-edit-title {
+  font-size: 22px;
+  margin: 0;
+}
+
+.admin-batch-edit-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-batch-edit-summary-name {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+  color: var(--text);
+}
+
+.admin-batch-edit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-batch-edit-meta-item {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Schedule lamba string – mobile par apni line, tablet+ par row mein */
+.admin-batch-edit-meta-item--schedule {
+  flex-basis: 100%;
+}
+
+/* ---------- Status pill (server ka wahi status; koi toggle nahi) ---------- */
+
+.admin-batch-edit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+.admin-batch-edit-pill--active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--emerald);
+}
+
+/* ---------- Cards + sections (alag subpanels) ---------- */
+
+.admin-batch-edit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.admin-batch-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-batch-edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+}
+
+.admin-batch-edit-section-title {
+  font-size: 16px;
+  margin: 0;
+  color: var(--text);
+}
+
+/* ---------- Fields ---------- */
+
+.admin-batch-edit-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.admin-batch-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-batch-edit-field--action {
+  justify-content: flex-end;
+}
+
+.admin-batch-edit-field--teacher {
+  max-width: 480px;
+}
+
+.admin-batch-edit-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-batch-edit-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.admin-batch-edit-input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+/* UX-S2-FIX – galat field: laal border (aria-invalid + --error),
+   neeche chhota message .admin-batch-edit-field-error se aata hai. */
+.admin-batch-edit-input--error {
+  border-color: var(--admin-batch-edit-error);
+}
+
+.admin-batch-edit-field-error {
+  color: var(--admin-batch-edit-error);
+  font-size: 13px;
+  margin: 0;
+}
+
+.admin-batch-edit-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-batch-edit-fieldset--error {
+  border: 1px solid var(--admin-batch-edit-error);
+  border-radius: var(--radius-md);
+  padding: 8px;
+}
+
+/* ---------- UX-S2-DAYS – din chips/toggle buttons (client-only).
+   Touch target: min 44x44. Selected = emerald fill. ---------- */
+
+.admin-batch-edit-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-batch-edit-day-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-batch-edit-day-chip--selected {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.admin-batch-edit-day-chip:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons (action fields) ---------- */
+
+.admin-batch-edit-action-btn {
+  width: 100%;
+}
+
+/* ---------- Sticky save footer (position: sticky; fixed nahi) ---------- */
+
+.admin-batch-edit-footer {
+  position: sticky;
+  /* Mobile/tablet: fixed bottom nav (.portal-bottom, ~72px + safe-area) ke upar */
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.admin-batch-edit-save {
+  width: 100%;
+}
+
+/* ---------- Chips (cancelled dates / substitutions) ---------- */
+
+.admin-batch-edit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.admin-batch-edit-chips-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-batch-edit-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-batch-edit-chip--cancelled {
+  background: var(--admin-batch-edit-rose-soft);
+  border-color: var(--admin-batch-edit-rose-border);
+  color: var(--admin-batch-edit-rose);
+}
+
+.admin-batch-edit-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- Save report / warnings list (banner ke andar) ---------- */
+
+.admin-batch-edit-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.admin-batch-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 640px) {
+  .admin-batch-edit-field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-batch-edit-field-row.admin-batch-edit-field-row--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .admin-batch-edit {
+    padding-block: 32px 64px;
+  }
+
+  .admin-batch-edit-container {
+    padding-inline: 24px;
+    gap: 24px;
+  }
+
+  .admin-batch-edit-title {
+    font-size: 26px;
+  }
+
+  .admin-batch-edit-meta-item--schedule {
+    flex-basis: auto;
+  }
+
+  .admin-batch-edit-card {
+    padding: 24px;
+  }
+
+  .admin-batch-edit-footer {
+    justify-content: flex-end;
+  }
+
+  .admin-batch-edit-save {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .admin-batch-edit-action-btn {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* ---------- Laptop and up ---------- */
+
+@media (min-width: 1024px) {
+  /* Bottom nav nahi – footer seedha page bottom par stick ho */
+  .admin-batch-edit-footer {
+    bottom: 0;
+  }
+
+  .admin-batch-edit-field-row--timing {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

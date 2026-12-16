@@ -42,10 +42,6 @@
   gap: 12px;
 }
 
-.admin-batches-item--selected {
-  border-color: var(--accent, var(--border));
-}
-
 .admin-batches-item-main {
   flex: 1;
   min-width: 0;

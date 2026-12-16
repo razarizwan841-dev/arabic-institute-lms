@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -129,17 +129,19 @@ const AdminDashboard = () => {
 
           {loading ? <Loader /> : null}
 
-          {/* ATS-S1 – Teachers / Students count cards */}
+          {/* ATS-S1 / UX-S2 – clickable Teachers / Students count cards */}
           {!loading && counts ? (
             <div className="admin-dashboard-stats">
-              <div className="admin-dashboard-stat">
+              <Link to="/admin/teachers" className="admin-dashboard-stat admin-dashboard-stat--link">
                 <p className="admin-dashboard-stat-value">{counts.totalTeachers ?? '—'}</p>
                 <p className="admin-dashboard-stat-label">Teachers</p>
-              </div>
-              <div className="admin-dashboard-stat">
+                <span className="admin-dashboard-stat-hint">dekhein →</span>
+              </Link>
+              <Link to="/admin/students" className="admin-dashboard-stat admin-dashboard-stat--link">
                 <p className="admin-dashboard-stat-value">{counts.totalStudents ?? '—'}</p>
                 <p className="admin-dashboard-stat-label">Students</p>
-              </div>
+                <span className="admin-dashboard-stat-hint">dekhein →</span>
+              </Link>
             </div>
           ) : null}
 
@@ -236,11 +238,8 @@ const AdminDashboard = () => {
           <Button variant="primary" onClick={() => navigate('/admin/team-members')}>
             Team Members
           </Button>
-          <Button variant="primary" onClick={() => navigate('/admin/notify')}>
-            Notify
-          </Button>
-          <Button variant="primary" onClick={() => navigate('/admin/sent-notifications')}>
-            Sent notifications
+          <Button variant="primary" onClick={() => navigate('/admin/notifications')}>
+            Notifications
           </Button>
           <Button variant="primary" className="admin-dashboard-logout" onClick={handleLogout}>
             {translate('action.logout')}

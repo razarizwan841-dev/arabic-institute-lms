@@ -71,7 +71,7 @@ const PORTAL_NAV = {
     more: [
       { label: 'Batches', to: '/admin/batches', icon: 'batches' },
       { label: 'Books', to: '/admin/books', icon: 'books' },
-      { label: 'Notify', to: '/admin/notify', icon: 'notify' },
+      { label: 'Notifications', to: '/admin/notifications', icon: 'notify' },
       { label: 'Settings', to: '/admin/settings', icon: 'settings' },
       { label: 'Attendance', to: '/admin/attendance', icon: 'attendance' },
       { label: 'Recordings', to: '/admin/recordings', icon: 'recordings' },
@@ -80,7 +80,6 @@ const PORTAL_NAV = {
       { label: 'Inquiries', to: '/admin/admission-inquiries', icon: 'inquiries' },
       { label: 'Upcoming Batches', to: '/admin/upcoming-batches', icon: 'batches' },
       { label: 'Team', to: '/admin/team-members', icon: 'team' },
-      { label: 'Sent Notifications', to: '/admin/sent-notifications', icon: 'notify' },
     ],
   },
   founder: {
