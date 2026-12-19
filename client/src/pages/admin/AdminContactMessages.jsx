@@ -12,7 +12,7 @@ const formatDate = (value) => {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleString();
+  return date.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
 const AdminContactMessages = () => {
@@ -21,6 +21,8 @@ const AdminContactMessages = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [actionId, setActionId] = useState(null);
+  // STEP CARDS-INQ-CONTACT – UI-only expand (poora message), logic/service unchanged
+  const [expandedId, setExpandedId] = useState(null);
 
   const load = async () => {
     setLoading(true);
@@ -87,20 +89,80 @@ const AdminContactMessages = () => {
             <div className="admin-contact-messages-list">
               {messages.map((msg) => {
                 const id = msg.id || msg._id;
+                const isExpanded = expandedId === id;
+                const email = (msg.email || '').trim();
+                const phone = (msg.phone || '').trim();
+                const messageText = (msg.message || '').trim();
+                const subjectText = (msg.subject || '').trim();
                 return (
-                  <div key={id} className="admin-contact-messages-item">
-                    <p className="admin-contact-messages-item-text">Name: {msg.name}</p>
-                    <p className="admin-contact-messages-item-text">Email: {msg.email}</p>
-                    {msg.phone ? <p className="admin-contact-messages-item-text">Phone: {msg.phone}</p> : null}
-                    {msg.subject ? <p className="admin-contact-messages-item-text">Subject: {msg.subject}</p> : null}
-                    <p className="admin-contact-messages-item-text">Message: {msg.message}</p>
-                    <p className="admin-contact-messages-item-text">Date: {formatDate(msg.createdAt)}</p>
-                    <p className="admin-contact-messages-item-text">Status: {msg.isRead ? 'Read' : 'Unread'}</p>
-                    {!msg.isRead ? (
-                      <Button variant="primary" disabled={actionId === id} onClick={() => handleMarkRead(id)}>
-                        {actionId === id ? 'Marking...' : 'Mark read'}
-                      </Button>
+                  <div
+                    key={id}
+                    className={`admin-contact-messages-item admin-contact-card${isExpanded ? ' is-expanded' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setExpandedId((prev) => (prev === id ? null : id))}
+                    onKeyDown={(event) => {
+                      if (event.target !== event.currentTarget) return;
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setExpandedId((prev) => (prev === id ? null : id));
+                      }
+                    }}
+                    aria-expanded={isExpanded}
+                  >
+                    <div className="admin-contact-card-top">
+                      <div className="admin-contact-card-main">
+                        <p className="admin-contact-card-name" title={msg.name || ''}>{msg.name || '—'}</p>
+                        <span className="admin-contact-card-date">{formatDate(msg.createdAt)}</span>
+                      </div>
+                      <span className={`admin-contact-card-pill ${msg.isRead ? 'is-read' : 'is-unread'}`}>
+                        {msg.isRead ? 'Read' : 'Unread'}
+                      </span>
+                    </div>
+
+                    {email || phone ? (
+                      <div className="admin-contact-card-contact" onClick={(e) => e.stopPropagation()}>
+                        {email ? (
+                          <a className="admin-contact-card-contact-link" href={`mailto:${email}`} title={email}>
+                            {email}
+                          </a>
+                        ) : null}
+                        {phone ? (
+                          <a className="admin-contact-card-contact-link" href={`tel:${phone}`} title={phone}>
+                            {phone}
+                          </a>
+                        ) : null}
+                      </div>
                     ) : null}
+
+                    {subjectText || messageText ? (
+                      <div className="admin-contact-card-meta">
+                        {subjectText ? (
+                          <div className="admin-contact-card-meta-item">
+                            <span className="admin-contact-card-meta-label">Subject</span>
+                            <span className="admin-contact-card-meta-value" title={subjectText}>{subjectText}</span>
+                          </div>
+                        ) : null}
+                        {messageText ? (
+                          <div className="admin-contact-card-meta-item">
+                            <span className="admin-contact-card-meta-label">Message</span>
+                            <span className={`admin-contact-card-meta-value admin-contact-card-meta-message ${isExpanded ? 'is-expanded' : ''}`}>
+                              {messageText}
+                            </span>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    <div className="admin-contact-card-actions" onClick={(e) => e.stopPropagation()}>
+                      {!msg.isRead ? (
+                        <Button variant="primary" disabled={actionId === id} onClick={() => handleMarkRead(id)}>
+                          {actionId === id ? 'Marking...' : 'Mark read'}
+                        </Button>
+                      ) : (
+                        <span className="admin-contact-card-read-note">Read</span>
+                      )}
+                    </div>
                   </div>
                 );
               })}

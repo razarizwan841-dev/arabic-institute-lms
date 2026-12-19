@@ -2,6 +2,7 @@
 import { User, Batch } from '../../models/index.js';
 import { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import * as sessionService from '../../services/sessionService.js';
 import AppError from '../../utils/AppError.js';
 
 // GET /api/admin/teachers – list teachers (monthlySalary never leaves the server)
@@ -115,16 +116,19 @@ async function updateTeacher(req, res) {
 }
 
 // GET /api/admin/teachers/summary – ATS-S1 teacher-wise active-batch summary.
-// Privacy: teachers expose only id + name; batch items only id/name/classMode/
-// studentCount – student ids/names, email and phone never leave the server.
+// Privacy: teachers expose only id + name + accountStatus; batch items only
+// id/name/classMode/studentCount – student ids/names, email and phone never leak.
+// STEP TEACHER-STATUS – accountStatus filter hata diya: suspended teacher bhi
+// list ho (batch counts waise hi active batches par), taake admin toggle dekh sake.
+// listTeacherOptions ACTIVE-only rehta hai (nayi assignment ke liye).
 async function getTeacherSummary(req, res) {
   const [batches, teachers] = await Promise.all([
     Batch.find({ status: BATCH_STATUS.ACTIVE })
       .select('teacherId name classMode students')
       .sort({ name: 1 })
       .lean(),
-    User.find({ role: ROLES.TEACHER, accountStatus: ACCOUNT_STATUS.ACTIVE })
-      .select('_id name')
+    User.find({ role: ROLES.TEACHER })
+      .select('_id name accountStatus')
       .sort({ name: 1 })
       .lean()
   ]);
@@ -146,6 +150,7 @@ async function getTeacherSummary(req, res) {
     return {
       id: String(teacher._id),
       name: teacher.name,
+      accountStatus: teacher.accountStatus,
       batchCount: teacherBatches.length,
       groupCount: teacherBatches.filter((batch) => batch.classMode === CLASS_MODES.GROUP).length,
       oneToOneCount: teacherBatches.filter((batch) => batch.classMode === CLASS_MODES.ONE_TO_ONE).length,
@@ -156,11 +161,41 @@ async function getTeacherSummary(req, res) {
   res.status(200).json({ data });
 }
 
+// PATCH /api/admin/teachers/:id/status – STEP TEACHER-STATUS
+// Teacher-only role guard, reauth route-level par. Suspend par sessions revoke
+// (founder staff pattern) taake requireAuth turant block kare; activate par
+// sessions wapas nahi (dobara login).
+async function setTeacherStatus(req, res) {
+  const teacher = await User.findOne({ _id: req.params.id, role: ROLES.TEACHER });
+  if (!teacher) {
+    throw new AppError('NOT_FOUND', 'Teacher not found', 404);
+  }
+
+  const nextStatus = req.body.accountStatus;
+  if (teacher.accountStatus === nextStatus) {
+    return res.status(200).json({
+      data: { id: teacher._id, accountStatus: teacher.accountStatus }
+    });
+  }
+
+  teacher.accountStatus = nextStatus;
+  await teacher.save();
+
+  if (nextStatus === ACCOUNT_STATUS.SUSPENDED) {
+    await sessionService.revokeAllUserSessions(teacher._id, 'account_suspended');
+  }
+
+  res.status(200).json({
+    data: { id: teacher._id, accountStatus: teacher.accountStatus }
+  });
+}
+
 export {
   getTeacherSummary,
   getTeachers,
   getTeacherById,
   listTeacherOptions,
   createTeacher,
-  updateTeacher
+  updateTeacher,
+  setTeacherStatus
 };

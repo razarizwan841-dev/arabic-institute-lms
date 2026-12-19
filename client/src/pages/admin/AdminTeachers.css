@@ -137,6 +137,248 @@
   border-color: rgba(239, 68, 68, 0.45);
 }
 
+/* STEP TEACHER-STATUS – Active / Inactive segmented control */
+.admin-teachers-status-toggle {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-teachers-status-toggle-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-teachers-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-teachers-segment {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-teachers-segment:hover:not(:disabled),
+.admin-teachers-segment:focus-visible:not(:disabled) {
+  border-color: var(--emerald);
+}
+
+.admin-teachers-segment.is-active {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+}
+
+.admin-teachers-segment.is-suspended {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.admin-teachers-segment:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-teachers-status-toggle-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* STEP REAUTH-SHEET – bottom sheet (mobile) / side panel (laptop)
+   position: fixed NAHI; section (.admin-teachers, position:relative) ke andar absolute. */
+.admin-teachers-reauth-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70; /* detail panel (60) se upar */
+  display: block;
+}
+
+.admin-teachers-reauth-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 7, 18, 0.55);
+  cursor: pointer;
+}
+
+.admin-teachers-reauth-sheet {
+  position: sticky; /* scroll par viewport mein rahe (fixed nahi) */
+  top: 28vh;        /* bottom-sheet feel: ~65vh neeche tak */
+  z-index: 1;
+  width: min(calc(100% - 16px), 640px);
+  max-height: 65vh;
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg); /* glass translucency backdrop par nahi */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--radius-lg);
+}
+
+.admin-teachers-reauth-handle {
+  width: 40px;
+  height: 4px;
+  margin: 2px auto 10px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.admin-teachers-reauth-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
+  padding-block: 4px 8px;
+  background: var(--bg);
+}
+
+.admin-teachers-reauth-head-copy {
+  min-width: 0;
+}
+
+.admin-teachers-reauth-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-teachers-reauth-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-teachers-reauth-error {
+  margin-block-end: 10px;
+}
+
+.admin-teachers-reauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-teachers-reauth-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-teachers-reauth-resend {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--emerald);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.admin-teachers-reauth-resend:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-teachers-reauth-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.admin-teachers-reauth-cancel {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-teachers-reauth-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-teachers-reauth-confirm {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .admin-teachers-reauth-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .admin-teachers-reauth-confirm {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* Laptop: side panel feel (right aligned), abhi bhi section-relative absolute */
+@media (min-width: 1024px) {
+  .admin-teachers-reauth-overlay {
+    padding: 16px;
+  }
+
+  .admin-teachers-reauth-sheet {
+    top: 12px;
+    width: min(420px, 100%);
+    max-height: calc(100vh - 24px);
+    margin: 0 0 0 auto; /* right side */
+    border-radius: var(--radius-lg);
+  }
+
+  .admin-teachers-reauth-handle {
+    display: none;
+  }
+}
+
 /* ---------- Empty / hint ---------- */
 
 .admin-teachers-empty {
@@ -162,12 +404,25 @@
   display: none;
 }
 
+.admin-teachers-panel-handle {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
 .admin-teachers-panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-block-end: 12px;
+  padding-block: 2px 8px;
+  background: var(--bg);
 }
 
 .admin-teachers-panel-title {
@@ -224,12 +479,12 @@
 
   .admin-teachers-panel.is-open .admin-teachers-panel-card {
     position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
-    top: 12px;
+    top: 22vh;        /* STEP SHEET-PATTERN – mobile bottom sheet feel */
     z-index: 1;
     background: var(--bg); /* backdrop par solid, glass translucency nahi */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    max-height: calc(100vh - 24px);
+    max-height: 70vh; /* ~70% viewport */
     overflow-y: auto;
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     animation: admin-teachers-sheet-in 0.2s ease;
@@ -469,5 +724,15 @@
 
   .admin-teachers-panel-backdrop {
     display: none;
+  }
+
+  .admin-teachers-panel-handle {
+    display: none;
+  }
+
+  .admin-teachers-panel-head {
+    position: static;
+    padding-block: 0;
+    background: transparent;
   }
 }

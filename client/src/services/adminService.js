@@ -35,6 +35,13 @@ const getReceiptDownloadUrl = (id) => api(`/admin/payments/${id}/receipt`, { met
 
 const getTeachers = () => api('/admin/teachers', { method: 'GET' });
 const createTeacher = (body) => api('/admin/teachers', { method: 'POST', data: body });
+// STEP TEACHER-STATUS – active/suspended toggle (X-Reauth required)
+const updateTeacherStatus = (id, accountStatus, reauthToken) =>
+  api(`/admin/teachers/${id}/status`, {
+    method: 'PATCH',
+    data: { accountStatus },
+    headers: reauthToken ? { 'X-Reauth': reauthToken } : undefined
+  });
 const updateStudent = (id, body) => api(`/admin/students/${id}`, { method: 'PATCH', data: body });
 const toggleStudentLock = (id, body) => api(`/admin/students/${id}/lock`, { method: 'PATCH', data: body });
 
@@ -144,4 +151,4 @@ const deleteBook = (id) => api(`/admin/books/${id}`, { method: 'DELETE' });
 const setBookHidden = (id, isHidden) =>
   api(`/admin/books/${id}/hidden`, { method: 'PATCH', data: { isHidden } });
 
-export { getStudents, listActiveBatches, createBatch, updateBatchSchedule, updateBatchName, updateBatchAssignment, addCancelledDate, addSubstitution, listStudentOptions, listTeacherOptions, getAdminDashboard, getTeachersSummary, getPayments, approvePayment, rejectPayment, getReceiptDownloadUrl, getTeachers, createTeacher, updateStudent, toggleStudentLock, listLeaves, updateLeaveDecision, getBatchAttendance, listClasses, listRecordings, listContactMessages, markContactMessageRead, listReviews, approveReview, hideReview, getSettings, updateSettings, listAdmissionInquiries, updateAdmissionInquiryStatus, listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, deleteUpcomingBatch, listTeamMembers, getTeamMember, createTeamMember, updateTeamMember, deleteTeamMember, presignBook, confirmBook, listBooks, deleteBook, setBookHidden };
+export { getStudents, listActiveBatches, createBatch, updateBatchSchedule, updateBatchName, updateBatchAssignment, addCancelledDate, addSubstitution, listStudentOptions, listTeacherOptions, getAdminDashboard, getTeachersSummary, getPayments, approvePayment, rejectPayment, getReceiptDownloadUrl, getTeachers, createTeacher, updateTeacherStatus, updateStudent, toggleStudentLock, listLeaves, updateLeaveDecision, getBatchAttendance, listClasses, listRecordings, listContactMessages, markContactMessageRead, listReviews, approveReview, hideReview, getSettings, updateSettings, listAdmissionInquiries, updateAdmissionInquiryStatus, listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, deleteUpcomingBatch, listTeamMembers, getTeamMember, createTeamMember, updateTeamMember, deleteTeamMember, presignBook, confirmBook, listBooks, deleteBook, setBookHidden };

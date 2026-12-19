@@ -35,7 +35,8 @@ import {
   addCancelledDateSchema,
   addSubstitutionSchema,
   updateBatchNameSchema,
-  updateBatchAssignmentSchema
+  updateBatchAssignmentSchema,
+  teacherStatusSchema
 } from '../validators/adminValidator.js';
 
 const router = express.Router();
@@ -54,6 +55,13 @@ router.get('/teachers', asyncHandler(adminTeacherController.getTeachers));
 router.get('/teachers/:id', asyncHandler(adminTeacherController.getTeacherById));
 router.post('/teachers', validate(createTeacherSchema), asyncHandler(adminTeacherController.createTeacher));
 router.patch('/teachers/:id', validate(updateTeacherSchema), asyncHandler(adminTeacherController.updateTeacher));
+// STEP TEACHER-STATUS – active/suspended toggle (teacher-only, reauth required)
+router.patch(
+  '/teachers/:id/status',
+  validate(teacherStatusSchema),
+  requireReauth,
+  asyncHandler(adminTeacherController.setTeacherStatus)
+);
 
 // 3. User account actions (soft deactivate; admin can only deactivate own account)
 router.patch('/users/:id/deactivate', requireReauth, asyncHandler(userController.deactivateUser));

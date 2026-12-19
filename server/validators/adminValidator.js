@@ -119,6 +119,13 @@ const updateBatchAssignmentSchema = z
     message: 'teacherId or students is required'
   });
 
+// STEP TEACHER-STATUS – admin teacher active/suspended toggle (reauth required)
+const teacherStatusSchema = z
+  .object({
+    accountStatus: z.enum(['active', 'suspended'])
+  })
+  .strict();
+
 export {
   updateStudentSchema,
   lockStudentSchema,
@@ -132,5 +139,6 @@ export {
   addCancelledDateSchema,
   addSubstitutionSchema,
   updateBatchNameSchema,
-  updateBatchAssignmentSchema
+  updateBatchAssignmentSchema,
+  teacherStatusSchema
 };

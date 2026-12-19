@@ -7,7 +7,9 @@ import {
   getTeachersSummary,
   createTeacher,
   listActiveBatches,
+  updateTeacherStatus,
 } from '../../services/adminService';
+import { requestReauthOtp, verifyReauthOtp } from '../../services/authService';
 import { normalizeText, matchesQuery } from '../../utils/normalizeText';
 import { emailValidationError, emailTypoSuggestion } from '../../utils/validators';
 import { EmailFieldError } from '../../components/common/EmailFieldError';
@@ -99,6 +101,14 @@ const AdminTeachers = () => {
   const [createOpen, setCreateOpen] = useState(false);
   const [batchDetails, setBatchDetails] = useState(null); // null = abhi fetch nahi hua
 
+  // STEP TEACHER-STATUS – active/suspended toggle (reauth + confirm)
+  const [statusSaving, setStatusSaving] = useState(false);
+  const [reauthRequired, setReauthRequired] = useState(false);
+  const [pendingStatusAction, setPendingStatusAction] = useState(null); // { teacherId, nextStatus }
+  const [reauthEmailCode, setReauthEmailCode] = useState('');
+  const [reauthTotpCode, setReauthTotpCode] = useState('');
+  const [reauthLoading, setReauthLoading] = useState(false);
+
   // Create form (purane state names + specialization/teaching modes)
   const [teacherName, setTeacherName] = useState('');
   const [teacherEmail, setTeacherEmail] = useState('');
@@ -184,15 +194,25 @@ const AdminTeachers = () => {
 
   const panelOpen = createOpen || Boolean(selectedId);
 
-  // Esc se panel/sheet band
+  // Esc se panel/sheet band (reauth sheet khuli ho to pehle wahi band)
   useEffect(() => {
-    if (!panelOpen) return undefined;
+    if (!panelOpen && !reauthRequired) return undefined;
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') closePanel();
+      if (event.key !== 'Escape') return;
+      if (reauthRequired) {
+        if (!reauthLoading && !statusSaving) {
+          setReauthRequired(false);
+          setPendingStatusAction(null);
+          setReauthEmailCode('');
+          setReauthTotpCode('');
+        }
+        return;
+      }
+      closePanel();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [panelOpen, closePanel]);
+  }, [panelOpen, reauthRequired, reauthLoading, statusSaving, closePanel]);
 
   const openCreate = () => {
     setSelectedId(null);
@@ -297,6 +317,78 @@ const AdminTeachers = () => {
 
   // ---------- Detail (profile + batches) ----------
 
+  // STEP TEACHER-STATUS – status change (confirm + reauth)
+  const closeReauthSheet = () => {
+    if (reauthLoading || statusSaving) return; // verify chal rahi ho to band mat karo
+    setReauthRequired(false);
+    setPendingStatusAction(null);
+    setReauthEmailCode('');
+    setReauthTotpCode('');
+  };
+
+  const doStatusUpdate = async (teacherId, nextStatus, reauthToken) => {
+    setStatusSaving(true);
+    setError(null);
+    try {
+      await updateTeacherStatus(teacherId, nextStatus, reauthToken);
+      setSuccess(nextStatus === 'suspended' ? 'Teacher suspended.' : 'Teacher activated.');
+      setReauthRequired(false);
+      setPendingStatusAction(null);
+      setReauthEmailCode('');
+      setReauthTotpCode('');
+      await loadData();
+    } catch (err) {
+      if (err?.code === 'REAUTH_REQUIRED') {
+        setReauthRequired(true);
+        setPendingStatusAction({ teacherId, nextStatus });
+        requestReauthOtp().catch(() => null); // best-effort, jaise payments
+      } else {
+        setError(err);
+      }
+    } finally {
+      setStatusSaving(false);
+    }
+  };
+
+  const handleStatusChange = (teacher, nextStatus) => {
+    if (!teacher?.id || statusSaving) return;
+    if (teacher.accountStatus === nextStatus) return;
+
+    const batchCount = Number(teacher.batchCount || 0);
+    if (nextStatus === 'suspended') {
+      const warning = batchCount > 0
+        ? `Is teacher ke ${batchCount} active batch(es) hain. Suspend karne se teacher turant logout ho jayega aur dobara login nahi kar payega. Batches record mein rahengi (reassign zarurat ho to pehle karein).\n\nSuspend karein?`
+        : 'Suspend karne se teacher turant logout ho jayega aur dobara login nahi kar payega.\n\nSuspend karein?';
+      if (!window.confirm(warning)) return;
+    } else {
+      if (!window.confirm('Teacher ko activate karein? (Dobara login karna hoga.)')) return;
+    }
+
+    doStatusUpdate(teacher.id, nextStatus);
+  };
+
+  const handleVerifyReauth = async (event) => {
+    event.preventDefault();
+    if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
+      setError({ message: 'Both codes must be exactly 6 digits' });
+      return;
+    }
+    setReauthLoading(true);
+    setError(null);
+    try {
+      const response = await verifyReauthOtp({ code: reauthEmailCode.trim(), totpCode: reauthTotpCode.trim() });
+      const token = response?.data?.reauthToken;
+      setReauthRequired(false);
+      if (pendingStatusAction) {
+        await doStatusUpdate(pendingStatusAction.teacherId, pendingStatusAction.nextStatus, token);
+      }
+    } catch (err) {
+      setError(err);
+    } finally {
+      setReauthLoading(false);
+    }
+  };
+
   const renderBatch = (batch) => {
     const detail = batchDetails?.[batch.id];
     const scheduleText = formatSchedule(detail?.schedule);
@@ -343,6 +435,34 @@ const AdminTeachers = () => {
           {/* Email/phone sirf is detail mein (list card par kabhi nahi) */}
           <p className="admin-teachers-profile-text">Email: {selectedTeacher.email || '—'}</p>
           <p className="admin-teachers-profile-text">Phone: {selectedTeacher.phone || '—'}</p>
+
+          {/* STEP TEACHER-STATUS – Active / Inactive (suspended) segmented control */}
+          <div className="admin-teachers-status-toggle">
+            <span className="admin-teachers-status-toggle-label">Account status</span>
+            <div className="admin-teachers-segmented" role="group" aria-label="Teacher account status">
+              <button
+                type="button"
+                className={`admin-teachers-segment${selectedTeacher.accountStatus === 'active' ? ' is-active' : ''}`}
+                aria-pressed={selectedTeacher.accountStatus === 'active'}
+                disabled={statusSaving || reauthLoading}
+                onClick={() => handleStatusChange(selectedTeacher, 'active')}
+              >
+                Active
+              </button>
+              <button
+                type="button"
+                className={`admin-teachers-segment${selectedTeacher.accountStatus === 'suspended' ? ' is-suspended' : ''}`}
+                aria-pressed={selectedTeacher.accountStatus === 'suspended'}
+                disabled={statusSaving || reauthLoading}
+                onClick={() => handleStatusChange(selectedTeacher, 'suspended')}
+              >
+                Inactive
+              </button>
+            </div>
+            <p className="admin-teachers-status-toggle-hint">
+              Inactive = suspended (login band). Batches record mein rehti hain.
+            </p>
+          </div>
         </div>
 
         <h3 className="admin-teachers-section-title">Batches</h3>
@@ -492,7 +612,7 @@ const AdminTeachers = () => {
           </Button>
         </header>
 
-        {error ? (
+        {error && !reauthRequired ? (
           <Banner type="error">
             {error?.message || 'We could not load teachers. Please try again.'}
           </Banner>
@@ -565,6 +685,7 @@ const AdminTeachers = () => {
               onClick={closePanel}
             />
             <div className="admin-teachers-panel-card glass-card">
+              <div className="admin-teachers-panel-handle" aria-hidden="true" />
               <div className="admin-teachers-panel-head">
                 <h2 className="admin-teachers-panel-title">{panelTitle}</h2>
                 <button
@@ -590,6 +711,117 @@ const AdminTeachers = () => {
             </div>
           </div>
         </div>
+
+        {/* STEP REAUTH-SHEET – bottom sheet (mobile) / side panel (laptop).
+            Section-relative absolute overlay (position: fixed nahi). */}
+        {reauthRequired ? (
+          <div className="admin-teachers-reauth-overlay" role="dialog" aria-modal="true" aria-label="Confirm action">
+            <button
+              type="button"
+              className="admin-teachers-reauth-backdrop"
+              aria-label="Close reauth sheet"
+              onClick={closeReauthSheet}
+            />
+            <div className="admin-teachers-reauth-sheet glass-card">
+              <div className="admin-teachers-reauth-handle" aria-hidden="true" />
+              <div className="admin-teachers-reauth-head">
+                <div className="admin-teachers-reauth-head-copy">
+                  <h2 className="admin-teachers-reauth-title">Confirm karein</h2>
+                  <p className="admin-teachers-reauth-sub">
+                    {pendingStatusAction?.nextStatus === 'suspended'
+                      ? 'Teacher ko inactive (suspend) karne ke liye verify karein.'
+                      : 'Teacher ko active karne ke liye verify karein.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-teachers-panel-close"
+                  aria-label="Close"
+                  onClick={closeReauthSheet}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              {error ? (
+                <div className="admin-teachers-reauth-error">
+                  <Banner type="error">{error?.message || 'Verification failed. Please try again.'}</Banner>
+                </div>
+              ) : null}
+
+              <form id="admin-teachers-reauth-form" className="admin-teachers-reauth-form" onSubmit={handleVerifyReauth}>
+                <p className="admin-teachers-reauth-text">
+                  Email par aaya 6-digit code aur authenticator code daalein.
+                </p>
+
+                <div className="admin-teachers-field">
+                  <label className="admin-teachers-label" htmlFor="admin-teachers-reauth-email">
+                    Email code
+                  </label>
+                  <input
+                    id="admin-teachers-reauth-email"
+                    className="admin-teachers-input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={reauthEmailCode}
+                    onChange={(event) => setReauthEmailCode(event.target.value.replace(/\D/g, ''))}
+                    placeholder="123456"
+                  />
+                </div>
+
+                <div className="admin-teachers-field">
+                  <label className="admin-teachers-label" htmlFor="admin-teachers-reauth-totp">
+                    Authenticator (TOTP) code
+                  </label>
+                  <input
+                    id="admin-teachers-reauth-totp"
+                    className="admin-teachers-input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={reauthTotpCode}
+                    onChange={(event) => setReauthTotpCode(event.target.value.replace(/\D/g, ''))}
+                    placeholder="123456"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="admin-teachers-reauth-resend"
+                  onClick={() => { requestReauthOtp().catch(() => null); }}
+                  disabled={reauthLoading || statusSaving}
+                >
+                  Resend email code
+                </button>
+              </form>
+
+              <div className="admin-teachers-reauth-footer">
+                <button
+                  type="button"
+                  className="admin-teachers-reauth-cancel"
+                  onClick={closeReauthSheet}
+                  disabled={reauthLoading || statusSaving}
+                >
+                  Cancel
+                </button>
+                <Button
+                  type="submit"
+                  form="admin-teachers-reauth-form"
+                  variant="primary"
+                  className="admin-teachers-reauth-confirm"
+                  disabled={reauthLoading || statusSaving}
+                >
+                  {reauthLoading || statusSaving ? 'Verifying...' : 'Confirm'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

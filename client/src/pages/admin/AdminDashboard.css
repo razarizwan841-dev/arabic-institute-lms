@@ -1,16 +1,17 @@
-/* AdminDashboard.css — ADMIN-DASH-UI
+/* AdminDashboard.css ??? ADMIN-DASH-UI
    Admin dashboard layout only (sirf admin-dashboard-* classes).
    Mobile-first: base = 360px mobile, phir tablet 768px, phir laptop 1024px.
-   Theme variables (--surface, --border, --emerald, --muted, --radius-md) reuse →
+   Theme variables (--surface, --border, --emerald, --muted, --radius-md) reuse ???
    light aur dark dono mode isi se chalte hain. Koi position: fixed nahi. */
 
 .admin-dashboard {
+  position: relative; /* sheet overlay (absolute) ka containing block */
   padding-block: 24px 56px;
 }
 
 .admin-dashboard-container {
   width: 100%;
-  max-width: 960px; /* ADMIN-DASH-UI – max content width ~960px */
+  max-width: 960px; /* ADMIN-DASH-UI ??? max content width ~960px */
   margin-inline: auto;
   padding-inline: 16px;
 }
@@ -22,7 +23,7 @@
   margin: 0 0 16px;
 }
 
-/* ---------- ATS-S1 / UX-S2 – count cards (Teachers, Students) ---------- */
+/* ---------- ATS-S1 / UX-S2 ??? count cards (Teachers, Students) ---------- */
 
 .admin-dashboard-stats {
   display: grid;
@@ -53,7 +54,7 @@
   margin: 4px 0 0;
 }
 
-/* UX-S2 – clickable count cards (Link) + "dekhein" hint */
+/* UX-S2 ??? clickable count cards (Link) + "dekhein" hint */
 
 .admin-dashboard-stat--link {
   display: flex;
@@ -83,7 +84,7 @@
   margin-block-start: 8px;
 }
 
-/* ---------- ADMIN-DASH-UI – Aaj ki classes row ---------- */
+/* ---------- ADMIN-DASH-UI ??? Aaj ki classes row ---------- */
 
 .admin-dashboard-row {
   display: grid;
@@ -105,6 +106,30 @@
   align-self: start;
 }
 
+/* STEP SHEET-PATTERN – clickable card */
+.admin-dashboard-today--tap {
+  display: block;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+}
+
+.admin-dashboard-today--tap:hover,
+.admin-dashboard-today--tap:focus-visible {
+  border-color: var(--emerald);
+}
+
+.admin-dashboard-today-hint {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--emerald);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .admin-dashboard-today-count {
   margin: 0;
   font-size: 15px;
@@ -119,7 +144,7 @@
   margin: 4px 0;
 }
 
-/* ---------- ADMIN-DASH-UI – quick links grid ---------- */
+/* ---------- ADMIN-DASH-UI ??? quick links grid ---------- */
 
 .admin-dashboard-quick {
   display: grid;
@@ -188,5 +213,148 @@
   /* Quick links 3 column */
   .admin-dashboard-quick {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- STEP SHEET-PATTERN – Aaj ki classes bottom sheet (no fixed) ---------- */
+.admin-dashboard-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: block;
+}
+
+.admin-dashboard-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 7, 18, 0.55);
+  cursor: pointer;
+}
+
+.admin-dashboard-sheet {
+  position: sticky; /* scroll par viewport mein rahe (fixed nahi) */
+  top: 22vh;        /* bottom-sheet feel, ~70vh */
+  z-index: 1;
+  width: min(calc(100% - 16px), 680px);
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--radius-lg);
+}
+
+.admin-dashboard-sheet-handle {
+  width: 40px;
+  height: 4px;
+  margin: 2px auto 10px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.admin-dashboard-sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
+  padding-block: 4px 8px;
+  background: var(--bg);
+}
+
+.admin-dashboard-sheet-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-dashboard-sheet-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-dashboard-sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-dashboard-sheet-close:hover,
+.admin-dashboard-sheet-close:focus-visible {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-dashboard-sheet-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-dashboard-sheet-body {
+  padding-block: 4px;
+}
+
+.admin-dashboard-today-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-dashboard-today-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.admin-dashboard-today-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-dashboard-today-meta {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-dashboard-today-dot {
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .admin-dashboard-sheet {
+    top: 16vh;
+    max-height: 70vh;
   }
 }

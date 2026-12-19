@@ -4,6 +4,7 @@ import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { useAuth } from '../../hooks/useAuth';
 import { getAdminDashboard } from '../../services/adminService';
+import { formatTime12 } from '../../utils/formatTime';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import './AdminDashboard.css';
@@ -25,6 +26,9 @@ const AdminDashboard = () => {
   const [counts, setCounts] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // STEP SHEET-PATTERN – "Aaj ki classes" card tap -> bottom sheet (list)
+  const [todayOpen, setTodayOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,6 +55,19 @@ const AdminDashboard = () => {
   }, []);
 
   const todaysClasses = counts?.todaysClasses ?? 0;
+  const todaysBatches = Array.isArray(counts?.todaysBatches) ? counts.todaysBatches : [];
+
+  // Esc se sheet band (STEP SHEET-PATTERN)
+  useEffect(() => {
+    if (!todayOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setTodayOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [todayOpen]);
+
+  const formatMode = (mode) => (mode === 'one_to_one' ? '1-to-1' : mode === 'group' ? 'Group' : (mode || '—'));
 
   return (
     <section className="admin-dashboard">
@@ -81,22 +98,27 @@ const AdminDashboard = () => {
             </div>
           ) : null}
 
-          {/* ADMIN-DASH-UI – Aaj ki classes (Teachers section hata diya – STEP NAV-DASH) */}
+          {/* ADMIN-DASH-UI – Aaj ki classes (STEP SHEET-PATTERN: card tap -> sheet) */}
           {!loading && !error ? (
             <div className="admin-dashboard-row">
-              <section className="admin-dashboard-today">
+              <button
+                type="button"
+                className="admin-dashboard-today admin-dashboard-today--tap"
+                onClick={() => setTodayOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={todayOpen}
+                aria-label="Aaj ki classes dekhein"
+              >
                 <h2 className="admin-dashboard-section-title">Aaj ki classes</h2>
-                {/* Dashboard API sirf todaysClasses count deti hai (batch list nahi) – koi naya API nahi */}
                 {todaysClasses > 0 ? (
                   <p className="admin-dashboard-today-count">
-                    {todaysClasses === 1
-                      ? 'Aaj 1 class hai'
-                      : `Aaj ${todaysClasses} classes hain`}
+                    {todaysClasses === 1 ? 'Aaj 1 class hai' : `Aaj ${todaysClasses} classes hain`}
                   </p>
                 ) : (
                   <p className="admin-dashboard-empty">Aaj koi class nahi</p>
                 )}
-              </section>
+                <span className="admin-dashboard-today-hint">dekhein →</span>
+              </button>
             </div>
           ) : null}
 
@@ -112,6 +134,60 @@ const AdminDashboard = () => {
             ))}
           </nav>
         </div>
+
+        {/* STEP SHEET-PATTERN – "Aaj ki classes" bottom sheet (section-relative, no fixed) */}
+        {todayOpen ? (
+          <div className="admin-dashboard-sheet-overlay" role="dialog" aria-modal="true" aria-label="Aaj ki classes">
+            <button
+              type="button"
+              className="admin-dashboard-sheet-backdrop"
+              aria-label="Close"
+              onClick={() => setTodayOpen(false)}
+            />
+            <div className="admin-dashboard-sheet glass-card">
+              <div className="admin-dashboard-sheet-handle" aria-hidden="true" />
+              <div className="admin-dashboard-sheet-head">
+                <div>
+                  <h2 className="admin-dashboard-sheet-title">Aaj ki classes</h2>
+                  <p className="admin-dashboard-sheet-sub">
+                    {todaysClasses === 1 ? '1 class' : `${todaysClasses} classes`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-dashboard-sheet-close"
+                  aria-label="Close"
+                  onClick={() => setTodayOpen(false)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="admin-dashboard-sheet-body">
+                {todaysBatches.length === 0 ? (
+                  <p className="admin-dashboard-empty">Aaj koi class nahi</p>
+                ) : (
+                  <ul className="admin-dashboard-today-list">
+                    {todaysBatches.map((batch) => (
+                      <li key={batch.id} className="admin-dashboard-today-item">
+                        <p className="admin-dashboard-today-name">{batch.name}</p>
+                        <p className="admin-dashboard-today-meta">
+                          <span>{formatTime12(batch.startTime)} – {formatTime12(batch.endTime)}</span>
+                          <span className="admin-dashboard-today-dot" aria-hidden="true">·</span>
+                          <span>{formatMode(batch.classMode)}</span>
+                          <span className="admin-dashboard-today-dot" aria-hidden="true">·</span>
+                          <span>{batch.studentCount ?? 0} students</span>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

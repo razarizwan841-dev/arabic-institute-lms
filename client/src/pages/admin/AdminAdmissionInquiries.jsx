@@ -15,7 +15,12 @@ const formatDate = (value) => {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString();
+  return date.toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" });
+};
+
+const statusLabel = (status) => {
+  const map = { new: "New", contacted: "Contacted", enrolled: "Enrolled", dropped: "Dropped" };
+  return map[status] || status || "New";
 };
 
 const AdminAdmissionInquiries = () => {
@@ -25,6 +30,8 @@ const AdminAdmissionInquiries = () => {
   const [error, setError] = useState(null);
   const [statusMap, setStatusMap] = useState({});
   const [savingId, setSavingId] = useState(null);
+  // STEP CARDS-INQ-CONTACT – UI-only expand (detail), logic/service unchanged
+  const [expandedId, setExpandedId] = useState(null);
 
   const load = async () => {
     setLoading(true);
@@ -110,38 +117,83 @@ const AdminAdmissionInquiries = () => {
             <div className="admin-admission-inquiries-list">
               {inquiries.map((inquiry) => {
                 const id = inquiry.id || inquiry._id;
+                const isExpanded = expandedId === id;
+                const currentStatus = statusMap[id] || inquiry.status || "new";
+                const email = (inquiry.email || "").trim();
+                const phone = (inquiry.phone || "").trim();
+                const levelValue = inquiry.selectedLevel;
+                const batchName = (inquiry.batchId?.name || "").trim();
+                const hasLevel = levelValue !== null && levelValue !== undefined && levelValue !== "";
+                const hasBatch = Boolean(batchName);
                 return (
-                  <div key={id} className="admin-admission-inquiries-item">
-                    <p className="admin-admission-inquiries-item-text">
-                      Name: {inquiry.name}
-                    </p>
-                    <p className="admin-admission-inquiries-item-text">
-                      Phone: {inquiry.phone}
-                    </p>
-                    {inquiry.email ? (
-                      <p className="admin-admission-inquiries-item-text">
-                        Email: {inquiry.email}
-                      </p>
+                  <div
+                    key={id}
+                    className={`admin-admission-inquiries-item admin-inquiry-card${isExpanded ? " is-expanded" : ""}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setExpandedId((prev) => (prev === id ? null : id))}
+                    onKeyDown={(event) => {
+                      if (event.target !== event.currentTarget) return;
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setExpandedId((prev) => (prev === id ? null : id));
+                      }
+                    }}
+                    aria-expanded={isExpanded}
+                  >
+                    <div className="admin-inquiry-card-top">
+                      <div className="admin-inquiry-card-main">
+                        <p className="admin-inquiry-card-name" title={inquiry.name || ""}>{inquiry.name || "—"}</p>
+                        <span className="admin-inquiry-card-date">{formatDate(inquiry.createdAt)}</span>
+                      </div>
+                      <span className={`admin-inquiry-card-pill is-${currentStatus}`}>
+                        {statusLabel(currentStatus)}
+                      </span>
+                    </div>
+
+                    {email || phone ? (
+                      <div className="admin-inquiry-card-contact" onClick={(e) => e.stopPropagation()}>
+                        {email ? (
+                          <a className="admin-inquiry-card-contact-link" href={`mailto:${email}`} title={email}>
+                            {email}
+                          </a>
+                        ) : null}
+                        {phone ? (
+                          <a className="admin-inquiry-card-contact-link" href={`tel:${phone}`} title={phone}>
+                            {phone}
+                          </a>
+                        ) : null}
+                      </div>
                     ) : null}
-                    <p className="admin-admission-inquiries-item-text">
-                      Level: {inquiry.selectedLevel ?? "-"}
-                    </p>
-                    <p className="admin-admission-inquiries-item-text">
-                      Batch: {inquiry.batchId?.name || "Koi nahi"}
-                    </p>
-                    <p className="admin-admission-inquiries-item-text">
-                      Date: {formatDate(inquiry.createdAt)}
-                    </p>
-                    <div className="admin-admission-inquiries-actions">
+
+                    {hasLevel || hasBatch ? (
+                      <div className="admin-inquiry-card-meta">
+                        {hasLevel ? (
+                          <div className="admin-inquiry-card-meta-item">
+                            <span className="admin-inquiry-card-meta-label">Level</span>
+                            <span className="admin-inquiry-card-meta-value">{levelValue}</span>
+                          </div>
+                        ) : null}
+                        {hasBatch ? (
+                          <div className="admin-inquiry-card-meta-item">
+                            <span className="admin-inquiry-card-meta-label">Batch</span>
+                            <span className="admin-inquiry-card-meta-value" title={batchName}>{batchName}</span>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    <div className="admin-inquiry-card-actions" onClick={(e) => e.stopPropagation()}>
                       <select
-                        className="admin-admission-inquiries-input"
-                        value={statusMap[id] || inquiry.status || "new"}
+                        className="admin-admission-inquiries-input admin-inquiry-card-select"
+                        value={currentStatus}
                         onChange={(event) =>
                           setStatusMap((prev) => ({
                             ...prev,
                             [id]: event.target.value,
                           }))
                         }
+                        aria-label="Inquiry status"
                       >
                         <option value="new">New</option>
                         <option value="contacted">Contacted</option>

@@ -104,16 +104,7 @@ async function getAdminDashboard(req, res) {
     }
   }
 
-  // ADMIN-DASH-TODAY – sirf teacher ka naam (email/phone/student ids kabhi nahi)
-  const teacherNameById = {};
-  if (todayBatchItems.length > 0) {
-    const teacherIds = [...new Set(todayBatchItems.map((batch) => String(batch.teacherId)))];
-    const teachers = await User.find({ _id: { $in: teacherIds } }).select('name').lean();
-    teachers.forEach((teacher) => {
-      teacherNameById[String(teacher._id)] = teacher.name;
-    });
-  }
-
+  // ADMIN-DASH-TODAY – sirf safe fields (teacher naam/email/phone/student ids kabhi nahi)
   const todayBatchList = todayBatchItems
     .map((batch) => ({
       id: String(batch._id),
@@ -121,8 +112,8 @@ async function getAdminDashboard(req, res) {
       startTime: batch.schedule?.startTime ?? null,
       endTime: batch.schedule?.endTime ?? null,
       timezone: batch.schedule?.timezone ?? null,
-      teacherName: teacherNameById[String(batch.teacherId)] ?? null,
-      classMode: batch.classMode
+      classMode: batch.classMode,
+      studentCount: Array.isArray(batch.students) ? batch.students.length : 0
     }))
     .sort(
       (a, b) =>
@@ -148,7 +139,7 @@ async function getAdminDashboard(req, res) {
       },
       pendingLeavesOver24h,
       todaysClasses,
-      // ADMIN-DASH-TODAY – aaj ki batches (sirf naam/time/teacher/mode, koi email nahi)
+      // ADMIN-DASH-TODAY – aaj ki batches (sirf safe fields, teacher naam nahi)
       todaysBatches: todayBatchList,
       newPreRegistrations,
       totalStudents,
