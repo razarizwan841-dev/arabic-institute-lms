@@ -1,34 +1,132 @@
-/* AdminUpcomingBatches.css */
+/* AdminUpcomingBatches.css — STEP CREATE-UB-TM (client only)
+   List + search (title/level) + create/edit sheet (mobile) / side panel (laptop).
+   Mobile-first: base = 360px mobile, phir tablet 768px, phir laptop 1024px.
+   Glass theme variables reuse (--surface, --surface-strong, --border, --text,
+   --muted, --emerald, --radius-md, --bg) → light/dark dono chalte hain.
+   Touch targets 44px+. position: fixed nahi – mobile sheet absolute + sticky card,
+   laptop par sticky side panel. */
+
 .admin-upcoming-batches {
+  position: relative; /* mobile sheet (absolute) ka containing block */
   padding-block: 32px 56px;
 }
 
 .admin-upcoming-batches-container {
   width: 100%;
-  max-width: 720px;
+  max-width: 1040px;
   margin-inline: auto;
   padding-inline: 16px;
 }
 
-.admin-upcoming-batches-card {
-  /* .glass-card */
+/* ---------- Header (title + "+ Create") ---------- */
+
+.admin-upcoming-batches-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 16px;
 }
 
 .admin-upcoming-batches-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  text-align: left;
+  margin: 0;
 }
+
+.admin-upcoming-batches-create {
+  min-height: 44px;
+  padding-inline: 16px;
+  flex: none;
+}
+
+/* ---------- Grid: list (left) + panel/sheet (right) ---------- */
+
+.admin-upcoming-batches-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-upcoming-batches-list-col {
+  padding: 14px;
+  min-width: 0;
+}
+
+/* ---------- Search (title / level) – ab shared ListSearch ---------- */
+
+.admin-upcoming-batches-list-col .list-search {
+  margin-block-end: 14px;
+}
+
+/* ---------- List (card tap → edit sheet) – cards ab shared PortalCard ---------- */
+
+.admin-upcoming-batches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-upcoming-batches-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 8px;
+}
+
+/* ---------- Panel: mobile sheet (absolute, no fixed) / laptop side panel ---------- */
+
+.admin-upcoming-batches-panel {
+  display: none;
+}
+
+.admin-upcoming-batches-panel-backdrop {
+  display: none;
+}
+
+.admin-upcoming-batches-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.admin-upcoming-batches-panel-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-upcoming-batches-panel-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-upcoming-batches-panel-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-upcoming-batches-panel-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Form (wahi fields + validation) ---------- */
 
 .admin-upcoming-batches-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
 }
 
 .admin-upcoming-batches-field {
@@ -50,8 +148,14 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
   font-size: 14px;
   width: 100%;
+}
+
+.admin-upcoming-batches-input:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 1px;
 }
 
 .admin-upcoming-batches-checkbox {
@@ -64,42 +168,103 @@
   gap: 8px;
 }
 
-.admin-upcoming-batches-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-block: 16px 0;
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .admin-upcoming-batches-panel.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-upcoming-batches-panel.is-open .admin-upcoming-batches-panel-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* card (z-index 1) iske upar */
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-upcoming-batches-panel.is-open .admin-upcoming-batches-panel-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: admin-upcoming-batches-sheet-in 0.2s ease;
+  }
 }
 
-.admin-upcoming-batches-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
+@keyframes admin-upcoming-batches-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
-.admin-upcoming-batches-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 2px 0;
+@media (prefers-reduced-motion: reduce) {
+  .admin-upcoming-batches-panel.is-open .admin-upcoming-batches-panel-card {
+    animation: none;
+  }
 }
 
-.admin-upcoming-batches-item-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 8px;
-}
-
-.admin-upcoming-batches-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-  margin-block: 0;
-}
+/* ---------- Tablet and up ---------- */
 
 @media (min-width: 768px) {
+  .admin-upcoming-batches {
+    padding-block: 40px 64px;
+  }
+
   .admin-upcoming-batches-container {
     padding-inline: 24px;
+  }
+
+  .admin-upcoming-batches-title {
+    font-size: 28px;
+  }
+
+  .admin-upcoming-batches-list-col {
+    padding: 20px;
+  }
+
+  .admin-upcoming-batches-list-col > .list-search {
+    width: min(360px, 100%);
+  }
+}
+
+/* ---------- Laptop and up (1024+): list left, create/edit right side panel ---------- */
+
+@media (min-width: 1024px) {
+  /* Band panel par list poori width; open par list + side panel */
+  .admin-upcoming-batches-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-upcoming-batches-grid.is-panel-open {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+
+  .admin-upcoming-batches-panel.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-upcoming-batches-panel-backdrop {
+    display: none;
   }
 }

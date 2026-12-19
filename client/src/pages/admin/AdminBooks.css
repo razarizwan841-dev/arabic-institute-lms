@@ -1,6 +1,11 @@
-/* AdminBooks.css */
+/* AdminBooks.css — STEP BOOKS-UI (client only)
+   Header (+ Upload button), storage usage card, search + Active/Hidden tabs,
+   upload sheet (mobile: neeche se slide-up, laptop: right side panel).
+   position: fixed nahi – section ke andar absolute + sticky card (AdminTeachers jaisa). */
+
 .admin-books {
-  padding-block: 32px 56px;
+  position: relative; /* sheet backdrop/card isi ke andar absolute + sticky */
+  padding-block: 24px 56px;
 }
 
 .admin-books-container {
@@ -8,23 +13,186 @@
   max-width: 720px;
   margin-inline: auto;
   padding-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.admin-books-card {
-  /* .glass-card */
+/* ---------- Header: title + "+ Upload" ---------- */
+
+.admin-books-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .admin-books-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  text-align: start;
+  margin: 0;
 }
+
+.admin-books-upload-btn {
+  flex: none;
+}
+
+/* ---------- Storage usage card (books list se client-side calculate) ---------- */
+
+.admin-books-storage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-books-storage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-books-storage-title {
+  font-size: 18px;
+  margin: 0;
+}
+
+.admin-books-usage-percent {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.admin-books-usage-percent--ok {
+  color: #10b981;
+}
+
+.admin-books-usage-percent--warning {
+  color: #f59e0b;
+}
+
+.admin-books-usage-percent--block {
+  color: #ef4444;
+}
+
+.admin-books-usage-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.admin-books-usage-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+
+.admin-books-usage-fill--warning {
+  background: #f59e0b;
+}
+
+.admin-books-usage-fill--block {
+  background: #ef4444;
+}
+
+.admin-books-storage-detail {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.admin-books-storage-note {
+  font-size: 13px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.admin-books-storage-note--warning {
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.admin-books-storage-note--block {
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.admin-books-storage-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---------- Grid: list | upload panel (1024+ par do column) ---------- */
+
+.admin-books-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-books-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Search + Active / Hidden tabs ---------- */
+
+.admin-books-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.admin-books-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-books-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-books-tab--active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.admin-books-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- Form + list (pehle se thein) ---------- */
 
 .admin-books-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-block: 16px;
+  margin-block: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -63,6 +231,13 @@
 .admin-books-checkbox {
   flex-direction: row;
   align-items: center;
+}
+
+.admin-books-checkbox .admin-books-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
 }
 
 .admin-books-actions {
@@ -105,7 +280,6 @@
 
 /* R2-S1 – uploaded books list */
 .admin-books-list-section {
-  margin-block-start: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -123,69 +297,7 @@
   gap: 12px;
 }
 
-.admin-books-item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
-}
-
-.admin-books-item-hidden {
-  opacity: 0.6;
-}
-
-.admin-books-item-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.admin-books-item-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.admin-books-item-text {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-.admin-books-status {
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-  color: var(--muted);
-}
-
-.admin-books-status-ready {
-  color: #10b981;
-  border-color: rgba(16, 185, 129, 0.45);
-}
-
-.admin-books-status-uploading {
-  color: #06b6d4;
-  border-color: rgba(6, 182, 212, 0.45);
-}
-
-.admin-books-status-rejected {
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.45);
-}
-
-.admin-books-item-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+/* Cards ab shared PortalCard (components/common/PortalCard.css) */
 
 .admin-books-empty {
   color: var(--muted);
@@ -194,20 +306,196 @@
   margin-block: 0;
 }
 
+/* ---------- STEP BOOKS-UI – Upload sheet shell ---------- */
+
+.admin-books-sheet {
+  display: none;
+}
+
+.admin-books-sheet.is-open {
+  display: block;
+}
+
+.admin-books-sheet-backdrop {
+  display: none;
+}
+
+.admin-books-sheet-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden; /* body hi scroll kare */
+  padding: 0; /* glass-card ka 20px padding yahan nahi */
+  transition: none;
+}
+
+/* Glass card ka hover-lift sheet par nahi */
+.admin-books-sheet-card.glass-card:hover {
+  transform: none;
+  background: var(--surface);
+}
+
+.admin-books-sheet-handle {
+  flex: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 10px auto 0;
+}
+
+.admin-books-sheet-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface); /* scroll ke content par opaque */
+}
+
+.admin-books-sheet-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-books-sheet-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -6px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-books-sheet-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-books-sheet-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-books-sheet-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-books-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .admin-books-sheet.is-open {
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-books-sheet.is-open .admin-books-sheet-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-books-sheet.is-open .admin-books-sheet-backdrop:disabled {
+    cursor: default;
+    background: rgba(3, 7, 18, 0.35);
+  }
+
+  .admin-books-sheet.is-open .admin-books-sheet-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    max-height: calc(100vh - 24px);
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: admin-books-sheet-in 0.22s ease;
+  }
+}
+
+@keyframes admin-books-sheet-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-books-sheet.is-open .admin-books-sheet-card {
+    animation: none;
+  }
+}
+
+/* ---------- Tablet and up ---------- */
+
 @media (min-width: 768px) {
   .admin-books-container {
     padding-inline: 24px;
   }
-
-  .admin-books-item {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
 }
+
+/* ---------- Laptop and up (1024+): upload sheet = right side panel ---------- */
 
 @media (min-width: 1024px) {
   .admin-books-container {
     max-width: 860px;
+  }
+
+  /* Panel khule to list + panel dono fit hon */
+  .admin-books-container.is-panel-open {
+    max-width: 1040px;
+  }
+
+  .admin-books-grid.is-panel-open {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+
+  .admin-books-sheet.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-books-sheet-backdrop {
+    display: none;
+  }
+
+  .admin-books-sheet.is-open .admin-books-sheet-card {
+    max-height: calc(100vh - 96px);
+    animation: none;
   }
 }

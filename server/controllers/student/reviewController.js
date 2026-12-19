@@ -18,12 +18,14 @@ async function submitReview(req, res) {
     ]);
   }
 
+  // STEP REVIEWS-STATUS – naya review hamesha pending + site par hidden
   const review = await Review.create({
     userId: req.user._id,
     studentName: req.user.name,
     rating,
     comment,
-    isApprovedForSite: false
+    isApprovedForSite: false,
+    status: 'pending'
   });
 
   res.status(201).json({

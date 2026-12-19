@@ -66,20 +66,22 @@ const PORTAL_NAV = {
       { label: 'Dashboard', to: '/admin', icon: 'dashboard' },
       { label: 'Payments', to: '/admin/payments', icon: 'fees' },
       { label: 'Students', to: '/admin/students', icon: 'students' },
-      { label: 'Leaves', to: '/admin/leaves', icon: 'leaves' },
+      { label: 'Teachers', to: '/admin/teachers', icon: 'staff' },
     ],
+    // STEP NAV-DASH – More sheet: zyada use wale upar (order approved)
     more: [
       { label: 'Batches', to: '/admin/batches', icon: 'batches' },
-      { label: 'Books', to: '/admin/books', icon: 'books' },
       { label: 'Notifications', to: '/admin/notifications', icon: 'notify' },
-      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
+      { label: 'Upcoming Batches', to: '/admin/upcoming-batches', icon: 'batches' },
+      { label: 'Team Members', to: '/admin/team-members', icon: 'team' },
+      { label: 'Books', to: '/admin/books', icon: 'books' },
+      { label: 'Reviews', to: '/admin/reviews', icon: 'reviews' },
+      { label: 'Leaves', to: '/admin/leaves', icon: 'leaves' },
       { label: 'Attendance', to: '/admin/attendance', icon: 'attendance' },
       { label: 'Recordings', to: '/admin/recordings', icon: 'recordings' },
       { label: 'Contact', to: '/admin/contact-messages', icon: 'contact' },
-      { label: 'Reviews', to: '/admin/reviews', icon: 'reviews' },
       { label: 'Inquiries', to: '/admin/admission-inquiries', icon: 'inquiries' },
-      { label: 'Upcoming Batches', to: '/admin/upcoming-batches', icon: 'batches' },
-      { label: 'Team', to: '/admin/team-members', icon: 'team' },
+      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
     ],
   },
   founder: {
@@ -212,6 +214,17 @@ const ICONS = {
   chevronRight: <path d="m10 6 6 6-6 6" />,
 };
 
+// ADMIN-DASH-UI – portal header ka theme toggle: Moon/Sun icon (text ki jagah)
+const THEME_ICONS = {
+  moon: <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+    </>
+  ),
+};
+
 const Icon = ({ name }) => (
   <svg
     className="portal-ico"
@@ -331,9 +344,9 @@ const Navbar = () => {
         <header className="portal-head nav-glass">
           <div className="portal-head-inner">
             {isPortalHome ? (
-              <Link className="portal-brand" to={portalNav.root} aria-label="Dashboard">
-                <img className="navbar-logo" src="/logo.png" alt="Arabic Institute" />
-                <span className="portal-brand-name">Arabic Institute</span>
+              <Link className="portal-brand" to={portalNav.root} aria-label={translate('term.dashboard')}>
+                <img className="navbar-logo" src="/logo.png" alt="" />
+                <span className="portal-title">{translate('term.dashboard')}</span>
               </Link>
             ) : (
               <button
@@ -360,12 +373,23 @@ const Navbar = () => {
             <div className="portal-head-actions">
               <NotificationBell />
               <button
-                className="navbar-theme-toggle"
+                className="navbar-theme-toggle navbar-theme-toggle--icon"
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
               >
-                {theme === 'dark' ? 'Light' : 'Dark'}
+                <svg
+                  className="navbar-theme-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
+                </svg>
               </button>
               <Button variant="ghost" onClick={handleLogout}>
                 Logout

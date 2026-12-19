@@ -1,19 +1,51 @@
-/* AdminBatches.css – SCH3 batch schedule management */
+/* AdminBatches.css – SCH3 batch schedule management
+   STEP BATCHES-CREATE-SHEET: create form ab sheet (mobile) / side panel (laptop).
+   position: fixed nahi – section ke andar absolute + sticky card (AdminTeachers jaisa). */
 .admin-batches {
+  position: relative; /* mobile sheet (absolute) ka containing block */
   padding-block: 32px 56px;
 }
 
 .admin-batches-container {
   width: 100%;
-  max-width: 860px;
+  max-width: 1040px;
   margin-inline: auto;
   padding-inline: 16px;
 }
 
+/* ---------- Header (title + "+ Create") ---------- */
+
+.admin-batches-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 16px;
+}
+
 .admin-batches-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  text-align: left;
+  margin: 0;
+}
+
+.admin-batches-create {
+  min-height: 44px;
+  padding-inline: 16px;
+  flex: none;
+}
+
+/* ---------- Grid: list (left) + create sheet/panel (right) ---------- */
+
+.admin-batches-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-batches-list-col {
+  padding: 14px;
+  min-width: 0;
 }
 
 .admin-batches-empty {
@@ -28,36 +60,11 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-block: 16px 0;
 }
 
-.admin-batches-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.admin-batches-item-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.admin-batches-item-name {
-  font-weight: 600;
-  font-size: 15px;
-  margin: 0 0 4px;
-}
-
-.admin-batches-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 2px 0;
+/* STEP CARDS-SEARCH – list se pehle search (cards ab shared PortalCard) */
+.admin-batches-list-col .list-search {
+  margin-block-end: 14px;
 }
 
 /* Manage panel */
@@ -77,21 +84,10 @@
   margin: 0;
 }
 
-.admin-batches-form,
-.admin-batches-subpanel {
+.admin-batches-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.admin-batches-subpanel {
-  border-top: 1px dashed var(--border);
-  padding-block-start: 16px;
-}
-
-.admin-batches-subpanel-title {
-  font-size: 15px;
-  margin: 0;
 }
 
 .admin-batches-fieldset {
@@ -176,6 +172,107 @@
   gap: 8px;
 }
 
+/* ---------- Create sheet: mobile (absolute, no fixed) / laptop side panel ---------- */
+
+.admin-batches-create-panel {
+  display: none;
+}
+
+.admin-batches-create-backdrop {
+  display: none;
+}
+
+.admin-batches-create-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.admin-batches-create-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-batches-create-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-batches-create-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-batches-create-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile/tablet: sheet (neeche se, section ke andar absolute) */
+
+@media (max-width: 1023px) {
+  .admin-batches-create-panel.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-batches-create-panel.is-open .admin-batches-create-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* card (z-index 1) iske upar */
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-batches-create-panel.is-open .admin-batches-create-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: admin-batches-sheet-in 0.2s ease;
+  }
+}
+
+@keyframes admin-batches-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-batches-create-panel.is-open .admin-batches-create-card {
+    animation: none;
+  }
+}
+
 /* Chips (cancelled dates / substitutions) */
 .admin-batches-chips {
   display: flex;
@@ -213,11 +310,51 @@
 }
 
 @media (min-width: 768px) {
+  .admin-batches {
+    padding-block: 40px 64px;
+  }
+
   .admin-batches-container {
     padding-inline: 24px;
   }
 
+  .admin-batches-title {
+    font-size: 28px;
+  }
+
+  .admin-batches-list-col {
+    padding: 20px;
+  }
+
   .admin-batches-field-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Sheet ke andar 4 column bahut chhote – 2 column rakho */
+  .admin-batches-create-card .admin-batches-field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Laptop and up (1024+): list left, create panel right ---------- */
+
+@media (min-width: 1024px) {
+  /* Band panel par list poori width; open par list + side panel */
+  .admin-batches-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-batches-grid.is-panel-open {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+
+  .admin-batches-create-panel.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-batches-create-backdrop {
+    display: none;
   }
 }

@@ -29,57 +29,15 @@
   margin-block: 0;
 }
 
+/* STEP CARDS-SEARCH – cards ab shared PortalCard; list se pehle search */
+.admin-students-card .list-search {
+  margin-block-end: 14px;
+}
+
 .admin-students-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.admin-students-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
-}
-
-.admin-students-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.admin-students-item-name {
-  font-size: 18px;
-  margin-block: 0;
-}
-
-.admin-students-status {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-.admin-students-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 6px 0 0;
-}
-
-.admin-students-actions {
-  margin-block: 12px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
 }
 
 .admin-students-level {

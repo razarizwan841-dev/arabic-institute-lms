@@ -26,6 +26,14 @@ const reviewSchema = new mongoose.Schema(
     isApprovedForSite: {
       type: Boolean,
       default: false
+    },
+    // STEP REVIEWS-STATUS – admin tabs ke liye saaf status.
+    // isApprovedForSite public site ke liye waisa hi rehta hai
+    // (public list waise bhi sirf isApprovedForSite: true filter karti hai).
+    status: {
+      type: String,
+      enum: ['pending', 'approved', 'hidden'],
+      default: 'pending'
     }
   },
   {

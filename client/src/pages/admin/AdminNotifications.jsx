@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { ListSearch } from '../../components/common/ListSearch';
+import { PortalCard } from '../../components/common/PortalCard';
+import { matchesQuery } from '../../utils/normalizeText';
 import {
   sendAdminNotification,
   listSentNotifications,
@@ -17,7 +20,8 @@ import '../../components/common/Button.css';
 import './AdminNotifications.css';
 
 // NOTIF-UI – lucide-react project mein nahi hai (report kiya, install nahi kiya).
-// Icons Navbar ke ICONS pattern jaise hi inline SVG (ek hi set: bell, plus, x, search).
+// Icons Navbar ke ICONS pattern jaise hi inline SVG (ek hi set: bell, plus, x;
+// search ab shared ListSearch component ka apna icon hai).
 const ICONS = {
   bell: (
     <>
@@ -27,12 +31,6 @@ const ICONS = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
-  search: (
-    <>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </>
-  ),
 };
 
 const Icon = ({ name, className = '' }) => (
@@ -298,16 +296,15 @@ const AdminNotifications = () => {
     }
   };
 
-  const visibleNotifications = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return notifications.filter((notification) => {
-      if (filter === 'sent' && notification.isHidden) return false;
-      if (filter === 'hidden' && !notification.isHidden) return false;
-      if (!needle) return true;
-      const haystack = `${notification.title || ''}\n${notification.message || ''}`.toLowerCase();
-      return haystack.includes(needle);
-    });
-  }, [notifications, filter, query]);
+  const visibleNotifications = useMemo(() => notifications.filter((notification) => {
+    if (filter === 'sent' && notification.isHidden) return false;
+    if (filter === 'hidden' && !notification.isHidden) return false;
+    // STEP CARDS-SEARCH – matchesQuery (normalizeText): title + message + sender + target
+    return matchesQuery(
+      `${notification.title || ''} ${notification.message || ''} ${notification.senderName || ''} ${notification.targetLabel || ''}`,
+      query,
+    );
+  }), [notifications, filter, query]);
 
   const targetLabel = (notification) => notification.targetLabel || '—';
 
@@ -359,17 +356,13 @@ const AdminNotifications = () => {
                 ))}
               </div>
 
-              <label className="admin-notifications-search">
-                <Icon name="search" className="admin-notifications-search-ico" />
-                <input
-                  type="search"
-                  className="admin-notifications-search-input"
-                  placeholder="Search title or message"
-                  aria-label="Search notifications by title or message"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </label>
+              <ListSearch
+                id="admin-notifications-search"
+                value={query}
+                onChange={setQuery}
+                placeholder="Search title or message"
+                ariaLabel="Search notifications by title or message"
+              />
             </div>
 
             {reauthRequired ? (
@@ -451,59 +444,48 @@ const AdminNotifications = () => {
                 {visibleNotifications.map((notification) => {
                   const id = notification.id || notification._id;
                   return (
-                    <article key={id} className="admin-notifications-item">
-                      <div className="admin-notifications-item-top">
-                        <span className="admin-notifications-item-target">
-                          {targetLabel(notification)}
-                        </span>
-                        <span
-                          className={`admin-notifications-pill${
-                            notification.isHidden ? ' is-hidden' : ''
-                          }`}
-                        >
-                          {notification.isHidden ? 'hidden' : 'sent'}
-                        </span>
-                      </div>
-
-                      {notification.title ? (
-                        <p className="admin-notifications-item-title">{notification.title}</p>
-                      ) : null}
+                    <PortalCard
+                      key={id}
+                      title={notification.title || targetLabel(notification)}
+                      status={notification.isHidden ? 'hidden' : 'sent'}
+                      tone={notification.isHidden ? 'muted' : 'ok'}
+                      chips={[
+                        notification.title ? targetLabel(notification) : '',
+                        formatDate(notification.createdAt),
+                        notification.senderName || '',
+                      ]}
+                      dimmed={notification.isHidden}
+                      actions={(
+                        <>
+                          {notification.isHidden ? (
+                            <Button
+                              variant="primary"
+                              disabled={actionId === id}
+                              onClick={() => handleUnhide(notification)}
+                            >
+                              {actionId === id ? 'Unhiding...' : 'Unhide'}
+                            </Button>
+                          ) : (
+                            <Button
+                              variant="primary"
+                              disabled={actionId === id}
+                              onClick={() => handleHide(notification)}
+                            >
+                              {actionId === id ? 'Hiding...' : 'Hide'}
+                            </Button>
+                          )}
+                          <Button
+                            variant="ghost"
+                            disabled={actionId === id}
+                            onClick={() => handleDelete(notification)}
+                          >
+                            Delete
+                          </Button>
+                        </>
+                      )}
+                    >
                       <p className="admin-notifications-item-message">{notification.message}</p>
-
-                      <div className="admin-notifications-item-meta">
-                        <span>{formatDate(notification.createdAt)}</span>
-                        <span className="admin-notifications-item-sender">
-                          {notification.senderName || '—'}
-                        </span>
-                      </div>
-
-                      <div className="admin-notifications-item-actions">
-                        {notification.isHidden ? (
-                          <Button
-                            variant="primary"
-                            disabled={actionId === id}
-                            onClick={() => handleUnhide(notification)}
-                          >
-                            {actionId === id ? 'Unhiding...' : 'Unhide'}
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="primary"
-                            disabled={actionId === id}
-                            onClick={() => handleHide(notification)}
-                          >
-                            {actionId === id ? 'Hiding...' : 'Hide'}
-                          </Button>
-                        )}
-                        <Button
-                          variant="ghost"
-                          disabled={actionId === id}
-                          onClick={() => handleDelete(notification)}
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </article>
+                    </PortalCard>
                   );
                 })}
               </div>

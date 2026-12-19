@@ -20,31 +20,91 @@
   margin-block: 0 16px;
 }
 
+/* STEP CARDS-SEARCH – search ab shared ListSearch (toolbar spacing) */
+
+.admin-reviews-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-end: 12px;
+}
+
+/* STEP REVIEWS-TABS-MOBILE – mobile par teeno tabs ek row:
+   grid repeat(3, minmax(0, 1fr)) + gap 6px. Har tab 44px+.
+   STEP REVIEWS-TAB-DOT – label sirf text (count nahi), isliye ellipsis
+   zaroori nahi; label + optional dot inline-flex se center. */
+.admin-reviews-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-block-end: 12px;
+}
+
+.admin-reviews-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.admin-reviews-tab-label {
+  white-space: nowrap;
+}
+
+/* Pending dot – sirf Pending tab, sirf jab pendingCount > 0 (JSX guard).
+   8px, amber (attention) – aria-hidden, koi text nahi. */
+.admin-reviews-tab-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+/* List ke upar chhota summary (sirf pendingCount > 5) */
+.admin-reviews-pending-summary {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.admin-reviews-tab--active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.admin-reviews-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Cards ab shared PortalCard (components/common/PortalCard.css) */
+
+.admin-reviews-item-comment {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .admin-reviews-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-block: 16px 0;
-}
-
-.admin-reviews-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
-}
-
-.admin-reviews-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 2px 0;
-}
-
-.admin-reviews-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 8px;
+  margin-block: 0;
 }
 
 .admin-reviews-empty {
@@ -57,5 +117,21 @@
 @media (min-width: 768px) {
   .admin-reviews-container {
     padding-inline: 24px;
+  }
+}
+
+/* STEP REVIEWS-TABS-MOBILE – 1024px+ par tabs normal (auto) width,
+   ek hi row (flex, grid hata diya). */
+@media (min-width: 1024px) {
+  .admin-reviews-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .admin-reviews-tab {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
   }
 }

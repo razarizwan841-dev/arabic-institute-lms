@@ -1,34 +1,132 @@
-/* AdminTeamMembers.css */
+/* AdminTeamMembers.css — STEP CREATE-UB-TM (client only)
+   List + search (naam/role) + create/edit sheet (mobile) / side panel (laptop).
+   Mobile-first: base = 360px mobile, phir tablet 768px, phir laptop 1024px.
+   Glass theme variables reuse (--surface, --surface-strong, --border, --text,
+   --muted, --emerald, --radius-md, --bg) → light/dark dono chalte hain.
+   Touch targets 44px+. position: fixed nahi – mobile sheet absolute + sticky card,
+   laptop par sticky side panel. */
+
 .admin-team-members {
+  position: relative; /* mobile sheet (absolute) ka containing block */
   padding-block: 32px 56px;
 }
 
 .admin-team-members-container {
   width: 100%;
-  max-width: 720px;
+  max-width: 1040px;
   margin-inline: auto;
   padding-inline: 16px;
 }
 
-.admin-team-members-card {
-  /* .glass-card */
+/* ---------- Header (title + "+ Create") ---------- */
+
+.admin-team-members-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 16px;
 }
 
 .admin-team-members-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  text-align: left;
+  margin: 0;
 }
+
+.admin-team-members-create {
+  min-height: 44px;
+  padding-inline: 16px;
+  flex: none;
+}
+
+/* ---------- Grid: list (left) + panel/sheet (right) ---------- */
+
+.admin-team-members-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-team-members-list-col {
+  padding: 14px;
+  min-width: 0;
+}
+
+/* ---------- Search (naam / role) – ab shared ListSearch ---------- */
+
+.admin-team-members-list-col .list-search {
+  margin-block-end: 14px;
+}
+
+/* ---------- List (card tap → edit sheet) – cards ab shared PortalCard ---------- */
+
+.admin-team-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-team-members-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-block: 8px;
+}
+
+/* ---------- Panel: mobile sheet (absolute, no fixed) / laptop side panel ---------- */
+
+.admin-team-members-panel {
+  display: none;
+}
+
+.admin-team-members-panel-backdrop {
+  display: none;
+}
+
+.admin-team-members-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.admin-team-members-panel-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-team-members-panel-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-team-members-panel-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-team-members-panel-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Form (wahi fields + validation) ---------- */
 
 .admin-team-members-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
 }
 
 .admin-team-members-field {
@@ -50,8 +148,19 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
   font-size: 14px;
   width: 100%;
+}
+
+.admin-team-members-input:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 1px;
+}
+
+textarea.admin-team-members-input {
+  min-height: 84px;
+  resize: vertical;
 }
 
 .admin-team-members-checkbox {
@@ -64,42 +173,103 @@
   gap: 8px;
 }
 
-.admin-team-members-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-block: 16px 0;
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .admin-team-members-panel.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-team-members-panel.is-open .admin-team-members-panel-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* card (z-index 1) iske upar */
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-team-members-panel.is-open .admin-team-members-panel-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: admin-team-members-sheet-in 0.2s ease;
+  }
 }
 
-.admin-team-members-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
+@keyframes admin-team-members-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
-.admin-team-members-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 2px 0;
+@media (prefers-reduced-motion: reduce) {
+  .admin-team-members-panel.is-open .admin-team-members-panel-card {
+    animation: none;
+  }
 }
 
-.admin-team-members-item-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 8px;
-}
-
-.admin-team-members-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-  margin-block: 0;
-}
+/* ---------- Tablet and up ---------- */
 
 @media (min-width: 768px) {
+  .admin-team-members {
+    padding-block: 40px 64px;
+  }
+
   .admin-team-members-container {
     padding-inline: 24px;
+  }
+
+  .admin-team-members-title {
+    font-size: 28px;
+  }
+
+  .admin-team-members-list-col {
+    padding: 20px;
+  }
+
+  .admin-team-members-list-col > .list-search {
+    width: min(360px, 100%);
+  }
+}
+
+/* ---------- Laptop and up (1024+): list left, create/edit right side panel ---------- */
+
+@media (min-width: 1024px) {
+  /* Band panel par list poori width; open par list + side panel */
+  .admin-team-members-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-team-members-grid.is-panel-open {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+
+  .admin-team-members-panel.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-team-members-panel-backdrop {
+    display: none;
   }
 }

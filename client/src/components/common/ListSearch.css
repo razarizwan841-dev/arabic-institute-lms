@@ -1,0 +1,51 @@
+/* ListSearch.css — STEP CARDS-SEARCH
+   Ek hi search input design: wrapper label (44px+ tap area, poora row focus)
+   + magnifier icon + borderless input. Theme variables se light/dark dono. */
+
+.list-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: text;
+}
+
+.list-search:focus-within {
+  border-color: var(--emerald);
+}
+
+.list-search-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.list-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.list-search-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Webkit ka native clear button theme mein fit na ho, isliye hata diya */
+.list-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

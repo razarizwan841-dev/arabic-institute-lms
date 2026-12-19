@@ -119,45 +119,9 @@
   outline-offset: 2px;
 }
 
-.admin-notifications-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
+/* Search ab shared ListSearch (components/common/ListSearch.css) */
 
-.admin-notifications-search:focus-within {
-  border-color: var(--emerald);
-}
-
-.admin-notifications-search-ico {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: var(--muted);
-}
-
-.admin-notifications-search-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 42px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-}
-
-.admin-notifications-search-input::placeholder {
-  color: var(--muted);
-}
-
-/* ---------- Sent list ---------- */
+/* ---------- Sent list (cards ab shared PortalCard) ---------- */
 
 .admin-notifications-list {
   display: flex;
@@ -165,61 +129,7 @@
   gap: 10px;
 }
 
-.admin-notifications-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
-}
-
-.admin-notifications-item.is-hidden {
-  opacity: 0.75;
-}
-
-.admin-notifications-item-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.admin-notifications-item-target {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
-  word-break: break-word;
-}
-
-.admin-notifications-pill {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.16);
-  color: var(--emerald);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.admin-notifications-pill.is-hidden {
-  border-color: var(--border);
-  background: rgba(156, 163, 175, 0.16);
-  color: var(--muted);
-}
-
-.admin-notifications-item-title {
-  margin: 8px 0 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-/* Message ka pehla hissa (2 lines) */
+/* Message (PortalCard body ke andar, pehle jaisa 2-line clamp) */
 .admin-notifications-item-message {
   margin: 4px 0 0;
   color: var(--muted);
@@ -230,27 +140,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.admin-notifications-item-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.admin-notifications-item-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.admin-notifications-item-actions .btn {
-  min-height: 44px;
-  padding-inline: 16px;
 }
 
 .admin-notifications-empty {
@@ -514,7 +403,8 @@ textarea.admin-notifications-input {
     justify-content: space-between;
   }
 
-  .admin-notifications-search {
+  /* Search ab shared ListSearch – row mein 320px tak hi width */
+  .admin-notifications-tools > .list-search {
     width: min(320px, 100%);
   }
 }

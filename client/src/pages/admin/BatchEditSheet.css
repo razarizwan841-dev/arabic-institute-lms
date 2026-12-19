@@ -1,0 +1,220 @@
+/* BatchEditSheet.css — STEP BATCH-EDIT-SHEET (client only)
+   Purane /admin/batches/:id/edit page ka form ab sheet mein:
+   mobile (<1024): neeche se slide-up sheet, laptop (1024+): right side panel.
+   position: fixed nahi – section ke andar absolute + sticky card (AdminTeachers jaisa).
+   Form/field/section/chip styles AdminBatchEdit.css se aati hain; yahan sirf shell. */
+
+.admin-batch-edit-sheet {
+  display: none;
+}
+
+.admin-batch-edit-sheet.is-open {
+  display: block;
+}
+
+.admin-batch-edit-sheet-backdrop {
+  display: none;
+}
+
+/* ---------- Sheet card (handle + sticky header + scroll body + sticky footer) ---------- */
+
+.admin-batch-edit-sheet-card {
+  /* Rose (cancelled chips) + error accents – AdminBatchEdit.css ke liye vars */
+  --admin-batch-edit-rose: #e11d48;
+  --admin-batch-edit-rose-soft: rgba(244, 63, 94, 0.12);
+  --admin-batch-edit-rose-border: rgba(244, 63, 94, 0.45);
+  --admin-batch-edit-error: #d64545;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden; /* body hi scroll kare, rounded corners clip rahein */
+  padding: 0; /* glass-card ka 20px padding yahan nahi – header/body apna lete hain */
+  transition: none;
+}
+
+/* Glass card ka hover-lift sheet par nahi */
+.admin-batch-edit-sheet-card.glass-card:hover {
+  transform: none;
+  background: var(--surface);
+}
+
+/* Handle bar (mobile sheet affordance) */
+.admin-batch-edit-sheet-handle {
+  flex: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 10px auto 0;
+}
+
+/* ---------- Sticky header: naam + status pill + close X ---------- */
+
+.admin-batch-edit-sheet-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface); /* scroll ke content par opaque */
+}
+
+.admin-batch-edit-sheet-head-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-batch-edit-sheet-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.admin-batch-edit-sheet-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -6px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-batch-edit-sheet-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-batch-edit-sheet-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Scrollable body (saare banners + sections yahin) ---------- */
+
+.admin-batch-edit-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+
+/* Sections ke andar ka gap chhota (sheet compact rahe) */
+.admin-batch-edit-sheet-body .admin-batch-edit-form {
+  gap: 14px;
+}
+
+/* Sheet ke andar timing row 4 column nahi (panel chhota hai) */
+@media (min-width: 640px) {
+  .admin-batch-edit-sheet-card .admin-batch-edit-field-row--timing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-batch-edit-sheet-card .admin-batch-edit-field-row--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Sticky footer (position: sticky; fixed nahi) ---------- */
+
+.admin-batch-edit-sheet-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: auto;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--border);
+  background: var(--surface); /* scroll content neeche se na dikhe */
+}
+
+.admin-batch-edit-sheet-footer .admin-batch-edit-save {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .admin-batch-edit-sheet.is-open {
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-batch-edit-sheet.is-open .admin-batch-edit-sheet-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* card (z-index 1) iske upar */
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-batch-edit-sheet.is-open .admin-batch-edit-sheet-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    max-height: calc(100vh - 24px);
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: admin-batch-edit-sheet-in 0.22s ease;
+  }
+}
+
+@keyframes admin-batch-edit-sheet-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-batch-edit-sheet.is-open .admin-batch-edit-sheet-card {
+    animation: none;
+  }
+}
+
+/* ---------- Laptop and up (1024+): right side panel ---------- */
+
+@media (min-width: 1024px) {
+  .admin-batch-edit-sheet.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-batch-edit-sheet-backdrop {
+    display: none;
+  }
+
+  .admin-batch-edit-sheet.is-open .admin-batch-edit-sheet-card {
+    max-height: calc(100vh - 96px);
+    animation: none;
+  }
+}

@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { ListSearch } from '../../components/common/ListSearch';
+import { PortalCard } from '../../components/common/PortalCard';
+import { matchesQuery } from '../../utils/normalizeText';
 import { formatTime12 } from '../../utils/formatTime';
 import { StudentPicker } from '../../components/common/StudentPicker';
 import {
@@ -15,12 +17,20 @@ import {
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
+import { BatchEditSheet } from './BatchEditSheet';
 import './AdminBatches.css';
 
 // Hardcoded day labels (0 = Sunday ... 6 = Saturday) – matches Batch.schedule.daysOfWeek
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const TIMEZONES = ['Asia/Karachi', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'UTC'];
+
+// STEP CARDS-SEARCH – batch status -> PortalCard status tone
+const BATCH_STATUS_TONE = {
+  active: 'ok',
+  completed: 'info',
+  cancelled: 'danger',
+};
 
 const toMinutes = (value) => {
   if (!value || !value.includes(':')) return null;
@@ -42,7 +52,6 @@ const formatDays = (daysOfWeek = []) => {
 };
 
 const AdminBatches = () => {
-  const navigate = useNavigate();
   const [batches, setBatches] = useState([]);
   const [teachers, setTeachers] = useState([]);
   const [studentOptions, setStudentOptions] = useState([]);
@@ -50,6 +59,16 @@ const AdminBatches = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
+
+  // STEP BATCHES-CREATE-SHEET – create form ab sheet (mobile) / side panel (laptop) mein
+  const [createOpen, setCreateOpen] = useState(false);
+
+  // STEP BATCH-EDIT-SHEET – edit sheet (card tap / Edit button), purane /admin/batches/:id/edit ki jagah
+  const [editingId, setEditingId] = useState(null);
+  const [editWarnings, setEditWarnings] = useState([]);
+
+  // STEP CARDS-SEARCH – search (name / level / mode / status)
+  const [query, setQuery] = useState('');
 
   // BCRUD-C1 – create batch form (list page par create + summary; edit /admin/batches/:id/edit par)
   const [createName, setCreateName] = useState('');
@@ -66,8 +85,10 @@ const AdminBatches = () => {
   const [createWarnings, setCreateWarnings] = useState([]);
   const [createErrors, setCreateErrors] = useState({});
 
-  const loadData = async () => {
-    setLoading(true);
+  // pinId: create ke baad naya batch list ke UPAR (client-side reorder, koi server change nahi)
+  // silent: edit sheet ke mutations ke baad refresh bina list flash ke
+  const loadData = async (pinId, { silent = false } = {}) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const [batchesRes, teachersRes, studentsRes, levelsRes] = await Promise.all([
@@ -76,14 +97,22 @@ const AdminBatches = () => {
         listStudentOptions(),
         listLevels(),
       ]);
-      setBatches(batchesRes?.data || []);
+      let data = batchesRes?.data || [];
+      if (pinId) {
+        const index = data.findIndex((batch) => String(batch.id || batch._id) === String(pinId));
+        if (index > 0) {
+          const [pinned] = data.splice(index, 1);
+          data = [pinned, ...data];
+        }
+      }
+      setBatches(data);
       setTeachers(teachersRes?.data || []);
       setStudentOptions(studentsRes?.data || []);
       setLevels(levelsRes?.data || []);
     } catch (err) {
       setError(err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -91,6 +120,12 @@ const AdminBatches = () => {
     loadData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // STEP CARDS-SEARCH – search filter (client-side, matchesQuery/normalizeText)
+  const visibleBatches = useMemo(() => batches.filter((batch) => matchesQuery(
+    `${batch.name || ''} ${batch.levelName || ''} ${batch.classMode || ''} ${batch.status || ''}`,
+    query,
+  )), [batches, query]);
 
   // BCRUD-C1 – toggle a day in the create form's schedule
   const toggleCreateDay = (day) => {
@@ -110,6 +145,58 @@ const AdminBatches = () => {
     setCreateTimezone('Asia/Karachi');
     setCreateErrors({});
   };
+
+  const openCreate = () => {
+    resetCreateForm();
+    setCreateWarnings([]);
+    setEditWarnings([]);
+    setSuccess(null);
+    setError(null);
+    setEditingId(null);
+    setCreateOpen(true);
+  };
+
+  const closeCreate = () => {
+    setCreateOpen(false);
+    resetCreateForm();
+  };
+
+  // STEP BATCH-EDIT-SHEET – card tap / Edit button par edit sheet
+  const openEdit = (batchId) => {
+    setCreateOpen(false);
+    setEditWarnings([]);
+    setSuccess(null);
+    setError(null);
+    setEditingId(batchId);
+  };
+
+  const closeEdit = () => setEditingId(null);
+
+  // Edit sheet se save hua → success + overlap warnings list par, list refresh
+  const handleEditSaved = async ({ warnings = [] } = {}) => {
+    setEditWarnings(warnings);
+    setSuccess('Batch saved.');
+    await loadData();
+  };
+
+  // Cancel class / substitution ke baad list bina flash ke refresh
+  const handleEditChanged = async () => {
+    await loadData(null, { silent: true });
+  };
+
+  // Koi bhi sheet khuli ho to list-level banners peeche chhup jate hain
+  const anyPanelOpen = createOpen || Boolean(editingId);
+
+  // Esc se sheet/panel band
+  useEffect(() => {
+    if (!createOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeCreate();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [createOpen]);
 
   const handleCreate = async (event) => {
     event.preventDefault();
@@ -160,7 +247,9 @@ const AdminBatches = () => {
       setCreateWarnings(Array.isArray(res?.warnings) ? res.warnings : []);
       setSuccess('Batch created.');
       resetCreateForm();
-      await loadData();
+      setCreateOpen(false);
+      // Create ke baad list upar: naya id top par pin (search/filter state nahi chhti)
+      await loadData(res?.data?.id || res?.data?._id || null);
     } catch (err) {
       const details = {};
       (err?.details || []).forEach((detail) => {
@@ -173,36 +262,161 @@ const AdminBatches = () => {
     }
   };
 
+  const renderWarnings = () =>
+    createWarnings.length > 0 ? (
+      <Banner type="warning">
+        <ul className="admin-batches-warnings">
+          {createWarnings.map((warning, index) => (
+            <li key={`${warning.code}-${warning.batchId}-${index}`}>
+              {warning.message}
+            </li>
+          ))}
+        </ul>
+      </Banner>
+    ) : null;
+
   return (
     <section className="admin-batches">
       <div className="admin-batches-container">
-        <div className="glass-card admin-batches-card">
+        <header className="admin-batches-head">
           <h1 className="admin-batches-title">Batches & Schedule</h1>
+          <Button variant="primary" className="admin-batches-create" onClick={openCreate}>
+            + Create
+          </Button>
+        </header>
 
-          {error ? (
-            <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
-          ) : null}
+        {/* List-level banners (sheet band hone par yahan dikhte hain) */}
+        {!anyPanelOpen && error ? (
+          <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
+        ) : null}
 
-          {success ? <Banner type="success">{success}</Banner> : null}
+        {!anyPanelOpen && success ? <Banner type="success">{success}</Banner> : null}
 
-          {loading ? <Loader /> : null}
+        {!anyPanelOpen ? renderWarnings() : null}
 
-          {/* BCRUD-C1 – create batch form (top) */}
-          {!loading ? (
-            <div className="admin-batches-subpanel">
-              <h2 className="admin-batches-subpanel-title">Create batch</h2>
+        {/* Edit sheet ke overlap warnings (save ke baad sheet band ho chuki hoti hai) */}
+        {!anyPanelOpen && editWarnings.length > 0 ? (
+          <Banner type="warning">
+            <ul className="admin-batches-warnings">
+              {editWarnings.map((warning, index) => (
+                <li key={`${warning.code}-${warning.batchId}-${index}`}>
+                  {warning.message}
+                </li>
+              ))}
+            </ul>
+          </Banner>
+        ) : null}
 
-              {createWarnings.length > 0 ? (
-                <Banner type="warning">
-                  <ul className="admin-batches-warnings">
-                    {createWarnings.map((warning, index) => (
-                      <li key={`${warning.code}-${warning.batchId}-${index}`}>
-                        {warning.message}
-                      </li>
-                    ))}
-                  </ul>
-                </Banner>
+        <div
+          className={`admin-batches-grid${anyPanelOpen ? ' is-panel-open' : ''}`}
+        >
+          {/* ---------- Left: batch list (search + PortalCard) ---------- */}
+          <div className="admin-batches-list-col glass-card">
+            {loading ? <Loader /> : null}
+
+            {!loading && batches.length > 0 ? (
+              <ListSearch
+                id="admin-batches-search"
+                value={query}
+                onChange={setQuery}
+                placeholder="Search by name or level"
+                ariaLabel="Search batches by name or level"
+              />
+            ) : null}
+
+            {!loading && batches.length === 0 ? (
+              <p className="admin-batches-empty">No batches</p>
+            ) : null}
+
+            {!loading && batches.length > 0 && visibleBatches.length === 0 ? (
+              <p className="admin-batches-empty">
+                {`No batches match "${query.trim()}"`}
+              </p>
+            ) : null}
+
+            {!loading && visibleBatches.length > 0 ? (
+              <div className="admin-batches-list">
+                {visibleBatches.map((batch) => (
+                  <PortalCard
+                    key={batch.id}
+                    title={batch.name}
+                    status={batch.status}
+                    tone={BATCH_STATUS_TONE[batch.status] || 'muted'}
+                    chips={[
+                      `Level: ${batch.levelName || '—'}`,
+                      batch.classMode === 'one_to_one' ? '1-to-1' : 'Group',
+                      `Schedule: ${formatDays(batch.schedule?.daysOfWeek)} · ${
+                        batch.schedule
+                          ? `${formatTime12(batch.schedule.startTime)} – ${formatTime12(batch.schedule.endTime)}`
+                          : '—'
+                      } · ${batch.schedule?.timezone || '—'}`,
+                    ]}
+                    onClick={() => openEdit(batch.id)}
+                    aria-label={`Edit ${batch.name || 'batch'}`}
+                    actions={(
+                      <Button
+                        variant="ghost"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openEdit(batch.id);
+                        }}
+                      >
+                        Edit
+                      </Button>
+                    )}
+                  >
+                    {(batch.cancelledDates || []).length > 0 ? (
+                      <span className="admin-batches-chips">
+                        <span className="admin-batches-chips-label">Cancelled:</span>
+                        {batch.cancelledDates.map((date) => (
+                          <span key={date} className="admin-batches-chip admin-batches-chip--cancelled">
+                            {formatDateOnly(date)}
+                          </span>
+                        ))}
+                      </span>
+                    ) : null}
+                  </PortalCard>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {/* ---------- Right: create sheet (mobile) / side panel (laptop) ---------- */}
+          <div className={`admin-batches-create-panel${createOpen ? ' is-open' : ''}`}>
+            <button
+              className="admin-batches-create-backdrop"
+              type="button"
+              aria-label="Close create form"
+              onClick={closeCreate}
+            />
+            <div className="admin-batches-create-card glass-card">
+              <div className="admin-batches-create-head">
+                <h2 className="admin-batches-create-title">Create batch</h2>
+                <button
+                  className="admin-batches-create-close"
+                  type="button"
+                  aria-label="Close"
+                  onClick={closeCreate}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Sheet ke andar error/warning banner (list ke peeche chhup na jaye) */}
+              {error ? (
+                <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
               ) : null}
+
+              {renderWarnings()}
 
               <form className="admin-batches-form" onSubmit={handleCreate}>
                 <div className="admin-batches-field-row">
@@ -380,54 +594,23 @@ const AdminBatches = () => {
                   <Button type="submit" variant="primary" disabled={creating}>
                     {creating ? 'Creating...' : 'Create batch'}
                   </Button>
+                  <Button type="button" variant="ghost" onClick={closeCreate}>
+                    Cancel
+                  </Button>
                 </div>
               </form>
             </div>
-          ) : null}
+          </div>
 
-          {!loading && batches.length === 0 ? (
-            <p className="admin-batches-empty">No batches</p>
+          {/* STEP BATCH-EDIT-SHEET – edit sheet (mobile: neeche se, laptop: right side panel) */}
+          {editingId ? (
+            <BatchEditSheet
+              batchId={editingId}
+              onClose={closeEdit}
+              onSaved={handleEditSaved}
+              onChanged={handleEditChanged}
+            />
           ) : null}
-
-          {!loading && batches.length > 0 ? (
-            <div className="admin-batches-list">
-              {batches.map((batch) => (
-                <div key={batch.id} className="admin-batches-item">
-                  <div className="admin-batches-item-main">
-                    <p className="admin-batches-item-name">{batch.name}</p>
-                    <p className="admin-batches-item-text">
-                      Level: {batch.levelName || '—'} | Mode:{' '}
-                      {batch.classMode === 'one_to_one' ? '1-to-1' : 'Group'} | Status: {batch.status}
-                    </p>
-                    <p className="admin-batches-item-text">
-                      Schedule: {formatDays(batch.schedule?.daysOfWeek)} ·{' '}
-                      {batch.schedule
-                        ? `${formatTime12(batch.schedule.startTime)} – ${formatTime12(batch.schedule.endTime)}`
-                        : '—'} ·{' '}
-                      {batch.schedule?.timezone || '—'}
-                    </p>
-                    {(batch.cancelledDates || []).length > 0 ? (
-                      <div className="admin-batches-chips">
-                        <span className="admin-batches-chips-label">Cancelled:</span>
-                        {batch.cancelledDates.map((date) => (
-                          <span key={date} className="admin-batches-chip admin-batches-chip--cancelled">
-                            {formatDateOnly(date)}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                  <Button
-                    variant="ghost"
-                    onClick={() => navigate(`/admin/batches/${batch.id}/edit`)}
-                  >
-                    Edit
-                  </Button>
-                </div>
-              ))}
-            </div>
-          ) : null}
-
         </div>
       </div>
     </section>

@@ -114,6 +114,20 @@
   cursor: pointer;
 }
 
+/* ADMIN-DASH-UI – portal header theme toggle: Moon/Sun icon button (48px touch target) */
+.navbar-theme-toggle--icon {
+  width: 48px;
+  padding-inline: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-theme-ico {
+  width: 20px;
+  height: 20px;
+}
+
 .navbar-auth {
   display: flex;
   gap: 8px;
@@ -262,11 +276,12 @@ body.portal-nav {
   text-decoration: none;
 }
 
-.portal-brand-name {
+.portal-title {
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .portal-back {

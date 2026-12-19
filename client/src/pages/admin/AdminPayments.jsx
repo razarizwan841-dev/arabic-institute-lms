@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { ListSearch } from '../../components/common/ListSearch';
+import { PortalCard } from '../../components/common/PortalCard';
+import { matchesQuery } from '../../utils/normalizeText';
 import { getPayments, approvePayment, rejectPayment, getReceiptDownloadUrl } from '../../services/adminService';
 import { formatDate } from '../../utils/formatDate';
 import { requestReauthOtp, verifyReauthOtp } from '../../services/authService';
@@ -13,12 +16,22 @@ import './AdminPayments.css';
 
 const PAYMENT_STATUSES = ['pending', 'approved', 'rejected'];
 
+// STEP CARDS-SEARCH – payment status -> PortalCard status tone
+const PAYMENT_STATUS_TONE = {
+  pending: 'warn',
+  approved: 'ok',
+  rejected: 'danger',
+};
+
 const AdminPayments = () => {
   const translate = useTranslate();
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [statusFilter, setStatusFilter] = useState('pending');
+  // STEP CARDS-SEARCH – search (student naam / amount / month) – client-side,
+  // server status filter waise hi rehta hai
+  const [query, setQuery] = useState('');
   const [actionLoadingId, setActionLoadingId] = useState(null);
   const [receiptLoadingId, setReceiptLoadingId] = useState(null);
   const [rejectTargetId, setRejectTargetId] = useState(null);
@@ -153,6 +166,12 @@ const AdminPayments = () => {
     }
   };
 
+  // STEP CARDS-SEARCH – search filter (client-side, matchesQuery/normalizeText)
+  const visiblePayments = useMemo(() => payments.filter((payment) => matchesQuery(
+    `${payment.studentId?.name || ''} ${payment.amount || ''} ${payment.forMonth || ''} ${payment.status || ''}`,
+    query,
+  )), [payments, query]);
+
   return (
     <section className="admin-payments">
       <div className="admin-payments-container">
@@ -171,6 +190,16 @@ const AdminPayments = () => {
               </button>
             ))}
           </div>
+
+          {!loading && payments.length > 0 ? (
+            <ListSearch
+              id="admin-payments-search"
+              value={query}
+              onChange={setQuery}
+              placeholder="Search by student or amount"
+              ariaLabel="Search payments by student or amount"
+            />
+          ) : null}
 
           {reauthRequired ? (
             <div className="admin-payments-reauth">
@@ -229,45 +258,52 @@ const AdminPayments = () => {
             <p className="admin-payments-empty">No payments found</p>
           ) : null}
 
-          {!loading && !error && payments.length > 0 ? (
+          {!loading && !error && payments.length > 0 && visiblePayments.length === 0 ? (
+            <p className="admin-payments-empty">
+              {`No payments match "${query.trim()}"`}
+            </p>
+          ) : null}
+
+          {!loading && !error && visiblePayments.length > 0 ? (
             <div className="admin-payments-list">
-              {payments.map((payment) => (
-                <div key={payment._id} className="admin-payments-item">
-                  <div className="admin-payments-item-header">
-                    <h3 className="admin-payments-item-name">{payment.studentId?.name || '—'}</h3>
-                    <span className={`admin-payments-status admin-payments-status-${payment.status || 'pending'}`}>{payment.status}</span>
-                  </div>
-                  <p className="admin-payments-item-text">Student: {payment.studentId?.name || '—'}</p>
-                  <p className="admin-payments-item-text">Amount: {payment.amount}</p>
-                  <p className="admin-payments-item-text">Date: {payment.forMonth || payment.createdAt}</p>
-                  <p className="admin-payments-item-text">Status: {payment.status}</p>
-                  <p className="admin-payments-item-text">Paid on: {formatDate(payment.paidAt) || '-'}</p>
-
-                  <div className="admin-payments-item-actions">
-                    {payment.receiptKey ? (
-                      <Button type="button" variant="ghost" className="admin-payments-view" disabled={receiptLoadingId === payment._id} onClick={() => handleViewReceipt(payment._id)}>
-                        {receiptLoadingId === payment._id ? 'Opening...' : 'View receipt'}
+              {visiblePayments.map((payment) => (
+                <PortalCard
+                  key={payment._id}
+                  title={payment.studentId?.name || '—'}
+                  status={payment.status || 'pending'}
+                  tone={PAYMENT_STATUS_TONE[payment.status] || 'muted'}
+                  chips={[
+                    `Amount: ${payment.amount}`,
+                    `Date: ${payment.forMonth || payment.createdAt}`,
+                    `Paid on: ${formatDate(payment.paidAt) || '-'}`,
+                  ]}
+                  actions={
+                    <>
+                      {payment.receiptKey ? (
+                        <Button type="button" variant="ghost" className="admin-payments-view" disabled={receiptLoadingId === payment._id} onClick={() => handleViewReceipt(payment._id)}>
+                          {receiptLoadingId === payment._id ? 'Opening...' : 'View receipt'}
+                        </Button>
+                      ) : null}
+                      <Button type="button" variant="primary" className="admin-payments-approve" disabled={actionLoadingId === payment._id} onClick={() => handleApprove(payment._id)}>
+                        {actionLoadingId === payment._id ? 'Approving...' : 'Approve'}
                       </Button>
-                    ) : null}
-                    <Button type="button" variant="primary" className="admin-payments-approve" disabled={actionLoadingId === payment._id} onClick={() => handleApprove(payment._id)}>
-                      {actionLoadingId === payment._id ? 'Approving...' : 'Approve'}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="admin-payments-reject"
-                      disabled={actionLoadingId === payment._id}
-                      onClick={() => {
-                        setRejectTargetId(rejectTargetId === payment._id ? null : payment._id);
-                        if (rejectTargetId !== payment._id) {
-                          setRejectReason('');
-                        }
-                      }}
-                    >
-                      Reject
-                    </Button>
-                  </div>
-
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="admin-payments-reject"
+                        disabled={actionLoadingId === payment._id}
+                        onClick={() => {
+                          setRejectTargetId(rejectTargetId === payment._id ? null : payment._id);
+                          if (rejectTargetId !== payment._id) {
+                            setRejectReason('');
+                          }
+                        }}
+                      >
+                        Reject
+                      </Button>
+                    </>
+                  }
+                >
                   {rejectTargetId === payment._id ? (
                     <div className="admin-payments-reject-row">
                       <input className="admin-payments-reject-input" type="text" value={rejectReason} onChange={(event) => setRejectReason(event.target.value)} placeholder="Rejection reason" />
@@ -279,7 +315,7 @@ const AdminPayments = () => {
                       </button>
                     </div>
                   ) : null}
-                </div>
+                </PortalCard>
               ))}
             </div>
           ) : null}

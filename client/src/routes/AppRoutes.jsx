@@ -40,7 +40,6 @@ import { AdminSettings } from '../pages/admin/AdminSettings';
 import { AdminAdmissionInquiries } from '../pages/admin/AdminAdmissionInquiries';
 import { AdminUpcomingBatches } from '../pages/admin/AdminUpcomingBatches';
 import { AdminBatches } from '../pages/admin/AdminBatches';
-import { AdminBatchEdit } from '../pages/admin/AdminBatchEdit';
 import { AdminTeamMembers } from '../pages/admin/AdminTeamMembers';
 import { AdminNotifications } from '../pages/admin/AdminNotifications';
 import { FounderPayroll } from '../pages/founder/FounderPayroll';
@@ -231,14 +230,11 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
-        {/* UX-S2 – batch edit apni alag page par */}
+        {/* STEP BATCH-EDIT-SHEET – edit ab /admin/batches ki sheet mein;
+            purane link redirect taur par wahi page par (koi link na toote) */}
         <Route
           path="/admin/batches/:id/edit"
-          element={
-            <ProtectedRoute roles={['admin', 'founder']}>
-              <AdminBatchEdit />
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/admin/batches" replace />}
         />
         <Route
           path="/admin/upcoming-batches"

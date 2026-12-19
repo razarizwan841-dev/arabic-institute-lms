@@ -19,4 +19,13 @@ const normalizeText = (text) => {
   return normalized.trim().toLowerCase();
 };
 
-export { normalizeText };
+// STEP CARDS-SEARCH – list pages ka unified substring match (normalizeText se).
+// Query khaali ho to hamesha true. (ListSearch.jsx sirf component export kare,
+// isliye yahan rakha – react-refresh only-export-components warning ke liye.)
+const matchesQuery = (haystack, query) => {
+  const needle = normalizeText(query || '');
+  if (!needle) return true;
+  return normalizeText(String(haystack ?? '')).includes(needle);
+};
+
+export { normalizeText, matchesQuery };

@@ -1,33 +1,104 @@
-/* AdminTeachers.css — M7.6
-   Admin teachers list + create teacher. Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+/* AdminTeachers.css — STEP ADMIN-TEACHERS (client only)
+   Teachers list + search/filter + detail panel + create panel.
+   Mobile-first: base = 360px mobile, phir tablet 768px, phir laptop 1024px.
+   Glass theme variables reuse (--surface, --surface-strong, --border, --text,
+   --muted, --emerald, --radius-md, --radius-lg, --bg) → light/dark dono chalte hain.
+   Touch targets 44px+. position: fixed nahi – mobile sheet absolute + sticky card,
+   laptop par sticky side panel. */
 
 .admin-teachers {
-  padding-block: 32px 56px;
+  position: relative; /* mobile sheet (absolute) ka containing block */
+  padding-block: 16px 40px;
 }
 
 .admin-teachers-container {
   width: 100%;
-  max-width: 720px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 12px;
 }
 
-.admin-teachers-card {
-  /* .glass-card from aurora-glass.css */
+/* ---------- Header (title + "+ Create") ---------- */
+
+.admin-teachers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 14px;
 }
 
 .admin-teachers-title {
-  font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
 }
 
-.admin-teachers-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-  margin-block: 0;
+.admin-teachers-create {
+  min-height: 44px;
+  padding-inline: 16px;
+  flex: none;
 }
+
+/* ---------- Grid: list (left) + panel/sheet (right) ---------- */
+
+.admin-teachers-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-teachers-list-col {
+  padding: 14px;
+  min-width: 0;
+}
+
+/* ---------- Search + filter chips ---------- */
+
+.admin-teachers-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block-end: 14px;
+}
+
+.admin-teachers-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-teachers-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-teachers-chip:hover {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.admin-teachers-chip.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.admin-teachers-chip:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+/* ---------- Teacher list (cards ab shared PortalCard hain) ---------- */
 
 .admin-teachers-list {
   display: flex;
@@ -35,24 +106,7 @@
   gap: 12px;
 }
 
-.admin-teachers-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
-}
-
-.admin-teachers-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.admin-teachers-item-name {
-  font-size: 18px;
-  margin-block: 0;
-}
+/* ---------- Status pill (detail panel) ---------- */
 
 .admin-teachers-status {
   display: inline-flex;
@@ -65,83 +119,355 @@
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
+  white-space: nowrap;
 }
 
-.admin-teachers-item-text {
+.admin-teachers-status-active {
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.admin-teachers-status-suspended {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.admin-teachers-status-deactivated {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* ---------- Empty / hint ---------- */
+
+.admin-teachers-empty {
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.6;
-  margin: 6px 0 0;
+  text-align: center;
+  margin: 8px 0;
 }
 
+.admin-teachers-hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ---------- Panel: mobile sheet (absolute, no fixed) / laptop side panel ---------- */
+
+.admin-teachers-panel {
+  display: none;
+}
+
+.admin-teachers-panel-backdrop {
+  display: none;
+}
+
+.admin-teachers-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.admin-teachers-panel-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-teachers-panel-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.admin-teachers-panel-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-teachers-panel-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .admin-teachers-panel.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .admin-teachers-panel.is-open .admin-teachers-panel-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* card (z-index 1) iske upar */
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .admin-teachers-panel.is-open .admin-teachers-panel-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: admin-teachers-sheet-in 0.2s ease;
+  }
+}
+
+@keyframes admin-teachers-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-teachers-panel.is-open .admin-teachers-panel-card {
+    animation: none;
+  }
+}
+
+/* ---------- Create form ---------- */
+
 .admin-teachers-form {
-  margin-block: 20px 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.admin-teachers-form-title {
-  font-size: 18px;
-  margin-block: 0;
-}
-
-.admin-teachers-form-field {
+.admin-teachers-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.admin-teachers-form-label {
+.admin-teachers-label {
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
 }
 
-.admin-teachers-form-input {
+.admin-teachers-input {
   min-height: 44px;
+  width: 100%;
   padding: 10px 12px;
-  border-radius: var(--radius-md);
   border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
   font-size: 14px;
 }
 
-.admin-teachers-form-submit {
+.admin-teachers-input:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 1px;
+}
+
+.admin-teachers-input::placeholder {
+  color: var(--muted);
+}
+
+.admin-teachers-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-teachers-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-teachers-mode.is-on {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.admin-teachers-mode-input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald);
+}
+
+.admin-teachers-submit {
   width: 100%;
   min-height: 48px;
-  margin-top: 8px;
-}
-
-/* ---------- Tablet and up ---------- */
-
-@media (min-width: 768px) {
-  .admin-teachers {
-    padding-block: 40px 64px;
-  }
-
-  .admin-teachers-container {
-    padding-inline: 24px;
-  }
-
-  .admin-teachers-card {
-    padding: 24px;
-  }
-}
-
-/* ---------- Laptop and up ---------- */
-
-@media (min-width: 1024px) {
-  .admin-teachers-container {
-    max-width: 820px;
-  }
+  margin-top: 4px;
 }
 
 .admin-teachers-form-error {
   margin: 0;
   color: #ef4444;
   font-size: 13px;
+}
+
+/* ---------- Detail (profile + batches) ---------- */
+
+.admin-teachers-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-teachers-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block-end: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-teachers-profile-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-teachers-profile-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-teachers-section-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+
+.admin-teachers-section-sub {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-teachers-batch-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-teachers-batches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-teachers-batch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.admin-teachers-batch-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.admin-teachers-batch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.admin-teachers-batch-level {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.admin-teachers-batch-schedule {
+  color: var(--muted);
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .admin-teachers {
+    padding-block: 24px 56px;
+  }
+
+  .admin-teachers-container {
+    padding-inline: 24px;
+  }
+
+  .admin-teachers-list-col {
+    padding: 20px;
+  }
+
+  .admin-teachers-tools {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .admin-teachers-tools > .list-search {
+    width: min(320px, 100%);
+  }
+}
+
+/* ---------- Laptop and up (1024+): list left, detail/create right side panel ---------- */
+
+@media (min-width: 1024px) {
+  .admin-teachers-grid {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .admin-teachers-panel {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .admin-teachers-panel-backdrop {
+    display: none;
+  }
 }

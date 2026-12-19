@@ -1,0 +1,139 @@
+/* PortalCard.css — STEP CARDS-SEARCH
+   Ek hi card design: bold naam + status pill + meta chips + body/actions.
+   Saare colors theme variables se → light ([data-theme='light']) aur dark
+   dono mode mein sahi. position: fixed nahi; mobile-first (base = mobile). */
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 44px; /* tap area 44px+ */
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: start;
+}
+
+.portal-card.is-tappable {
+  cursor: pointer;
+}
+
+.portal-card.is-tappable:hover,
+.portal-card.is-tappable:focus-visible {
+  border-color: var(--emerald);
+  background: var(--surface-strong);
+  outline: none;
+}
+
+.portal-card.is-selected {
+  border-color: var(--emerald);
+}
+
+.portal-card.is-dimmed {
+  opacity: 0.7;
+}
+
+/* ---------- Head: bold naam + status pill ---------- */
+
+.portal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.portal-card-title {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.portal-card-status {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.portal-card-status--ok {
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.portal-card-status--info {
+  color: var(--cyan);
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.portal-card-status--warn {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.portal-card-status--danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Light mode mein amber/laal chhote text par zyada readable */
+[data-theme='light'] .portal-card-status--warn {
+  color: #b45309;
+}
+
+/* ---------- Meta chips ---------- */
+
+.portal-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portal-card-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Body (comment/message/custom controls) ---------- */
+
+.portal-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Actions (buttons 44px+) ---------- */
+
+.portal-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.portal-card-actions .btn {
+  min-height: 44px;
+}
