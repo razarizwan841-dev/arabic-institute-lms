@@ -1,7 +1,7 @@
 // Admin Input Validators using Zod (TECHNICAL_STANDARDS.md section 3)
 import { z } from 'zod';
 import { emailSchema } from './emailValidator.js';
-import { CLASS_MODES } from '../config/constants.js';
+import { CLASS_MODES, ADMISSION_INQUIRY_STATUS } from '../config/constants.js';
 
 const updateStudentSchema = z.object({
   confirmedLevel: z.number().int().min(1).max(8).optional(),
@@ -126,6 +126,24 @@ const teacherStatusSchema = z
   })
   .strict();
 
+// GET /api/admin/admission-inquiries (query)
+const listAdmissionInquiriesSchema = z.object({
+  status: z.enum(Object.values(ADMISSION_INQUIRY_STATUS)).optional(),
+  q: z
+    .string()
+    .trim()
+    .max(100, 'q is too long')
+    .optional()
+    .transform((value) => (value ? value : undefined)),
+  page: z.coerce.number().int().min(1, 'page must be >= 1').optional(),
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1, 'limit must be >= 1')
+    .optional()
+    .transform((value) => (value === undefined ? undefined : Math.min(value, 50)))
+});
+
 export {
   updateStudentSchema,
   lockStudentSchema,
@@ -140,5 +158,6 @@ export {
   addSubstitutionSchema,
   updateBatchNameSchema,
   updateBatchAssignmentSchema,
-  teacherStatusSchema
+  teacherStatusSchema,
+  listAdmissionInquiriesSchema
 };

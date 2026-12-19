@@ -36,7 +36,8 @@ import {
   addSubstitutionSchema,
   updateBatchNameSchema,
   updateBatchAssignmentSchema,
-  teacherStatusSchema
+  teacherStatusSchema,
+  listAdmissionInquiriesSchema
 } from '../validators/adminValidator.js';
 
 const router = express.Router();
@@ -140,7 +141,11 @@ router.post('/upcoming-batches', asyncHandler(upcomingBatchController.createUpco
 router.patch('/upcoming-batches/:id', asyncHandler(upcomingBatchController.updateUpcomingBatch));
 router.delete('/upcoming-batches/:id', asyncHandler(upcomingBatchController.deleteUpcomingBatch));
 
-router.get('/admission-inquiries', asyncHandler(admissionInquiryController.listAdmissionInquiries));
+router.get(
+  '/admission-inquiries',
+  validate(listAdmissionInquiriesSchema, 'query'),
+  asyncHandler(admissionInquiryController.listAdmissionInquiries)
+);
 router.patch('/admission-inquiries/:id/status', asyncHandler(admissionInquiryController.updateAdmissionInquiryStatus));
 
 router.get('/team-members', asyncHandler(teamController.listTeamMembers));
