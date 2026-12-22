@@ -33,13 +33,18 @@ const createTeacherSchema = z.object({
   monthlySalary: z.number().positive('Monthly salary must be positive').optional()
 });
 
-const updateTeacherSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required').optional(),
-  phone: z.string().optional(),
-  specialization: z.string().optional(),
-  teachingModes: z.array(z.enum(Object.values(CLASS_MODES))).optional(),
-  monthlySalary: z.number().positive('Monthly salary must be positive').optional()
-});
+const updateTeacherSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Name must be at least 2 characters').max(80, 'Name must be at most 80 characters').optional(),
+    email: emailSchema({ required: false }),
+    phone: z.string().trim().min(7, 'Phone must be at least 7 characters').max(20, 'Phone must be at most 20 characters').optional(),
+    specialization: z.string().trim().max(100, 'Specialization must be at most 100 characters').optional(),
+    teachingModes: z.array(z.enum(Object.values(CLASS_MODES))).optional()
+  })
+  .strict()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: 'At least one field is required'
+  });
 
 const createPreRegisterSchema = z.object({
   name: z.string().trim().min(1, 'Name is required'),

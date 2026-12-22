@@ -1,4 +1,4 @@
-/* StudentAttendance.css — A3 */
+﻿/* StudentAttendance.css */
 .student-attendance {
   padding-block: 32px 56px;
 }
@@ -11,71 +11,113 @@
 }
 
 .student-attendance-card {
-  /* .glass-card */
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+}
+
+.student-attendance-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .student-attendance-title {
+  margin: 0 0 16px;
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  color: #0f172a;
 }
 
 .student-attendance-totals {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
   margin-block: 0 16px;
 }
 
 .student-attendance-total {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .student-attendance-total-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .student-attendance-total-value {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
 }
 
 .student-attendance-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-block: 16px 0;
 }
 
 .student-attendance-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .student-attendance-item-text {
-  color: var(--muted);
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.6;
   margin: 2px 0;
 }
 
 .student-attendance-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
   margin-block: 0;
+}
+
+[data-theme='dark'] .student-attendance-title {
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .student-attendance-total,
+[data-theme='dark'] .student-attendance-item {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .student-attendance-total-label {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .student-attendance-total-value {
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .student-attendance-item-text,
+[data-theme='dark'] .student-attendance-empty {
+  color: #e2e8f0;
 }
 
 @media (min-width: 768px) {

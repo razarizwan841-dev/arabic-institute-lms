@@ -20,6 +20,13 @@
   font-size: 26px;
   text-align: center;
   margin-block: 0 16px;
+
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0f172a;}
+
+[data-theme='dark'] .founder-payroll-title {
+  color: #f8fafc;
 }
 
 .founder-payroll-generate {
@@ -38,7 +45,7 @@
 }
 
 .founder-payroll-generate-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -59,7 +66,7 @@
 }
 
 .founder-payroll-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;
@@ -97,14 +104,14 @@
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--muted);
+  color: #1f2937;
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
 }
 
 .founder-payroll-item-text {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   line-height: 1.6;
   margin: 6px 0 0;
@@ -140,4 +147,16 @@
   .founder-payroll-container {
     max-width: 820px;
   }
+}
+
+
+/* card-text-dark */
+[data-theme='dark'] .founder-payroll-generate-label {
+  color: #d1d5db;
+}
+
+[data-theme='dark'] .founder-payroll-empty,
+[data-theme='dark'] .founder-payroll-status,
+[data-theme='dark'] .founder-payroll-item-text {
+  color: #e5e7eb;
 }

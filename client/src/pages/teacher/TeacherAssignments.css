@@ -20,6 +20,13 @@
   font-size: 26px;
   text-align: center;
   margin-block: 0 16px;
+
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0f172a;}
+
+[data-theme='dark'] .teacher-assignments-title {
+  color: #f8fafc;
 }
 
 .teacher-assignments-form {

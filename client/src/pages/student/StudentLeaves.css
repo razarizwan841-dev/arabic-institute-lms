@@ -1,4 +1,4 @@
-/* StudentLeaves.css — L3 */
+﻿/* StudentLeaves.css */
 .student-leaves {
   padding-block: 32px 56px;
 }
@@ -11,24 +11,39 @@
 }
 
 .student-leaves-card {
-  /* .glass-card */
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+}
+
+.student-leaves-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .student-leaves-title {
+  margin: 0 0 16px;
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  color: #0f172a;
 }
 
 .student-leaves-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .student-leaves-field {
@@ -38,77 +53,142 @@
 }
 
 .student-leaves-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .student-leaves-input {
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
   font-size: 14px;
+  font-weight: 500;
   width: 100%;
 }
 
 .student-leaves-submit {
   width: 100%;
-  min-height: 48px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .student-leaves-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-block: 16px 0;
 }
 
 .student-leaves-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .student-leaves-item-text {
-  color: var(--muted);
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.6;
   margin: 2px 0;
 }
 
 .student-leaves-badge {
   display: inline-block;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: capitalize;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  margin-top: 6px;
 }
 
 .student-leaves-badge-pending {
-  background: rgba(234, 179, 8, 0.12);
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
 }
 
 .student-leaves-badge-approved {
-  background: rgba(34, 197, 94, 0.12);
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
 }
 
 .student-leaves-badge-rejected {
-  background: rgba(239, 68, 68, 0.12);
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
 }
 
 .student-leaves-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
   margin-block: 0;
+}
+
+[data-theme='dark'] .student-leaves-title {
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .student-leaves-form,
+[data-theme='dark'] .student-leaves-item {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .student-leaves-label {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .student-leaves-input {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .student-leaves-item-text,
+[data-theme='dark'] .student-leaves-empty {
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .student-leaves-badge {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .student-leaves-badge-pending {
+  background: rgba(180, 83, 9, 0.18);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .student-leaves-badge-approved {
+  background: rgba(4, 120, 87, 0.18);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .student-leaves-badge-rejected {
+  background: rgba(185, 28, 28, 0.18);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
 }
 
 @media (min-width: 768px) {

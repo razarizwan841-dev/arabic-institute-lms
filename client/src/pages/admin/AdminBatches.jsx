@@ -3,7 +3,7 @@ import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
 import { ListSearch } from '../../components/common/ListSearch';
-import { PortalCard } from '../../components/common/PortalCard';
+// PortalCard removed: batches use custom .admin-batch-card
 import { matchesQuery } from '../../utils/normalizeText';
 import { formatTime12 } from '../../utils/formatTime';
 import { StudentPicker } from '../../components/common/StudentPicker';
@@ -25,12 +25,47 @@ const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const TIMEZONES = ['Asia/Karachi', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'UTC'];
 
-// STEP CARDS-SEARCH – batch status -> PortalCard status tone
-const BATCH_STATUS_TONE = {
-  active: 'ok',
-  completed: 'info',
-  cancelled: 'danger',
+const statusLabel = (status) => {
+  if (!status) return 'Unknown';
+  return String(status).charAt(0).toUpperCase() + String(status).slice(1);
 };
+
+const TicketIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z" />
+    <path d="M9 8h.01M9 12h.01M9 16h.01" />
+  </svg>
+);
+
+const BookIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+  </svg>
+);
+
+const PeopleIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+);
+
+const CalendarIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4M8 2v4M3 10h18" />
+  </svg>
+);
+
+const ClockIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 3" />
+  </svg>
+);
 
 const toMinutes = (value) => {
   if (!value || !value.includes(':')) return null;
@@ -336,47 +371,91 @@ const AdminBatches = () => {
 
             {!loading && visibleBatches.length > 0 ? (
               <div className="admin-batches-list">
-                {visibleBatches.map((batch) => (
-                  <PortalCard
-                    key={batch.id}
-                    title={batch.name}
-                    status={batch.status}
-                    tone={BATCH_STATUS_TONE[batch.status] || 'muted'}
-                    chips={[
-                      `Level: ${batch.levelName || '—'}`,
-                      batch.classMode === 'one_to_one' ? '1-to-1' : 'Group',
-                      `Schedule: ${formatDays(batch.schedule?.daysOfWeek)} · ${
-                        batch.schedule
-                          ? `${formatTime12(batch.schedule.startTime)} – ${formatTime12(batch.schedule.endTime)}`
-                          : '—'
-                      } · ${batch.schedule?.timezone || '—'}`,
-                    ]}
-                    onClick={() => openEdit(batch.id)}
-                    aria-label={`Edit ${batch.name || 'batch'}`}
-                    actions={(
-                      <Button
-                        variant="ghost"
-                        onClick={(event) => {
-                          event.stopPropagation();
+                {visibleBatches.map((batch) => {
+                  const days = formatDays(batch.schedule?.daysOfWeek);
+                  const timeRange = batch.schedule
+                    ? `${formatTime12(batch.schedule.startTime)} - ${formatTime12(batch.schedule.endTime)}`
+                    : '?';
+                  const timezone = batch.schedule?.timezone || '?';
+                  const status = batch.status || 'unknown';
+                  return (
+                    <article
+                      key={batch.id}
+                      className="admin-batch-card"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Edit ${batch.name || 'batch'}`}
+                      onClick={() => openEdit(batch.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
                           openEdit(batch.id);
-                        }}
-                      >
-                        Edit
-                      </Button>
-                    )}
-                  >
-                    {(batch.cancelledDates || []).length > 0 ? (
-                      <span className="admin-batches-chips">
-                        <span className="admin-batches-chips-label">Cancelled:</span>
-                        {batch.cancelledDates.map((date) => (
-                          <span key={date} className="admin-batches-chip admin-batches-chip--cancelled">
-                            {formatDateOnly(date)}
-                          </span>
-                        ))}
-                      </span>
-                    ) : null}
-                  </PortalCard>
-                ))}
+                        }
+                      }}
+                    >
+                      <div className="admin-batch-card-head">
+                        <div className="admin-batch-card-title-wrap">
+                          <span className="admin-batch-card-title-icon" aria-hidden="true"><TicketIcon /></span>
+                          <p className="admin-batch-card-name" title={batch.name || ''}>{batch.name || '?'}</p>
+                        </div>
+                        <span className={`admin-batch-card-pill is-${status}`}>
+                          <span className="admin-batch-card-pill-dot" aria-hidden="true" />
+                          {statusLabel(status)}
+                        </span>
+                      </div>
+
+                      <div className="admin-batch-card-chips">
+                        <span className="admin-batch-card-chip is-level">
+                          <span className="admin-batch-card-chip-icon" aria-hidden="true"><BookIcon /></span>
+                          <span className="admin-batch-card-chip-text">Level: {batch.levelName || '?'}</span>
+                        </span>
+                        <span className="admin-batch-card-chip">
+                          <span className="admin-batch-card-chip-icon" aria-hidden="true"><PeopleIcon /></span>
+                          <span className="admin-batch-card-chip-text">{batch.classMode === 'one_to_one' ? '1-to-1' : 'Group'}</span>
+                        </span>
+                      </div>
+
+                      <div className="admin-batch-card-schedule">
+                        <p className="admin-batch-card-schedule-line">
+                          <span className="admin-batch-card-schedule-icon" aria-hidden="true"><CalendarIcon /></span>
+                          <span className="admin-batch-card-schedule-text">{days} ? {timeRange}</span>
+                        </p>
+                        <p className="admin-batch-card-schedule-tz">
+                          <span className="admin-batch-card-schedule-tz-icon" aria-hidden="true"><ClockIcon /></span>
+                          <span>{timezone}</span>
+                        </p>
+                      </div>
+
+                      {(batch.cancelledDates || []).length > 0 ? (
+                        <div className="admin-batch-card-cancelled">
+                          <p className="admin-batch-card-cancelled-label">Cancelled Sessions</p>
+                          <div className="admin-batch-card-cancelled-chips">
+                            {batch.cancelledDates.map((date) => (
+                              <span key={date} className="admin-batch-card-cancelled-chip">
+                                {formatDateOnly(date)}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      <div className="admin-batch-card-divider" />
+
+                      <div className="admin-batch-card-footer">
+                        <Button
+                          variant="primary"
+                          className="admin-batch-card-edit-btn"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            openEdit(batch.id);
+                          }}
+                        >
+                          Edit Batch
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             ) : null}
           </div>

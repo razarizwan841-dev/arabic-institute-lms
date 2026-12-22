@@ -16,6 +16,7 @@
 
 .admin-settings-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: center;
   margin-block: 0 16px;
 }
@@ -38,7 +39,7 @@
 }
 
 .admin-settings-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }

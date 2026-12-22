@@ -1,9 +1,29 @@
 // Admin Teacher Controller (M5a) – API_CONTRACT.md section 6 & WORKFLOW.md section 5
+import jwt from 'jsonwebtoken';
 import { User, Batch } from '../../models/index.js';
 import { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 import * as sessionService from '../../services/sessionService.js';
 import AppError from '../../utils/AppError.js';
+
+function assertReauth(req) {
+  const reauthToken = req.headers['x-reauth'];
+  if (!reauthToken) {
+    throw new AppError('REAUTH_REQUIRED', 'Re-authentication is required for this sensitive action', 403);
+  }
+  try {
+    const decoded = jwt.verify(reauthToken, process.env.JWT_SECRET);
+    if (!decoded || decoded.purpose !== 'reauth') {
+      throw new AppError('REAUTH_REQUIRED', 'Invalid re-authentication token', 403);
+    }
+    if (decoded.userId !== req.user._id.toString()) {
+      throw new AppError('REAUTH_REQUIRED', 'Re-authentication token does not match current user', 403);
+    }
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    throw new AppError('REAUTH_REQUIRED', 'Re-authentication token has expired or is invalid', 403);
+  }
+}
 
 // GET /api/admin/teachers – list teachers (monthlySalary never leaves the server)
 async function getTeachers(req, res) {
@@ -80,21 +100,31 @@ async function createTeacher(req, res) {
   });
 }
 
-// PATCH /api/admin/teachers/:id – edit teacher info. monthlySalary in body -> FORBIDDEN (founder only).
+// PATCH /api/admin/teachers/:id ? edit teacher info (email change requires reauth)
 async function updateTeacher(req, res) {
   const teacher = await User.findOne({ _id: req.params.id, role: ROLES.TEACHER });
   if (!teacher) {
     throw new AppError('NOT_FOUND', 'Teacher not found', 404);
   }
 
-  const { name, phone, specialization, teachingModes } = req.body;
+  const { name, email, phone, specialization, teachingModes } = req.body;
 
-  if (req.body.monthlySalary !== undefined) {
-    throw new AppError('FORBIDDEN', 'Admins cannot set a teacher monthly salary', 403);
+  const nextEmail = typeof email === 'string' ? email.trim().toLowerCase() : undefined;
+  const emailChanging = nextEmail !== undefined && nextEmail !== teacher.email;
+
+  if (emailChanging) {
+    assertReauth(req);
+    const existing = await User.findOne({ email: nextEmail, _id: { $ne: teacher._id } }).select('_id').lean();
+    if (existing) {
+      throw new AppError('CONFLICT', 'Teacher email is already in use', 409);
+    }
   }
 
   if (name !== undefined) {
     teacher.name = name;
+  }
+  if (emailChanging) {
+    teacher.email = nextEmail;
   }
   if (phone !== undefined) {
     teacher.phone = phone;
@@ -110,8 +140,20 @@ async function updateTeacher(req, res) {
 
   await teacher.save();
 
+  if (emailChanging) {
+    await sessionService.revokeAllUserSessions(teacher._id, 'email_changed');
+  }
+
   res.status(200).json({
-    data: teacher
+    data: {
+      id: teacher._id,
+      name: teacher.name,
+      email: teacher.email,
+      phone: teacher.phone,
+      specialization: teacher.teacherProfile?.specialization ?? '',
+      teachingModes: teacher.teacherProfile?.teachingModes ?? [],
+      accountStatus: teacher.accountStatus
+    }
   });
 }
 

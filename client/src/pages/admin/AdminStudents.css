@@ -1,6 +1,4 @@
-/* AdminStudents.css — M7.3
-   Admin students list (read-only). Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
-
+/* AdminStudents.css — student cards (reference style) */
 .admin-students {
   padding-block: 32px 56px;
 }
@@ -18,18 +16,22 @@
 
 .admin-students-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: center;
   margin-block: 0 16px;
 }
 
 .admin-students-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;
 }
 
-/* STEP CARDS-SEARCH – cards ab shared PortalCard; list se pehle search */
+[data-theme='dark'] .admin-students-empty {
+  color: #e5e7eb;
+}
+
 .admin-students-card .list-search {
   margin-block-end: 14px;
 }
@@ -40,36 +42,284 @@
   gap: 12px;
 }
 
-.admin-students-level {
+/* ---------- Student card ---------- */
+.admin-student-card {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
-  align-items: center;
-  flex: 1 1 220px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  text-align: left;
 }
 
-.admin-students-level-label {
-  color: var(--muted);
+[data-theme='dark'] .admin-student-card {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.admin-student-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-student-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-student-card-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+[data-theme='dark'] .admin-student-card-avatar {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.25);
+}
+
+.admin-student-card-name {
+  margin: 0;
+  min-width: 0;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+[data-theme='dark'] .admin-student-card-name {
+  color: #f8fafc;
+}
+
+.admin-student-card-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  text-transform: capitalize;
+}
+
+.admin-student-card-pill.is-active {
+  color: #047857;
+  background: rgba(4, 120, 87, 0.1);
+  border-color: rgba(4, 120, 87, 0.35);
+}
+
+.admin-student-card-pill.is-pending {
+  color: #0e7490;
+  background: rgba(14, 116, 144, 0.1);
+  border-color: rgba(14, 116, 144, 0.35);
+}
+
+.admin-student-card-pill.is-suspended {
+  color: #b45309;
+  background: rgba(180, 83, 9, 0.1);
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+.admin-student-card-pill.is-deactivated {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.1);
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+[data-theme='dark'] .admin-student-card-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .admin-student-card-pill.is-active {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(110, 231, 183, 0.35);
+}
+
+[data-theme='dark'] .admin-student-card-pill.is-pending {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.14);
+  border-color: rgba(103, 232, 249, 0.35);
+}
+
+[data-theme='dark'] .admin-student-card-pill.is-suspended {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(252, 211, 77, 0.35);
+}
+
+[data-theme='dark'] .admin-student-card-pill.is-deactivated {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(252, 165, 165, 0.35);
+}
+
+.admin-student-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-student-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 100%;
+}
+
+[data-theme='dark'] .admin-student-card-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.admin-student-card-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #475569;
+}
+
+.admin-student-card-chip-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+[data-theme='dark'] .admin-student-card-chip-icon {
+  color: #cbd5e1;
+}
+
+.admin-student-card-chip-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-student-card-divider {
+  height: 1px;
+  background: #e2e8f0;
+  width: 100%;
+}
+
+[data-theme='dark'] .admin-student-card-divider {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.admin-student-card-level-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-student-card-level-label {
+  color: #475569;
   font-size: 13px;
   font-weight: 600;
 }
 
-.admin-students-level-select {
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+[data-theme='dark'] .admin-student-card-level-label {
+  color: #cbd5e1;
+}
+
+.admin-student-card-select {
+  min-height: 36px;
+  min-width: 96px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .admin-student-card-select {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.admin-student-card-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-student-card-btn {
+  min-height: 40px;
+  width: 100%;
+  justify-content: center;
   font-size: 14px;
 }
 
-.admin-students-level-save {
-  min-height: 44px;
+.admin-student-card-btn-lock {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
 }
 
-.admin-students-lock-btn {
-  min-height: 44px;
+.admin-student-card-btn-lock:hover {
+  background: #f1f5f9;
+}
+
+.admin-student-card-btn-lock.is-unlock {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(180, 83, 9, 0.35);
+  color: #b45309;
+}
+
+.admin-student-card-btn-lock.is-unlock:hover {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+[data-theme='dark'] .admin-student-card-btn-lock {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .admin-student-card-btn-lock.is-unlock {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(252, 211, 77, 0.35);
+  color: #fcd34d;
+}
+
+.admin-student-card-btn-save {
+  /* uses primary Button styling; ensure filled emerald feel */
 }
 
 /* ---------- Tablet and up ---------- */

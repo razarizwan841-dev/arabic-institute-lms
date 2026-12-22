@@ -17,7 +17,7 @@
 }
 
 .admin-batch-edit-meta-item {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -32,7 +32,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--muted);
+  color: #1f2937;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
@@ -93,7 +93,7 @@
 }
 
 .admin-batch-edit-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -174,7 +174,7 @@
 .admin-batch-edit-day-chip--selected {
   background: var(--emerald);
   border-color: var(--emerald);
-  color: #022c22;
+  color: #111827;
 }
 
 .admin-batch-edit-day-chip:focus-visible {
@@ -203,7 +203,7 @@
 }
 
 .admin-batch-edit-chips-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -228,7 +228,7 @@
 }
 
 .admin-batch-edit-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 13px;
   margin: 0;
 }

@@ -16,6 +16,7 @@
 
 .admin-reviews-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: center;
   margin-block: 0 16px;
 }
@@ -77,7 +78,7 @@
 /* List ke upar chhota summary (sirf pendingCount > 5) */
 .admin-reviews-pending-summary {
   margin: 0 0 10px;
-  color: var(--muted);
+  color: #1f2937;
   font-size: 12px;
   line-height: 1.4;
 }
@@ -85,7 +86,7 @@
 .admin-reviews-tab--active {
   background: var(--emerald);
   border-color: var(--emerald);
-  color: #022c22;
+  color: #111827;
 }
 
 .admin-reviews-tab:focus-visible {
@@ -108,7 +109,7 @@
 }
 
 .admin-reviews-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;

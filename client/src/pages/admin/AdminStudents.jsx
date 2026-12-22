@@ -3,7 +3,6 @@ import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
 import { ListSearch } from '../../components/common/ListSearch';
-import { PortalCard } from '../../components/common/PortalCard';
 import { matchesQuery } from '../../utils/normalizeText';
 import { getStudents, updateStudent, toggleStudentLock } from '../../services/adminService';
 import { useTranslate } from '../../hooks/useTranslate';
@@ -12,12 +11,30 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './AdminStudents.css';
 
-// STEP CARDS-SEARCH – accountStatus -> PortalCard status tone
-const STUDENT_STATUS_TONE = {
-  active: 'ok',
-  pending: 'info',
-  suspended: 'warn',
-  deactivated: 'danger',
+const MailIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 6h16v12H4z" />
+    <path d="m22 7-9.4 6.5a1 1 0 0 1-1.2 0L2 7" />
+  </svg>
+);
+
+const BookIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+  </svg>
+);
+
+const LockIcon = ({ locked }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    {locked ? <path d="M8 11V7a4 4 0 1 1 8 0v4" /> : <path d="M8 11V7a4 4 0 0 1 7.7-1.5" />}
+  </svg>
+);
+
+const statusLabel = (status) => {
+  if (!status) return 'Unknown';
+  return String(status).charAt(0).toUpperCase() + String(status).slice(1);
 };
 
 const AdminStudents = () => {
@@ -29,10 +46,10 @@ const AdminStudents = () => {
   const [levelSavingId, setLevelSavingId] = useState(null);
   const [lockLoadingId, setLockLoadingId] = useState(null);
 
-  // STEP CARDS-SEARCH – search (naam / email / requested level)
+  // STEP CARDS-SEARCH — search (naam / email / requested level)
   const [query, setQuery] = useState('');
 
-  // STUD-FIX2 – loadStudents ab component scope mein (handleConfirmLevel / handleToggleLock
+  // STUD-FIX2 — loadStudents ab component scope mein (handleConfirmLevel / handleToggleLock
   // isay call karte hain). isCancelled mount-par wale caller se aata hai; doosre callers
   // (Save / Lock) default guard ke saath foran state set karte hain.
   const loadStudents = useCallback(async (isCancelled = () => false) => {
@@ -92,7 +109,7 @@ const AdminStudents = () => {
     }
   };
 
-  // STEP CARDS-SEARCH – search filter (client-side, matchesQuery/normalizeText)
+  // STEP CARDS-SEARCH — search filter (client-side, matchesQuery/normalizeText)
   const visibleStudents = useMemo(() => students.filter((student) => (
     matchesQuery(
       `${student?.name || ''} ${student?.email || ''} ${student?.requestedLevel || ''}`,
@@ -134,56 +151,81 @@ const AdminStudents = () => {
 
           {!loading && !error && visibleStudents.length > 0 ? (
             <div className="admin-students-list">
-              {visibleStudents.map((student) => (
-                <PortalCard
-                  key={student._id}
-                  title={student?.name || '—'}
-                  status={student?.accountStatus}
-                  tone={STUDENT_STATUS_TONE[student?.accountStatus] || 'muted'}
-                  chips={[
-                    student?.email,
-                    `Requested Level: ${student?.requestedLevel}`,
-                    `Locked: ${student?.isLocked ? 'Yes' : 'No'}`,
-                  ]}
-                  actions={(
-                    <>
-                      <div className="admin-students-level">
-                        <label className="admin-students-level-label" htmlFor={`admin-student-level-${student._id}`}>
-                          Confirm Level
-                        </label>
-                        <select
-                          id={`admin-student-level-${student._id}`}
-                          className="admin-students-level-select"
-                          value={levelDrafts[student._id] ?? student.requestedLevel}
-                          onChange={(event) => setLevelDrafts({ ...levelDrafts, [student._id]: event.target.value })}
-                        >
-                          {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
-                            <option key={level} value={level}>
-                              {level}
-                            </option>
-                          ))}
-                        </select>
-                        <Button
-                          variant="primary"
-                          className="admin-students-level-save"
-                          disabled={levelSavingId === student._id}
-                          onClick={() => handleConfirmLevel(student)}
-                        >
-                          {levelSavingId === student._id ? 'Saving...' : 'Save'}
-                        </Button>
+              {visibleStudents.map((student) => {
+                const name = student?.name || '—';
+                const initial = (name.trim().charAt(0) || '?').toUpperCase();
+                const status = student?.accountStatus || 'unknown';
+                const levelValue = levelDrafts[student._id] ?? student.requestedLevel;
+                return (
+                  <article key={student._id} className="admin-student-card">
+                    <div className="admin-student-card-head">
+                      <div className="admin-student-card-identity">
+                        <span className="admin-student-card-avatar" aria-hidden="true">{initial}</span>
+                        <p className="admin-student-card-name" title={name}>{name}</p>
                       </div>
+                      <span className={`admin-student-card-pill is-${status}`}>
+                        {statusLabel(status)}
+                      </span>
+                    </div>
+
+                    <div className="admin-student-card-chips">
+                      <span className="admin-student-card-chip" title={student?.email || ''}>
+                        <span className="admin-student-card-chip-icon"><MailIcon /></span>
+                        <span className="admin-student-card-chip-text">{student?.email || '—'}</span>
+                      </span>
+                      <span className="admin-student-card-chip">
+                        <span className="admin-student-card-chip-icon"><BookIcon /></span>
+                        <span className="admin-student-card-chip-text">Requested Level: {student?.requestedLevel ?? '—'}</span>
+                      </span>
+                      <span className="admin-student-card-chip">
+                        <span className="admin-student-card-chip-icon"><LockIcon locked={Boolean(student?.isLocked)} /></span>
+                        <span className="admin-student-card-chip-text">Locked: {student?.isLocked ? 'Yes' : 'No'}</span>
+                      </span>
+                    </div>
+
+                    <div className="admin-student-card-divider" />
+
+                    <div className="admin-student-card-level-row">
+                      <label className="admin-student-card-level-label" htmlFor={`admin-student-level-${student._id}`}>
+                        Confirm Level
+                      </label>
+                      <select
+                        id={`admin-student-level-${student._id}`}
+                        className="admin-student-card-select"
+                        value={levelValue}
+                        onChange={(event) => setLevelDrafts({ ...levelDrafts, [student._id]: event.target.value })}
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
+                          <option key={level} value={level}>
+                            {level}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="admin-student-card-divider" />
+
+                    <div className="admin-student-card-footer">
                       <Button
-                        variant="primary"
-                        className="admin-students-lock-btn"
+                        variant="secondary"
+                        className={`admin-student-card-btn admin-student-card-btn-lock${student?.isLocked ? ' is-unlock' : ''}`}
                         disabled={lockLoadingId === student._id}
                         onClick={() => handleToggleLock(student)}
                       >
                         {lockLoadingId === student._id ? 'Updating...' : student.isLocked ? 'Unlock' : 'Lock'}
                       </Button>
-                    </>
-                  )}
-                />
-              ))}
+                      <Button
+                        variant="primary"
+                        className="admin-student-card-btn admin-student-card-btn-save"
+                        disabled={levelSavingId === student._id}
+                        onClick={() => handleConfirmLevel(student)}
+                      >
+                        {levelSavingId === student._id ? 'Saving...' : 'Save'}
+                      </Button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : null}
         </div>

@@ -18,14 +18,22 @@ async function requestSignupOtp(req, res) {
   // 1. Verify captcha
   await turnstileService.verifyTurnstileToken(turnstileToken, ip);
 
-  // 2. Request OTP
+  // 2. Block if email already belongs to ANY existing user (any role).
+  // Public signup must never create or mutate a non-student account.
+  const normalizedEmail = email.toLowerCase().trim();
+  const existingUser = await User.findOne({ email: normalizedEmail }).select('_id').lean();
+  if (existingUser) {
+    throw new AppError('ACCOUNT_EXISTS', 'email already registered', 409);
+  }
+
+  // 3. Request OTP
   const { plainCode, cooldownSeconds } = await otpService.requestOtp({
     email,
     purpose: OTP_PURPOSES.SIGNUP,
     ip
   });
 
-  // 3. Send email
+  // 4. Send email
   await mailService.sendOtpMail({
     to: email,
     code: plainCode,
@@ -52,7 +60,14 @@ async function verifySignupOtp(req, res) {
     code
   });
 
-  // 2. Create PendingSignup token (30 min TTL)
+  // 2. Block if email already belongs to ANY existing user (any role)
+  const normalizedEmail = email.toLowerCase().trim();
+  const existingUser = await User.findOne({ email: normalizedEmail }).select('_id').lean();
+  if (existingUser) {
+    throw new AppError('ACCOUNT_EXISTS', 'email already registered', 409);
+  }
+
+  // 3. Create PendingSignup token (30 min TTL)
   const signupToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = crypto.createHash('sha256').update(signupToken).digest('hex');
   const expiresAt = new Date(Date.now() + DEFAULTS.SIGNUP_TOKEN_TTL_MINUTES * 60 * 1000);
@@ -102,14 +117,14 @@ async function completeSignup(req, res) {
 
   const email = pendingSignup.email;
 
-  // 2. Ensure email does not already exist
-  const existingUser = await User.findOne({ email });
+  // 2. Ensure email does not already exist (any role). Never mutate/upgrade roles.
+  const existingUser = await User.findOne({ email }).select('_id role').lean();
   if (existingUser) {
     await PendingSignup.deleteOne({ _id: pendingSignup._id });
-    throw new AppError('ACCOUNT_EXISTS', 'An account with this email already exists', 409);
+    throw new AppError('ACCOUNT_EXISTS', 'email already registered', 409);
   }
 
-  // 3. Create student user
+  // 3. Create student user (role is server-controlled; never from request body)
   const user = await User.create({
     email,
     role: ROLES.STUDENT,

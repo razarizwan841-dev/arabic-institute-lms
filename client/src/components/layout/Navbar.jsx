@@ -35,12 +35,12 @@ const PORTAL_NAV = {
     root: '/student',
     main: [
       { label: 'Dashboard', to: '/student', icon: 'dashboard' },
-      { label: 'My Classes', to: '/student/attendance', icon: 'classes' },
+      { label: 'Attendance', to: '/student/attendance', icon: 'classes' },
       { label: 'Assignments', to: '/student/assignments', icon: 'assignments' },
       { label: 'Recordings', to: '/student/lectures', icon: 'recordings' },
     ],
     more: [
-      { label: 'Fees', to: '/student', icon: 'fees' },
+      { label: 'Fees', to: '/student/fees', icon: 'fees' },
       { label: 'Leaves', to: '/student/leaves', icon: 'leaves' },
       { label: 'Books', to: '/student/books', icon: 'books' },
     ],

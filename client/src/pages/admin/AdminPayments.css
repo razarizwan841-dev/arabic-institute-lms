@@ -18,6 +18,7 @@
 
 .admin-payments-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: center;
   margin-block: 0 16px;
 }
@@ -36,7 +37,7 @@
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--muted);
+  color: #1f2937;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -45,11 +46,11 @@
 .admin-payments-filter-btn-active {
   background: var(--emerald);
   border-color: transparent;
-  color: #022c22;
+  color: #111827;
 }
 
 .admin-payments-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;
@@ -114,7 +115,7 @@
 }
 
 .admin-payments-reauth-text {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   line-height: 1.6;
   margin-block: 0 12px;
@@ -135,7 +136,7 @@
 }
 
 .admin-payments-reauth-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }

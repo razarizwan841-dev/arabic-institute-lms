@@ -98,12 +98,22 @@ async function sendMail({ to, subject, html, text }) {
 
 async function sendOtpMail({ to, code, purpose, lang = 'en' }) {
   const emailContent = getOtpEmailContent({ code, purpose, lang });
-  return sendMail({
-    to,
-    subject: emailContent.subject,
-    html: emailContent.html,
-    text: emailContent.text
-  });
+  try {
+    return await sendMail({
+      to,
+      subject: emailContent.subject,
+      html: emailContent.html,
+      text: emailContent.text
+    });
+  } catch (err) {
+    // DEV ONLY: mail fail ho to OTP console par dikhao taake local/dev flow test ho sake.
+    // Production me kabhi OTP log/response me nahi jata �?" error as-is throw hota hai.
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(`[DEV OTP] email: ${to} code: ${code}`);
+      return { id: 'dev-otp-fallback', to, subject: emailContent.subject };
+    }
+    throw err;
+  }
 }
 
 export {

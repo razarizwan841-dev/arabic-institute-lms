@@ -16,6 +16,7 @@
 
 .admin-sent-notifications-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: center;
   margin-block: 0 16px;
 }
@@ -35,8 +36,9 @@
 }
 
 .admin-sent-notifications-item-text {
-  color: var(--muted);
+  color: #111827;
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.6;
   margin: 2px 0;
 }
@@ -48,7 +50,7 @@
 }
 
 .admin-sent-notifications-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;
@@ -68,7 +70,7 @@
 }
 
 .admin-sent-notifications-reauth-text {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 13px;
   margin-block: 0 12px;
 }
@@ -86,7 +88,7 @@
 }
 
 .admin-sent-notifications-reauth-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }

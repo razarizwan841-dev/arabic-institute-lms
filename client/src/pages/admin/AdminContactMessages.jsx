@@ -122,18 +122,12 @@ const AdminContactMessages = () => {
     }
   };
 
-  const unreadCount = counts.unread;
-
   return (
     <section className="admin-contact-messages">
       <div className="admin-contact-messages-container">
         <div className="glass-card admin-contact-messages-card">
           <div className="admin-contact-messages-header">
-            <div>
-              <h1 className="admin-contact-messages-title">Contact Messages</h1>
-              <p className="admin-contact-messages-subtitle">Arabic Institute LMS &middot; Inbox</p>
-            </div>
-            <span className="admin-contact-messages-unread-pill">{unreadCount} unread</span>
+            <h1 className="admin-contact-messages-title">Contact Messages</h1>
           </div>
 
           <div className="admin-contact-messages-filters" aria-label="Filter messages">
@@ -257,7 +251,12 @@ const AdminContactMessages = () => {
                         )}
 
                         {email ? (
-                          <a className="admin-contact-card-action-btn" href={`mailto:${email}`}>
+                          <a
+                            className="admin-contact-card-action-btn"
+                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Re: ${subjectText || 'Contact message'}`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             <ReplyIcon />
                             <span>Reply</span>
                           </a>

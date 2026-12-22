@@ -38,7 +38,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1.2;
 }
 
@@ -95,7 +95,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--muted);
+  color: #1f2937;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -111,7 +111,7 @@
 .admin-notifications-chip.is-active {
   background: var(--emerald);
   border-color: var(--emerald);
-  color: #022c22;
+  color: #111827;
 }
 
 .admin-notifications-chip:focus-visible {
@@ -132,8 +132,9 @@
 /* Message (PortalCard body ke andar, pehle jaisa 2-line clamp) */
 .admin-notifications-item-message {
   margin: 4px 0 0;
-  color: var(--muted);
+  color: #111827;
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.55;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -143,7 +144,7 @@
 }
 
 .admin-notifications-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 16px;
@@ -165,7 +166,7 @@
 }
 
 .admin-notifications-reauth-text {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 13px;
   margin-block: 0 12px;
 }
@@ -183,7 +184,7 @@
 }
 
 .admin-notifications-reauth-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -274,7 +275,7 @@
 }
 
 .admin-notifications-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -360,7 +361,7 @@ textarea.admin-notifications-input {
 
   .admin-notifications-panel.is-open .admin-notifications-input::placeholder,
   .admin-notifications-panel.is-open .admin-notifications-reauth-input::placeholder {
-    color: var(--muted);
+    color: #1f2937;
   }
 
   .admin-notifications-panel.is-open .admin-notifications-label,

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Banner } from "../../components/common/Banner";
 import { Loader } from "../../components/common/Loader";
 import { Button } from "../../components/common/Button";
+import { ListSearch } from "../../components/common/ListSearch";
 import {
   listAdmissionInquiries,
   updateAdmissionInquiryStatus,
@@ -9,11 +10,14 @@ import {
 import "../../components/common/Banner.css";
 import "../../components/common/Loader.css";
 import "../../components/common/Button.css";
+import "../../components/common/ListSearch.css";
 import "./AdminAdmissionInquiries.css";
+
+const LIMIT = 20;
 
 const formatDate = (value) => {
   if (!value) return "—";
-  const date = new Date(value);
+  const date = new Date(value)
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" });
 };
@@ -23,47 +27,124 @@ const statusLabel = (status) => {
   return map[status] || status || "New";
 };
 
+const MailIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 6h16v12H4z" />
+    <path d="m22 7-9.4 6.5a1 1 0 0 1-1.2 0L2 7" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" />
+  </svg>
+);
+
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "new", label: "New" },
+  { key: "contacted", label: "Contacted" },
+  { key: "enrolled", label: "Enrolled" },
+  { key: "dropped", label: "Dropped" },
+];
+
 const AdminAdmissionInquiries = () => {
   const [filter, setFilter] = useState("all");
-  const [inquiries, setInquiries] = useState([]);
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [items, setItems] = useState([]);
+  const [meta, setMeta] = useState({ page: 1, limit: LIMIT, total: 0, totalPages: 0 });
+  const [counts, setCounts] = useState({ all: 0, new: 0, contacted: 0, enrolled: 0, dropped: 0 });
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
   const [statusMap, setStatusMap] = useState({});
   const [savingId, setSavingId] = useState(null);
-  // STEP CARDS-INQ-CONTACT – UI-only expand (detail), logic/service unchanged
-  const [expandedId, setExpandedId] = useState(null);
+  const requestIdRef = useRef(0);
 
-  const load = async () => {
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query.trim()), 300);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
-    try {
-      const params = filter === "all" ? {} : { status: filter };
-      const response = await listAdmissionInquiries(params);
-      const data = response?.data || [];
-      setInquiries(data);
-      const map = {};
-      data.forEach((item) => {
-        const id = item.id || item._id;
-        map[id] = item.status || "new";
+    const params = { page: 1, limit: LIMIT };
+    if (filter !== "all") params.status = filter;
+    if (debouncedQuery) params.q = debouncedQuery;
+
+    listAdmissionInquiries(params)
+      .then((response) => {
+        if (reqId !== requestIdRef.current) return;
+        const data = response?.data || [];
+        setItems(data);
+        setMeta(response?.meta || { page: 1, limit: LIMIT, total: data.length, totalPages: 1 });
+        setCounts(response?.counts || { all: 0, new: 0, contacted: 0, enrolled: 0, dropped: 0 });
+        const map = {};
+        data.forEach((item) => {
+          map[item.id || item._id] = item.status || "new";
+        });
+        setStatusMap(map);
+      })
+      .catch((err) => {
+        if (reqId !== requestIdRef.current) return;
+        setError(err);
+      })
+      .finally(() => {
+        if (reqId === requestIdRef.current) setLoading(false);
       });
-      setStatusMap(map);
+  }, [filter, debouncedQuery]);
+
+  const handleLoadMore = async () => {
+    const nextPage = (meta?.page || 1) + 1;
+    const reqId = ++requestIdRef.current;
+    setLoadingMore(true);
+    setError(null);
+    try {
+      const params = { page: nextPage, limit: LIMIT };
+      if (filter !== "all") params.status = filter;
+      if (debouncedQuery) params.q = debouncedQuery;
+      const response = await listAdmissionInquiries(params);
+      if (reqId !== requestIdRef.current) return;
+      const data = response?.data || [];
+      setItems((prev) => [...prev, ...data]);
+      setMeta(response?.meta || meta);
+      setCounts(response?.counts || counts);
+      setStatusMap((prev) => {
+        const next = { ...prev };
+        data.forEach((item) => {
+          next[item.id || item._id] = item.status || "new";
+        });
+        return next;
+      });
     } catch (err) {
+      if (reqId !== requestIdRef.current) return;
       setError(err);
     } finally {
-      setLoading(false);
+      if (reqId === requestIdRef.current) setLoadingMore(false);
     }
   };
 
-  useEffect(() => {
-    load();
-  }, [filter]);
-
   const handleSave = async (id) => {
+    const nextStatus = statusMap[id];
     setSavingId(id);
     setError(null);
     try {
-      await updateAdmissionInquiryStatus(id, statusMap[id]);
-      await load();
+      await updateAdmissionInquiryStatus(id, nextStatus);
+      setItems((prev) =>
+        prev.map((item) => {
+          const itemId = item.id || item._id;
+          return itemId === id ? { ...item, status: nextStatus } : item;
+        })
+      );
+      try {
+        const countsRes = await listAdmissionInquiries({ page: 1, limit: 1 });
+        if (countsRes?.counts) setCounts(countsRes.counts);
+      } catch {
+        // counts refetch failed; local card update already applied
+      }
     } catch (err) {
       setError(err);
     } finally {
@@ -71,149 +152,169 @@ const AdminAdmissionInquiries = () => {
     }
   };
 
+  const hasMore = (meta?.page || 0) < (meta?.totalPages || 0);
+  const isFiltering = filter !== "all" || Boolean(debouncedQuery);
+
   return (
     <section className="admin-admission-inquiries">
       <div className="admin-admission-inquiries-container">
-        <div className="glass-card admin-admission-inquiries-card">
-          <h1 className="admin-admission-inquiries-title">
-            Admission Inquiries
-          </h1>
-
-          <div className="admin-admission-inquiries-filter">
-            <label
-              className="admin-admission-inquiries-label"
-              htmlFor="inquiry-filter"
-            >
-              Filter
-            </label>
-            <select
-              id="inquiry-filter"
-              className="admin-admission-inquiries-input"
-              value={filter}
-              onChange={(event) => setFilter(event.target.value)}
-            >
-              <option value="all">All</option>
-              <option value="new">New</option>
-              <option value="contacted">Contacted</option>
-              <option value="enrolled">Enrolled</option>
-              <option value="dropped">Dropped</option>
-            </select>
-          </div>
-
-          {loading ? <Loader /> : null}
-
-          {!loading && error ? (
-            <Banner type="error">
-              {error?.message ||
-                "We could not load inquiries. Please try again."}
-            </Banner>
-          ) : null}
-
-          {!loading && !error && inquiries.length === 0 ? (
-            <p className="admin-admission-inquiries-empty">No inquiries</p>
-          ) : null}
-
-          {!loading && !error && inquiries.length > 0 ? (
-            <div className="admin-admission-inquiries-list">
-              {inquiries.map((inquiry) => {
-                const id = inquiry.id || inquiry._id;
-                const isExpanded = expandedId === id;
-                const currentStatus = statusMap[id] || inquiry.status || "new";
-                const email = (inquiry.email || "").trim();
-                const phone = (inquiry.phone || "").trim();
-                const levelValue = inquiry.selectedLevel;
-                const batchName = (inquiry.batchId?.name || "").trim();
-                const hasLevel = levelValue !== null && levelValue !== undefined && levelValue !== "";
-                const hasBatch = Boolean(batchName);
-                return (
-                  <div
-                    key={id}
-                    className={`admin-admission-inquiries-item admin-inquiry-card${isExpanded ? " is-expanded" : ""}`}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setExpandedId((prev) => (prev === id ? null : id))}
-                    onKeyDown={(event) => {
-                      if (event.target !== event.currentTarget) return;
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setExpandedId((prev) => (prev === id ? null : id));
-                      }
-                    }}
-                    aria-expanded={isExpanded}
-                  >
-                    <div className="admin-inquiry-card-top">
-                      <div className="admin-inquiry-card-main">
-                        <p className="admin-inquiry-card-name" title={inquiry.name || ""}>{inquiry.name || "—"}</p>
-                        <span className="admin-inquiry-card-date">{formatDate(inquiry.createdAt)}</span>
-                      </div>
-                      <span className={`admin-inquiry-card-pill is-${currentStatus}`}>
-                        {statusLabel(currentStatus)}
-                      </span>
-                    </div>
-
-                    {email || phone ? (
-                      <div className="admin-inquiry-card-contact" onClick={(e) => e.stopPropagation()}>
-                        {email ? (
-                          <a className="admin-inquiry-card-contact-link" href={`mailto:${email}`} title={email}>
-                            {email}
-                          </a>
-                        ) : null}
-                        {phone ? (
-                          <a className="admin-inquiry-card-contact-link" href={`tel:${phone}`} title={phone}>
-                            {phone}
-                          </a>
-                        ) : null}
-                      </div>
-                    ) : null}
-
-                    {hasLevel || hasBatch ? (
-                      <div className="admin-inquiry-card-meta">
-                        {hasLevel ? (
-                          <div className="admin-inquiry-card-meta-item">
-                            <span className="admin-inquiry-card-meta-label">Level</span>
-                            <span className="admin-inquiry-card-meta-value">{levelValue}</span>
-                          </div>
-                        ) : null}
-                        {hasBatch ? (
-                          <div className="admin-inquiry-card-meta-item">
-                            <span className="admin-inquiry-card-meta-label">Batch</span>
-                            <span className="admin-inquiry-card-meta-value" title={batchName}>{batchName}</span>
-                          </div>
-                        ) : null}
-                      </div>
-                    ) : null}
-
-                    <div className="admin-inquiry-card-actions" onClick={(e) => e.stopPropagation()}>
-                      <select
-                        className="admin-admission-inquiries-input admin-inquiry-card-select"
-                        value={currentStatus}
-                        onChange={(event) =>
-                          setStatusMap((prev) => ({
-                            ...prev,
-                            [id]: event.target.value,
-                          }))
-                        }
-                        aria-label="Inquiry status"
-                      >
-                        <option value="new">New</option>
-                        <option value="contacted">Contacted</option>
-                        <option value="enrolled">Enrolled</option>
-                        <option value="dropped">Dropped</option>
-                      </select>
-                      <Button
-                        variant="primary"
-                        disabled={savingId === id}
-                        onClick={() => handleSave(id)}
-                      >
-                        {savingId === id ? "Saving..." : "Save"}
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
+        <div className="admin-admission-inquiries-header">
+          <h1 className="admin-admission-inquiries-title">Admission Inquiries</h1>
         </div>
+
+        <ListSearch
+          id="admin-admission-inquiries-search"
+          value={query}
+          onChange={setQuery}
+          placeholder="Search by name, email, or phone"
+          ariaLabel="Search admission inquiries"
+          className="admin-admission-inquiries-search"
+        />
+
+        <div className="admin-admission-inquiries-filters" aria-label="Filter inquiries">
+          {FILTERS.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`admin-admission-inquiries-filter-chip${filter === item.key ? " is-active" : ""}`}
+              onClick={() => setFilter(item.key)}
+            >
+              <span>{item.label}</span>
+              <span className="admin-admission-inquiries-filter-count">{counts[item.key]}</span>
+            </button>
+          ))}
+        </div>
+
+        {loading && items.length === 0 ? <Loader /> : null}
+
+        {error ? (
+          <Banner type="error">
+            {error?.message || "We could not load inquiries. Please try again."}
+          </Banner>
+        ) : null}
+
+        {!loading && !error && items.length === 0 ? (
+          <p className="admin-admission-inquiries-empty">
+            {isFiltering ? "No matching inquiries." : "No inquiries yet."}
+          </p>
+        ) : null}
+
+        {items.length > 0 ? (
+          <div className="admin-admission-inquiries-list">
+            {items.map((inquiry) => {
+              const id = inquiry.id || inquiry._id;
+              const serverStatus = inquiry.status || "new";
+              const currentStatus = statusMap[id] || serverStatus;
+              const email = (inquiry.email || "").trim();
+              const phone = (inquiry.phone || "").trim();
+              const levelValue = inquiry.selectedLevel;
+              const batchName = (inquiry.batchId?.name || "").trim();
+              const hasLevel =
+                levelValue !== null && levelValue !== undefined && levelValue !== "";
+              const hasBatch = Boolean(batchName);
+              const showMeta = hasLevel || hasBatch;
+              const isDirty = currentStatus !== serverStatus;
+
+              return (
+                <article key={id} className="admin-admission-inquiries-item admin-inquiry-card">
+                  <div className="admin-inquiry-card-top">
+                    <div className="admin-inquiry-card-identity">
+                      <span className="admin-inquiry-card-avatar" aria-hidden="true">
+                        {(inquiry.name || "?").trim().charAt(0).toUpperCase() || "?"}
+                      </span>
+                      <p className="admin-inquiry-card-name-line">
+                        <span className="admin-inquiry-card-name" title={inquiry.name || ""}>
+                          {inquiry.name || "?"}
+                        </span>
+                        <span className="admin-inquiry-card-date">{formatDate(inquiry.createdAt)}</span>
+                      </p>
+                    </div>
+                    <span className={`admin-inquiry-card-pill is-${currentStatus}`}>
+                      <span className="admin-inquiry-card-pill-dot" aria-hidden="true" />
+                      {statusLabel(currentStatus)}
+                    </span>
+                  </div>
+
+                  {email || phone ? (
+                    <div className="admin-inquiry-card-contact">
+                      {email ? (
+                        <a
+                          className="admin-inquiry-card-contact-row"
+                          href={`mailto:${email}`}
+                          title={email}
+                        >
+                          <span className="admin-inquiry-card-contact-icon">
+                            <MailIcon />
+                          </span>
+                          <span className="admin-inquiry-card-contact-text is-email">{email}</span>
+                        </a>
+                      ) : null}
+                      {phone ? (
+                        <a
+                          className="admin-inquiry-card-contact-row is-phone"
+                          href={`tel:${phone}`}
+                          title={phone}
+                        >
+                          <span className="admin-inquiry-card-contact-icon">
+                            <PhoneIcon />
+                          </span>
+                          <span className="admin-inquiry-card-contact-text is-phone">{phone}</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {showMeta ? (
+                    <p className="admin-inquiry-card-meta-line">
+                      {hasLevel ? <span className="admin-inquiry-card-meta-level">Level {levelValue}</span> : null}
+                      {hasLevel ? <span className="admin-inquiry-card-meta-sep" aria-hidden="true">{"\u00B7"}</span> : null}
+                      {hasBatch ? (
+                        <span className="admin-inquiry-card-meta-batch" title={batchName}>{batchName}</span>
+                      ) : (
+                        <span className="admin-inquiry-card-meta-batch is-empty">No batch</span>
+                      )}
+                    </p>
+                  ) : null}
+
+                  <div className="admin-inquiry-card-actions">
+                    <select
+                      className="admin-admission-inquiries-input admin-inquiry-card-select"
+                      value={currentStatus}
+                      onChange={(event) =>
+                        setStatusMap((prev) => ({
+                          ...prev,
+                          [id]: event.target.value,
+                        }))
+                      }
+                      aria-label="Inquiry status"
+                    >
+                      <option value="new">New</option>
+                      <option value="contacted">Contacted</option>
+                      <option value="enrolled">Enrolled</option>
+                      <option value="dropped">Dropped</option>
+                    </select>
+                    <Button
+                      variant="primary"
+                      className="admin-inquiry-card-save-btn"
+                      disabled={savingId === id || !isDirty}
+                      onClick={() => handleSave(id)}
+                    >
+                      {savingId === id ? "Saving..." : "Save"}
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {!loading && !error && hasMore ? (
+          <div className="admin-admission-inquiries-load-more">
+            <Button variant="secondary" disabled={loadingMore} onClick={handleLoadMore}>
+              {loadingMore ? "Loading..." : "Load more"}
+            </Button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

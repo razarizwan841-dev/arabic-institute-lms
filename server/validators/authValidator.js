@@ -15,25 +15,29 @@ const verifyOtpSchema = z.object({
     .regex(/^\d{6}$/, 'Verification code must be exactly 6 digits')
 });
 
-const signupCompleteSchema = z.object({
-  signupToken: z.string({ required_error: 'Signup token is required' }).min(1, 'Signup token cannot be empty'),
-  name: z.string({ required_error: 'Name is required' }).trim().min(2, 'Name must be at least 2 characters'),
-  phone: z.string({ required_error: 'Phone number is required' }).trim().min(7, 'Phone number must be at least 7 characters'),
-  country: z.string().trim().optional().default('Pakistan'),
-  timezone: z.string().trim().optional().default('Asia/Karachi'),
-  preferredLanguage: z.enum(Object.values(LANGUAGES)).optional().default(LANGUAGES.UR),
-  requestedLevel: z
-    .number({ required_error: 'Level is required' })
-    .int('Level must be an integer')
-    .min(1, 'Level must be between 1 and 8')
-    .max(8, 'Level must be between 1 and 8'),
-  classMode: z.enum(Object.values(CLASS_MODES), {
-    required_error: 'Class mode is required (one_to_one or group)'
-  }),
-  gender: z.enum(Object.values(GENDERS), {
-    required_error: 'Gender is required (male or female)'
+// SECURITY: public signup only - privileged fields (role/accountStatus/isLocked/etc.)
+// are never accepted from client. strict() => unknown keys (e.g. role) => 400 VALIDATION.
+const signupCompleteSchema = z
+  .object({
+    signupToken: z.string({ required_error: 'Signup token is required' }).min(1, 'Signup token cannot be empty'),
+    name: z.string({ required_error: 'Name is required' }).trim().min(2, 'Name must be at least 2 characters'),
+    phone: z.string({ required_error: 'Phone number is required' }).trim().min(7, 'Phone number must be at least 7 characters'),
+    country: z.string().trim().optional().default('Pakistan'),
+    timezone: z.string().trim().optional().default('Asia/Karachi'),
+    preferredLanguage: z.enum(Object.values(LANGUAGES)).optional().default(LANGUAGES.UR),
+    requestedLevel: z
+      .number({ required_error: 'Level is required' })
+      .int('Level must be an integer')
+      .min(1, 'Level must be between 1 and 8')
+      .max(8, 'Level must be between 1 and 8'),
+    classMode: z.enum(Object.values(CLASS_MODES), {
+      required_error: 'Class mode is required (one_to_one or group)'
+    }),
+    gender: z.enum(Object.values(GENDERS), {
+      required_error: 'Gender is required (male or female)'
+    })
   })
-});
+  .strict();
 
 const adminVerifyTotpSchema = z.object({
   challengeToken: z.string({ required_error: 'Challenge token is required' }),

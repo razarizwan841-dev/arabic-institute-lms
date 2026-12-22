@@ -6,6 +6,7 @@ import {
   getTeachers,
   getTeachersSummary,
   createTeacher,
+  updateTeacher,
   listActiveBatches,
   updateTeacherStatus,
 } from '../../services/adminService';
@@ -102,9 +103,9 @@ const AdminTeachers = () => {
   const [batchDetails, setBatchDetails] = useState(null); // null = abhi fetch nahi hua
 
   // STEP TEACHER-STATUS – active/suspended toggle (reauth + confirm)
-  const [statusSaving, setStatusSaving] = useState(false);
+    const [statusSaving, setStatusSaving] = useState(false);
   const [reauthRequired, setReauthRequired] = useState(false);
-  const [pendingStatusAction, setPendingStatusAction] = useState(null); // { teacherId, nextStatus }
+  const [pendingAction, setPendingAction] = useState(null); // { type:'status', teacherId, nextStatus } | { type:'edit', teacherId, body }
   const [reauthEmailCode, setReauthEmailCode] = useState('');
   const [reauthTotpCode, setReauthTotpCode] = useState('');
   const [reauthLoading, setReauthLoading] = useState(false);
@@ -118,6 +119,19 @@ const AdminTeachers = () => {
   const [teacherSpecialization, setTeacherSpecialization] = useState('');
   const [teachingModes, setTeachingModes] = useState([]);
   const [submitLoading, setSubmitLoading] = useState(false);
+
+  // STEP TEACHER-SHEET-EDIT ? edit mode
+  const [editOpen, setEditOpen] = useState(false);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState(null);
+  const [editName, setEditName] = useState('');
+  const [editEmail, setEditEmail] = useState('');
+  const [editEmailError, setEditEmailError] = useState('');
+  const [editEmailSuggestion, setEditEmailSuggestion] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [editSpecialization, setEditSpecialization] = useState('');
+  const [editTeachingModes, setEditTeachingModes] = useState([]);
+  const [editOriginal, setEditOriginal] = useState(null);
 
   const loadTeachers = useCallback(async (isCancelled = () => false) => {
     setLoading(true);
@@ -190,6 +204,10 @@ const AdminTeachers = () => {
   const closePanel = useCallback(() => {
     setCreateOpen(false);
     setSelectedId(null);
+    setEditOpen(false);
+    setEditError(null);
+    setEditEmailError('');
+    setEditEmailSuggestion('');
   }, []);
 
   const panelOpen = createOpen || Boolean(selectedId);
@@ -202,7 +220,7 @@ const AdminTeachers = () => {
       if (reauthRequired) {
         if (!reauthLoading && !statusSaving) {
           setReauthRequired(false);
-          setPendingStatusAction(null);
+          setPendingAction(null);
           setReauthEmailCode('');
           setReauthTotpCode('');
         }
@@ -216,6 +234,8 @@ const AdminTeachers = () => {
 
   const openCreate = () => {
     setSelectedId(null);
+    setEditOpen(false);
+    setEditError(null);
     setSuccess(null);
     setError(null);
     setCreateOpen(true);
@@ -223,6 +243,8 @@ const AdminTeachers = () => {
 
   const openDetail = (teacherId) => {
     setCreateOpen(false);
+    setEditOpen(false);
+    setEditError(null);
     setSelectedId(teacherId);
   };
 
@@ -319,9 +341,9 @@ const AdminTeachers = () => {
 
   // STEP TEACHER-STATUS – status change (confirm + reauth)
   const closeReauthSheet = () => {
-    if (reauthLoading || statusSaving) return; // verify chal rahi ho to band mat karo
+    if (reauthLoading || statusSaving || editSaving) return; // verify/save chal rahi ho to band mat karo
     setReauthRequired(false);
-    setPendingStatusAction(null);
+    setPendingAction(null);
     setReauthEmailCode('');
     setReauthTotpCode('');
   };
@@ -333,14 +355,14 @@ const AdminTeachers = () => {
       await updateTeacherStatus(teacherId, nextStatus, reauthToken);
       setSuccess(nextStatus === 'suspended' ? 'Teacher suspended.' : 'Teacher activated.');
       setReauthRequired(false);
-      setPendingStatusAction(null);
+      setPendingAction(null);
       setReauthEmailCode('');
       setReauthTotpCode('');
-      await loadData();
+      await loadTeachers();
     } catch (err) {
       if (err?.code === 'REAUTH_REQUIRED') {
         setReauthRequired(true);
-        setPendingStatusAction({ teacherId, nextStatus });
+        setPendingAction({ type: 'status', teacherId, nextStatus });
         requestReauthOtp().catch(() => null); // best-effort, jaise payments
       } else {
         setError(err);
@@ -379,14 +401,121 @@ const AdminTeachers = () => {
       const response = await verifyReauthOtp({ code: reauthEmailCode.trim(), totpCode: reauthTotpCode.trim() });
       const token = response?.data?.reauthToken;
       setReauthRequired(false);
-      if (pendingStatusAction) {
-        await doStatusUpdate(pendingStatusAction.teacherId, pendingStatusAction.nextStatus, token);
+      if (pendingAction?.type === 'edit') {
+        await doEditSave(pendingAction.teacherId, pendingAction.body, token);
+      } else if (pendingAction) {
+        await doStatusUpdate(pendingAction.teacherId, pendingAction.nextStatus, token);
       }
     } catch (err) {
       setError(err);
     } finally {
       setReauthLoading(false);
     }
+  };
+
+  // ---------- Edit teacher ----------
+  const openEdit = (teacher) => {
+    if (!teacher) return;
+    setEditError(null);
+    setEditEmailError('');
+    setEditEmailSuggestion('');
+    setEditName(teacher.name || '');
+    setEditEmail(teacher.email || '');
+    setEditPhone(teacher.phone || '');
+    setEditSpecialization(teacher.specialization || '');
+    const modes = Array.isArray(teacher.teachingModes) ? teacher.teachingModes : [];
+    setEditTeachingModes(modes);
+    setEditOriginal({
+      name: teacher.name || '',
+      email: teacher.email || '',
+      phone: teacher.phone || '',
+      specialization: teacher.specialization || '',
+      teachingModes: modes,
+    });
+    setEditOpen(true);
+  };
+
+  const closeEdit = () => {
+    if (editSaving) return;
+    setEditOpen(false);
+    setEditError(null);
+    setEditEmailError('');
+    setEditEmailSuggestion('');
+  };
+
+  const toggleEditTeachingMode = (value) => {
+    setEditTeachingModes((prev) =>
+      prev.includes(value) ? prev.filter((mode) => mode !== value) : [...prev, value]
+    );
+  };
+
+  const handleAcceptEditEmailSuggestion = () => {
+    setEditEmail(editEmailSuggestion);
+    setEditEmailError('');
+    setEditEmailSuggestion('');
+  };
+
+  const buildEditPayload = () => {
+    if (!editOriginal) return {};
+    const body = {};
+    const name = editName.trim();
+    const email = editEmail.trim();
+    const phone = editPhone.trim();
+    const specialization = editSpecialization.trim();
+    if (name !== editOriginal.name) body.name = name;
+    if (email !== editOriginal.email) body.email = email;
+    if (phone !== editOriginal.phone) body.phone = phone;
+    if (specialization !== editOriginal.specialization) body.specialization = specialization;
+    const modes = [...editTeachingModes].sort().join('|');
+    const origModes = [...(editOriginal.teachingModes || [])].sort().join('|');
+    if (modes !== origModes) body.teachingModes = editTeachingModes;
+    return body;
+  };
+
+  const editHasChanges = Object.keys(buildEditPayload()).length > 0;
+
+  const doEditSave = async (teacherId, body, reauthToken) => {
+    setEditSaving(true);
+    setEditError(null);
+    try {
+      await updateTeacher(teacherId, body, reauthToken);
+      setSuccess('Teacher updated.');
+      setReauthRequired(false);
+      setPendingAction(null);
+      setReauthEmailCode('');
+      setReauthTotpCode('');
+      setEditOpen(false);
+      await loadTeachers();
+    } catch (err) {
+      if (err?.code === 'REAUTH_REQUIRED') {
+        setReauthRequired(true);
+        setPendingAction({ type: 'edit', teacherId, body });
+        requestReauthOtp().catch(() => null);
+      } else {
+        setEditError(err);
+      }
+    } finally {
+      setEditSaving(false);
+    }
+  };
+
+  const handleEditSubmit = async (event) => {
+    event.preventDefault();
+    if (!selectedTeacher) return;
+    const body = buildEditPayload();
+    if (Object.keys(body).length === 0) return;
+
+    if (body.email !== undefined) {
+      const invalidEmail = emailValidationError(body.email);
+      if (invalidEmail) {
+        setEditEmailError(invalidEmail);
+        setEditEmailSuggestion(emailTypoSuggestion(body.email) || '');
+        return;
+      }
+    }
+    setEditEmailError('');
+    setEditEmailSuggestion('');
+    await doEditSave(selectedTeacher.id, body);
   };
 
   const renderBatch = (batch) => {
@@ -422,7 +551,7 @@ const AdminTeachers = () => {
         <div className="admin-teachers-profile">
           <p className="admin-teachers-profile-name">{selectedTeacher.name}</p>
           <p className="admin-teachers-profile-text">
-            Specialization: {selectedTeacher.specialization || '—'}
+            Specialization: {selectedTeacher.specialization || '-'}
           </p>
           <p className="admin-teachers-profile-text">
             Status:{' '}
@@ -433,10 +562,10 @@ const AdminTeachers = () => {
             </span>
           </p>
           {/* Email/phone sirf is detail mein (list card par kabhi nahi) */}
-          <p className="admin-teachers-profile-text">Email: {selectedTeacher.email || '—'}</p>
-          <p className="admin-teachers-profile-text">Phone: {selectedTeacher.phone || '—'}</p>
+          <p className="admin-teachers-profile-text">Email: {selectedTeacher.email || '-'}</p>
+          <p className="admin-teachers-profile-text">Phone: {selectedTeacher.phone || '-'}</p>
 
-          {/* STEP TEACHER-STATUS – Active / Inactive (suspended) segmented control */}
+          {/* STEP TEACHER-STATUS ? Active / Inactive (suspended) segmented control */}
           <div className="admin-teachers-status-toggle">
             <span className="admin-teachers-status-toggle-label">Account status</span>
             <div className="admin-teachers-segmented" role="group" aria-label="Teacher account status">
@@ -489,6 +618,92 @@ const AdminTeachers = () => {
       </div>
     );
   };
+
+  const renderEditForm = () => (
+    <form id="admin-teacher-edit-form" className="admin-teachers-form" onSubmit={handleEditSubmit} noValidate>
+      {editError ? <p className="admin-teachers-form-error" role="alert">{editError?.message || 'Could not save changes.'}</p> : null}
+
+      <div className="admin-teachers-field">
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-name">Name</label>
+        <input
+          id="admin-teacher-edit-name"
+          className="admin-teachers-input"
+          type="text"
+          value={editName}
+          onChange={(event) => setEditName(event.target.value)}
+          placeholder="Teacher name"
+        />
+      </div>
+
+      <div className="admin-teachers-field">
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-email">Email</label>
+        <input
+          id="admin-teacher-edit-email"
+          className="admin-teachers-input"
+          type="email"
+          value={editEmail}
+          onChange={(event) => {
+            setEditEmail(event.target.value);
+            setEditEmailError('');
+            setEditEmailSuggestion('');
+          }}
+          placeholder="teacher@example.com"
+          autoComplete="email"
+          aria-invalid={Boolean(editEmailError)}
+        />
+        <EmailFieldError
+          error={editEmailError}
+          suggestion={editEmailSuggestion}
+          onAccept={handleAcceptEditEmailSuggestion}
+          className="admin-teachers-form-error"
+        />
+      </div>
+
+      <div className="admin-teachers-field">
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-phone">Phone</label>
+        <input
+          id="admin-teacher-edit-phone"
+          className="admin-teachers-input"
+          type="text"
+          value={editPhone}
+          onChange={(event) => setEditPhone(event.target.value)}
+          placeholder="Phone number"
+        />
+      </div>
+
+      <div className="admin-teachers-field">
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-specialization">Specialization</label>
+        <input
+          id="admin-teacher-edit-specialization"
+          className="admin-teachers-input"
+          type="text"
+          value={editSpecialization}
+          onChange={(event) => setEditSpecialization(event.target.value)}
+          placeholder="e.g. Quran, Grammar"
+        />
+      </div>
+
+      <div className="admin-teachers-field">
+        <span className="admin-teachers-label" id="admin-teacher-edit-modes-label">Teaching modes</span>
+        <div className="admin-teachers-modes" role="group" aria-labelledby="admin-teacher-edit-modes-label">
+          {MODE_OPTIONS.map((mode) => {
+            const isOn = editTeachingModes.includes(mode.value);
+            return (
+              <label key={mode.value} className={`admin-teachers-mode${isOn ? ' is-on' : ''}`}>
+                <input
+                  className="admin-teachers-mode-input"
+                  type="checkbox"
+                  checked={isOn}
+                  onChange={() => toggleEditTeachingMode(mode.value)}
+                />
+                {mode.label}
+              </label>
+            );
+          })}
+        </div>
+      </div>
+    </form>
+  );
 
   const renderCreateForm = () => (
     <form className="admin-teachers-form" onSubmit={handleCreateTeacher} noValidate>
@@ -598,9 +813,11 @@ const AdminTeachers = () => {
 
   const panelTitle = createOpen
     ? 'Create teacher'
-    : selectedTeacher
+    : editOpen && selectedTeacher
       ? selectedTeacher.name
-      : 'Teacher details';
+      : selectedTeacher
+        ? selectedTeacher.name
+        : 'Teacher details';
 
   return (
     <section className="admin-teachers">
@@ -676,7 +893,7 @@ const AdminTeachers = () => {
             ) : null}
           </div>
 
-          {/* ---------- Right: detail/create panel (laptop) / sheet (mobile) ---------- */}
+          {/* ---------- Right: detail/create/edit panel (laptop) / sheet (mobile) ---------- */}
           <div className={`admin-teachers-panel${panelOpen ? ' is-open' : ''}`}>
             <button
               className="admin-teachers-panel-backdrop"
@@ -707,7 +924,45 @@ const AdminTeachers = () => {
                 </button>
               </div>
 
-              {createOpen ? renderCreateForm() : renderDetail()}
+              <div className="admin-teachers-panel-body">
+                {createOpen ? renderCreateForm() : editOpen ? renderEditForm() : renderDetail()}
+              </div>
+
+              {editOpen ? (
+                <div className="admin-teachers-panel-footer">
+                  <button
+                    type="button"
+                    className="admin-teachers-reauth-cancel"
+                    onClick={closeEdit}
+                    disabled={editSaving}
+                  >
+                    Cancel
+                  </button>
+                  <Button
+                    type="submit"
+                    form="admin-teacher-edit-form"
+                    variant="primary"
+                    className="admin-teachers-reauth-confirm"
+                    disabled={editSaving || !editHasChanges}
+                  >
+                    {editSaving ? 'Saving...' : 'Save changes'}
+                  </Button>
+                </div>
+              ) : !createOpen && selectedTeacher ? (
+                <div className="admin-teachers-panel-footer">
+                  <button
+                    type="button"
+                    className="admin-teachers-edit-btn"
+                    onClick={() => openEdit(selectedTeacher)}
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                    <span>Edit</span>
+                  </button>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -728,9 +983,11 @@ const AdminTeachers = () => {
                 <div className="admin-teachers-reauth-head-copy">
                   <h2 className="admin-teachers-reauth-title">Confirm karein</h2>
                   <p className="admin-teachers-reauth-sub">
-                    {pendingStatusAction?.nextStatus === 'suspended'
-                      ? 'Teacher ko inactive (suspend) karne ke liye verify karein.'
-                      : 'Teacher ko active karne ke liye verify karein.'}
+                    {pendingAction?.type === 'edit'
+                      ? 'Teacher email change karne ke liye verify karein.'
+                      : pendingAction?.nextStatus === 'suspended'
+                        ? 'Teacher ko inactive (suspend) karne ke liye verify karein.'
+                        : 'Teacher ko active karne ke liye verify karein.'}
                   </p>
                 </div>
                 <button

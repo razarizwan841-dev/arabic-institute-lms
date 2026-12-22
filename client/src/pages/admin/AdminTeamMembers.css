@@ -30,6 +30,7 @@
 
 .admin-team-members-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: left;
   margin: 0;
 }
@@ -68,7 +69,7 @@
 }
 
 .admin-team-members-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 8px;
@@ -136,7 +137,7 @@
 }
 
 .admin-team-members-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -239,7 +240,8 @@ textarea.admin-team-members-input {
   }
 
   .admin-team-members-title {
-    font-size: 28px;
+    font-size: 26px;
+    line-height: 1.2;
   }
 
   .admin-team-members-list-col {

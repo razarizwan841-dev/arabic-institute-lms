@@ -29,6 +29,7 @@
 
 .admin-books-title {
   font-size: 26px;
+  line-height: 1.2;
   text-align: start;
   margin: 0;
 }
@@ -60,7 +61,7 @@
 .admin-books-usage-percent {
   font-size: 15px;
   font-weight: 700;
-  color: var(--muted);
+  color: #1f2937;
 }
 
 .admin-books-usage-percent--ok {
@@ -125,7 +126,7 @@
 }
 
 .admin-books-storage-hint {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 12px;
   margin: 0;
 }
@@ -178,7 +179,7 @@
 .admin-books-tab--active {
   background: var(--emerald);
   border-color: var(--emerald);
-  color: #022c22;
+  color: #111827;
 }
 
 .admin-books-tab:focus-visible {
@@ -206,7 +207,7 @@
 }
 
 .admin-books-label {
-  color: var(--muted);
+  color: #4b5563;
   font-size: 13px;
   font-weight: 600;
 }
@@ -223,7 +224,7 @@
 }
 
 .admin-books-hint {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 12px;
   margin: 0;
 }
@@ -300,7 +301,7 @@
 /* Cards ab shared PortalCard (components/common/PortalCard.css) */
 
 .admin-books-empty {
-  color: var(--muted);
+  color: #1f2937;
   font-size: 14px;
   text-align: center;
   margin-block: 0;

@@ -30,6 +30,7 @@ import { StudentAttendance } from '../pages/student/StudentAttendance';
 import { StudentLeaves } from '../pages/student/StudentLeaves';
 import { StudentLectures } from '../pages/student/StudentLectures';
 import { StudentBooks } from '../pages/student/StudentBooks';
+import { StudentFees } from '../pages/student/StudentFees';
 import { AdminLeaves } from '../pages/admin/AdminLeaves';
 import { AdminAttendance } from '../pages/admin/AdminAttendance';
 import { AdminRecordings } from '../pages/admin/AdminRecordings';
@@ -343,6 +344,14 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute roles={['student']}>
               <StudentBooks />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/student/fees"
+          element={
+            <ProtectedRoute roles={['student']}>
+              <StudentFees />
             </ProtectedRoute>
           }
         />
