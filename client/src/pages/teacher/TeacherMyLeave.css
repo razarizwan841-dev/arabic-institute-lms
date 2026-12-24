@@ -1,113 +1,42 @@
-/* TeacherMyLeave.css */
-.teacher-my-leave {
-  padding-block: 32px 56px;
-}
+/* TeacherMyLeave.css (panel) */
+.teacher-my-leave-panel { display: flex; flex-direction: column; gap: 12px; }
+.teacher-my-leave-form { display: flex; flex-direction: column; gap: 12px; }
+.teacher-my-leave-field { display: flex; flex-direction: column; gap: 4px; }
+.teacher-my-leave-label { color: #475569; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.teacher-my-leave-input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a; font-size: 13px; line-height: 1.5; box-sizing: border-box; }
+.teacher-my-leave-input::placeholder { color: #94a3b8; }
+.teacher-my-leave-input:focus { outline: none; border-color: #64748b; }
+.teacher-my-leave-submit { align-self: flex-start; }
+.teacher-my-leave-empty { color: #475569; font-size: 13px; margin: 0; }
+.teacher-my-leave-list { display: flex; flex-direction: column; gap: 8px; }
+.teacher-my-leave-item { border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; padding: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; gap: 4px; }
+.teacher-my-leave-item-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.teacher-my-leave-item-text { color: #1e293b; font-size: 13px; line-height: 1.6; margin: 0; }
+.teacher-my-leave-badge { display: inline-flex; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 500; }
 
-.teacher-my-leave-container {
-  width: 100%;
-  max-width: 720px;
-  margin-inline: auto;
-  padding-inline: 16px;
-}
-
-.teacher-my-leave-card {
-  /* .glass-card */
-}
-
-.teacher-my-leave-title {
-  font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
-
-  line-height: 1.2;
-  font-weight: 700;
-  color: #0f172a;}
-
-[data-theme='dark'] .teacher-my-leave-title {
-  color: #f8fafc;
-}
-
-.teacher-my-leave-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
-}
-
-.teacher-my-leave-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.teacher-my-leave-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.teacher-my-leave-input {
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
-  width: 100%;
-}
-
-.teacher-my-leave-submit {
-  width: 100%;
-  min-height: 48px;
-}
-
-.teacher-my-leave-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-block: 16px 0;
-}
-
-.teacher-my-leave-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 12px;
-}
-
-.teacher-my-leave-item-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 2px 0;
-}
-
-.teacher-my-leave-badge {
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.teacher-my-leave-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-  margin-block: 0;
-}
+/* Bottom sheet */
+.teacher-my-leave-sheet { position: fixed; inset: 0; z-index: 60; display: none; }
+.teacher-my-leave-sheet.is-open { display: block; }
+.teacher-my-leave-sheet-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,0.35); border: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; }
+.teacher-my-leave-sheet-card { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 16px 16px 0 0; max-height: 60vh; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15,23,42,0.16); }
+.teacher-my-leave-sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: #cbd5e1; margin: 10px auto 0; flex: none; }
+.teacher-my-leave-sheet-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; background: #fff; position: sticky; top: 0; z-index: 2; flex: none; }
+.teacher-my-leave-sheet-name { margin:0; font-size:16px; font-weight:700; color:#0f172a; }
+.teacher-my-leave-sheet-close { width:36px; height:36px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; color:#334155; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex: none; }
+.teacher-my-leave-sheet-close svg { width:18px; height:18px; }
+.teacher-my-leave-sheet-form { display:flex; flex-direction:column; min-height:0; flex:1; }
+.teacher-my-leave-sheet-body { display:flex; flex-direction:column; gap:12px; padding: 12px; overflow-y: auto; min-height: 0; flex: 1; }
+.teacher-my-leave-sheet-footer { padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e2e8f0; background: #fff; flex: none; position: sticky; bottom: 0; z-index: 2; }
+.teacher-my-leave-submit { width: 100%; min-height: 44px; align-self: stretch; }
 
 @media (min-width: 768px) {
-  .teacher-my-leave-container {
-    padding-inline: 24px;
-  }
+  .teacher-my-leave-sheet-card { left: 50%; right: auto; width: min(560px, calc(100vw - 48px)); transform: translateX(-50%); border-radius: 16px; bottom: 24px; }
 }
+
+[data-theme='dark'] .teacher-my-leave-label, [data-theme='dark'] .teacher-my-leave-empty { color: #cbd5e1; }
+[data-theme='dark'] .teacher-my-leave-input { background: #111827; color: #f1f5f9; border-color: #334155; }
+[data-theme='dark'] .teacher-my-leave-item, [data-theme='dark'] .teacher-my-leave-sheet-card { background: var(--surface); border-color: #334155; }
+[data-theme='dark'] .teacher-my-leave-item-text, [data-theme='dark'] .teacher-my-leave-sheet-name { color: #f1f5f9; }
+[data-theme='dark'] .teacher-my-leave-sheet-close { background:#111827; border-color:#334155; color:#e2e8f0; }
+[data-theme='dark'] .teacher-my-leave-sheet-head, [data-theme='dark'] .teacher-my-leave-sheet-footer { background: var(--surface); border-color: #334155; }
+[data-theme='dark'] .teacher-my-leave-badge { background: rgba(255,255,255,0.08); color: #e2e8f0; }

@@ -16,8 +16,8 @@
 }
 
 [data-theme='dark'] .portal-card {
-  background: #1e293b;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 .portal-card.is-tappable {
@@ -57,7 +57,7 @@
 }
 
 [data-theme='dark'] .portal-card-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .portal-card-status {
@@ -97,9 +97,9 @@
 }
 
 [data-theme='dark'] .portal-card-status {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-strong);
   border-color: rgba(255, 255, 255, 0.16);
-  color: #e2e8f0;
+  color: #cbd5e1;
 }
 
 [data-theme='dark'] .portal-card-status--ok {
@@ -149,9 +149,9 @@
 }
 
 [data-theme='dark'] .portal-card-chip {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--surface-strong);
+  color: #cbd5e1;
+  border-color: var(--border);
 }
 
 /* ---------- Body (comment/message/custom controls) ---------- */
@@ -167,7 +167,7 @@
 }
 
 [data-theme='dark'] .portal-card-body {
-  color: #e2e8f0;
+  color: #cbd5e1;
 }
 
 /* ---------- Actions (buttons 44px+) ---------- */

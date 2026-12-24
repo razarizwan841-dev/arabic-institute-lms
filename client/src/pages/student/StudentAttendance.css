@@ -97,13 +97,13 @@
 }
 
 [data-theme='dark'] .student-attendance-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 [data-theme='dark'] .student-attendance-total,
 [data-theme='dark'] .student-attendance-item {
-  background: #1e293b;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--surface);
+  border-color: var(--border);
   box-shadow: none;
 }
 
@@ -112,12 +112,12 @@
 }
 
 [data-theme='dark'] .student-attendance-total-value {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 [data-theme='dark'] .student-attendance-item-text,
 [data-theme='dark'] .student-attendance-empty {
-  color: #e2e8f0;
+  color: #cbd5e1;
 }
 
 @media (min-width: 768px) {

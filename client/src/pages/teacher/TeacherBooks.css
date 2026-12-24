@@ -1,0 +1,502 @@
+/* AdminBooks.css — STEP BOOKS-UI (client only)
+   Header (+ Upload button), storage usage card, search + Active/Hidden tabs,
+   upload sheet (mobile: neeche se slide-up, laptop: right side panel).
+   position: fixed nahi – section ke andar absolute + sticky card (AdminTeachers jaisa). */
+
+.teacher-books {
+  position: relative; /* sheet backdrop/card isi ke andar absolute + sticky */
+  padding-block: 24px 56px;
+}
+
+.teacher-books-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Header: title + "+ Upload" ---------- */
+
+.teacher-books-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.teacher-books-title {
+  font-size: 26px;
+  line-height: 1.2;
+  text-align: start;
+  margin: 0;
+}
+
+.teacher-books-upload-btn {
+  flex: none;
+}
+
+/* ---------- Storage usage card (books list se client-side calculate) ---------- */
+
+.teacher-books-storage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teacher-books-storage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.teacher-books-storage-title {
+  font-size: 18px;
+  margin: 0;
+}
+
+.teacher-books-usage-percent {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.teacher-books-usage-percent--ok {
+  color: #10b981;
+}
+
+.teacher-books-usage-percent--warning {
+  color: #f59e0b;
+}
+
+.teacher-books-usage-percent--block {
+  color: #ef4444;
+}
+
+.teacher-books-usage-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.teacher-books-usage-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+
+.teacher-books-usage-fill--warning {
+  background: #f59e0b;
+}
+
+.teacher-books-usage-fill--block {
+  background: #ef4444;
+}
+
+.teacher-books-storage-detail {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.teacher-books-storage-note {
+  font-size: 13px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.teacher-books-storage-note--warning {
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.teacher-books-storage-note--block {
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.teacher-books-storage-hint {
+  color: #1f2937;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---------- Grid: list | upload panel (1024+ par do column) ---------- */
+
+.teacher-books-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.teacher-books-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Search + Active / Hidden tabs ---------- */
+
+.teacher-books-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.teacher-books-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-books-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.teacher-books-tab--active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.teacher-books-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- Form + list (pehle se thein) ---------- */
+
+.teacher-books-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-books-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-books-label {
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-books-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.teacher-books-hint {
+  color: #1f2937;
+  font-size: 12px;
+  margin: 0;
+}
+
+.teacher-books-checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.teacher-books-checkbox .teacher-books-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.teacher-books-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.teacher-books-uploading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* R2-S1 – direct R2 upload progress */
+.teacher-books-progress {
+  position: relative;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.teacher-books-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.75), rgba(6, 182, 212, 0.75));
+  transition: width 0.2s ease;
+}
+
+.teacher-books-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* R2-S1 – uploaded books list */
+.teacher-books-list-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.teacher-books-list-title {
+  font-size: 18px;
+  margin-block: 0 12px;
+}
+
+.teacher-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cards ab shared PortalCard (components/common/PortalCard.css) */
+
+.teacher-books-empty {
+  color: #1f2937;
+  font-size: 14px;
+  text-align: center;
+  margin-block: 0;
+}
+
+/* ---------- STEP BOOKS-UI – Upload sheet shell ---------- */
+
+.teacher-books-sheet {
+  display: none;
+}
+
+.teacher-books-sheet.is-open {
+  display: block;
+}
+
+.teacher-books-sheet-backdrop {
+  display: none;
+}
+
+.teacher-books-sheet-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden; /* body hi scroll kare */
+  padding: 0; /* glass-card ka 20px padding yahan nahi */
+  transition: none;
+}
+
+/* Glass card ka hover-lift sheet par nahi */
+.teacher-books-sheet-card.glass-card:hover {
+  transform: none;
+  background: var(--surface);
+}
+
+.teacher-books-sheet-handle {
+  flex: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 10px auto 0;
+}
+
+.teacher-books-sheet-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface); /* scroll ke content par opaque */
+}
+
+.teacher-books-sheet-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.teacher-books-sheet-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -6px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.teacher-books-sheet-close:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.teacher-books-sheet-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.teacher-books-sheet-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.teacher-books-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+
+/* ---------- Mobile/tablet: sheet (neeche se, section ke andar absolute) ---------- */
+
+@media (max-width: 1023px) {
+  .teacher-books-sheet.is-open {
+    position: absolute;
+    inset: 0;
+    z-index: 60; /* portal header (100) aur bottom nav (95) se neeche */
+  }
+
+  .teacher-books-sheet.is-open .teacher-books-sheet-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 7, 18, 0.55);
+    cursor: pointer;
+  }
+
+  .teacher-books-sheet.is-open .teacher-books-sheet-backdrop:disabled {
+    cursor: default;
+    background: rgba(3, 7, 18, 0.35);
+  }
+
+  .teacher-books-sheet.is-open .teacher-books-sheet-card {
+    position: sticky; /* scroll par card viewport par rehta hai (fixed nahi) */
+    top: 12px;
+    z-index: 1;
+    max-height: calc(100vh - 24px);
+    background: var(--bg); /* backdrop par solid, glass translucency nahi */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: teacher-books-sheet-in 0.22s ease;
+  }
+}
+
+@keyframes teacher-books-sheet-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-books-sheet.is-open .teacher-books-sheet-card {
+    animation: none;
+  }
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .teacher-books-container {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Laptop and up (1024+): upload sheet = right side panel ---------- */
+
+@media (min-width: 1024px) {
+  .teacher-books-container {
+    max-width: 860px;
+  }
+
+  /* Panel khule to list + panel dono fit hon */
+  .teacher-books-container.is-panel-open {
+    max-width: 1040px;
+  }
+
+  .teacher-books-grid.is-panel-open {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+
+  .teacher-books-sheet.is-open {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .teacher-books-sheet-backdrop {
+    display: none;
+  }
+
+  .teacher-books-sheet.is-open .teacher-books-sheet-card {
+    max-height: calc(100vh - 96px);
+    animation: none;
+  }
+}

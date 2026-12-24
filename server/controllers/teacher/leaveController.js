@@ -131,8 +131,32 @@ async function createMyLeave(req, res) {
   res.status(201).json({ data: leave });
 }
 
+// GET /api/teacher/my-leaves
+async function listMyLeaves(req, res) {
+  const leaves = await Attendance.find({
+    userId: req.user._id,
+    batchId: null,
+    status: ATTENDANCE_STATUS.LEAVE
+  })
+    .sort({ date: -1 })
+    .select('date leaveReason leaveStatus status createdAt')
+    .lean();
+
+  res.status(200).json({
+    data: leaves.map((leave) => ({
+      id: leave._id,
+      date: leave.date,
+      reason: leave.leaveReason || '',
+      leaveStatus: leave.leaveStatus,
+      status: leave.status,
+      createdAt: leave.createdAt
+    }))
+  });
+}
+
 export {
   listLeaves,
   updateLeaveDecision,
-  createMyLeave
+  createMyLeave,
+  listMyLeaves
 };

@@ -1,0 +1,566 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Banner } from '../../components/common/Banner';
+import { Loader } from '../../components/common/Loader';
+import { Button } from '../../components/common/Button';
+import { ListSearch } from '../../components/common/ListSearch';
+import { PortalCard } from '../../components/common/PortalCard';
+import { matchesQuery } from '../../utils/normalizeText';
+import { listLevels } from '../../services/adminService';
+import {
+  listMyBooks,
+  presignBook,
+  confirmBook,
+  deleteBook,
+  setBookHidden,
+} from '../../services/teacherService';
+import '../../components/common/Banner.css';
+import '../../components/common/Loader.css';
+import '../../components/common/Button.css';
+import './TeacherBooks.css';
+
+// R2-S1 – BOOK_MAX_MB = 100 (server, API_CONTRACT, STORAGE_SPEC ke saath)
+const MAX_BOOK_SIZE_BYTES = 100 * 1024 * 1024;
+
+// STEP CARDS-SEARCH – book status -> PortalCard status tone
+const BOOK_STATUS_TONE = {
+  ready: 'ok',
+  uploading: 'info',
+  rejected: 'danger',
+};
+
+const formatSize = (bytes) => {
+  const value = Number(bytes) || 0;
+  if (value >= 1024 * 1024 * 1024) return `${(value / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+  if (value >= 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  if (value >= 1024) return `${Math.round(value / 1024)} KB`;
+  return `${value} B`;
+};
+
+const messageForError = (err) => {
+  switch (err?.code) {
+    case 'STORAGE_BLOCKED':
+      return 'Storage free limit khatam ho gayi hai. Pehle kuch purani books delete karein, phir upload karein.';
+    case 'UPLOAD_LIMIT_REACHED':
+      return 'Cloudflare operations limit aa gayi hai. Kuch der baad upload dobara karein.';
+    case 'FILE_TOO_LARGE':
+      return 'File size 100 MB se zyada hai. Chhoti PDF upload karein.';
+    case 'FILE_REJECTED':
+      return 'File reject ho gayi (PDF magic bytes nahi mile). Sahi PDF file upload karein.';
+    case 'FILE_TYPE_NOT_ALLOWED':
+      return 'Sirf PDF files allow hain.';
+    default:
+      return err?.message || 'We could not upload the book. Please try again.';
+  }
+};
+
+// Browser se seedha R2 PUT (server par file nahi guzarti), progress ke saath
+const putFileToR2 = (url, file, onProgress) =>
+  new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', url);
+    xhr.setRequestHeader('Content-Type', file.type || 'application/pdf');
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onProgress) {
+        onProgress(Math.round((event.loaded / event.total) * 100));
+      }
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve();
+      } else {
+        reject(new Error(`R2 upload failed (${xhr.status})`));
+      }
+    };
+    xhr.onerror = () => reject(new Error('Network error while uploading to storage'));
+    xhr.send(file);
+  });
+
+const TeacherBooks = () => {
+  const [levels, setLevels] = useState([]);
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [listError, setListError] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState(null);
+  const [warning, setWarning] = useState(null);
+  const [success, setSuccess] = useState(null);
+
+  // Upload sheet (mobile: neeche se, laptop: side panel)
+  const [uploadOpen, setUploadOpen] = useState(false);
+
+  // Search (title) + Active/Hidden tabs
+  const [query, setQuery] = useState('');
+  const [showHidden, setShowHidden] = useState(false);
+
+  const [levelId, setLevelId] = useState('');
+  const [title, setTitle] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  const [file, setFile] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const loadBooks = useCallback(async () => {
+    try {
+      const response = await listMyBooks();
+      setBooks(response?.data || []);
+      setListError(null);
+    } catch (err) {
+      setListError(err);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      setLoading(true);
+      try {
+        const [levelsResult] = await Promise.allSettled([listLevels()]);
+        await loadBooks();
+        if (!cancelled && levelsResult.status === 'fulfilled') {
+          setLevels(levelsResult.value?.data || []);
+        }
+      } catch (err) {
+        if (!cancelled) setListError(err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loadBooks]);
+
+  const resetForm = useCallback(() => {
+    setLevelId('');
+    setTitle('');
+    setIsPublic(false);
+    setFile(null);
+    setProgress(0);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  }, []);
+
+  // Sheet controls – X / Esc / backdrop / band. Upload ke dauran band nahi
+  // (warna pending PUT ka form reset ho jata).
+  const openUpload = () => {
+    setError(null);
+    setWarning(null);
+    setSuccess(null);
+    setUploadOpen(true);
+  };
+
+  const closeUpload = useCallback(() => {
+    if (uploading) return;
+    setUploadOpen(false);
+    resetForm();
+  }, [uploading, resetForm]);
+
+  useEffect(() => {
+    if (!uploadOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeUpload();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [uploadOpen, closeUpload]);
+
+  const handleFileChange = (event) => {
+    const selected = event.target.files?.[0];
+
+    if (!selected) {
+      setFile(null);
+      return;
+    }
+
+    if (selected.type !== 'application/pdf') {
+      setFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+      setError(new Error('Only PDF files are allowed'));
+      return;
+    }
+
+    if (selected.size > MAX_BOOK_SIZE_BYTES) {
+      setFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      return;
+    }
+
+    setFile(selected);
+    setError(null);
+  };
+
+  // Flow: presign (gate) -> browser se R2 PUT -> confirm.
+  // Validation (level/title/PDF/100 MB) aur payload jaise pehle.
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!levelId || !title.trim()) {
+      setError(new Error('levelId and title are required'));
+      return;
+    }
+
+    if (!file) {
+      setError(new Error('PDF file is required'));
+      return;
+    }
+
+    if (file.size > MAX_BOOK_SIZE_BYTES) {
+      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      return;
+    }
+
+    setUploading(true);
+    setProgress(0);
+    setError(null);
+    setWarning(null);
+    setSuccess(null);
+
+    try {
+      // 1. Gate check + presigned PUT URL (300s)
+      const presigned = await presignBook({
+        levelId,
+        title: title.trim(),
+        isPublic,
+        sizeBytes: file.size,
+      });
+
+      const usage = presigned?.data?.usage;
+      if (usage?.storage?.level === 'warning' || usage?.classA?.level === 'warning') {
+        setWarning(
+          'Cloudflare free limit 80% se upar hai. Naya upload chalta rahega, par limit khatam hone se pehle kuch files delete kar lein.'
+        );
+      }
+
+      // 2. Browser se seedha R2 PUT
+      await putFileToR2(presigned.data.url, file, setProgress);
+
+      // 3. HEAD + magic-bytes confirm -> ready
+      await confirmBook({
+        uploadKey: presigned.data.uploadKey,
+        levelId,
+        title: title.trim(),
+        isPublic,
+      });
+
+      setSuccess('Book uploaded and verified.');
+      resetForm();
+      setUploadOpen(false);
+      await loadBooks();
+    } catch (err) {
+      setError(err);
+      setProgress(0);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDelete = async (book) => {
+    if (!window.confirm(`Delete "${book.title}"?`)) return;
+    setError(null);
+    setSuccess(null);
+    try {
+      await deleteBook(book.id || book._id);
+      setSuccess('Book deleted.');
+      await loadBooks();
+    } catch (err) {
+      setError(err);
+    }
+  };
+
+  const handleToggleHidden = async (book) => {
+    setError(null);
+    setSuccess(null);
+    try {
+      await setBookHidden(book.id || book._id, !book.isHidden);
+      setSuccess(book.isHidden ? 'Book shown again.' : 'Book hidden.');
+      await loadBooks();
+    } catch (err) {
+      setError(err);
+    }
+  };
+
+  // Active / Hidden split + title search
+  const activeBooks = useMemo(() => books.filter((book) => !book.isHidden), [books]);
+  const hiddenBooks = useMemo(() => books.filter((book) => book.isHidden), [books]);
+
+  const search = query.trim();
+  const filteredBooks = useMemo(() => {
+    const base = showHidden ? hiddenBooks : activeBooks;
+    // STEP CARDS-SEARCH – matchesQuery (normalizeText) se unified search
+    return base.filter((book) => matchesQuery(book.title, query));
+  }, [showHidden, hiddenBooks, activeBooks, query]);
+
+  const banners = (
+    <>
+      {error ? <Banner type="error">{messageForError(error)}</Banner> : null}
+      {warning ? <Banner type="warning">{warning}</Banner> : null}
+      {success ? <Banner type="success">{success}</Banner> : null}
+    </>
+  );
+
+  return (
+    <section className="teacher-books">
+      <div className={`teacher-books-container${uploadOpen ? ' is-panel-open' : ''}`}>
+        {/* Header: title + "+ Upload" (sheet kholta hai) */}
+        <div className="teacher-books-header">
+          <h1 className="teacher-books-title">Books</h1>
+          <Button
+            type="button"
+            variant="primary"
+            className="teacher-books-upload-btn"
+            onClick={openUpload}
+            disabled={uploading}
+          >
+            + Upload
+          </Button>
+        </div>
+
+        <div className={`teacher-books-grid${uploadOpen ? ' is-panel-open' : ''}`}>
+          <div className="glass-card teacher-books-main">
+            {/* Sheet khuli ho to banners sheet ke andar; band ho to yahan */}
+            {!uploadOpen ? banners : null}
+
+            {/* Search (title) + Active / Hidden tabs */}
+            <div className="teacher-books-toolbar">
+              <ListSearch
+                id="teacher-books-search"
+                value={query}
+                onChange={setQuery}
+                placeholder="Search by title"
+                ariaLabel="Search books by title"
+              />
+              <div className="teacher-books-tabs" role="group" aria-label="Books visibility">
+                <button
+                  type="button"
+                  className={`teacher-books-tab${!showHidden ? ' teacher-books-tab--active' : ''}`}
+                  aria-pressed={!showHidden}
+                  onClick={() => setShowHidden(false)}
+                >
+                  Active ({activeBooks.length})
+                </button>
+                <button
+                  type="button"
+                  className={`teacher-books-tab${showHidden ? ' teacher-books-tab--active' : ''}`}
+                  aria-pressed={showHidden}
+                  onClick={() => setShowHidden(true)}
+                >
+                  Hidden ({hiddenBooks.length})
+                </button>
+              </div>
+            </div>
+
+            <div className="teacher-books-list-section">
+              <h2 className="teacher-books-list-title">
+                {showHidden ? 'Hidden books' : 'Uploaded books'}
+              </h2>
+
+              {loading ? <Loader /> : null}
+
+              {!loading && listError ? (
+                <Banner type="error">{listError?.message || 'We could not load the books.'}</Banner>
+              ) : null}
+
+              {!loading && !listError && books.length === 0 ? (
+                <p className="teacher-books-empty">No books yet</p>
+              ) : null}
+
+              {!loading && !listError && books.length > 0 && filteredBooks.length === 0 ? (
+                <p className="teacher-books-empty">
+                  {search
+                    ? `No books match "${query.trim()}"`
+                    : 'No hidden books'}
+                </p>
+              ) : null}
+
+              {!loading && !listError && filteredBooks.length > 0 ? (
+                <div className="teacher-books-list">
+                  {filteredBooks.map((book) => {
+                    const id = book.id || book._id;
+                    return (
+                      <PortalCard
+                        key={id}
+                        title={book.title}
+                        status={book.status}
+                        tone={BOOK_STATUS_TONE[book.status] || 'muted'}
+                        chips={[
+                          book.levelNumber ? `Level ${book.levelNumber}` : '',
+                          formatSize(book.fileSize),
+                          book.isPublic ? 'Public' : 'Portal only',
+                          book.isHidden ? 'Hidden' : '',
+                        ]}
+                        dimmed={book.isHidden}
+                        actions={(
+                          <>
+                            {/* Hide (Active tab) / Show (Hidden tab) – confirm nahi, sirf Delete par */}
+                            <Button
+                              variant="ghost"
+                              onClick={() => handleToggleHidden(book)}
+                              disabled={uploading}
+                            >
+                              {book.isHidden ? 'Show' : 'Hide'}
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              onClick={() => handleDelete(book)}
+                              disabled={uploading}
+                            >
+                              Delete
+                            </Button>
+                          </>
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          {/* STEP BOOKS-UI – Upload sheet (mobile: neeche se slide-up, laptop: right panel) */}
+          {uploadOpen ? (
+            <div
+              className="teacher-books-sheet is-open"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Upload book"
+            >
+              <button
+                className="teacher-books-sheet-backdrop"
+                type="button"
+                aria-label="Close upload sheet"
+                onClick={closeUpload}
+                disabled={uploading}
+              />
+              <div className="teacher-books-sheet-card glass-card">
+                <div className="teacher-books-sheet-handle" aria-hidden="true" />
+
+                <header className="teacher-books-sheet-head">
+                  <p className="teacher-books-sheet-name">Upload book</p>
+                  <button
+                    className="teacher-books-sheet-close"
+                    type="button"
+                    aria-label="Close"
+                    onClick={closeUpload}
+                    disabled={uploading}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </header>
+
+                <div className="teacher-books-sheet-body">
+                  {/* Banners sheet ke andar (list ke peeche nahi chhupte) */}
+                  {banners}
+
+                  <form className="teacher-books-form" onSubmit={handleSubmit}>
+                    <div className="teacher-books-field">
+                      <label className="teacher-books-label" htmlFor="teacher-books-level">Level</label>
+                      <select
+                        id="teacher-books-level"
+                        className="teacher-books-input"
+                        value={levelId}
+                        onChange={(event) => setLevelId(event.target.value)}
+                        disabled={uploading}
+                        required
+                      >
+                        <option value="">Select level</option>
+                        {levels.map((level) => (
+                          <option key={level.id} value={level.id}>
+                            {`Level ${level.number} - ${level.name}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="teacher-books-field">
+                      <label className="teacher-books-label" htmlFor="teacher-books-title">Title</label>
+                      <input
+                        id="teacher-books-title"
+                        className="teacher-books-input"
+                        type="text"
+                        value={title}
+                        onChange={(event) => setTitle(event.target.value)}
+                        disabled={uploading}
+                        required
+                      />
+                    </div>
+
+                    <div className="teacher-books-field teacher-books-checkbox">
+                      <label className="teacher-books-label">
+                        <input
+                          type="checkbox"
+                          checked={isPublic}
+                          onChange={(event) => setIsPublic(event.target.checked)}
+                          disabled={uploading}
+                        />
+                        Public (band = portal only)
+                      </label>
+                    </div>
+
+                    <div className="teacher-books-field">
+                      <label className="teacher-books-label" htmlFor="teacher-books-file">Book PDF</label>
+                      <input
+                        id="teacher-books-file"
+                        ref={fileInputRef}
+                        className="teacher-books-input"
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        onChange={handleFileChange}
+                        disabled={uploading}
+                      />
+                      <p className="teacher-books-hint">PDF only, max 100 MB. File seedha Cloudflare R2 par jati hai.</p>
+                    </div>
+
+                    {uploading ? (
+                      <div className="teacher-books-progress" aria-live="polite">
+                        <div
+                          className="teacher-books-progress-bar"
+                          style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
+                        />
+                        <span className="teacher-books-progress-text">{`Uploading ${Math.min(100, progress)}%`}</span>
+                      </div>
+                    ) : null}
+
+                    <div className="teacher-books-actions">
+                      <Button type="submit" variant="primary" disabled={uploading}>
+                        {uploading ? (
+                          <span className="teacher-books-uploading">
+                            <Loader />
+                            Uploading...
+                          </span>
+                        ) : (
+                          'Upload'
+                        )}
+                      </Button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export { TeacherBooks };
+export default TeacherBooks;

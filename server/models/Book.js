@@ -51,6 +51,7 @@ const bookSchema = new mongoose.Schema(
 // Indexes from TECHNICAL_STANDARDS.md section 4 (+ R2-S1 storage usage query)
 bookSchema.index({ levelId: 1 });
 bookSchema.index({ status: 1, isHidden: 1 });
+bookSchema.index({ uploadedBy: 1, createdAt: -1 });
 
 const Book = mongoose.model('Book', bookSchema);
 

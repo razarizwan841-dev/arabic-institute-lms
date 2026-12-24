@@ -49,15 +49,17 @@ const PORTAL_NAV = {
     root: '/teacher',
     main: [
       { label: 'Dashboard', to: '/teacher', icon: 'dashboard' },
-      { label: 'Classes', to: '/teacher/my-attendance', icon: 'classes' },
-      { label: 'Attendance', to: '/teacher/attendance', icon: 'attendance' },
+      { label: 'Attendance', to: '/teacher/my-attendance', icon: 'classes' },
       { label: 'Assignments', to: '/teacher/assignments', icon: 'assignments' },
+      { label: 'Batches', to: '/teacher/batches', icon: 'batches' },
     ],
     more: [
+      { label: 'Class Attendance', to: '/teacher/attendance', icon: 'attendance' },
+      { label: 'Salary', to: '/teacher/salary', icon: 'payroll' },
+      { label: 'Books', to: '/teacher/books', icon: 'books' },
       { label: 'Leaves', to: '/teacher/leaves', icon: 'leaves' },
-      { label: 'My Leave', to: '/teacher/my-leave', icon: 'leaves' },
       { label: 'Recordings', to: '/teacher/recordings', icon: 'recordings' },
-      { label: 'Notify', to: '/teacher/notify', icon: 'notify' },
+      { label: 'Send Notification', to: '/teacher/notify', icon: 'notify' },
     ],
   },
   admin: {
@@ -89,12 +91,12 @@ const PORTAL_NAV = {
     main: [
       { label: 'Dashboard', to: '/founder', icon: 'dashboard' },
       { label: 'Payroll', to: '/founder/payroll', icon: 'payroll' },
-      { label: 'Staff Accounts', to: '/founder/admins', icon: 'staff' },
-      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
+      { label: 'Staff', to: '/founder/admins', icon: 'staff' },
+      { label: 'Payments', to: '/admin/payments', icon: 'fees' },
     ],
     more: [
+      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
       { label: 'Students', to: '/admin/students', icon: 'students' },
-      { label: 'Payments', to: '/admin/payments', icon: 'fees' },
       { label: 'Leaves', to: '/admin/leaves', icon: 'leaves' },
       { label: 'Attendance', to: '/admin/attendance', icon: 'attendance' },
       { label: 'Batches', to: '/admin/batches', icon: 'batches' },
@@ -391,9 +393,28 @@ const Navbar = () => {
                   {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
                 </svg>
               </button>
-              <Button variant="ghost" onClick={handleLogout}>
-                Logout
-              </Button>
+              <button
+                className="navbar-theme-toggle navbar-theme-toggle--icon navbar-logout-btn"
+                type="button"
+                onClick={handleLogout}
+                aria-label="Logout"
+                title="Logout"
+              >
+                <svg
+                  className="navbar-theme-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                </svg>
+              </button>
             </div>
           </div>
         </header>

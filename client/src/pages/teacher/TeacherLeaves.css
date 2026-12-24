@@ -1,6 +1,6 @@
-/* TeacherLeaves.css — L3 */
+﻿/* TeacherLeaves.css */
 .teacher-leaves {
-  padding-block: 32px 56px;
+  padding-block: 20px 40px;
 }
 
 .teacher-leaves-container {
@@ -11,20 +11,29 @@
 }
 
 .teacher-leaves-card {
-  /* .glass-card */
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.teacher-leaves-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .teacher-leaves-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
-
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;}
+  color: #0f172a;
+  text-align: left;
+  margin-block: 0 16px;
+}
 
 [data-theme='dark'] .teacher-leaves-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .teacher-leaves-filter {
@@ -35,61 +44,79 @@
 }
 
 .teacher-leaves-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .teacher-leaves-input {
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
   font-size: 14px;
+  font-weight: 500;
   width: 100%;
+  font-family: inherit;
+}
+
+.teacher-leaves-input:focus {
+  outline: 2px solid rgba(16, 185, 129, 0.2);
+  outline-offset: 1px;
+  border-color: #10b981;
 }
 
 .teacher-leaves-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin-block: 16px 0;
 }
 
 .teacher-leaves-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .teacher-leaves-item-text {
-  color: var(--muted);
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.6;
-  margin: 2px 0;
+  margin: 0;
 }
 
 .teacher-leaves-feedback {
-  margin-block: 8px 0;
+  margin-block: 4px 0;
 }
 
 .teacher-leaves-actions {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .teacher-leaves-actions .btn {
   flex: 1;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .teacher-leaves-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  color: #475569;
+  font-size: 13px;
+  text-align: left;
   margin-block: 0;
 }
 
@@ -97,4 +124,25 @@
   .teacher-leaves-container {
     padding-inline: 24px;
   }
+}
+
+[data-theme='dark'] .teacher-leaves-item {
+  background: var(--surface);
+  border-color: #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .teacher-leaves-label,
+[data-theme='dark'] .teacher-leaves-empty {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .teacher-leaves-input {
+  background: #0f172a;
+  color: var(--text);
+  border-color: #475569;
+}
+
+[data-theme='dark'] .teacher-leaves-item-text {
+  color: #cbd5e1;
 }

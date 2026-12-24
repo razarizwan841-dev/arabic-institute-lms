@@ -1,6 +1,6 @@
-/* TeacherNotify.css */
+﻿/* TeacherNotify.css */
 .teacher-notify {
-  padding-block: 32px 56px;
+  padding-block: 20px 40px;
 }
 
 .teacher-notify-container {
@@ -8,34 +8,216 @@
   max-width: 720px;
   margin-inline: auto;
   padding-inline: 16px;
+  position: relative;
 }
 
-.teacher-notify-card {
-  /* .glass-card */
+.teacher-notify-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-notify-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .teacher-notify-title {
+  margin: 0;
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
-
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;}
+  color: #0f172a;
+  text-align: left;
+}
 
-[data-theme='dark'] .teacher-notify-title {
-  color: #f8fafc;
+.teacher-notify-create {
+  min-height: 44px;
+  padding-inline: 16px;
+  flex: none;
+}
+
+.teacher-notify-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-notify-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teacher-notify-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-notify-chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.teacher-notify-chip:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.teacher-notify-chip.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
+}
+
+.teacher-notify-chip:focus-visible,
+.teacher-notify-input:focus-visible,
+.teacher-notify-sheet-close:focus-visible {
+  outline: 2px solid rgba(16, 185, 129, 0.25);
+  outline-offset: 1px;
+}
+
+.teacher-notify-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teacher-notify-message {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #1e293b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.teacher-notify-empty {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Bottom sheet (absolute, per spec) */
+.teacher-notify-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: block;
+}
+
+.teacher-notify-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(15, 23, 42, 0.45);
+  cursor: pointer;
+}
+
+.teacher-notify-sheet {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  max-height: 60vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.teacher-notify-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  flex: none;
+}
+
+.teacher-notify-sheet-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.teacher-notify-sheet-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.teacher-notify-sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.teacher-notify-sheet-close:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.teacher-notify-sheet-close svg {
+  width: 18px;
+  height: 18px;
 }
 
 .teacher-notify-form {
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.teacher-notify-sheet-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 16px;
+  min-height: 0;
 }
 
 .teacher-notify-field {
@@ -45,80 +227,131 @@
 }
 
 .teacher-notify-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .teacher-notify-input {
   min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
   width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.4;
+  font-family: inherit;
 }
 
-.teacher-notify-actions {
-  display: flex;
-  gap: 8px;
+.teacher-notify-input::placeholder {
+  color: #64748b;
+}
+
+.teacher-notify-input:focus {
+  outline: 2px solid rgba(16, 185, 129, 0.2);
+  outline-offset: 1px;
+  border-color: #10b981;
+}
+
+.teacher-notify-input--textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.teacher-notify-form-actions {
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  flex: none;
+}
+
+.teacher-notify-submit {
+  width: 100%;
+  min-height: 44px;
 }
 
 @media (min-width: 768px) {
+  .teacher-notify {
+    padding-block: 28px 48px;
+  }
+
   .teacher-notify-container {
     padding-inline: 24px;
   }
+
+  .teacher-notify-tools {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .teacher-notify-tools > .list-search {
+    width: min(320px, 100%);
+  }
 }
 
-.teacher-notify-sent {
-  margin-block: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+@media (min-width: 1024px) {
+  .teacher-notify-container {
+    max-width: 820px;
+  }
+}
+
+[data-theme='dark'] .teacher-notify-title,
+[data-theme='dark'] .teacher-notify-sheet-title {
+  color: var(--text);
+}
+
+[data-theme='dark'] .teacher-notify-card,
+[data-theme='dark'] .teacher-notify-sheet {
   background: var(--surface);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  border-color: #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
-.teacher-notify-sent-title {
-  font-size: 18px;
-  text-align: center;
-  margin-block: 0;
+[data-theme='dark'] .teacher-notify-label,
+[data-theme='dark'] .teacher-notify-empty,
+[data-theme='dark'] .teacher-notify-sheet-sub {
+  color: #cbd5e1;
 }
 
-.teacher-notify-sent-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+[data-theme='dark'] .teacher-notify-message {
+  color: #cbd5e1;
 }
 
-.teacher-notify-sent-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px;
+[data-theme='dark'] .teacher-notify-chip {
+  background: #0f172a;
+  border-color: #475569;
+  color: #cbd5e1;
 }
 
-.teacher-notify-sent-item-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
+[data-theme='dark'] .teacher-notify-chip:hover {
+  background: var(--surface);
+  color: var(--text);
 }
 
-.teacher-notify-sent-item-text {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
+[data-theme='dark'] .teacher-notify-chip.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #022c22;
 }
 
-.teacher-notify-sent-item-recall {
-  margin: 0;
-  color: var(--danger, #dc2626);
-  font-size: 13px;
-  font-weight: 600;
+[data-theme='dark'] .teacher-notify-input,
+[data-theme='dark'] .teacher-notify-sheet-close {
+  background: #0f172a;
+  color: var(--text);
+  border-color: #475569;
+}
+
+[data-theme='dark'] .teacher-notify-sheet-head,
+[data-theme='dark'] .teacher-notify-form-actions {
+  border-color: #334155;
+  background: var(--surface);
+}
+
+[data-theme='dark'] .teacher-notify-sheet-backdrop {
+  background: rgba(2, 6, 23, 0.6);
 }

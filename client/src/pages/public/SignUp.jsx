@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { Banner } from '../../components/common/Banner';
-import { completeSignup, me, requestSignupOtp, verifySignupOtp } from '../../services/authService';
+import { completeSignup, requestSignupOtp, verifySignupOtp } from '../../services/authService';
+import { useAuth } from '../../context/AuthContext';
 import { useTranslate } from '../../hooks/useTranslate';
 import { emailValidationError, emailTypoSuggestion } from '../../utils/validators';
 import { EmailFieldError } from '../../components/common/EmailFieldError';
@@ -10,10 +11,12 @@ import '../../components/common/Banner.css';
 import './SignUp.css';
 
 const RESEND_COOLDOWN_SECONDS = 60;
+const HOME = { student: '/student', teacher: '/teacher', admin: '/admin', founder: '/founder' };
 
 const SignUp = () => {
   const navigate = useNavigate();
   const translate = useTranslate();
+  const { user, loading, refreshUser } = useAuth();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -46,6 +49,12 @@ const SignUp = () => {
     }, 1000);
     return () => clearInterval(timer);
   }, [resendCooldown]);
+
+  useEffect(() => {
+    if (!loading && user?.role && HOME[user.role]) {
+      navigate(HOME[user.role], { replace: true });
+    }
+  }, [loading, user, navigate]);
 
   const handleSendCode = async (event) => {
     event.preventDefault();
@@ -151,8 +160,8 @@ const SignUp = () => {
         classMode,
         gender
       });
-      await me();
-      navigate('/');
+      await refreshUser();
+      navigate('/student', { replace: true });
     } catch (err) {
       setError(err);
     } finally {

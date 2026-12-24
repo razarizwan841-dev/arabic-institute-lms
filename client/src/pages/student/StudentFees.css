@@ -25,6 +25,53 @@
   text-align: left;
 }
 
+/* Tabs */
+.student-fees-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.student-fees-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.student-fees-tab {
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.student-fees-tab:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.student-fees-tab.is-active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #111827;
+}
+
+.student-fees-tab:focus-visible {
+  outline: 2px solid rgba(16, 185, 129, 0.35);
+  outline-offset: 2px;
+}
+
 .student-fees-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -258,16 +305,16 @@
 
 [data-theme='dark'] .student-fees-title,
 [data-theme='dark'] .student-fees-card-title,
-[data-theme='dark'] .student-fees-payment-month { color: #f8fafc; }
+[data-theme='dark'] .student-fees-payment-month { color: var(--text); }
 
 [data-theme='dark'] .student-fees-card {
-  background: #1e293b;
+  background: var(--surface);
   border-color: #334155;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme='dark'] .student-fees-value,
-[data-theme='dark'] .student-fees-payment-meta { color: #e2e8f0; }
+[data-theme='dark'] .student-fees-payment-meta { color: #cbd5e1; }
 
 [data-theme='dark'] .student-fees-label,
 [data-theme='dark'] .student-fees-empty,
@@ -275,7 +322,7 @@
 
 [data-theme='dark'] .student-fees-input {
   background: #0f172a;
-  color: #f8fafc;
+  color: var(--text);
   border-color: #475569;
 }
 
@@ -291,4 +338,22 @@
   background: #0f172a;
   border-color: #334155;
   color: #cbd5e1;
+}
+
+[data-theme='dark'] .student-fees-tab {
+  background: #0f172a;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .student-fees-tab:hover {
+  background: var(--surface);
+  border-color: #64748b;
+  color: var(--text);
+}
+
+[data-theme='dark'] .student-fees-tab.is-active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #111827;
 }

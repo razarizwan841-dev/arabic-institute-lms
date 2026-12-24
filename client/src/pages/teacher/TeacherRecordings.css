@@ -1,6 +1,6 @@
-/* TeacherRecordings.css */
+﻿/* TeacherRecordings.css */
 .teacher-recordings {
-  padding-block: 32px 56px;
+  padding-block: 20px 40px;
 }
 
 .teacher-recordings-container {
@@ -11,70 +11,97 @@
 }
 
 .teacher-recordings-card {
-  /* .glass-card */
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.teacher-recordings-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .teacher-recordings-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
-
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;}
+  color: #0f172a;
+  text-align: left;
+  margin-block: 0 16px;
+}
 
 [data-theme='dark'] .teacher-recordings-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .teacher-recordings-filter {
   margin-block: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .teacher-recordings-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 0;
 }
 
 .teacher-recordings-input {
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
   font-size: 14px;
+  font-weight: 500;
   width: 100%;
+  font-family: inherit;
+}
+
+.teacher-recordings-input:focus {
+  outline: 2px solid rgba(16, 185, 129, 0.2);
+  outline-offset: 1px;
+  border-color: #10b981;
 }
 
 .teacher-recordings-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-block: 16px 0;
 }
 
 .teacher-recordings-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .teacher-recordings-item-text {
-  color: var(--muted);
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.6;
-  margin: 2px 0;
+  margin: 0;
 }
 
 .teacher-recordings-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  color: #475569;
+  font-size: 13px;
+  text-align: left;
   margin-block: 0;
 }
 
@@ -82,4 +109,25 @@
   .teacher-recordings-container {
     padding-inline: 24px;
   }
+}
+
+[data-theme='dark'] .teacher-recordings-label,
+[data-theme='dark'] .teacher-recordings-empty {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .teacher-recordings-input {
+  background: #0f172a;
+  color: var(--text);
+  border-color: #475569;
+}
+
+[data-theme='dark'] .teacher-recordings-item {
+  background: var(--surface);
+  border-color: #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .teacher-recordings-item-text {
+  color: #cbd5e1;
 }

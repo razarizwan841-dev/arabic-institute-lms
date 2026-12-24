@@ -41,6 +41,9 @@ const attendanceSchema = new mongoose.Schema(
     },
     joinClickAt: {
       type: Date // Hint only
+    },
+    checkedInAt: {
+      type: Date
     }
   },
   {

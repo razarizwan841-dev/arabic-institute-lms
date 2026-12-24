@@ -1,13 +1,13 @@
-/* AdminNotifications.css – NOTIF-UI (client-only, mobile-first 360px)
+﻿/* AdminNotifications.css â€“ NOTIF-UI (client-only, mobile-first 360px)
    Glass theme variables reuse: --surface, --surface-strong, --border, --text,
    --muted, --emerald, --cyan, --radius-md, --radius-lg. Touch targets >= 44px. */
 
 .admin-notifications {
   padding-block: 16px 40px;
 
-  /* NOTIF-FIX1 – mobile sheet ke liye solid colors (glass/transparent nahi).
+  /* NOTIF-FIX1 â€“ mobile sheet ke liye solid colors (glass/transparent nahi).
      Default = dark theme; light theme [data-theme='light'] par override. */
-  --notif-sheet-bg: #1e293b;
+  --notif-sheet-bg: var(--surface);
   --notif-sheet-field: #243447;
 }
 
@@ -340,7 +340,7 @@ textarea.admin-notifications-input {
   .admin-notifications-panel.is-open .admin-notifications-panel-card {
     position: relative;
     z-index: 1; /* backdrop se upar */
-    /* NOTIF-FIX1 – solid background, glass-card ka translucent surface nahi */
+    /* NOTIF-FIX1 â€“ solid background, glass-card ka translucent surface nahi */
     background: var(--notif-sheet-bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -404,13 +404,13 @@ textarea.admin-notifications-input {
     justify-content: space-between;
   }
 
-  /* Search ab shared ListSearch – row mein 320px tak hi width */
+  /* Search ab shared ListSearch â€“ row mein 320px tak hi width */
   .admin-notifications-tools > .list-search {
     width: min(320px, 100%);
   }
 }
 
-/* Laptop (1024+): do column – left list, right create panel */
+/* Laptop (1024+): do column â€“ left list, right create panel */
 @media (min-width: 1024px) {
   .admin-notifications-grid {
     grid-template-columns: minmax(0, 1fr) 360px;
@@ -427,3 +427,4 @@ textarea.admin-notifications-input {
     display: none;
   }
 }
+

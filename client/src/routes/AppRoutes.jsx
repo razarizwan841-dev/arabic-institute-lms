@@ -20,11 +20,16 @@ import { FounderAdmins } from '../pages/founder/FounderAdmins';
 import { TeacherDashboard } from '../pages/teacher/TeacherDashboard';
 import { TeacherNotify } from '../pages/teacher/TeacherNotify';
 import { TeacherAssignments } from '../pages/teacher/TeacherAssignments';
+import { TeacherSubmissions } from '../pages/teacher/TeacherSubmissions';
 import { TeacherAttendance } from '../pages/teacher/TeacherAttendance';
 import { TeacherLeaves } from '../pages/teacher/TeacherLeaves';
 import { TeacherMyAttendance } from '../pages/teacher/TeacherMyAttendance';
-import { TeacherMyLeave } from '../pages/teacher/TeacherMyLeave';
 import { TeacherRecordings } from '../pages/teacher/TeacherRecordings';
+import { TeacherSalary } from '../pages/teacher/TeacherSalary';
+import { TeacherBatches } from '../pages/teacher/TeacherBatches';
+import { TeacherStudents } from '../pages/teacher/TeacherStudents';
+import { TeacherBooks } from '../pages/teacher/TeacherBooks';
+import { TeacherBatchStudents } from '../pages/teacher/TeacherBatchStudents';
 import { StudentAssignments } from '../pages/student/StudentAssignments';
 import { StudentAttendance } from '../pages/student/StudentAttendance';
 import { StudentLeaves } from '../pages/student/StudentLeaves';
@@ -44,6 +49,7 @@ import { AdminBatches } from '../pages/admin/AdminBatches';
 import { AdminTeamMembers } from '../pages/admin/AdminTeamMembers';
 import { AdminNotifications } from '../pages/admin/AdminNotifications';
 import { FounderPayroll } from '../pages/founder/FounderPayroll';
+import { NotFound } from '../pages/public/NotFound';
 
 const AppRoutes = () => {
   return (
@@ -86,6 +92,14 @@ const AppRoutes = () => {
           }
         />
         <Route
+          path="/teacher/assignments/:id"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherSubmissions />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/teacher/attendance"
           element={
             <ProtectedRoute roles={['teacher']}>
@@ -109,14 +123,7 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/teacher/my-leave"
-          element={
-            <ProtectedRoute roles={['teacher']}>
-              <TeacherMyLeave />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/teacher/my-leave" element={<Navigate to="/teacher/my-attendance#leave" replace />} />
         <Route
           path="/teacher/recordings"
           element={
@@ -125,12 +132,52 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/teacher/salary"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherSalary />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teacher/batches"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherBatches />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teacher/students"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherStudents />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teacher/students/batch/:id"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherBatchStudents />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teacher/books"
+          element={
+            <ProtectedRoute roles={['teacher']}>
+              <TeacherBooks />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Admin routes (BELL-T1 – navbar layout) */}
         <Route
           path="/admin"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminDashboard />
             </ProtectedRoute>
           }
@@ -138,7 +185,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/students"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminStudents />
             </ProtectedRoute>
           }
@@ -146,7 +193,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/payments"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminPayments />
             </ProtectedRoute>
           }
@@ -154,7 +201,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/teachers"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminTeachers />
             </ProtectedRoute>
           }
@@ -162,7 +209,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/leaves"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminLeaves />
             </ProtectedRoute>
           }
@@ -170,7 +217,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/attendance"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminAttendance />
             </ProtectedRoute>
           }
@@ -178,7 +225,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/recordings"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminRecordings />
             </ProtectedRoute>
           }
@@ -186,7 +233,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/books"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminBooks />
             </ProtectedRoute>
           }
@@ -194,7 +241,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/contact-messages"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminContactMessages />
             </ProtectedRoute>
           }
@@ -202,7 +249,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/reviews"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminReviews />
             </ProtectedRoute>
           }
@@ -210,7 +257,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/settings"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminSettings />
             </ProtectedRoute>
           }
@@ -218,7 +265,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/admission-inquiries"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminAdmissionInquiries />
             </ProtectedRoute>
           }
@@ -226,7 +273,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/batches"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminBatches />
             </ProtectedRoute>
           }
@@ -240,7 +287,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/upcoming-batches"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminUpcomingBatches />
             </ProtectedRoute>
           }
@@ -248,7 +295,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/team-members"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminTeamMembers />
             </ProtectedRoute>
           }
@@ -257,7 +304,7 @@ const AppRoutes = () => {
         <Route
           path="/admin/notifications"
           element={
-            <ProtectedRoute roles={['admin', 'founder']}>
+            <ProtectedRoute roles={['admin', 'founder']} unauth="notfound">
               <AdminNotifications />
             </ProtectedRoute>
           }
@@ -272,7 +319,7 @@ const AppRoutes = () => {
         <Route
           path="/founder"
           element={
-            <ProtectedRoute roles={['founder']}>
+            <ProtectedRoute roles={['founder']} unauth="notfound">
               <FounderDashboard />
             </ProtectedRoute>
           }
@@ -280,7 +327,7 @@ const AppRoutes = () => {
         <Route
           path="/founder/admins"
           element={
-            <ProtectedRoute roles={['founder']}>
+            <ProtectedRoute roles={['founder']} unauth="notfound">
               <FounderAdmins />
             </ProtectedRoute>
           }
@@ -292,7 +339,7 @@ const AppRoutes = () => {
         <Route
           path="/founder/payroll"
           element={
-            <ProtectedRoute roles={['founder']}>
+            <ProtectedRoute roles={['founder']} unauth="notfound">
               <FounderPayroll />
             </ProtectedRoute>
           }
@@ -356,7 +403,7 @@ const AppRoutes = () => {
           }
         />
 
-        <Route path="*" element={<div>NotFound</div>} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

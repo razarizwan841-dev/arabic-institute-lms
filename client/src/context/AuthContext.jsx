@@ -49,6 +49,15 @@ const AuthContextProvider = ({ children }) => {
     };
   }, []);
 
+  const refreshUser = async () => {
+    const response = await me();
+    const data = response?.data || {};
+    const nextUser = data.user ?? null;
+    setUser(nextUser);
+    setUnreadCount(typeof data.unreadCount === 'number' ? data.unreadCount : 0);
+    return nextUser;
+  };
+
   const logout = async () => {
     try {
       await logoutService();
@@ -60,7 +69,7 @@ const AuthContextProvider = ({ children }) => {
     setUnreadCount(0);
   };
 
-  const value = { user, isAuthenticated: Boolean(user), loading, logout, unreadCount, setUnreadCount };
+  const value = { user, isAuthenticated: Boolean(user), loading, logout, unreadCount, setUnreadCount, refreshUser };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

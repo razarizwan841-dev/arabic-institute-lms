@@ -1,0 +1,142 @@
+﻿/* TeacherBatchStudents.css */
+.teacher-batch-students {
+  padding-block: 20px 40px;
+}
+
+.teacher-batch-students-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.teacher-batch-students-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-batch-students-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: left;
+}
+
+.teacher-batch-students-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teacher-batch-students-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.teacher-batch-students-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.teacher-batch-students-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.teacher-batch-students-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.teacher-batch-students-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.teacher-batch-students-avatar-initials {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.teacher-batch-students-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.teacher-batch-students-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .teacher-batch-students {
+    padding-block: 28px 48px;
+  }
+
+  .teacher-batch-students-container {
+    padding-inline: 24px;
+  }
+
+  .teacher-batch-students-tools {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .teacher-batch-students-tools > .list-search {
+    width: min(320px, 100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .teacher-batch-students-container {
+    max-width: 820px;
+  }
+}
+
+[data-theme='dark'] .teacher-batch-students-title,
+[data-theme='dark'] .teacher-batch-students-name {
+  color: var(--text);
+}
+
+[data-theme='dark'] .teacher-batch-students-card {
+  background: var(--surface);
+  border-color: #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .teacher-batch-students-empty {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .teacher-batch-students-avatar {
+  background: #334155;
+  color: var(--text);
+}

@@ -128,6 +128,12 @@
   height: 20px;
 }
 
+.navbar-logout-btn {
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+}
+
 .navbar-auth {
   display: flex;
   gap: 8px;

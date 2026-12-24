@@ -1,6 +1,6 @@
-/* TeacherMyAttendance.css */
+﻿/* TeacherMyAttendance.css */
 .teacher-my-attendance {
-  padding-block: 32px 56px;
+  padding-block: 20px 40px;
 }
 
 .teacher-my-attendance-container {
@@ -11,77 +11,95 @@
 }
 
 .teacher-my-attendance-card {
-  /* .glass-card */
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.teacher-my-attendance-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .teacher-my-attendance-title {
   font-size: 26px;
-  text-align: center;
-  margin-block: 0 16px;
-
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;}
+  color: #0f172a;
+  text-align: left;
+  margin-block: 0 16px;
+}
 
 [data-theme='dark'] .teacher-my-attendance-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .teacher-my-attendance-totals {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   margin-block: 0 16px;
 }
 
 .teacher-my-attendance-total {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
+  min-width: 0;
 }
 
 .teacher-my-attendance-total-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .teacher-my-attendance-total-value {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.2;
 }
 
 .teacher-my-attendance-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-block: 16px 0;
 }
 
 .teacher-my-attendance-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
   padding: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .teacher-my-attendance-item-text {
-  color: var(--muted);
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.6;
-  margin: 2px 0;
+  margin: 0;
 }
 
 .teacher-my-attendance-empty {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  color: #475569;
+  font-size: 13px;
+  text-align: left;
   margin-block: 0;
 }
 
@@ -90,3 +108,115 @@
     padding-inline: 24px;
   }
 }
+
+[data-theme='dark'] .teacher-my-attendance-total,
+[data-theme='dark'] .teacher-my-attendance-item {
+  background: var(--surface);
+  border-color: #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .teacher-my-attendance-total-label,
+[data-theme='dark'] .teacher-my-attendance-empty {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .teacher-my-attendance-total-value {
+  color: var(--text);
+}
+
+[data-theme='dark'] .teacher-my-attendance-item-text {
+  color: #cbd5e1;
+}
+
+/* Tabs (chips) */
+.teacher-my-attendance-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+}
+.teacher-my-attendance-tab {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.teacher-my-attendance-tab--active {
+  background: var(--emerald);
+  color: #022c22;
+  border-color: var(--emerald);
+}
+[data-theme='dark'] .teacher-my-attendance-tab { background: var(--surface); color: #cbd5e1; border-color: #334155; }
+[data-theme='dark'] .teacher-my-attendance-tab--active { background: var(--emerald); color: #022c22; border-color: var(--emerald); }
+
+/* Today card */
+.teacher-my-attendance-today {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.teacher-my-attendance-today-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.teacher-my-attendance-today-label { margin: 0; font-size: 12px; color: #64748b; font-weight: 600; }
+.teacher-my-attendance-today-date { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a; }
+.teacher-my-attendance-today-note { font-size: 13px; color: #64748b; font-weight: 500; }
+.teacher-my-attendance-today-action { display: flex; align-items: center; }
+.teacher-my-attendance-inline-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.teacher-my-attendance-inline-success {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 13px;
+  line-height: 1.4;
+}
+[data-theme='dark'] .teacher-my-attendance-today { background: var(--surface); border-color: #334155; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+[data-theme='dark'] .teacher-my-attendance-today-date { color: var(--text); }
+[data-theme='dark'] .teacher-my-attendance-today-label,
+[data-theme='dark'] .teacher-my-attendance-today-note { color: #cbd5e1; }
+[data-theme='dark'] .teacher-my-attendance-inline-error { background: rgba(153,27,27,0.2); border-color: #991b1b; color: #fca5a5; }
+[data-theme='dark'] .teacher-my-attendance-inline-success { background: rgba(16,185,129,0.12); border-color: rgba(52,211,153,0.35); color: #6ee7b7; }
+
+.teacher-my-attendance-actions { margin: 0 0 16px; }
+
+.teacher-my-attendance-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.teacher-my-attendance-pill--ok { background: #ecfdf5; color: #166534; border-color: #bbf7d0; }
+.teacher-my-attendance-pill--warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.teacher-my-attendance-pill--danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+[data-theme='dark'] .teacher-my-attendance-pill--ok { background: rgba(22,101,52,0.2); color: #86efac; border-color: #166534; }
+[data-theme='dark'] .teacher-my-attendance-pill--warn { background: rgba(146,64,14,0.2); color: #fcd34d; border-color: #92400e; }
+[data-theme='dark'] .teacher-my-attendance-pill--danger { background: rgba(153,27,27,0.2); color: #fca5a5; border-color: #991b1b; }

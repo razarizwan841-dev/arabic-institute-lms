@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { ListSearch } from '../../components/common/ListSearch';
+import { PortalCard } from '../../components/common/PortalCard';
+import { matchesQuery } from '../../utils/normalizeText';
 import { sendTeacherNotification, listMySentNotifications, recallNotification } from '../../services/notificationService';
 import { listStudents, listBatches } from '../../services/teacherService';
 import '../../components/common/Banner.css';
@@ -9,24 +12,81 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './TeacherNotify.css';
 
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'sent', label: 'Sent' },
+  { key: 'recalled', label: 'Recalled' },
+];
+
+const formatDate = (value) => {
+  if (!value) return '-';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  return date.toLocaleString();
+};
+
 const TeacherNotify = () => {
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
+
+  const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+
+  const [panelOpen, setPanelOpen] = useState(false);
   const [targetType, setTargetType] = useState('student');
   const [studentId, setStudentId] = useState('');
   const [batchId, setBatchId] = useState('');
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [success, setSuccess] = useState(null);
-  const [error, setError] = useState(null);
-  const [batches, setBatches] = useState([]);
+
   const [students, setStudents] = useState([]);
+  const [batches, setBatches] = useState([]);
   const [optionsLoading, setOptionsLoading] = useState(true);
   const [optionsError, setOptionsError] = useState(null);
-  const [sentNotifications, setSentNotifications] = useState([]);
-  const [sentLoading, setSentLoading] = useState(false);
-  const [sentError, setSentError] = useState(null);
-  const [sentSuccess, setSentSuccess] = useState(null);
-  const [sentActionId, setSentActionId] = useState(null);
+
+  const [actionId, setActionId] = useState(null);
+
+  const loadSent = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await listMySentNotifications({ limit: 100 });
+      const rows = Array.isArray(response?.data) ? response.data : [];
+      const sorted = [...rows].sort(
+        (a, b) => new Date(b?.createdAt || 0).getTime() - new Date(a?.createdAt || 0).getTime(),
+      );
+      setNotifications(sorted);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await listMySentNotifications({ limit: 100 });
+        if (cancelled) return;
+        const rows = Array.isArray(response?.data) ? response.data : [];
+        const sorted = [...rows].sort(
+          (a, b) => new Date(b?.createdAt || 0).getTime() - new Date(a?.createdAt || 0).getTime(),
+        );
+        setNotifications(sorted);
+      } catch (err) {
+        if (!cancelled) setError(err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,11 +97,11 @@ const TeacherNotify = () => {
       try {
         const [batchesRes, studentsRes] = await Promise.all([
           listBatches({ limit: 100 }),
-          listStudents({ limit: 100 })
+          listStudents({ limit: 100 }),
         ]);
         if (cancelled) return;
-        setBatches(batchesRes?.data || []);
-        setStudents(studentsRes?.data || []);
+        setBatches(Array.isArray(batchesRes?.data) ? batchesRes.data : []);
+        setStudents(Array.isArray(studentsRes?.data) ? studentsRes.data : []);
       } catch (err) {
         if (cancelled) return;
         setOptionsError(err);
@@ -51,36 +111,27 @@ const TeacherNotify = () => {
     };
 
     loadOptions();
-
     return () => {
       cancelled = true;
     };
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    const loadSent = async () => {
-      setSentLoading(true);
-      setSentError(null);
-      try {
-        const response = await listMySentNotifications({ limit: 20 });
-        if (cancelled) return;
-        setSentNotifications(response?.data || []);
-      } catch (err) {
-        if (cancelled) return;
-        setSentError(err);
-      } finally {
-        if (!cancelled) setSentLoading(false);
-      }
+    if (!panelOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setPanelOpen(false);
     };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [panelOpen]);
 
-    loadSent();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const resetForm = () => {
+    setTargetType('student');
+    setStudentId('');
+    setBatchId('');
+    setTitle('');
+    setMessage('');
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -101,6 +152,9 @@ const TeacherNotify = () => {
       const response = await sendTeacherNotification(body);
       const sentCount = response?.data?.sentCount;
       setSuccess(`Notification sent to ${sentCount}.`);
+      resetForm();
+      setPanelOpen(false);
+      await loadSent();
     } catch (err) {
       setError(err);
     } finally {
@@ -109,171 +163,247 @@ const TeacherNotify = () => {
   };
 
   const handleRecall = async (notification) => {
-    if (!window.confirm('Recall this message?')) {
-      return;
-    }
-    setSentActionId(notification.id);
-    setSentError(null);
-    setSentSuccess(null);
+    const id = notification.id || notification._id;
+    if (!window.confirm('Recall this message?')) return;
+    setActionId(id);
+    setError(null);
+    setSuccess(null);
     try {
-      await recallNotification(notification.id);
-      setSentSuccess('Message recalled.');
-      const response = await listMySentNotifications({ limit: 20 });
-      setSentNotifications(response?.data || []);
+      await recallNotification(id);
+      setSuccess('Message recalled.');
+      await loadSent();
     } catch (err) {
-      setSentError(err);
+      setError(err);
     } finally {
-      setSentActionId(null);
+      setActionId(null);
     }
   };
+
+  const visibleNotifications = useMemo(() => notifications.filter((notification) => {
+    const isRecalled = Boolean(notification.isHidden);
+    if (filter === 'sent' && isRecalled) return false;
+    if (filter === 'recalled' && !isRecalled) return false;
+    return matchesQuery(
+      `${notification.title || ''} ${notification.targetLabel || ''} ${notification.message || ''}`,
+      query,
+    );
+  }), [notifications, filter, query]);
 
   return (
     <section className="teacher-notify">
       <div className="teacher-notify-container">
-        <div className="glass-card teacher-notify-card">
-          <h1 className="teacher-notify-title">Notify</h1>
+        <div className="teacher-notify-shell">
+          <header className="teacher-notify-head">
+            <h1 className="teacher-notify-title">Send Notification</h1>
+            <Button variant="primary" className="teacher-notify-create" onClick={() => setPanelOpen(true)}>
+              + Create
+            </Button>
+          </header>
 
           {error ? (
-            <Banner type="error">{error?.message || 'We could not send the notification. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || 'We could not complete that action. Please try again.'}</Banner>
           ) : null}
-
-          {success ? (
-            <Banner type="success">{success}</Banner>
-          ) : null}
-
+          {success ? <Banner type="success">{success}</Banner> : null}
           {optionsError ? (
-            <Banner type="error">{optionsError?.message || 'We could not load the options. Please try again.'}</Banner>
+            <Banner type="error">{optionsError?.message || 'We could not load options. Please try again.'}</Banner>
           ) : null}
 
-          {optionsLoading ? <Loader /> : null}
-
-          <form className="teacher-notify-form" onSubmit={handleSubmit}>
-            <div className="teacher-notify-field">
-              <label className="teacher-notify-label" htmlFor="target-type">Target</label>
-              <select
-                id="target-type"
-                className="teacher-notify-input"
-                value={targetType}
-                onChange={(e) => setTargetType(e.target.value)}
-                required
-              >
-                <option value="student">Student</option>
-                <option value="batch">Batch</option>
-              </select>
-            </div>
-
-            {targetType === 'student' ? (
-              <div className="teacher-notify-field">
-                <label className="teacher-notify-label" htmlFor="student-id">Student ID</label>
-                <select
-                  id="student-id"
-                  className="teacher-notify-input"
-                  value={studentId}
-                  onChange={(e) => setStudentId(e.target.value)}
-                  required
-                >
-                  <option value="">Student chunein</option>
-                  {students.map((student) => (
-                    <option key={student.id} value={student.id}>{`${student.name} - ${student.batchName || ''}`}</option>
-                  ))}
-                </select>
+          <div className="teacher-notify-card">
+            <div className="teacher-notify-tools">
+              <div className="teacher-notify-chips" role="group" aria-label="Filter notifications">
+                {FILTERS.map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`teacher-notify-chip${filter === item.key ? ' is-active' : ''}`}
+                    aria-pressed={filter === item.key}
+                    onClick={() => setFilter(item.key)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
-            ) : null}
 
-            {targetType === 'batch' ? (
-              <div className="teacher-notify-field">
-                <label className="teacher-notify-label" htmlFor="batch-id">Batch ID</label>
-                <select
-                  id="batch-id"
-                  className="teacher-notify-input"
-                  value={batchId}
-                  onChange={(e) => setBatchId(e.target.value)}
-                  required
-                >
-                  <option value="">Batch chunein</option>
-                  {batches.map((batch) => (
-                    <option key={batch.id} value={batch.id}>{batch.name}</option>
-                  ))}
-                </select>
-              </div>
-            ) : null}
-
-            <div className="teacher-notify-field">
-              <label className="teacher-notify-label" htmlFor="title">Title</label>
-              <input
-                id="title"
-                className="teacher-notify-input"
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-                maxLength={100}
+              <ListSearch
+                id="teacher-notify-search"
+                value={query}
+                onChange={setQuery}
+                placeholder="Search title or target"
+                ariaLabel="Search notifications by title or target"
               />
             </div>
 
-            <div className="teacher-notify-field">
-              <label className="teacher-notify-label" htmlFor="message">Message</label>
-              <textarea
-                id="message"
-                className="teacher-notify-input"
-                rows={5}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-                maxLength={1000}
-              />
-            </div>
+            {loading && notifications.length === 0 ? <Loader /> : null}
 
-            <div className="teacher-notify-actions">
-              <Button type="submit" variant="primary" disabled={sending}>
-                {sending ? 'Sending...' : 'Send notification'}
-              </Button>
-            </div>
-          </form>
-
-          <div className="teacher-notify-sent">
-            <h2 className="teacher-notify-sent-title">Apne bheje hue messages</h2>
-
-            {sentLoading ? <Loader /> : null}
-
-            {!sentLoading && sentError ? (
-              <Banner type="error">{sentError?.message || 'We could not load sent messages. Please try again.'}</Banner>
+            {!loading && visibleNotifications.length === 0 ? (
+              <p className="teacher-notify-empty">
+                {notifications.length === 0 ? 'No sent notifications' : 'No notifications match'}
+              </p>
             ) : null}
 
-            {sentSuccess ? <Banner type="success">{sentSuccess}</Banner> : null}
-
-            {!sentLoading && !sentError && sentNotifications.length === 0 ? (
-              <p className="teacher-notify-sent-empty">No messages sent yet</p>
-            ) : null}
-
-            {!sentLoading && !sentError && sentNotifications.length > 0 ? (
-              <div className="teacher-notify-sent-list">
-                {sentNotifications.map((notification) => {
+            {visibleNotifications.length > 0 ? (
+              <div className="teacher-notify-list">
+                {visibleNotifications.map((notification) => {
                   const id = notification.id || notification._id;
+                  const isRecalled = Boolean(notification.isHidden);
                   return (
-                    <div key={id} className="teacher-notify-sent-item">
-                      <p className="teacher-notify-sent-item-title">{notification.title}</p>
-                      {notification.targetLabel ? (
-                        <p className="teacher-notify-sent-item-text">To: {notification.targetLabel}</p>
-                      ) : null}
-                      <p className="teacher-notify-sent-item-text">Sent to {notification.recipientCount}</p>
-                      <p className="teacher-notify-sent-item-text">Sent at: {notification.createdAt ? new Date(notification.createdAt).toLocaleString() : '—'}</p>
-                      {notification.isHidden ? (
-                        <p className="teacher-notify-sent-item-recall">Recalled</p>
-                      ) : (
-                        <Button variant="primary" disabled={sentActionId === id} onClick={() => handleRecall(notification)}>
-                          {sentActionId === id ? 'Recalling...' : 'Recall'}
+                    <PortalCard
+                      key={id}
+                      title={notification.title || 'Notification'}
+                      status={isRecalled ? 'Recalled' : 'Sent'}
+                      tone={isRecalled ? 'muted' : 'ok'}
+                      chips={[
+                        notification.targetLabel ? `To: ${notification.targetLabel}` : '',
+                        `Recipients: ${notification.recipientCount ?? 0}`,
+                        formatDate(notification.createdAt),
+                      ]}
+                      dimmed={isRecalled}
+                      actions={!isRecalled ? (
+                        <Button
+                          variant="primary"
+                          disabled={actionId === id}
+                          onClick={() => handleRecall(notification)}
+                        >
+                          {actionId === id ? 'Recalling...' : 'Recall'}
                         </Button>
-                      )}
-                    </div>
+                      ) : null}
+                    >
+                      {notification.message ? (
+                        <p className="teacher-notify-message">{notification.message}</p>
+                      ) : null}
+                    </PortalCard>
                   );
                 })}
               </div>
             ) : null}
           </div>
-
-          {sending ? <Loader /> : null}
         </div>
+
+        {panelOpen ? (
+          <div className="teacher-notify-sheet-overlay" role="dialog" aria-modal="true" aria-label="Create notification">
+            <button
+              type="button"
+              className="teacher-notify-sheet-backdrop"
+              aria-label="Close"
+              onClick={() => setPanelOpen(false)}
+            />
+            <div className="teacher-notify-sheet">
+              <div className="teacher-notify-sheet-head">
+                <div>
+                  <p className="teacher-notify-sheet-title">Create notification</p>
+                  <p className="teacher-notify-sheet-sub">Send a message to a student or batch.</p>
+                </div>
+                <button
+                  type="button"
+                  className="teacher-notify-sheet-close"
+                  onClick={() => setPanelOpen(false)}
+                  aria-label="Close"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+
+              {optionsLoading ? <Loader /> : null}
+
+              <form className="teacher-notify-form" onSubmit={handleSubmit}>
+                <div className="teacher-notify-sheet-body">
+                  <div className="teacher-notify-field">
+                    <label className="teacher-notify-label" htmlFor="teacher-notify-target">Target</label>
+                    <select
+                      id="teacher-notify-target"
+                      className="teacher-notify-input"
+                      value={targetType}
+                      onChange={(event) => {
+                        setTargetType(event.target.value);
+                        setStudentId('');
+                        setBatchId('');
+                      }}
+                      required
+                    >
+                      <option value="student">Student</option>
+                      <option value="batch">Batch</option>
+                    </select>
+                  </div>
+
+                  {targetType === 'student' ? (
+                    <div className="teacher-notify-field">
+                      <label className="teacher-notify-label" htmlFor="teacher-notify-student">Student</label>
+                      <select
+                        id="teacher-notify-student"
+                        className="teacher-notify-input"
+                        value={studentId}
+                        onChange={(event) => setStudentId(event.target.value)}
+                        required
+                      >
+                        <option value="">Student chunein</option>
+                        {students.map((student) => (
+                          <option key={student.id} value={student.id}>
+                            {student.name}{student.batchName ? ` - ${student.batchName}` : ''}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : null}
+
+                  {targetType === 'batch' ? (
+                    <div className="teacher-notify-field">
+                      <label className="teacher-notify-label" htmlFor="teacher-notify-batch">Batch</label>
+                      <select
+                        id="teacher-notify-batch"
+                        className="teacher-notify-input"
+                        value={batchId}
+                        onChange={(event) => setBatchId(event.target.value)}
+                        required
+                      >
+                        <option value="">Batch chunein</option>
+                        {batches.map((batch) => (
+                          <option key={batch.id} value={batch.id}>
+                            {batch.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : null}
+
+                  <div className="teacher-notify-field">
+                    <label className="teacher-notify-label" htmlFor="teacher-notify-title">Title</label>
+                    <input
+                      id="teacher-notify-title"
+                      className="teacher-notify-input"
+                      type="text"
+                      value={title}
+                      onChange={(event) => setTitle(event.target.value)}
+                      required
+                      maxLength={100}
+                    />
+                  </div>
+
+                  <div className="teacher-notify-field">
+                    <label className="teacher-notify-label" htmlFor="teacher-notify-message">Message</label>
+                    <textarea
+                      id="teacher-notify-message"
+                      className="teacher-notify-input teacher-notify-input--textarea"
+                      rows={5}
+                      value={message}
+                      onChange={(event) => setMessage(event.target.value)}
+                      required
+                      maxLength={1000}
+                    />
+                  </div>
+                </div>
+
+                <div className="teacher-notify-form-actions">
+                  <Button type="submit" variant="primary" className="teacher-notify-submit" disabled={sending}>
+                    {sending ? 'Sending...' : 'Send'}
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );
