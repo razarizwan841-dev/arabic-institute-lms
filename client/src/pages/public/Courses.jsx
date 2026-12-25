@@ -25,10 +25,20 @@ const normalizeMode = (course) => {
   return 'all';
 };
 
-const getCourseName = (course) => course?.title?.en || course?.name || 'Course';
-const getCourseDesc = (course) => course?.description?.en || course?.description || '';
-const getDuration = (course) => course?.duration || course?.durationLabel || course?.durationWeeks || '';
-const getLevelNumber = (course) => course?.levelNumber || course?.level || course?.selectedLevel || null;
+const pickLang = (v, lang) => {
+  const out = (v && typeof v === 'object')
+    ? (v[lang] ?? v.en ?? v.ur ?? v.ar ?? '')
+    : (v ?? '');
+  return (typeof out === 'string' || typeof out === 'number') ? out : '';
+};
+
+const getCourseName = (course, lang) => pickLang(course?.title, lang) || pickLang(course?.name, lang) || 'Course';
+const getCourseDesc = (course, lang) => pickLang(course?.description, lang) || (typeof course?.description === 'string' ? course.description : '');
+const getDuration = (course, lang) => pickLang(course?.duration, lang) || pickLang(course?.durationLabel, lang) || course?.durationWeeks || '';
+const getLevelNumber = (course) => {
+  const v = course?.levelNumber ?? course?.level ?? course?.selectedLevel ?? null;
+  return (typeof v === 'string' || typeof v === 'number') ? v : null;
+};
 
 const Courses = () => {
   const translate = useTranslate();
@@ -185,13 +195,13 @@ const Courses = () => {
           {upcomingBatch ? (
             <div className="courses-batch-list">
               <article className="courses-batch-card">
-                <h3 className="courses-batch-name">{upcomingBatch.name || upcomingBatch.title || 'Upcoming batch'}</h3>
+                <h3 className="courses-batch-name">{pickLang(upcomingBatch.title, activeLang) || pickLang(upcomingBatch.name, activeLang) || 'Upcoming batch'}</h3>
                 <p className="courses-batch-meta">
-                  {(upcomingBatch.days || upcomingBatch.schedule || upcomingBatch.dayTime || 'Schedule will be announced')}
-                  {(upcomingBatch.time || upcomingBatch.timing) ? ` • ${upcomingBatch.time || upcomingBatch.timing}` : ''}
+                  {pickLang(upcomingBatch.days, activeLang) || pickLang(upcomingBatch.schedule, activeLang) || pickLang(upcomingBatch.dayTime, activeLang) || (typeof upcomingBatch.schedule === 'string' ? upcomingBatch.schedule : '') || 'Schedule will be announced'}
+                  {(pickLang(upcomingBatch.time, activeLang) || pickLang(upcomingBatch.timing, activeLang)) ? ` • ${pickLang(upcomingBatch.time, activeLang) || pickLang(upcomingBatch.timing, activeLang)}` : ''}
                 </p>
                 <p className="courses-batch-meta">
-                  Seats: {upcomingBatch.seats ?? upcomingBatch.availableSeats ?? upcomingBatch.capacity ?? 'Limited'}
+                  Seats: {(() => { const v = upcomingBatch.seats ?? upcomingBatch.availableSeats ?? upcomingBatch.capacity; return (typeof v === 'string' || typeof v === 'number') ? v : 'Limited'; })()}
                 </p>
               </article>
             </div>

@@ -1,4 +1,4 @@
-﻿/* PublicLayout.css - public site shell (mobile-first) */
+/* PublicLayout.css - public site shell (mobile-first) */
 
 .public-shell {
   display: flex;
@@ -81,4 +81,110 @@
   .public-container {
     max-width: 1120px;
   }
+}
+
+/* Public side actions (replaces mobile bottom bar) */
+.public-side-actions {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.public-side-action {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  position: relative;
+}
+
+.public-side-action-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.public-side-action-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.public-side-action--admission {
+  background: #059669;
+  color: #ffffff;
+}
+
+.public-side-action--admission:hover,
+.public-side-action--admission:focus-visible {
+  background: #047857;
+  color: #ffffff;
+}
+
+.public-side-action-label {
+  position: absolute;
+  right: 58px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.public-side-action--admission:hover .public-side-action-label,
+.public-side-action--admission:focus-visible .public-side-action-label,
+.public-side-action--admission.is-hint .public-side-action-label {
+  opacity: 1;
+}
+
+.public-side-action--call {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.public-side-action--call:hover,
+.public-side-action--call:focus-visible {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.public-side-action--wa {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.public-side-action--wa:hover,
+.public-side-action--wa:focus-visible {
+  background: #1fb457;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .public-side-action--call {
+  background: #0f1a2b;
+  border-color: #1e2d44;
+  color: #f1f5f9;
+}
+[data-theme='dark'] .public-side-action-label {
+  background: #f1f5f9;
+  color: #0f172a;
 }

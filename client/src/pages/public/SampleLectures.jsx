@@ -1,12 +1,17 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
+import { useLanguageContext } from '../../context/LanguageContext';
 import { getSampleLectures } from '../../services/publicService';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import './SampleLectures.css';
 
-const getTitle = (lecture) => lecture?.title?.en || lecture?.title || 'Sample lecture';
+const pickLang = (v, lang) => (v && typeof v === 'object')
+  ? (v[lang] ?? v.en ?? v.ur ?? v.ar ?? '')
+  : (v ?? '');
+
+const getTitle = (lecture, lang) => pickLang(lecture?.title, lang) || (typeof lecture?.title === 'string' ? lecture.title : '') || 'Sample lecture';
 const getLevel = (lecture) => lecture?.level || lecture?.levelNumber || lecture?.category || '';
 const getVideoUrl = (lecture) => lecture?.videoUrl || lecture?.url || lecture?.link || '';
 
@@ -30,6 +35,8 @@ const toEmbedUrl = (url) => {
 };
 
 const SampleLectures = () => {
+  const { lang } = useLanguageContext() || {};
+  const activeLang = lang || 'en';
   const [lectures, setLectures] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -114,7 +121,7 @@ const SampleLectures = () => {
         {!loading && !error && filtered.length > 0 ? (
           <div className="sample-lectures-grid">
             {filtered.map((lecture) => {
-              const title = getTitle(lecture);
+              const title = getTitle(lecture, activeLang);
               const level = getLevel(lecture);
               const thumb = lecture?.thumbnail || lecture?.thumbnailUrl || lecture?.image || '';
               const isActive = activeLecture?._id === lecture._id || (activeLecture && activeLecture === lecture);
@@ -135,7 +142,7 @@ const SampleLectures = () => {
                   <div className="sample-lectures-card-body">
                     {level ? <span className="sample-lectures-level">{level}</span> : null}
                     <h2 className="sample-lectures-card-title">{title}</h2>
-                    {lecture?.description?.en ? <p className="sample-lectures-card-description">{lecture.description.en}</p> : null}
+                    {pickLang(lecture?.description, activeLang) ? <p className="sample-lectures-card-description">{pickLang(lecture?.description, activeLang)}</p> : null}
                   </div>
                 </article>
               );
@@ -148,7 +155,7 @@ const SampleLectures = () => {
             <div className="sample-lectures-player-head">
               <div>
                 <p className="sample-lectures-player-label">Now playing</p>
-                <h2 className="sample-lectures-player-title">{getTitle(activeLecture)}</h2>
+                <h2 className="sample-lectures-player-title">{getTitle(activeLecture, activeLang)}</h2>
               </div>
               <button type="button" className="sample-lectures-close" onClick={() => setActiveLecture(null)} aria-label="Close player">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -159,7 +166,7 @@ const SampleLectures = () => {
                 <iframe
                   className="sample-lectures-iframe"
                   src={toEmbedUrl(getVideoUrl(activeLecture))}
-                  title={getTitle(activeLecture)}
+                  title={getTitle(activeLecture, activeLang)}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

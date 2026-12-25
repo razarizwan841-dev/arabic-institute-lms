@@ -1,189 +1,212 @@
-﻿import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { useTranslate } from '../../hooks/useTranslate';
+import { useLanguageContext } from '../../context/LanguageContext';
+import { getUpcomingBatch } from '../../services/publicService';
+import { formatDate } from '../../utils/formatDate';
 import './Home.css';
 
+const pickLang = (v, lang) => {
+  const out = (v && typeof v === 'object') ? (v[lang] ?? v.en ?? v.ur ?? v.ar ?? '') : (v ?? '');
+  return (typeof out === 'string' || typeof out === 'number') ? out : '';
+};
+
 const COURSE_LEVELS = [
-  { title: 'Beginner', desc: 'Quran reading basics, Arabic letters, and daily practice.' },
-  { title: 'Intermediate', desc: 'Grammar, vocabulary, and guided Quran understanding.' },
-  { title: 'Advanced', desc: 'Deeper Arabic study with structured lessons and revision.' },
-  { title: 'Special Program', desc: 'Focused track for selected students and goals.' },
+  { key: 'beginner', titleKey: 'home.level.beginner', descKey: 'home.beginnerDesc' },
+  { key: 'intermediate', titleKey: 'home.level.intermediate', descKey: 'home.intermediateDesc' },
+  { key: 'advanced', titleKey: 'home.level.advanced', descKey: 'home.advancedDesc' },
+  { key: 'special', titleKey: 'home.level.special', descKey: 'home.specialDesc' },
 ];
 
 const WHY_ITEMS = [
-  {
-    title: 'Expert teachers',
-    desc: 'Qualified teachers with clear guidance and regular feedback.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="8" r="3.2" />
-        <path d="M5 19c.8-3 3.4-4.8 7-4.8s6.2 1.8 7 4.8" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Online live classes',
-    desc: 'Join classes from home with a simple, stable learning routine.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="14" height="10" rx="2" />
-        <path d="M17 9l4-2v8l-4-2" />
-        <path d="M8 19h4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Level-wise courses',
-    desc: 'Step-by-step levels so every student learns at the right pace.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 19h16" />
-        <path d="M7 16V9" />
-        <path d="M12 16V5" />
-        <path d="M17 16v-7" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Personal support',
-    desc: 'Batches, progress tracking, and support for students and parents.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" />
-      </svg>
-    ),
-  },
-];
-
-const STEPS = [
-  { title: 'Choose a course', desc: 'Pick the level that matches your goal.' },
-  { title: 'Submit admission', desc: 'Fill the admission form and get guidance.' },
-  { title: 'Start learning', desc: 'Join your batch and begin live classes.' },
+  { titleKey: 'home.whyTeachersTitle', descKey: 'home.whyTeachersDesc', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2" /><path d="M5 19c.8-3 3.4-4.8 7-4.8s6.2 1.8 7 4.8" /></svg>) },
+  { titleKey: 'home.whyOnlineTitle', descKey: 'home.whyOnlineDesc', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" /><path d="M17 9l4-2v8l-4-2" /><path d="M8 19h4" /></svg>) },
+  { titleKey: 'home.whyLevelTitle', descKey: 'home.whyLevelDesc', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19h16" /><path d="M7 16V9" /><path d="M12 16V5" /><path d="M17 16v-7" /></svg>) },
+  { titleKey: 'home.whySupportTitle', descKey: 'home.whySupportDesc', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" /></svg>) },
 ];
 
 const REVIEWS = [
-  { name: 'Ayesha', text: 'Classes are clear and the teachers are very supportive.', course: 'Beginner' },
-  { name: 'Umar', text: 'I improved my Quran reading with regular practice and feedback.', course: 'Intermediate' },
-  { name: 'Fatima', text: 'The schedule is easy to follow and the lessons are well organized.', course: 'Advanced' },
+  { name: 'Ayesha', textKey: 'home.review1', levelKey: 'home.level.beginner' },
+  { name: 'Umar', textKey: 'home.review2', levelKey: 'home.level.intermediate' },
+  { name: 'Fatima', textKey: 'home.review3', levelKey: 'home.level.advanced' },
 ];
+
+const formatStartDate = (value, lang) => {
+  try {
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar' : 'en-US', {
+      day: 'numeric', month: 'short', year: 'numeric',
+    }).format(d);
+  } catch {
+    return formatDate(value);
+  }
+};
 
 const Home = () => {
   const navigate = useNavigate();
   const translate = useTranslate();
+  const { lang } = useLanguageContext() || {};
+  const activeLang = lang || 'en';
+  const [heroImgOk, setHeroImgOk] = useState(true);
+  const [whyImgOk, setWhyImgOk] = useState(true);
+  const [founderImgOk, setFounderImgOk] = useState(true);
+  const [ctaImgOk, setCtaImgOk] = useState(true);
+  const [upcomingBatch, setUpcomingBatch] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await getUpcomingBatch();
+        if (!cancelled) setUpcomingBatch(res?.data || null);
+      } catch {
+        if (!cancelled) setUpcomingBatch(null);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
+  }, []);
+
+  const batchTitle = pickLang(upcomingBatch?.title, activeLang) || pickLang(upcomingBatch?.name, activeLang);
+  const batchDate = formatStartDate(upcomingBatch?.startDate, activeLang);
+  const batchSeatsRaw = upcomingBatch?.seats ?? upcomingBatch?.availableSeats ?? upcomingBatch?.capacity;
+  const batchSeats = (typeof batchSeatsRaw === 'string' || typeof batchSeatsRaw === 'number') ? batchSeatsRaw : '';
 
   return (
     <div className="home-page">
-      <section className="home-hero">
+      {/* 1) Hero */}
+      <section className={`home-hero${heroImgOk ? '' : ' home-hero--no-image'}`}>
+        {heroImgOk ? (
+          <img className="home-hero-bg" src="/mosque.jpg" alt={translate('home.altHero')} width="2522" height="3783" onError={() => setHeroImgOk(false)} />
+        ) : null}
+        <div className="home-hero-overlay" aria-hidden="true" />
         <div className="home-container home-hero-inner">
           <div className="home-hero-copy">
-            <p className="home-eyebrow">Arabic Language Institute</p>
-            <h1 className="home-hero-title">Learn the Quran with expert teachers</h1>
-            <p className="home-hero-subtitle">
-              Structured batches, live classes, and personal progress tracking for every student.
-            </p>
+            <h1 className="home-hero-title">{translate('home.heroTitle')}</h1>
+            <p className="home-hero-subtitle">{translate('home.heroSub')}</p>
             <div className="home-hero-actions">
-              <Button variant="primary" className="home-btn-full" onClick={() => navigate('/admission')}>
-                {translate('action.admissionNow')}
-              </Button>
-              <Button variant="ghost" className="home-btn-full" onClick={() => navigate('/courses')}>
-                {translate('menu.courses')}
-              </Button>
+              <Button variant="primary" className="home-btn" onClick={() => navigate('/admission')}>{translate('action.admissionNow')}</Button>
+              <Button variant="ghost" className="home-btn home-btn--ghost-hero" onClick={() => navigate('/courses')}>{translate('menu.courses')}</Button>
             </div>
             <div className="home-trust-chips" aria-label="Highlights">
-              <span className="home-chip">Expert teachers</span>
-              <span className="home-chip">Online live classes</span>
-              <span className="home-chip">Level-wise courses</span>
-            </div>
-          </div>
-          <div className="home-hero-panel" aria-hidden="true">
-            <div className="home-hero-panel-card">
-              <p className="home-hero-panel-label">Start from the right level</p>
-              <p className="home-hero-panel-title">Quran, Arabic & Islamic studies</p>
-              <p className="home-hero-panel-text">Learn step by step with teachers who guide you in every class.</p>
+              <span className="home-chip">{translate('home.chipYears')}</span>
+              <span className="home-chip">{translate('home.chipLive')}</span>
+              <span className="home-chip">{translate('home.chipLevels')}</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="home-section">
-        <div className="home-container">
-          <div className="home-section-head">
-            <div>
-              <p className="home-eyebrow">Courses</p>
-              <h2 className="home-section-title">Courses for every level</h2>
+      {/* 2) Upcoming Batches */}
+      {upcomingBatch ? (
+        <section className="home-section home-upcoming">
+          <div className="home-container">
+            <div className="home-section-head home-section-head--row">
+              <h2 className="home-section-title">{translate('home.upcomingTitle')}</h2>
+              <Link className="home-view-all" to="/admission">{translate('home.apply')}</Link>
             </div>
-            <Link className="home-view-all" to="/courses">View all</Link>
+            <div className="home-upcoming-scroll">
+              <article className="home-upcoming-card">
+                <p className="home-upcoming-name">{batchTitle || translate('home.upcomingTitle')}</p>
+                <div className="home-upcoming-meta">
+                  {batchDate ? <span className="home-upcoming-pill">{translate('home.starts')}: {batchDate}</span> : null}
+                  <span className="home-upcoming-pill">{translate('home.seats')}: {batchSeats || translate('home.limited')}</span>
+                </div>
+                <button type="button" className="home-upcoming-apply" onClick={() => navigate('/admission')}>{translate('home.apply')}</button>
+              </article>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 3) Courses */}
+      <section className="home-section home-section--soft">
+        <div className="home-container">
+          <div className="home-section-head home-section-head--row">
+            <h2 className="home-section-title">{translate('home.coursesTitle')}</h2>
+            <Link className="home-view-all" to="/courses">{translate('home.viewAll')}</Link>
           </div>
           <div className="home-course-scroll" aria-label="Course levels">
             {COURSE_LEVELS.map((course) => (
-              <article key={course.title} className="home-course-card">
-                <p className="home-course-level">{course.title}</p>
-                <h3 className="home-course-title">{course.title} level</h3>
-                <p className="home-course-desc">{course.desc}</p>
+              <article key={course.key} className="home-course-card">
+                <p className="home-course-level">{translate(course.titleKey)}</p>
+                <h3 className="home-course-title">{translate(course.titleKey)}</h3>
+                <p className="home-course-desc">{translate(course.descKey)}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="home-section home-section--soft">
-        <div className="home-container">
-          <div className="home-section-head">
-            <div>
-              <p className="home-eyebrow">Why us</p>
-              <h2 className="home-section-title">Why students choose us</h2>
-            </div>
-          </div>
-          <div className="home-why-grid">
-            {WHY_ITEMS.map((item) => (
-              <article key={item.title} className="home-why-card">
-                <span className="home-why-icon">{item.icon}</span>
-                <h3 className="home-why-card-title">{item.title}</h3>
-                <p className="home-why-card-text">{item.desc}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* 4) Why us */}
       <section className="home-section">
         <div className="home-container">
           <div className="home-section-head">
-            <div>
-              <p className="home-eyebrow">How it works</p>
-              <h2 className="home-section-title">Start in 3 simple steps</h2>
-            </div>
+            <h2 className="home-section-title">{translate('home.whyTitle')}</h2>
           </div>
-          <ol className="home-steps">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="home-step">
-                <span className="home-step-num" aria-hidden="true">{index + 1}</span>
-                <div className="home-step-body">
-                  <h3 className="home-step-title">{step.title}</h3>
-                  <p className="home-step-text">{step.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className={`home-why-layout${whyImgOk ? '' : ' home-why-layout--single'}`}>
+            <div className="home-why-list">
+              {WHY_ITEMS.map((item) => (
+                <article key={item.titleKey} className="home-why-row">
+                  <span className="home-why-icon">{item.icon}</span>
+                  <div className="home-why-row-body">
+                    <h3 className="home-why-card-title">{translate(item.titleKey)}</h3>
+                    <p className="home-why-card-text">{translate(item.descKey)}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {whyImgOk ? (
+              <div className="home-why-media">
+                <img className="home-why-image" src="/images/why-1.jpg" alt="" width="1200" height="800" loading="lazy" onError={() => setWhyImgOk(false)} />
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
+      {/* 5) Founder */}
       <section className="home-section home-section--soft">
         <div className="home-container">
           <div className="home-section-head">
-            <div>
-              <p className="home-eyebrow">Student success</p>
-              <h2 className="home-section-title">What students say</h2>
+            <h2 className="home-section-title">{translate('home.founderTitle')}</h2>
+          </div>
+          <article className="home-founder-strip">
+            <div className="home-founder-media">
+              {founderImgOk ? (
+                <img className="home-founder-img" src="/founder.jpg" alt={translate('about.altFounder')} width="864" height="1152" loading="lazy" onError={() => setFounderImgOk(false)} />
+              ) : (
+                <div className="home-founder-fallback" aria-hidden="true">
+                  <span className="home-founder-initials">MIS</span>
+                </div>
+              )}
             </div>
-            <Link className="home-view-all" to="/student-success">View all</Link>
+            <div className="home-founder-body">
+              <p className="home-founder-name">{translate('about.founderName')}</p>
+              <p className="home-founder-line">{translate('home.founderLine')}</p>
+              <Link className="home-founder-link" to="/about">{translate('home.readMore')}</Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 6) Reviews */}
+      <section className="home-section">
+        <div className="home-container">
+          <div className="home-section-head home-section-head--row">
+            <h2 className="home-section-title">{translate('home.reviewsTitle')}</h2>
+            <Link className="home-view-all" to="/student-success">{translate('home.viewAll')}</Link>
           </div>
           <div className="home-reviews-scroll" aria-label="Student reviews">
             {REVIEWS.map((review) => (
               <article key={review.name} className="home-review-card">
-                <p className="home-review-text">“{review.text}”</p>
+                <p className="home-review-text">&ldquo;{translate(review.textKey)}&rdquo;</p>
                 <div className="home-review-meta">
                   <span className="home-review-name">{review.name}</span>
-                  <span className="home-review-course">{review.course}</span>
+                  <span className="home-review-course">{translate(review.levelKey)}</span>
                 </div>
               </article>
             ))}
@@ -191,16 +214,18 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="home-cta">
+      {/* 7) Final CTA */}
+      <section className={`home-cta${ctaImgOk ? ' home-cta--photo' : ' home-cta--plain'}`}>
+        {ctaImgOk ? (
+          <img className="home-cta-bg" src="/quran-karem.jpg" alt={translate('home.altCta')} width="6000" height="4000" loading="lazy" onError={() => setCtaImgOk(false)} />
+        ) : null}
+        <div className="home-cta-overlay" aria-hidden="true" />
         <div className="home-container home-cta-inner">
-          <div>
-            <p className="home-eyebrow home-eyebrow--cta">Ready to begin?</p>
-            <h2 className="home-cta-title">Admission shuru karein</h2>
-            <p className="home-cta-text">Take the first step and join a level that fits you.</p>
+          <div className="home-cta-copy">
+            <h2 className="home-cta-title">{translate('home.ctaTitle')}</h2>
+            <p className="home-cta-text">{translate('home.ctaText')}</p>
           </div>
-          <Button variant="primary" className="home-cta-btn" onClick={() => navigate('/admission')}>
-            {translate('action.admissionNow')}
-          </Button>
+          <Button variant="primary" className="home-cta-btn" onClick={() => navigate('/admission')}>{translate('action.admissionNow')}</Button>
         </div>
       </section>
     </div>
