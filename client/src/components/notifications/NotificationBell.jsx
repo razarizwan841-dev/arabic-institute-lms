@@ -36,7 +36,9 @@ const NotificationBell = () => {
         type="button"
         className="notification-bell-button"
         aria-label="Notifications"
+        aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls="notification-panel"
         onClick={() => setOpen((prev) => !prev)}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -48,7 +50,12 @@ const NotificationBell = () => {
         ) : null}
       </button>
 
-      {open ? <NotificationList onClose={() => setOpen(false)} /> : null}
+      {open ? (
+        <>
+          <div className="notification-overlay" aria-hidden="true" onClick={() => setOpen(false)} />
+          <NotificationList id="notification-panel" onClose={() => setOpen(false)} />
+        </>
+      ) : null}
     </div>
   );
 };

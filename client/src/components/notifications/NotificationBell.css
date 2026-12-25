@@ -1,4 +1,4 @@
-/* NotificationBell.css — N3 */
+﻿/* NotificationBell.css — N3 */
 .notification-bell {
   position: relative;
   display: inline-flex;
@@ -17,6 +17,15 @@
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+}
+
+.notification-bell-button:hover {
+  background: var(--surface-2, var(--surface));
+}
+
+.notification-bell-button:focus-visible {
+  outline: 2px solid var(--primary, #2563eb);
+  outline-offset: 2px;
 }
 
 .notification-bell-button svg {
@@ -39,4 +48,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
+}
+
+.notification-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 140;
+}
+
+@media (min-width: 768px) {
+  .notification-overlay {
+    display: none;
+  }
 }

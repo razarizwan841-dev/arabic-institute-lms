@@ -13,7 +13,7 @@ const formatDate = (value) => {
   return date.toLocaleString();
 };
 
-const NotificationList = ({ onClose }) => {
+const NotificationList = ({ onClose, id }) => {
   const { setUnreadCount } = useAuth();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -80,7 +80,7 @@ const NotificationList = ({ onClose }) => {
   };
 
   return (
-    <div className="notification-list">
+    <div className="notification-list" id={id} role="dialog" aria-label="Notifications">
       <div className="notification-list-header">
         <h3 className="notification-list-title">Notifications</h3>
         <button type="button" className="notification-list-mark-all" onClick={handleMarkAll} disabled={markingAll}>
