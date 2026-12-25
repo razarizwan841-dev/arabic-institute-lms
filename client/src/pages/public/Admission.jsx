@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -68,7 +68,6 @@ const Admission = () => {
     submitInquiry();
   };
 
-  // STEP EMAIL-S2: typo suggestion ko ek click mein accept karo (email field update)
   const handleAcceptEmailSuggestion = () => {
     setForm((prev) => ({ ...prev, email: emailSuggestion }));
     setEmailError('');
@@ -109,102 +108,140 @@ const Admission = () => {
   return (
     <section className="admission">
       <div className="admission-container">
-        <div className="glass-card admission-card">
-          <h1 className="admission-title">Admission</h1>
-
-          {submitting ? <Loader /> : null}
-
-          {!submitting && error ? (
-            <Banner type="error">{error?.message || 'We could not submit your admission inquiry. Please try again.'}</Banner>
-          ) : null}
-
-          {!submitting && success ? (
-            <Banner type="success">{success}</Banner>
-          ) : null}
-
-          <form className="admission-form" onSubmit={handleSubmit} noValidate>
-            <div className="admission-field">
-              <label className="admission-label" htmlFor="admission-name">Name</label>
-              <input
-                id="admission-name"
-                className="admission-input"
-                type="text"
-                value={form.name}
-                onChange={handleChange('name')}
-                required
-              />
-            </div>
-            <div className="admission-field">
-              <label className="admission-label" htmlFor="admission-phone">Phone</label>
-              <input
-                id="admission-phone"
-                className="admission-input"
-                type="tel"
-                value={form.phone}
-                onChange={handleChange('phone')}
-                required
-              />
-            </div>
-            <div className="admission-field">
-              <label className="admission-label" htmlFor="admission-email">Email</label>
-              <input
-                id="admission-email"
-                className="admission-input"
-                type="email"
-                value={form.email}
-                onChange={handleChange('email')}
-                placeholder="you@example.com"
-                autoComplete="email"
-                aria-invalid={Boolean(emailError)}
-                required
-              />
-              <EmailFieldError
-                error={emailError}
-                suggestion={emailSuggestion}
-                onAccept={handleAcceptEmailSuggestion}
-                className="admission-error"
-              />
-            </div>
-            <div className="admission-field">
-              <label className="admission-label" htmlFor="admission-level">Selected Level</label>
-              <select
-                id="admission-level"
-                className="admission-input"
-                value={form.selectedLevel}
-                onChange={handleChange('selectedLevel')}
-                required
-              >
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
-                  <option key={level} value={level}>{level}</option>
-                ))}
-              </select>
-            </div>
-            <div className="admission-field">
-              <label className="admission-label" htmlFor="admission-batch">Batch (optional)</label>
-              {batchesLoading ? <Loader /> : null}
-              <select
-                id="admission-batch"
-                className="admission-input"
-                value={form.batchId}
-                onChange={handleChange('batchId')}
-              >
-                <option value="">Batch chunein (optional)</option>
-                {batches.length === 0 && !batchesLoading ? (
-                  <option value="" disabled>Abhi koi batch nahi, admin se rabta karein</option>
-                ) : null}
-                {batches.map((batch) => {
-                  const id = batch.id || batch._id;
-                  return (
-                    <option key={id} value={id}>{batch.name}</option>
-                  );
-                })}
-              </select>
-            </div>
-            <Button type="submit" variant="primary" className="admission-submit" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Submit Admission Inquiry'}
-            </Button>
-          </form>
+        <div className="admission-head">
+          <p className="admission-eyebrow">Admission</p>
+          <h1 className="admission-title">Start your admission</h1>
+          <p className="admission-sub">Fill the form and our team will contact you.</p>
         </div>
+
+        {submitting ? <Loader /> : null}
+
+        {!submitting && error ? (
+          <Banner type="error">{error?.message || 'We could not submit your admission inquiry. Please try again.'}</Banner>
+        ) : null}
+
+        {!submitting && success ? (
+          <div className="admission-success-card" role="status" aria-live="polite">
+            <div className="admission-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+            </div>
+            <h2 className="admission-success-title">Inquiry received</h2>
+            <p className="admission-success-text">Hum jald rabta karenge</p>
+          </div>
+        ) : null}
+
+        {!success ? (
+          <form className="admission-form" onSubmit={handleSubmit} noValidate>
+            <div className="admission-form-body">
+              <div className="admission-step">
+                <p className="admission-step-label">Step 1</p>
+                <h2 className="admission-step-title">Personal details</h2>
+              </div>
+
+              <div className="admission-row">
+                <div className="admission-field">
+                  <label className="admission-label" htmlFor="admission-name">Name</label>
+                  <input
+                    id="admission-name"
+                    className="admission-input"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange('name')}
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+
+                <div className="admission-field">
+                  <label className="admission-label" htmlFor="admission-phone">Phone</label>
+                  <input
+                    id="admission-phone"
+                    className="admission-input"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange('phone')}
+                    placeholder="03XXXXXXXXX"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="admission-field">
+                <label className="admission-label" htmlFor="admission-email">Email</label>
+                <input
+                  id="admission-email"
+                  className="admission-input"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange('email')}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  aria-invalid={Boolean(emailError)}
+                  required
+                />
+                <EmailFieldError
+                  error={emailError}
+                  suggestion={emailSuggestion}
+                  onAccept={handleAcceptEmailSuggestion}
+                  className="admission-error"
+                />
+              </div>
+
+              <div className="admission-step admission-step--next">
+                <p className="admission-step-label">Step 2</p>
+                <h2 className="admission-step-title">Course selection</h2>
+              </div>
+
+              <div className="admission-row">
+                <div className="admission-field">
+                  <label className="admission-label" htmlFor="admission-level">Selected level</label>
+                  <select
+                    id="admission-level"
+                    className="admission-input"
+                    value={form.selectedLevel}
+                    onChange={handleChange('selectedLevel')}
+                    required
+                  >
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
+                      <option key={level} value={level}>Level {level}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="admission-field">
+                  <label className="admission-label" htmlFor="admission-batch">Batch (optional)</label>
+                  {batchesLoading ? <Loader /> : null}
+                  <select
+                    id="admission-batch"
+                    className="admission-input"
+                    value={form.batchId}
+                    onChange={handleChange('batchId')}
+                  >
+                    <option value="">Batch chunein (optional)</option>
+                    {batches.length === 0 && !batchesLoading ? (
+                      <option value="" disabled>Abhi koi batch nahi, admin se rabta karein</option>
+                    ) : null}
+                    {batches.map((batch) => {
+                      const id = batch.id || batch._id;
+                      return (
+                        <option key={id} value={id}>{batch.name}</option>
+                      );
+                    })}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="admission-submit-bar">
+              <Button type="submit" variant="primary" className="admission-submit" disabled={submitting}>
+                {submitting ? 'Submitting...' : 'Submit Admission Inquiry'}
+              </Button>
+            </div>
+          </form>
+        ) : null}
       </div>
     </section>
   );

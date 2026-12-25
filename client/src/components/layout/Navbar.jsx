@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+﻿import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../common/Button';
 import { NotificationBell } from '../notifications/NotificationBell';
@@ -25,9 +25,8 @@ const DASHBOARD_ROUTES = {
   founder: '/founder',
 };
 
-// UX-S1 – portal navigation (UI_DECISIONS.md section 2)
+// UX-S1 portal navigation (UI_DECISIONS.md section 2)
 // Mobile: neeche 4 buttons + "More"; Laptop (1024+): left sidebar, collapse state localStorage mein.
-// Labels abhi hardcoded English (glossary baad mein). Routes waise hi hain jo exist karte hain.
 const PORTAL_PREFIXES = ['/student', '/teacher', '/admin', '/founder'];
 
 const PORTAL_NAV = {
@@ -70,7 +69,6 @@ const PORTAL_NAV = {
       { label: 'Students', to: '/admin/students', icon: 'students' },
       { label: 'Teachers', to: '/admin/teachers', icon: 'staff' },
     ],
-    // STEP NAV-DASH – More sheet: zyada use wale upar (order approved)
     more: [
       { label: 'Batches', to: '/admin/batches', icon: 'batches' },
       { label: 'Notifications', to: '/admin/notifications', icon: 'notify' },
@@ -216,7 +214,7 @@ const ICONS = {
   chevronRight: <path d="m10 6 6 6-6 6" />,
 };
 
-// ADMIN-DASH-UI – portal header ka theme toggle: Moon/Sun icon (text ki jagah)
+// ADMIN-DASH-UI portal header ka theme toggle: Moon/Sun icon
 const THEME_ICONS = {
   moon: <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />,
   sun: (
@@ -242,10 +240,19 @@ const Icon = ({ name }) => (
   </svg>
 );
 
-// UX-S1 – public website: floating WhatsApp button (UI_DECISIONS.md section 3)
+// UX-S1 public website: floating WhatsApp button (UI_DECISIONS.md section 3)
 const WHATSAPP_NUMBER = '923702062229';
 const WHATSAPP_MESSAGE =
   'Assalam-o-Alaikum! I would like to know more about admissions at the Arabic Language Institute.';
+
+const getFocusable = (root) => {
+  if (!root) return [];
+  return Array.from(
+    root.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
+};
 
 const Navbar = () => {
   const { lang, setLang } = useLanguageContext();
@@ -264,12 +271,13 @@ const Navbar = () => {
     }
   });
 
+  const drawerRef = useRef(null);
+  const toggleRef = useRef(null);
+
   const portalPrefix = PORTAL_PREFIXES.find((p) => pathname === p || pathname.startsWith(`${p}/`));
   const portalNav = user ? PORTAL_NAV[user.role] : null;
   const isPortal = Boolean(portalPrefix && portalNav);
   const isPortalHome = Boolean(isPortal && portalNav && pathname === portalNav.root);
-
-  const closeMenu = () => setMenuOpen(false);
 
   const toggleMenu = () => setMenuOpen((open) => !open);
 
@@ -292,12 +300,11 @@ const Navbar = () => {
       try {
         window.localStorage.setItem('lms.portalSidebar', next ? 'collapsed' : 'open');
       } catch {
-        // localStorage unavailable (private mode) – state sirf isi session mein
+        // localStorage unavailable (private mode)
       }
       return next;
     });
 
-  // Bottom-nav padding (<1024) aur sidebar offset (1024+) ke liye body classes
   useEffect(() => {
     document.body.classList.toggle('portal-nav', isPortal);
     document.body.classList.toggle('portal-nav-collapsed', isPortal && sideCollapsed);
@@ -306,7 +313,6 @@ const Navbar = () => {
     };
   }, [isPortal, sideCollapsed]);
 
-  // More sheet ko Esc se band karein
   useEffect(() => {
     if (!moreOpen) return undefined;
     const handleKeyDown = (event) => {
@@ -315,6 +321,75 @@ const Navbar = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [moreOpen]);
+
+  // Public drawer: body scroll lock + Esc + focus trap
+  useEffect(() => {
+    if (isPortal) return undefined;
+    if (!menuOpen) return undefined;
+    if (window.matchMedia('(min-width: 1024px)').matches) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusables = getFocusable(drawerRef.current);
+    if (focusables[0]) focusables[0].focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false);
+        if (toggleRef.current) toggleRef.current.focus();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = getFocusable(drawerRef.current);
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !drawerRef.current?.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen, isPortal]);
+
+  // Close drawer when route changes (render-time adjustment, no effect setState)
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (menuOpen) setMenuOpen(false);
+  }
+
+  // Close drawer if viewport becomes desktop
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, [menuOpen]);
+
+  const handleDrawerClose = () => {
+    setMenuOpen(false);
+    if (toggleRef.current) toggleRef.current.focus();
+  };
 
   const authContent = loading ? (
     <div className="navbar-auth" aria-hidden="true" />
@@ -331,6 +406,28 @@ const Navbar = () => {
         {translate('action.login')}
       </Button>
       <Button onClick={() => navigate('/signup')}>{translate('action.signUp')}</Button>
+    </div>
+  );
+
+  const drawerAuth = loading ? (
+    <div className="navbar-drawer-auth" aria-hidden="true" />
+  ) : user ? (
+    <div className="navbar-drawer-auth">
+      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { handleProfile(); handleDrawerClose(); }}>
+        {translate('term.profile')}
+      </Button>
+      <Button className="navbar-drawer-auth-btn" onClick={async () => { await handleLogout(); handleDrawerClose(); }}>
+        {translate('action.logout')}
+      </Button>
+    </div>
+  ) : (
+    <div className="navbar-drawer-auth">
+      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { navigate('/login'); handleDrawerClose(); }}>
+        {translate('action.login')}
+      </Button>
+      <Button className="navbar-drawer-auth-btn" onClick={() => { navigate('/signup'); handleDrawerClose(); }}>
+        {translate('action.signUp')}
+      </Button>
     </div>
   );
 
@@ -419,7 +516,6 @@ const Navbar = () => {
           </div>
         </header>
 
-        {/* Mobile/tablet: neeche 4 buttons + More */}
         <nav className="portal-bottom" aria-label="Portal navigation">
           {portalNav.main.map((item) => (
             <Link
@@ -468,7 +564,6 @@ const Navbar = () => {
           </div>
         ) : null}
 
-        {/* Laptop (1024+): left sidebar – naam + icons, collapse state localStorage mein */}
         <aside className={`portal-side${sideCollapsed ? ' is-collapsed' : ''}`} aria-label="Portal sidebar">
           <div className="portal-side-brand">
             <img className="navbar-logo" src="/logo.png" alt="" />
@@ -516,119 +611,155 @@ const Navbar = () => {
   // ---------- Public website ----------
   return (
     <>
-      <header className="nav-glass">
+      <header className="nav-glass navbar-header">
         <div className="navbar-inner">
-          <a className="navbar-brand" href="/" onClick={closeMenu}>
+          <a className="navbar-brand" href="/">
             <img className="navbar-logo" src="/logo.png" alt="Arabic Institute" />
             <span className="navbar-brand-text">
               <span className="navbar-brand-ar">معهد اللغة العربية والشريعة الإسلامية</span>
-              <span className="navbar-brand-en">ARABIC LANGUAGE INSTITUTE</span>
+              <span className="navbar-brand-en">Arabic Language Institute</span>
             </span>
           </a>
 
-          {/* Mobile: header par sirf logo icon + Admission Now (hamburger ke saath) */}
-          <Link className="navbar-admission" to="/admission" onClick={closeMenu}>
-            Admission Now
-          </Link>
+          <div className="navbar-right">
+            <div className="navbar-desktop-links" aria-label="Primary navigation">
+              {NAV_LINKS.map((link) => {
+                const content = translate(link.key);
+                const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);
+                return (
+                  <Link
+                    key={link.key}
+                    className={`navbar-desktop-link${active ? ' is-active' : ''}`}
+                    to={link.to}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {content}
+                  </Link>
+                );
+              })}
+            </div>
 
-          <button
-            className="navbar-toggle"
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded={menuOpen}
-            onClick={toggleMenu}
-          >
-            <span className="navbar-toggle-bar" />
-            <span className="navbar-toggle-bar" />
-            <span className="navbar-toggle-bar" />
-          </button>
+            <select
+              className="navbar-language navbar-language--header"
+              value={lang}
+              onChange={(event) => setLang(event.target.value)}
+              aria-label={translate('term.language')}
+            >
+              <option value="en">EN</option>
+              <option value="ur">UR</option>
+              <option value="ar">AR</option>
+            </select>
 
-          <div className="navbar-actions">
-            <button className="navbar-search" type="button" aria-label={translate('term.search')}>
+            <button
+              className="navbar-theme-toggle navbar-theme-toggle--icon"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={translate('term.darkMode')}
+              title={theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
+            >
               <svg
-                className="navbar-search-icon"
+                className="navbar-theme-ico"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.8"
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+                {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
               </svg>
             </button>
-            <select
-              className="navbar-language"
-              value={lang}
-              onChange={(event) => setLang(event.target.value)}
-              aria-label={translate('term.language')}
-            >
-              <option value="en">English</option>
-              <option value="ur">Urdu</option>
-              <option value="ar">Arabic</option>
-            </select>
+
+            <div className="navbar-desktop-auth">
+              {authContent}
+            </div>
+
             <button
-              className="navbar-theme-toggle"
+              ref={toggleRef}
+              className="navbar-hamburger"
               type="button"
-              onClick={toggleTheme}
-              aria-label={translate('term.darkMode')}
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="public-nav-drawer"
+              onClick={toggleMenu}
             >
-              {theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
             </button>
-            <NotificationBell />
-            {authContent}
           </div>
         </div>
+      </header>
 
-        <nav className={`navbar-links${menuOpen ? ' navbar-links-open' : ''}`}>
-          {/* Mobile: drawer ke upar Language (UI_DECISIONS.md section 3) */}
-          <div className="navbar-drawer-lang">
-            <select
-              className="navbar-language"
-              value={lang}
-              onChange={(event) => setLang(event.target.value)}
-              aria-label={translate('term.language')}
-            >
-              <option value="en">English</option>
-              <option value="ur">Urdu</option>
-              <option value="ar">Arabic</option>
-            </select>
+      <div className={`navbar-drawer${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen}>
+        <button
+          className="navbar-drawer-backdrop"
+          type="button"
+          aria-label="Close menu"
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={handleDrawerClose}
+        />
+        <aside
+          id="public-nav-drawer"
+          ref={drawerRef}
+          className="navbar-drawer-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="navbar-drawer-top">
+            <a className="navbar-brand navbar-brand--drawer" href="/" onClick={handleDrawerClose}>
+              <img className="navbar-logo" src="/logo.png" alt="Arabic Institute" />
+              <span className="navbar-brand-text navbar-brand-text--drawer">
+                <span className="navbar-brand-en">Arabic Language Institute</span>
+              </span>
+            </a>
+            <button className="navbar-drawer-close" type="button" aria-label="Close menu" onClick={handleDrawerClose}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
           </div>
 
-          {NAV_LINKS.map((link) => {
-            const content = translate(link.key);
-            if (link.to) {
+          <nav className="navbar-drawer-nav" aria-label="Primary navigation">
+            {NAV_LINKS.map((link) => {
+              const content = translate(link.key);
+              const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);
               return (
-                <Link key={link.key} className="navbar-link" to={link.to} onClick={closeMenu}>
+                <Link
+                  key={link.key}
+                  className={`navbar-drawer-link${active ? ' is-active' : ''}`}
+                  to={link.to}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={handleDrawerClose}
+                >
                   {content}
                 </Link>
               );
-            }
-            return (
-              <a key={link.key} className="navbar-link" href={link.href} onClick={closeMenu}>
-                {content}
-              </a>
-            );
-          })}
+            })}
+          </nav>
 
-          {/* Mobile: drawer mein theme, notifications aur auth (header ki jagah) */}
-          <div className="navbar-drawer-extra">
-            <button
-              className="navbar-theme-toggle"
-              type="button"
-              onClick={toggleTheme}
-              aria-label={translate('term.darkMode')}
-            >
-              {theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
-            </button>
-            <NotificationBell />
-            {authContent}
+          <div className="navbar-drawer-bottom">
+            {drawerAuth}
+            <div className="navbar-drawer-lang">
+              <label className="navbar-drawer-lang-label" htmlFor="navbar-drawer-language">{translate('term.language')}</label>
+              <select
+                id="navbar-drawer-language"
+                className="navbar-language navbar-language--drawer"
+                value={lang}
+                onChange={(event) => setLang(event.target.value)}
+                aria-label={translate('term.language')}
+              >
+                <option value="en">English</option>
+                <option value="ur">Urdu</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </div>
           </div>
-        </nav>
-      </header>
+        </aside>
+      </div>
 
-      {/* Public website: floating WhatsApp (923702062229, prefilled message) */}
       <a
         className="whatsapp-float"
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}

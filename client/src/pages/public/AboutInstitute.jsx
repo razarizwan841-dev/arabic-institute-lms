@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+﻿import { useContext, useEffect, useState } from "react";
 import { Banner } from "../../components/common/Banner";
 import { Loader } from "../../components/common/Loader";
 import { useTranslate } from "../../hooks/useTranslate";
@@ -15,25 +15,32 @@ const pickLocalized = (value, lang) => {
   return localized || value.en || "";
 };
 
+const getInitials = (name) => {
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "A";
+  return parts.slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+};
+
 const AboutInstitute = () => {
   const translate = useTranslate();
   const languageContext = useContext(LanguageContext);
   const lang = languageContext?.lang || "en";
 
-  const CARDS = [
+  const VALUES = [
     {
-      title: "Our Mission",
-      description:
-        "To make Quran learning structured, accessible, and rooted in the original Arabic.",
+      title: "Authenticity",
+      description: "Quran and Arabic learning rooted in authentic knowledge and clear teaching.",
     },
     {
-      title: "Our Values",
-      description:
-        "Authenticity, patience, and personal attention for every student.",
+      title: "Personal attention",
+      description: "Every student gets guidance, support, and a pace that fits their level.",
     },
     {
-      title: "Our Vision",
-      description: "A global community of students grounded in the Quran.",
+      title: "Consistency",
+      description: "Structured lessons and steady progress that build confidence over time.",
     },
   ];
 
@@ -69,31 +76,46 @@ const AboutInstitute = () => {
   return (
     <section className="about-institute">
       <div className="about-institute-container">
-        <h1 className="about-institute-title">{translate("menu.aboutUs")}</h1>
-
-        <div className="about-intro">
+        <div className="about-hero">
+          <p className="about-eyebrow">About us</p>
+          <h1 className="about-institute-title">{translate("menu.aboutUs")}</h1>
           <p className="about-intro-text">
             Arabic Language Institute offers Quran language, Shariah and Islamic
-            studies with expert teachers. This is placeholder institute
-            introduction text for the public About page.
+            studies with expert teachers. Our mission is to make Quran learning
+            structured, accessible, and rooted in the original Arabic.
           </p>
         </div>
 
-        <div className="about-institute-grid">
-          {CARDS.map((card) => (
-            <div key={card.title} className="glass-card about-institute-card">
-              <h2 className="about-institute-card-title">{card.title}</h2>
-              <p className="about-institute-card-description">
-                {card.description}
-              </p>
-            </div>
-          ))}
+        <div className="about-section">
+          <div className="about-section-head">
+            <h2 className="about-section-title">Our values</h2>
+          </div>
+          <div className="about-values-grid">
+            {VALUES.map((card) => (
+              <div key={card.title} className="about-value-card">
+                <h3 className="about-value-title">{card.title}</h3>
+                <p className="about-value-text">{card.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {!teamLoading && team.length > 0 ? (
-          <div className="about-institute-team">
-            <h2 className="about-institute-team-title">Our Team</h2>
-            <div className="about-institute-team-grid">
+        <div className="about-section">
+          <div className="about-section-head">
+            <h2 className="about-section-title">Our teachers & team</h2>
+            <p className="about-section-sub">Meet the people guiding our students.</p>
+          </div>
+
+          {teamError ? (
+            <Banner type="error">
+              {teamError?.message || "We could not load the team. Please try again."}
+            </Banner>
+          ) : null}
+
+          {teamLoading ? <Loader /> : null}
+
+          {!teamLoading && team.length > 0 ? (
+            <div className="about-team-grid">
               {sortedTeam.map((member) => {
                 const isFounder =
                   Boolean(member.isFounder) ||
@@ -105,45 +127,35 @@ const AboutInstitute = () => {
                   member.roleTitle?.en ||
                   "";
                 const photo = member.photoUrl || "";
+                const bio = pickLocalized(member.bio, lang);
                 return (
                   <div
                     key={member._id}
-                    className={`glass-card about-institute-team-card${isFounder ? " about-institute-team-card-founder" : ""}`}
+                    className={`about-team-card${isFounder ? " about-team-card--founder" : ""}`}
                   >
                     {isFounder ? (
-                      <span className="about-institute-team-founder-badge">
-                        Founder
-                      </span>
+                      <span className="about-team-badge">Founder</span>
                     ) : null}
-                    {photo ? (
-                      <img
-                        className="about-institute-team-photo"
-                        src={photo}
-                        alt={name}
-                      />
-                    ) : null}
-                    <h3 className="about-institute-team-name">{name}</h3>
-                    <p className="about-institute-team-role">{role}</p>
-                      {pickLocalized(member.bio, lang) ? (
-                      <p className="about-institute-team-bio">
-                        {pickLocalized(member.bio, lang)}
-                      </p>
-                    ) : null}
+                    <div className="about-team-avatar">
+                      {photo ? (
+                        <img className="about-team-photo" src={photo} alt={name} />
+                      ) : (
+                        <span className="about-team-initials" aria-hidden="true">{getInitials(name)}</span>
+                      )}
+                    </div>
+                    <h3 className="about-team-name">{name}</h3>
+                    <p className="about-team-role">{role}</p>
+                    {bio ? <p className="about-team-bio">{bio}</p> : null}
                   </div>
                 );
               })}
             </div>
-          </div>
-        ) : null}
+          ) : null}
 
-        {teamError ? (
-          <Banner type="error">
-            {teamError?.message ||
-              "We could not load the team. Please try again."}
-          </Banner>
-        ) : null}
-
-        {teamLoading ? <Loader /> : null}
+          {!teamLoading && !teamError && team.length === 0 ? (
+            <p className="about-empty">Team information will be available soon.</p>
+          ) : null}
+        </div>
       </div>
     </section>
   );

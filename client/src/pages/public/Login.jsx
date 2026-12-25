@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { Banner } from '../../components/common/Banner';
@@ -64,7 +64,6 @@ const Login = () => {
       setStep(2);
     } catch (err) {
       if (err?.message === 'Failed to send verification email') {
-        // Email delivery fail (e.g. dev SMTP) — code entry par jaane do aur warning dikhayein
         setEmailWarning('Email delivery failed. Code terminal mein dekhein (development)');
         setStep(2);
       } else {
@@ -75,7 +74,6 @@ const Login = () => {
     }
   };
 
-  // STEP EMAIL-S2: typo suggestion ko ek click mein accept karo (email field update)
   const handleAcceptEmailSuggestion = () => {
     setEmail(emailSuggestion);
     setEmailError('');
@@ -104,7 +102,6 @@ const Login = () => {
   const handleVerify = async (event) => {
     event.preventDefault();
     if (step === 3) {
-      // Admin / Founder TOTP verification
       await handleVerifyTotp(event);
       return;
     }
@@ -118,7 +115,6 @@ const Login = () => {
     try {
       const response = await verifyLoginOtp(email.trim(), code.trim());
       if (response?.data?.twoFactorRequired) {
-        // Admin / Founder ko 2FA TOTP required hai
         setStep(3);
         setChallengeToken(response.data.challengeToken);
         return;
@@ -151,19 +147,32 @@ const Login = () => {
   return (
     <section className="login">
       <div className="login-container">
-        <div className="glass-card login-card">
+        <div className="login-card">
+          <div className="login-brand">
+            <img className="login-logo" src="/logo.png" alt="Arabic Language Institute" />
+          </div>
           <h1 className="login-title">{translate('action.login')}</h1>
+          <p className="login-sub">Sign in with your email code.</p>
+
+          <div className="login-steps" aria-label="Login steps">
+            <div className={`login-step${step === 1 ? ' is-active' : step > 1 ? ' is-done' : ''}`}>
+              <span className="login-step-dot">1</span>
+              <span className="login-step-text">Email</span>
+            </div>
+            <span className="login-step-line" aria-hidden="true" />
+            <div className={`login-step${step === 2 ? ' is-active' : step > 2 ? ' is-done' : ''}`}>
+              <span className="login-step-dot">2</span>
+              <span className="login-step-text">{step === 3 ? 'Code' : 'Code'}</span>
+            </div>
+          </div>
 
           {emailWarning ? <Banner type="warning">{emailWarning}</Banner> : null}
-
           {error ? <Banner type="error">{error?.message || 'We could not send the code. Please try again.'}</Banner> : null}
 
           {step === 1 ? (
             <form className="login-form" onSubmit={handleSendCode}>
               <div className="login-field">
-                <label className="login-label" htmlFor="login-email">
-                  Email
-                </label>
+                <label className="login-label" htmlFor="login-email">Email</label>
                 <input
                   id="login-email"
                   className="login-input"
@@ -201,14 +210,13 @@ const Login = () => {
           ) : step === 2 ? (
             <form className="login-form" onSubmit={handleVerify}>
               <div className="login-field">
-                <label className="login-label" htmlFor="login-code">
-                  Code
-                </label>
+                <label className="login-label" htmlFor="login-code">Code</label>
                 <input
                   id="login-code"
-                  className="login-input"
+                  className="login-input login-input--otp"
                   type="text"
                   inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={6}
                   name="code"
                   value={code}
@@ -223,6 +231,7 @@ const Login = () => {
               <Button type="submit" variant="primary" className="login-submit" disabled={submitLoading}>
                 {submitLoading ? 'Verifying...' : 'Verify'}
               </Button>
+              <p className="login-timer-text">{resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'You can resend the code if needed.'}</p>
               <button type="button" className="login-change-email" onClick={() => setStep(1)}>
                 Change email
               </button>
@@ -230,14 +239,13 @@ const Login = () => {
           ) : (
             <form className="login-form" onSubmit={handleVerifyTotp}>
               <div className="login-field">
-                <label className="login-label" htmlFor="login-totp">
-                  Authenticator code
-                </label>
+                <label className="login-label" htmlFor="login-totp">Authenticator code</label>
                 <input
                   id="login-totp"
-                  className="login-input"
+                  className="login-input login-input--otp"
                   type="text"
                   inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={6}
                   name="totpCode"
                   value={totpCode}
@@ -247,6 +255,7 @@ const Login = () => {
                   }}
                   placeholder="123456"
                 />
+                {codeError ? <p className="login-error">{codeError}</p> : null}
               </div>
               <Button type="submit" variant="primary" className="login-submit" disabled={submitLoading}>
                 {submitLoading ? 'Verifying...' : 'Verify'}

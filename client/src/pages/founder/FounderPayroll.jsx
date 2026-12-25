@@ -242,11 +242,25 @@ const FounderPayroll = () => {
   const filteredRecords = useMemo(() => {
     const base = payrollRecords.filter((r) => {
       if (filter === 'paid') return r.status === 'paid';
-      if (filter === 'unpaid') return r.status !== 'paid';
+      if (filter === 'unpaid') return r.status === 'unpaid';
       return true;
     });
     return base.filter((r) => matchesQuery(`${r?.teacherId?.name || ''} ${r?.month || ''} ${r?.status || ''}`, query));
   }, [payrollRecords, filter, query]);
+
+  const filteredTeachers = useMemo(() => {
+    return teachers.filter((teacher) => {
+      if (filter === 'all') return true;
+      const monthRecord = payrollRecords.find((r) => {
+        const rid = r?.teacherId?._id || r?.teacherId;
+        return String(rid) === String(teacher._id) && r?.month === currentMonth;
+      });
+      const monthStatus = monthRecord ? (monthRecord.status === 'paid' ? 'paid' : 'unpaid') : 'not_generated';
+      if (filter === 'paid') return monthStatus === 'paid';
+      if (filter === 'unpaid') return monthStatus === 'unpaid';
+      return true;
+    });
+  }, [teachers, payrollRecords, filter, currentMonth]);
 
   const counts = useMemo(() => ({
     all: payrollRecords.length,
@@ -336,11 +350,12 @@ const FounderPayroll = () => {
                   <h2 className="founder-payroll-block-title">Teacher salaries</h2>
                   <span className="founder-payroll-count">{teachers.length}</span>
                 </div>
-                {teachers.length === 0 ? (
+                {filteredTeachers.length === 0 ? (
                   <p className="founder-payroll-empty">No teachers found</p>
                 ) : (
                   <div className="founder-payroll-list">
-                    {teachers.map((teacher) => {
+                    {filteredTeachers.map((teacher) => {
+                      const hasSalary = Number(teacher?.teacherProfile?.monthlySalary) > 0;
                       const monthRecord = payrollRecords.find((r) => {
                         const rid = r?.teacherId?._id || r?.teacherId;
                         return String(rid) === String(teacher._id) && r?.month === currentMonth;
@@ -350,24 +365,28 @@ const FounderPayroll = () => {
                         <div key={teacher._id} className="founder-payroll-item">
                           <div className="founder-payroll-item-header">
                             <h3 className="founder-payroll-item-name">{teacher?.name || '—'}</h3>
-                            <span className={`founder-payroll-status ${
-                              monthStatus === 'paid'
-                                ? 'founder-payroll-status-paid'
-                                : monthStatus === 'unpaid'
-                                  ? 'founder-payroll-status-unpaid'
-                                  : 'founder-payroll-status-not-generated'
-                            }`}>
-                              {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}
-                            </span>
+                            {hasSalary ? (
+                              <span className={`founder-payroll-status ${
+                                monthStatus === 'paid'
+                                  ? 'founder-payroll-status-paid'
+                                  : monthStatus === 'unpaid'
+                                    ? 'founder-payroll-status-unpaid'
+                                    : 'founder-payroll-status-not-generated'
+                              }`}>
+                                {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}
+                              </span>
+                            ) : null}
                           </div>
-                          <p className="founder-payroll-item-text">Monthly salary: {formatMoney(Number(teacher?.teacherProfile?.monthlySalary ?? 0))}</p>
+                          <p className="founder-payroll-item-text">Monthly salary: {hasSalary ? formatMoney(Number(teacher?.teacherProfile?.monthlySalary ?? 0)) : 'Not set'}</p>
                           <p className="founder-payroll-item-text">Email: {teacher?.email || '-'}</p>
-                          <p className="founder-payroll-item-text">This month ({currentMonth}): {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}</p>
-                          {monthStatus === 'not_generated' ? (
+                          {hasSalary ? (
+                            <p className="founder-payroll-item-text">This month ({currentMonth}): {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}</p>
+                          ) : null}
+                          {hasSalary && monthStatus === 'not_generated' ? (
                             <p className="founder-payroll-hint founder-payroll-hint--inline">Generate payroll karein</p>
                           ) : null}
                           <div className="founder-payroll-item-actions">
-                            {monthStatus === 'unpaid' && monthRecord ? (
+                            {hasSalary && monthStatus === 'unpaid' && monthRecord ? (
                               <Button
                                 type="button"
                                 variant="primary"
@@ -378,7 +397,7 @@ const FounderPayroll = () => {
                                 {actionLoadingId === monthRecord._id ? 'Marking...' : 'Mark Paid'}
                               </Button>
                             ) : null}
-                            <Button type="button" variant="ghost" onClick={() => openSalarySheet(teacher)}>Edit salary</Button>
+                            <Button type="button" variant="ghost" onClick={() => openSalarySheet(teacher)}>{hasSalary ? 'Edit salary' : 'Set salary'}</Button>
                           </div>
                         </div>
                       );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { Banner } from '../../components/common/Banner';
@@ -81,7 +81,6 @@ const SignUp = () => {
     }
   };
 
-  // STEP EMAIL-S2: typo suggestion ko ek click mein accept karo (email field update)
   const handleAcceptEmailSuggestion = () => {
     setEmail(emailSuggestion);
     setEmailError('');
@@ -172,39 +171,61 @@ const SignUp = () => {
   return (
     <section className="signup">
       <div className="signup-container">
-        <div className="glass-card signup-card">
+        <div className="signup-card">
+          <div className="signup-brand">
+            <img className="signup-logo" src="/logo.png" alt="Arabic Language Institute" />
+          </div>
           <h1 className="signup-title">{translate('action.signUp')}</h1>
+          <p className="signup-sub">Create your student account.</p>
+
+          <div className="signup-steps" aria-label="Sign up steps">
+            <div className={`signup-step${step === 1 ? ' is-active' : step > 1 ? ' is-done' : ''}`}>
+              <span className="signup-step-dot">1</span>
+              <span className="signup-step-text">Email</span>
+            </div>
+            <span className="signup-step-line" aria-hidden="true" />
+            <div className={`signup-step${step === 2 ? ' is-active' : step > 2 ? ' is-done' : ''}`}>
+              <span className="signup-step-dot">2</span>
+              <span className="signup-step-text">Code</span>
+            </div>
+            <span className="signup-step-line" aria-hidden="true" />
+            <div className={`signup-step${step === 3 ? ' is-active' : ''}`}>
+              <span className="signup-step-dot">3</span>
+              <span className="signup-step-text">Details</span>
+            </div>
+          </div>
 
           {error ? <Banner type="error">{error?.message || 'We could not process the request. Please try again.'}</Banner> : null}
           {warning ? <Banner type="warning">{warning}</Banner> : null}
 
           {step === 1 ? (
             <form className="signup-form" onSubmit={handleSendCode}>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-email">
-                  Email
-                </label>
-                <input
-                  id="signup-email"
-                  className="signup-input"
-                  type="email"
-                  name="email"
-                  value={email}
-                  onChange={(event) => {
-                    setEmail(event.target.value);
-                    setEmailError('');
-                    setEmailSuggestion('');
-                  }}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  inputMode="email"
-                />
-                <EmailFieldError
-                  error={emailError}
-                  suggestion={emailSuggestion}
-                  onAccept={handleAcceptEmailSuggestion}
-                  className="signup-error"
-                />
+              <div className="signup-group">
+                <p className="signup-group-title">Email</p>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-email">Email</label>
+                  <input
+                    id="signup-email"
+                    className="signup-input"
+                    type="email"
+                    name="email"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setEmailError('');
+                      setEmailSuggestion('');
+                    }}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    inputMode="email"
+                  />
+                  <EmailFieldError
+                    error={emailError}
+                    suggestion={emailSuggestion}
+                    onAccept={handleAcceptEmailSuggestion}
+                    className="signup-error"
+                  />
+                </div>
               </div>
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
                 {submitLoading ? 'Sending...' : 'Send code'}
@@ -214,25 +235,28 @@ const SignUp = () => {
 
           {step === 2 ? (
             <form className="signup-form" onSubmit={handleVerify}>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-code">
-                  Code
-                </label>
-                <input
-                  id="signup-code"
-                  className="signup-input"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  name="code"
-                  value={code}
-                  onChange={(event) => {
-                    setCode(event.target.value.replace(/\D/g, ''));
-                    setCodeError('');
-                  }}
-                  placeholder="123456"
-                />
-                {codeError ? <p className="signup-error">{codeError}</p> : null}
+              <div className="signup-group">
+                <p className="signup-group-title">Verify code</p>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-code">Code</label>
+                  <input
+                    id="signup-code"
+                    className="signup-input signup-input--otp"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    name="code"
+                    value={code}
+                    onChange={(event) => {
+                      setCode(event.target.value.replace(/\D/g, ''));
+                      setCodeError('');
+                    }}
+                    placeholder="123456"
+                  />
+                  {codeError ? <p className="signup-error">{codeError}</p> : null}
+                </div>
+                <p className="signup-timer-text">{resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'You can resend the code if needed.'}</p>
               </div>
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
                 {submitLoading ? 'Verifying...' : 'Verify'}
@@ -248,100 +272,100 @@ const SignUp = () => {
 
           {step === 3 ? (
             <form className="signup-form" onSubmit={handleCreateAccount}>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-name">
-                  Full Name
-                </label>
-                <input
-                  id="signup-name"
-                  className="signup-input"
-                  type="text"
-                  name="name"
-                  value={name}
-                  onChange={(event) => {
-                    setName(event.target.value);
-                    setNameError('');
-                  }}
-                />
-                {nameError ? <p className="signup-error">{nameError}</p> : null}
+              <div className="signup-group">
+                <p className="signup-group-title">Account</p>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-name">Full name</label>
+                  <input
+                    id="signup-name"
+                    className="signup-input"
+                    type="text"
+                    name="name"
+                    value={name}
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      setNameError('');
+                    }}
+                    placeholder="Your full name"
+                  />
+                  {nameError ? <p className="signup-error">{nameError}</p> : null}
+                </div>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-phone">Phone</label>
+                  <input
+                    id="signup-phone"
+                    className="signup-input"
+                    type="tel"
+                    name="phone"
+                    value={phone}
+                    onChange={(event) => {
+                      setPhone(event.target.value);
+                      setPhoneError('');
+                    }}
+                    placeholder="03XXXXXXXXX"
+                  />
+                  {phoneError ? <p className="signup-error">{phoneError}</p> : null}
+                </div>
               </div>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-phone">
-                  Phone
-                </label>
-                <input
-                  id="signup-phone"
-                  className="signup-input"
-                  type="tel"
-                  name="phone"
-                  value={phone}
-                  onChange={(event) => {
-                    setPhone(event.target.value);
-                    setPhoneError('');
-                  }}
-                />
-                {phoneError ? <p className="signup-error">{phoneError}</p> : null}
+
+              <div className="signup-group">
+                <p className="signup-group-title">Level & mode</p>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-level">Level</label>
+                  <select
+                    id="signup-level"
+                    className="signup-select"
+                    value={requestedLevel}
+                    onChange={(event) => {
+                      setRequestedLevel(event.target.value);
+                      setLevelError('');
+                    }}
+                  >
+                    <option value="">Select level</option>
+                    {[...Array(8)].map((_, index) => (
+                      <option key={index + 1} value={index + 1}>
+                        {index + 1}
+                      </option>
+                    ))}
+                  </select>
+                  {levelError ? <p className="signup-error">{levelError}</p> : null}
+                </div>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-class-mode">Class mode</label>
+                  <select
+                    id="signup-class-mode"
+                    className="signup-select"
+                    value={classMode}
+                    onChange={(event) => {
+                      setClassMode(event.target.value);
+                      setClassModeError('');
+                    }}
+                  >
+                    <option value="">Select class mode</option>
+                    <option value="group">Group</option>
+                    <option value="one_to_one">One to One</option>
+                  </select>
+                  {classModeError ? <p className="signup-error">{classModeError}</p> : null}
+                </div>
+                <div className="signup-field">
+                  <label className="signup-label" htmlFor="signup-gender">Gender</label>
+                  <select
+                    id="signup-gender"
+                    className="signup-select"
+                    value={gender}
+                    onChange={(event) => {
+                      setGender(event.target.value);
+                      setGenderError('');
+                    }}
+                  >
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                  {genderError ? <p className="signup-error">{genderError}</p> : null}
+                </div>
               </div>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-level">
-                  Level
-                </label>
-                <select
-                  id="signup-level"
-                  className="signup-select"
-                  value={requestedLevel}
-                  onChange={(event) => {
-                    setRequestedLevel(event.target.value);
-                    setLevelError('');
-                  }}
-                >
-                  <option value="">Select level</option>
-                  {[...Array(8)].map((_, index) => (
-                    <option key={index + 1} value={index + 1}>
-                      {index + 1}
-                    </option>
-                  ))}
-                </select>
-                {levelError ? <p className="signup-error">{levelError}</p> : null}
-              </div>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-class-mode">
-                  Class Mode
-                </label>
-                <select
-                  id="signup-class-mode"
-                  className="signup-select"
-                  value={classMode}
-                  onChange={(event) => {
-                    setClassMode(event.target.value);
-                    setClassModeError('');
-                  }}
-                >
-                  <option value="">Select class mode</option>
-                  <option value="group">Group</option>
-                  <option value="one_to_one">One to One</option>
-                </select>
-                {classModeError ? <p className="signup-error">{classModeError}</p> : null}
-              </div>
-              <div className="signup-field">
-                <label className="signup-label" htmlFor="signup-gender">
-                  Gender
-                </label>
-                <select
-                  id="signup-gender"
-                  className="signup-select"
-                  value={gender}
-                  onChange={(event) => {
-                    setGender(event.target.value);
-                    setGenderError('');
-                  }}
-                >
-                  <option value="">Select gender</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-                {genderError ? <p className="signup-error">{genderError}</p> : null}
-              </div>
+
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
                 {submitLoading ? 'Creating...' : 'Create account'}
               </Button>

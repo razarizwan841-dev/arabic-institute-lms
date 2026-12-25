@@ -36,6 +36,18 @@
 
   --radius-lg: 20px;
   --radius-md: 14px;
+  --radius-btn: 12px;
+
+  /* Public typography / spacing tokens */
+  --text-body: 16px;
+  --text-body-lh: 1.6;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
 
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-heading: 'Montserrat', 'Inter', system-ui, sans-serif;
@@ -46,19 +58,19 @@
 [data-theme='light'] {
   --base: #f6f8f7;
   --bg: #f6f8f7;
-  --surface: rgba(15, 23, 42, 0.04);
-  --surface-strong: rgba(15, 23, 42, 0.08);
-  --border: rgba(15, 23, 42, 0.14);
+  --surface: #ffffff;
+  --surface-strong: #f8fafc;
+  --border: #e2e8f0;
   --text: #0f172a;
-  --muted: #475569;
-  --nav-bg: rgba(246, 248, 247, 0.8);
+  --muted: #1e293b;
+  --nav-bg: rgba(255, 255, 255, 0.95);
 
-  /* Helper tokens (light purani values) */
+  /* Helper tokens (light / public) */
   --card-bg: #ffffff;
-  --card-border: rgba(15, 23, 42, 0.14);
+  --card-border: #e2e8f0;
   --card-title: #0f172a;
   --card-body: #1e293b;
-  --card-label: #475569;
+  --card-label: #334155;
 
   --warning: #f59e0b;
   --danger: #ef4444;
@@ -104,6 +116,8 @@ body {
   background: var(--base);
   color: var(--text);
   font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
   min-height: 100vh;
 }
 
@@ -111,6 +125,18 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   line-height: 1.25;
   margin: 0;
+  color: var(--text);
+}
+
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+h4, h5, h6 { font-weight: 600; }
+
+@media (min-width: 1024px) {
+  h1 { font-size: 40px; }
+  h2 { font-size: 30px; }
+  h3 { font-size: 22px; }
 }
 
 [lang='ar'] body { font-family: var(--font-arabic); }
@@ -186,7 +212,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 8px;
   min-height: 48px;
   padding: 12px 20px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-btn);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);

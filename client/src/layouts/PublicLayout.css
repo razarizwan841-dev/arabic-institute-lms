@@ -1,6 +1,4 @@
-/* PublicLayout.css — M6.4b
-   Public site shell: Navbar (nav-glass) + main (Outlet) + Footer.
-   Mobile-first: base = 360px mobile, then tablet 768px, then laptop 1024px. */
+﻿/* PublicLayout.css - public site shell (mobile-first) */
 
 .public-shell {
   display: flex;
@@ -69,13 +67,7 @@
   text-align: center;
 }
 
-/* ---------- Tablet and up ---------- */
-
 @media (min-width: 768px) {
-  .public-container {
-    padding-inline: 24px;
-  }
-
   .public-nav {
     padding-block: 16px;
   }
@@ -85,10 +77,8 @@
   }
 }
 
-/* ---------- Laptop and up ---------- */
-
 @media (min-width: 1024px) {
   .public-container {
-    max-width: 1200px;
+    max-width: 1120px;
   }
 }
