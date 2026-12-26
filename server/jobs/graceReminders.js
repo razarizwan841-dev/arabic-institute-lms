@@ -26,67 +26,73 @@ async function runGraceReminders(currentDate = new Date()) {
     skippedSameDay: 0
   };
 
+  results.failed = 0;
+
   for (const student of dueStudents) {
     results.processed++;
+    try {
+      const dueDateWithGrace = addDays(new Date(student.nextFeeDueDate), graceDays);
+      const isPastGrace = now > dueDateWithGrace;
 
-    const dueDateWithGrace = addDays(new Date(student.nextFeeDueDate), graceDays);
-    const isPastGrace = now > dueDateWithGrace;
+      // Check if student has a pending payment receipt
+      const hasPendingPayment = await Payment.exists({
+        studentId: student._id,
+        status: PAYMENT_STATUS.PENDING
+      });
 
-    // Check if student has a pending payment receipt
-    const hasPendingPayment = await Payment.exists({
-      studentId: student._id,
-      status: PAYMENT_STATUS.PENDING
-    });
-
-    // Acceptance test 6: A student with a pending receipt is NOT locked by the daily job after grace
-    if (isPastGrace && !hasPendingPayment) {
-      if (!student.isLocked) {
-        student.isLocked = true;
-        results.locked++;
+      // Acceptance test 6: A student with a pending receipt is NOT locked by the daily job after grace
+      if (isPastGrace && !hasPendingPayment) {
+        if (!student.isLocked) {
+          student.isLocked = true;
+          results.locked++;
+        }
       }
-    }
 
-    // Acceptance test 8: Daily job twice the same day sends only one warning email per student
-    const alreadyRemindedToday =
-      student.lastReminderSentAt &&
-      new Date(student.lastReminderSentAt) >= startOfToday;
+      // Acceptance test 8: Daily job twice the same day sends only one warning email per student
+      const alreadyRemindedToday =
+        student.lastReminderSentAt &&
+        new Date(student.lastReminderSentAt) >= startOfToday;
 
-    if (!alreadyRemindedToday) {
-      try {
-        const emailContent = getFeeWarningEmailContent({
-          student,
-          dueDate: student.nextFeeDueDate,
-          isLocked: student.isLocked,
-          lang: student.preferredLanguage || 'ur'
-        });
+      if (!alreadyRemindedToday) {
+        try {
+          const emailContent = getFeeWarningEmailContent({
+            student,
+            dueDate: student.nextFeeDueDate,
+            isLocked: student.isLocked,
+            lang: student.preferredLanguage || 'ur'
+          });
 
-        await mailService.sendMail({
-          to: student.email,
-          subject: emailContent.subject,
-          html: emailContent.html,
-          text: emailContent.text
-        });
+          await mailService.sendMail({
+            to: student.email,
+            subject: emailContent.subject,
+            html: emailContent.html,
+            text: emailContent.text
+          });
 
-        await notificationService.createNotification({
-          userId: student._id,
-          title: student.isLocked ? 'Account Locked' : 'Fee Due Reminder',
-          message: student.isLocked
-            ? 'Your account has been restricted due to overdue fee'
-            : 'Your monthly fee is due. Please submit your fee receipt',
-          type: 'fee_warning',
-          link: '/student/fees'
-        });
+          await notificationService.createNotification({
+            userId: student._id,
+            title: student.isLocked ? 'Account Locked' : 'Fee Due Reminder',
+            message: student.isLocked
+              ? 'Your account has been restricted due to overdue fee'
+              : 'Your monthly fee is due. Please submit your fee receipt',
+            type: 'fee_warning',
+            link: '/student/fees'
+          });
 
-        student.lastReminderSentAt = now;
-        results.reminded++;
-      } catch (err) {
-        console.error(`[REMINDER ERROR] Failed to send reminder to ${student.email}:`, err.message);
+          student.lastReminderSentAt = now;
+          results.reminded++;
+        } catch (err) {
+          console.error(`[REMINDER ERROR] Failed to send reminder to ${student.email}:`, err.message);
+        }
+      } else {
+        results.skippedSameDay++;
       }
-    } else {
-      results.skippedSameDay++;
-    }
 
-    await student.save();
+      await student.save();
+    } catch (err) {
+      results.failed++;
+      console.error(`[REMINDER ERROR] Failed to process student ${student._id}:`, err?.message || err);
+    }
   }
 
   return results;
