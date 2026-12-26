@@ -24,7 +24,7 @@ async function getUpcomingBatch(req, res) {
 }
 
 async function createUpcomingBatch(req, res) {
-  const { title, levelId, startDate, isActive } = req.body;
+  const { title, levelId, startDate, isActive, isHidden } = req.body || {};
   if (!title || !levelId || !startDate) {
     throw new AppError('VALIDATION', 'Title, levelId and startDate are required', 400, [
       { field: 'title', message: 'Required' },
@@ -42,7 +42,8 @@ async function createUpcomingBatch(req, res) {
     title,
     levelId,
     startDate: new Date(startDate),
-    isActive
+    ...(typeof isActive === 'boolean' ? { isActive } : {}),
+    ...(typeof isHidden === 'boolean' ? { isHidden } : {})
   });
 
   res.status(201).json({ data: batch });
@@ -54,7 +55,7 @@ async function updateUpcomingBatch(req, res) {
     throw new AppError('NOT_FOUND', 'Upcoming batch not found', 404);
   }
 
-  const { title, levelId, startDate, isActive } = req.body;
+  const { title, levelId, startDate, isActive, isHidden } = req.body || {};
   const update = {};
   if (title !== undefined) update.title = title;
   if (levelId !== undefined) {
@@ -66,8 +67,25 @@ async function updateUpcomingBatch(req, res) {
   }
   if (startDate !== undefined) update.startDate = new Date(startDate);
   if (isActive !== undefined) update.isActive = isActive;
+  if (isHidden !== undefined) update.isHidden = isHidden;
 
   const batch = await UpcomingBatch.findByIdAndUpdate(req.params.id, update, { new: true });
+  res.status(200).json({ data: batch });
+}
+
+async function setUpcomingBatchHidden(req, res) {
+  const batch = await UpcomingBatch.findById(req.params.id);
+  if (!batch) {
+    throw new AppError('NOT_FOUND', 'Upcoming batch not found', 404);
+  }
+  const { isHidden } = req.body || {};
+  if (typeof isHidden !== 'boolean') {
+    throw new AppError('VALIDATION', 'isHidden must be a boolean', 400, [
+      { field: 'isHidden', message: 'Must be a boolean' }
+    ]);
+  }
+  batch.isHidden = isHidden;
+  await batch.save();
   res.status(200).json({ data: batch });
 }
 
@@ -85,5 +103,6 @@ export {
   getUpcomingBatch,
   createUpcomingBatch,
   updateUpcomingBatch,
+  setUpcomingBatchHidden,
   deleteUpcomingBatch
 };

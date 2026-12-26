@@ -15,6 +15,7 @@ router.get('/lectures/samples', asyncHandler(publicController.getSampleLectures)
 router.get('/team', asyncHandler(publicController.getTeam));
 router.get('/reviews', asyncHandler(publicController.getReviews));
 router.get('/upcoming-batch', asyncHandler(publicController.getUpcomingBatch));
+router.get('/upcoming-batches', asyncHandler(publicController.getUpcomingBatches));
 
 // Public POST intake: admission inquiries + contact messages (Turnstile + rate limit)
 router.post(

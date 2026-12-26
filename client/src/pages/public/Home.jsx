@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { useTranslate } from '../../hooks/useTranslate';
 import { useLanguageContext } from '../../context/LanguageContext';
-import { getUpcomingBatch } from '../../services/publicService';
+import { getUpcomingBatches } from '../../services/publicService';
 import { formatDate } from '../../utils/formatDate';
 import './Home.css';
 
@@ -54,26 +54,21 @@ const Home = () => {
   const [whyImgOk, setWhyImgOk] = useState(true);
   const [founderImgOk, setFounderImgOk] = useState(true);
   const [ctaImgOk, setCtaImgOk] = useState(true);
-  const [upcomingBatch, setUpcomingBatch] = useState(null);
+  const [upcomingBatches, setUpcomingBatches] = useState([]);
 
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
       try {
-        const res = await getUpcomingBatch();
-        if (!cancelled) setUpcomingBatch(res?.data || null);
+        const res = await getUpcomingBatches();
+        if (!cancelled) setUpcomingBatches(Array.isArray(res?.data) ? res.data : []);
       } catch {
-        if (!cancelled) setUpcomingBatch(null);
+        if (!cancelled) setUpcomingBatches([]);
       }
     };
     load();
     return () => { cancelled = true; };
   }, []);
-
-  const batchTitle = pickLang(upcomingBatch?.title, activeLang) || pickLang(upcomingBatch?.name, activeLang);
-  const batchDate = formatStartDate(upcomingBatch?.startDate, activeLang);
-  const batchSeatsRaw = upcomingBatch?.seats ?? upcomingBatch?.availableSeats ?? upcomingBatch?.capacity;
-  const batchSeats = (typeof batchSeatsRaw === 'string' || typeof batchSeatsRaw === 'number') ? batchSeatsRaw : '';
 
   return (
     <div className="home-page">
@@ -101,7 +96,7 @@ const Home = () => {
       </section>
 
       {/* 2) Upcoming Batches */}
-      {upcomingBatch ? (
+      {upcomingBatches.length > 0 ? (
         <section className="home-section home-upcoming">
           <div className="home-container">
             <div className="home-section-head home-section-head--row">
@@ -109,14 +104,22 @@ const Home = () => {
               <Link className="home-view-all" to="/admission">{translate('home.apply')}</Link>
             </div>
             <div className="home-upcoming-scroll">
-              <article className="home-upcoming-card">
-                <p className="home-upcoming-name">{batchTitle || translate('home.upcomingTitle')}</p>
-                <div className="home-upcoming-meta">
-                  {batchDate ? <span className="home-upcoming-pill">{translate('home.starts')}: {batchDate}</span> : null}
-                  <span className="home-upcoming-pill">{translate('home.seats')}: {batchSeats || translate('home.limited')}</span>
-                </div>
-                <button type="button" className="home-upcoming-apply" onClick={() => navigate('/admission')}>{translate('home.apply')}</button>
-              </article>
+              {upcomingBatches.map((batch) => {
+                const title = pickLang(batch?.title, activeLang) || pickLang(batch?.name, activeLang) || translate('home.upcomingTitle');
+                const date = formatStartDate(batch?.startDate, activeLang);
+                const seatsRaw = batch?.seats ?? batch?.availableSeats ?? batch?.capacity;
+                const seats = (typeof seatsRaw === 'string' || typeof seatsRaw === 'number') ? seatsRaw : '';
+                return (
+                  <article key={batch._id || title} className="home-upcoming-card">
+                    <p className="home-upcoming-name">{title}</p>
+                    <div className="home-upcoming-meta">
+                      {date ? <span className="home-upcoming-pill">{translate('home.starts')}: {date}</span> : null}
+                      <span className="home-upcoming-pill">{translate('home.seats')}: {seats || translate('home.limited')}</span>
+                    </div>
+                    <button type="button" className="home-upcoming-apply" onClick={() => navigate('/admission')}>{translate('home.apply')}</button>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

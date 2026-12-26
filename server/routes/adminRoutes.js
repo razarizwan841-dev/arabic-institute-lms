@@ -138,6 +138,7 @@ router.delete('/books/:id', asyncHandler(bookController.deleteBook));
 router.get('/upcoming-batches', asyncHandler(upcomingBatchController.listUpcomingBatches));
 router.get('/upcoming-batches/:id', asyncHandler(upcomingBatchController.getUpcomingBatch));
 router.post('/upcoming-batches', asyncHandler(upcomingBatchController.createUpcomingBatch));
+router.patch('/upcoming-batches/:id/hidden', asyncHandler(upcomingBatchController.setUpcomingBatchHidden));
 router.patch('/upcoming-batches/:id', asyncHandler(upcomingBatchController.updateUpcomingBatch));
 router.delete('/upcoming-batches/:id', asyncHandler(upcomingBatchController.deleteUpcomingBatch));
 

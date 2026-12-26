@@ -19,6 +19,10 @@ const upcomingBatchSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true
+    },
+    isHidden: {
+      type: Boolean,
+      default: false
     }
   },
   {
@@ -28,6 +32,7 @@ const upcomingBatchSchema = new mongoose.Schema(
 
 // Indexes from TECHNICAL_STANDARDS.md section 4
 upcomingBatchSchema.index({ isActive: 1, startDate: 1 });
+upcomingBatchSchema.index({ isHidden: 1, startDate: 1 });
 
 const UpcomingBatch = mongoose.model('UpcomingBatch', upcomingBatchSchema);
 

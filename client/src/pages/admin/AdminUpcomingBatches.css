@@ -270,3 +270,29 @@
     display: none;
   }
 }
+
+/* STEP UPCOMING-MANAGE � visibility filter chips */
+.admin-upcoming-batches-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.admin-upcoming-batches-filter {
+  border: 1px solid var(--glass-border, rgba(15,23,42,0.12));
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-upcoming-batches-filter.is-active {
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--brand, #0f766e);
+  border-color: rgba(15, 118, 110, 0.28);
+}

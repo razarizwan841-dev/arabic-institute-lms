@@ -299,3 +299,17 @@
 [data-theme='dark'] .courses-mode-chip.is-active { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.28); color: #6ee7b7; }
 [data-theme='dark'] .courses-batches { border-top-color: #1e2d44; }
 [data-theme='dark'] .courses-eyebrow { color: #6ee7b7; }
+
+/* STEP UPCOMING-MANAGE — horizontal upcoming batch cards */
+.courses-batch-list--scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+.courses-batch-list--scroll .courses-batch-card {
+  min-width: 260px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}

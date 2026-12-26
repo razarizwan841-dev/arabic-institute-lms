@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
-import { getPublicCourses, getUpcomingBatch } from '../../services/publicService';
+import { getPublicCourses, getUpcomingBatches } from '../../services/publicService';
 import { useTranslate } from '../../hooks/useTranslate';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { formatMoney } from '../../utils/formatMoney';
@@ -40,6 +40,19 @@ const getLevelNumber = (course) => {
   return (typeof v === 'string' || typeof v === 'number') ? v : null;
 };
 
+const formatStartDate = (value, lang) => {
+  try {
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar' : 'en-US', {
+      day: 'numeric', month: 'short', year: 'numeric',
+    }).format(d);
+  } catch {
+    return '';
+  }
+};
+
 const Courses = () => {
   const translate = useTranslate();
   const { lang } = useLanguageContext() || {};
@@ -49,7 +62,7 @@ const Courses = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState('all');
-  const [upcomingBatch, setUpcomingBatch] = useState(null);
+  const [upcomingBatches, setUpcomingBatches] = useState([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -84,10 +97,10 @@ const Courses = () => {
     let cancelled = false;
     const loadUpcoming = async () => {
       try {
-        const response = await getUpcomingBatch();
-        if (!cancelled) setUpcomingBatch(response?.data || null);
+        const response = await getUpcomingBatches();
+        if (!cancelled) setUpcomingBatches(Array.isArray(response?.data) ? response.data : []);
       } catch {
-        if (!cancelled) setUpcomingBatch(null);
+        if (!cancelled) setUpcomingBatches([]);
       }
     };
     loadUpcoming();
@@ -187,30 +200,34 @@ const Courses = () => {
           </div>
         ) : null}
 
-        <div className="courses-batches">
-          <div className="courses-section-head">
-            <h2 className="courses-section-title">Upcoming batches</h2>
-            <p className="courses-section-sub">New batches you can join.</p>
+        {upcomingBatches.length > 0 ? (
+          <div className="courses-batches">
+            <div className="courses-section-head">
+              <h2 className="courses-section-title">Upcoming batches</h2>
+              <p className="courses-section-sub">New batches you can join.</p>
+            </div>
+            <div className="courses-batch-list courses-batch-list--scroll">
+              {upcomingBatches.map((batch) => {
+                const title = pickLang(batch.title, activeLang) || pickLang(batch.name, activeLang) || 'Upcoming batch';
+                const date = formatStartDate(batch.startDate, activeLang);
+                const seatsRaw = batch.seats ?? batch.availableSeats ?? batch.capacity;
+                const seats = (typeof seatsRaw === 'string' || typeof seatsRaw === 'number') ? seatsRaw : '';
+                return (
+                  <article key={batch._id || title} className="courses-batch-card">
+                    <h3 className="courses-batch-name">{title}</h3>
+                    {date ? <p className="courses-batch-meta">Starts: {date}</p> : null}
+                    <p className="courses-batch-meta">Seats: {seats || 'Limited'}</p>
+                    <div className="courses-card-actions">
+                      <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>
+                        Apply
+                      </Button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-          {upcomingBatch ? (
-            <div className="courses-batch-list">
-              <article className="courses-batch-card">
-                <h3 className="courses-batch-name">{pickLang(upcomingBatch.title, activeLang) || pickLang(upcomingBatch.name, activeLang) || 'Upcoming batch'}</h3>
-                <p className="courses-batch-meta">
-                  {pickLang(upcomingBatch.days, activeLang) || pickLang(upcomingBatch.schedule, activeLang) || pickLang(upcomingBatch.dayTime, activeLang) || (typeof upcomingBatch.schedule === 'string' ? upcomingBatch.schedule : '') || 'Schedule will be announced'}
-                  {(pickLang(upcomingBatch.time, activeLang) || pickLang(upcomingBatch.timing, activeLang)) ? ` • ${pickLang(upcomingBatch.time, activeLang) || pickLang(upcomingBatch.timing, activeLang)}` : ''}
-                </p>
-                <p className="courses-batch-meta">
-                  Seats: {(() => { const v = upcomingBatch.seats ?? upcomingBatch.availableSeats ?? upcomingBatch.capacity; return (typeof v === 'string' || typeof v === 'number') ? v : 'Limited'; })()}
-                </p>
-              </article>
-            </div>
-          ) : (
-            <div className="courses-empty courses-empty--inline">
-              <p>No upcoming batches announced yet.</p>
-            </div>
-          )}
-        </div>
+        ) : null}
       </div>
     </section>
   );

@@ -134,6 +134,8 @@ const createUpcomingBatch = (body) => api('/admin/upcoming-batches', { method: '
 
 const updateUpcomingBatch = (id, body) => api(`/admin/upcoming-batches/${id}`, { method: 'PATCH', data: body });
 
+const setUpcomingBatchHidden = (id, isHidden) => api(`/admin/upcoming-batches/${id}/hidden`, { method: 'PATCH', data: { isHidden } });
+
 const deleteUpcomingBatch = (id) => api(`/admin/upcoming-batches/${id}`, { method: 'DELETE' });
 
 const listTeamMembers = () => api('/admin/team-members', { method: 'GET' });
@@ -162,4 +164,4 @@ const deleteBook = (id) => api(`/admin/books/${id}`, { method: 'DELETE' });
 const setBookHidden = (id, isHidden) =>
   api(`/admin/books/${id}/hidden`, { method: 'PATCH', data: { isHidden } });
 
-export { getStudents, listActiveBatches, createBatch, updateBatchSchedule, updateBatchName, updateBatchAssignment, addCancelledDate, addSubstitution, listStudentOptions, listTeacherOptions, getAdminDashboard, getTeachersSummary, getPayments, approvePayment, rejectPayment, getReceiptDownloadUrl, getTeachers, createTeacher, updateTeacher, updateTeacherStatus, updateStudent, toggleStudentLock, listLeaves, updateLeaveDecision, getBatchAttendance, listClasses, listRecordings, listContactMessages, markContactMessageRead, listReviews, approveReview, hideReview, getSettings, updateSettings, listAdmissionInquiries, updateAdmissionInquiryStatus, listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, deleteUpcomingBatch, listTeamMembers, getTeamMember, createTeamMember, updateTeamMember, deleteTeamMember, presignBook, confirmBook, listBooks, deleteBook, setBookHidden };
+export { getStudents, listActiveBatches, createBatch, updateBatchSchedule, updateBatchName, updateBatchAssignment, addCancelledDate, addSubstitution, listStudentOptions, listTeacherOptions, getAdminDashboard, getTeachersSummary, getPayments, approvePayment, rejectPayment, getReceiptDownloadUrl, getTeachers, createTeacher, updateTeacher, updateTeacherStatus, updateStudent, toggleStudentLock, listLeaves, updateLeaveDecision, getBatchAttendance, listClasses, listRecordings, listContactMessages, markContactMessageRead, listReviews, approveReview, hideReview, getSettings, updateSettings, listAdmissionInquiries, updateAdmissionInquiryStatus, listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, setUpcomingBatchHidden, deleteUpcomingBatch, listTeamMembers, getTeamMember, createTeamMember, updateTeamMember, deleteTeamMember, presignBook, confirmBook, listBooks, deleteBook, setBookHidden };

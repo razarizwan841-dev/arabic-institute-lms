@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
-import { listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, deleteUpcomingBatch } from '../../services/adminService';
+import { listLevels, listUpcomingBatches, createUpcomingBatch, updateUpcomingBatch, setUpcomingBatchHidden, deleteUpcomingBatch } from '../../services/adminService';
 import { ListSearch } from '../../components/common/ListSearch';
 import { PortalCard } from '../../components/common/PortalCard';
 import { matchesQuery } from '../../utils/normalizeText';
@@ -41,6 +41,8 @@ const AdminUpcomingBatches = () => {
   const [panelOpen, setPanelOpen] = useState(false);
   // STEP CREATE-UB-TM – search (title / level)
   const [query, setQuery] = useState('');
+  // STEP UPCOMING-MANAGE — visibility filter (All / Visible / Hidden)
+  const [visibility, setVisibility] = useState('all');
 
   const [titleEn, setTitleEn] = useState('');
   const [titleUr, setTitleUr] = useState('');
@@ -177,12 +179,32 @@ const AdminUpcomingBatches = () => {
     }
   };
 
+  const handleToggleHidden = async (batch) => {
+    const id = batch.id || batch._id;
+    const next = !batch.isHidden;
+    setError(null);
+    try {
+      await setUpcomingBatchHidden(id, next);
+      setBatches((prev) => prev.map((item) => {
+        const itemId = item.id || item._id;
+        return String(itemId) === String(id) ? { ...item, isHidden: next } : item;
+      }));
+      setSuccess(next ? 'Upcoming batch hidden.' : 'Upcoming batch is now visible.');
+    } catch (err) {
+      setError(err);
+    }
+  };
+
   // STEP CREATE-UB-TM + CARDS-SEARCH – search: title (en/ur/ar) ya level
   // (matchesQuery = normalizeText-based, utils/normalizeText.js)
-  const visibleBatches = useMemo(() => batches.filter((batch) => matchesQuery(
-    `${batch.title?.en || ''} ${batch.title?.ur || ''} ${batch.title?.ar || ''} ${levelText(batch)}`,
-    query,
-  )), [batches, query]);
+  const visibleBatches = useMemo(() => batches.filter((batch) => {
+    if (visibility === 'visible' && batch.isHidden) return false;
+    if (visibility === 'hidden' && !batch.isHidden) return false;
+    return matchesQuery(
+      `${batch.title?.en || ''} ${batch.title?.ur || ''} ${batch.title?.ar || ''} ${levelText(batch)}`,
+      query,
+    );
+  }), [batches, query, visibility]);
 
   const panelTitle = editingId ? 'Edit upcoming batch' : 'Create upcoming batch';
 
@@ -216,6 +238,19 @@ const AdminUpcomingBatches = () => {
               placeholder="Search by title or level"
               ariaLabel="Search upcoming batches by title or level"
             />
+            <div className="admin-upcoming-batches-filters" aria-label="Visibility filter">
+              {['all', 'visible', 'hidden'].map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`admin-upcoming-batches-filter${visibility === key ? ' is-active' : ''}`}
+                  aria-pressed={visibility === key}
+                  onClick={() => setVisibility(key)}
+                >
+                  {key === 'all' ? 'All' : key === 'visible' ? 'Visible' : 'Hidden'}
+                </button>
+              ))}
+            </div>
 
             {loading ? <Loader /> : null}
 
@@ -230,14 +265,15 @@ const AdminUpcomingBatches = () => {
                 {visibleBatches.map((batch) => {
                   const id = batch.id || batch._id;
                   const isSelected = editingId === id;
+                  const hidden = Boolean(batch.isHidden);
                   return (
                     <PortalCard
                       key={id}
                       title={batch.title?.en}
-                      status={batch.isActive ? 'active' : 'paused'}
-                      tone={batch.isActive ? 'ok' : 'muted'}
+                      status={hidden ? 'Hidden' : (batch.isActive ? 'active' : 'paused')}
+                      tone={hidden ? 'muted' : (batch.isActive ? 'ok' : 'muted')}
                       chips={[
-                        `Level: ${levelText(batch) || '—'}`,
+                        `Level: ${levelText(batch) || '-'}`,
                         `Start: ${formatDate(batch.startDate)}`,
                       ]}
                       selected={isSelected}
@@ -253,6 +289,15 @@ const AdminUpcomingBatches = () => {
                             }}
                           >
                             Edit
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleToggleHidden(batch);
+                            }}
+                          >
+                            {hidden ? 'Show' : 'Hide'}
                           </Button>
                           <Button
                             variant="ghost"

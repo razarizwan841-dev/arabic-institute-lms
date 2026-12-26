@@ -89,23 +89,33 @@ async function getReviews(req, res) {
   });
 }
 
+function toPublicUpcomingBatch(batch) {
+  return {
+    _id: batch._id,
+    title: {
+      en: batch.title ? batch.title.en : undefined,
+      ur: batch.title ? batch.title.ur : undefined,
+      ar: batch.title ? batch.title.ar : undefined
+    },
+    levelId: batch.levelId,
+    startDate: batch.startDate,
+    isActive: batch.isActive,
+    isHidden: batch.isHidden === true
+  };
+}
+
 async function getUpcomingBatch(req, res) {
-  const batch = await UpcomingBatch.findOne({ isActive: true }).sort({ startDate: 1 });
-  res.status(200).json({
-    data: batch
-      ? {
-          _id: batch._id,
-          title: {
-            en: batch.title ? batch.title.en : undefined,
-            ur: batch.title ? batch.title.ur : undefined,
-            ar: batch.title ? batch.title.ar : undefined
-          },
-          levelId: batch.levelId,
-          startDate: batch.startDate,
-          isActive: batch.isActive
-        }
-      : null
-  });
+  // Compat (singular): return the next visible upcoming batch.
+  // $ne: true treats legacy docs (missing isHidden) as visible.
+  const batch = await UpcomingBatch.findOne({ isActive: true, isHidden: { $ne: true } }).sort({ startDate: 1 });
+  res.status(200).json({ data: batch ? toPublicUpcomingBatch(batch) : null });
+}
+
+async function getUpcomingBatches(req, res) {
+  const batches = await UpcomingBatch.find({ isActive: true, isHidden: { $ne: true } })
+    .sort({ startDate: 1 })
+    .limit(10);
+  res.status(200).json({ data: batches.map(toPublicUpcomingBatch) });
 }
 
 // GET /api/public/batches?levelId=1..8
@@ -215,6 +225,7 @@ export {
   getTeam,
   getReviews,
   getUpcomingBatch,
+  getUpcomingBatches,
   createPreRegister,
   createContact
 };
