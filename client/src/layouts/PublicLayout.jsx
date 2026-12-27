@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { useLanguageContext } from '../context/LanguageContext';
+import { PortalLanguageContextProvider, usePortalLanguageContext } from '../context/PortalLanguageContext';
 import '../styles/aurora-glass.css';
 import './PublicLayout.css';
 
@@ -15,8 +17,21 @@ const WHATSAPP_NUMBER = '923702062229';
 const WHATSAPP_MESSAGE =
   'Assalam-o-Alaikum! I would like to know more about admissions at the Arabic Language Institute.';
 
-const PublicLayout = () => {
-  const { pathname } = useLocation();
+const DirectionManager = ({ isPortal }) => {
+  const publicLang = useLanguageContext()?.lang || 'en';
+  const portalLang = usePortalLanguageContext()?.lang || 'en';
+  const lang = isPortal ? portalLang : publicLang;
+  const isRtl = lang === 'ur' || lang === 'ar';
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  }, [lang, isRtl]);
+
+  return null;
+};
+
+const LayoutContent = ({ isPortal }) => {
   const [showAdmissionHint, setShowAdmissionHint] = useState(() => {
     try {
       if (window.localStorage.getItem('lms.admissionHintSeen') === '1') return false;
@@ -34,11 +49,12 @@ const PublicLayout = () => {
   }, [showAdmissionHint]);
 
   // STEP NAV-DASH ? footer sirf public pages par; portal pages par nahi
-  const showFooter = !isPortalPath(pathname);
-  const showSideActions = !isPortalPath(pathname);
+  const showFooter = !isPortal;
+  const showSideActions = !isPortal;
 
   return (
-    <div className="public-shell">
+    <div className={`public-shell${isPortal ? ' is-portal' : ''}`}>
+      <DirectionManager isPortal={isPortal} />
       <Navbar />
       <main className="public-main">
         <Outlet />
@@ -79,6 +95,21 @@ const PublicLayout = () => {
       ) : null}
     </div>
   );
+};
+
+const PublicLayout = () => {
+  const { pathname } = useLocation();
+  const isPortal = isPortalPath(pathname);
+
+  if (isPortal) {
+    return (
+      <PortalLanguageContextProvider>
+        <LayoutContent isPortal />
+      </PortalLanguageContextProvider>
+    );
+  }
+
+  return <LayoutContent isPortal={false} />;
 };
 
 export { PublicLayout };

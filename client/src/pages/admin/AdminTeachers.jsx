@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -23,15 +24,15 @@ import './AdminTeachers.css';
 
 // ADMIN-TEACHERS – status filter chips (accountStatus ke hisaab se)
 const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'active', label: 'Active' },
-  { key: 'inactive', label: 'Inactive' },
+  { key: 'all', labelKey: 'admin.teachers.filterAll' },
+  { key: 'active', labelKey: 'admin.teachers.filterActive' },
+  { key: 'inactive', labelKey: 'admin.teachers.filterInactive' },
 ];
 
 // ADMIN-TEACHERS – create form ke teaching modes (server enum: group | one_to_one)
 const MODE_OPTIONS = [
-  { value: 'group', label: 'Group' },
-  { value: 'one_to_one', label: '1-to-1' },
+  { value: 'group', labelKey: 'admin.teachers.group' },
+  { value: 'one_to_one', labelKey: 'admin.teachers.oneToOne' },
 ];
 
 // STEP CARDS-SEARCH – accountStatus -> PortalCard status tone
@@ -42,25 +43,31 @@ const TEACHER_STATUS_TONE = {
 };
 
 // Hardcoded day labels (0 = Sunday ... 6 = Saturday) – matches Batch.schedule.daysOfWeek
-const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_LABEL_KEYS = [
+  'admin.teachers.daySun',
+  'admin.teachers.dayMon',
+  'admin.teachers.dayTue',
+  'admin.teachers.dayWed',
+  'admin.teachers.dayThu',
+  'admin.teachers.dayFri',
+  'admin.teachers.daySat',
+];
 
-const formatDays = (daysOfWeek = []) => {
+const formatDays = (daysOfWeek = [], t) => {
   if (!daysOfWeek || daysOfWeek.length === 0) return '';
-  return [...daysOfWeek].sort((a, b) => a - b).map((day) => DAY_LABELS[day] || '?').join(', ');
+  return [...daysOfWeek].sort((a, b) => a - b).map((day) => (DAY_LABEL_KEYS[day] ? t(DAY_LABEL_KEYS[day]) : '?')).join(', ');
 };
 
-const formatSchedule = (schedule) => {
+const formatSchedule = (schedule, t) => {
   if (!schedule) return '';
   const parts = [];
-  const days = formatDays(schedule.daysOfWeek);
+  const days = formatDays(schedule.daysOfWeek, t);
   if (days) parts.push(days);
-  if (schedule.startTime && schedule.endTime) parts.push(`${schedule.startTime} – ${schedule.endTime}`);
+  if (schedule.startTime && schedule.endTime) parts.push(`${schedule.startTime} - ${schedule.endTime}`);
   if (schedule.timezone) parts.push(schedule.timezone);
   return parts.join(' · ');
 };
 
-// getTeachers (status/email/phone) + getTeachersSummary (batch counts) ko NAAM se merge.
-// Summary sirf active teachers deti hai; list khali/fail ho to sirf summary.
 const toTeacher = (item, summaryEntry) => ({
   id: String(item._id ?? item.id ?? ''),
   name: item.name || '—',
@@ -88,6 +95,7 @@ const mergeTeachers = (list, summary) => {
 };
 
 const AdminTeachers = () => {
+  const t = useTranslate();
   const [teachers, setTeachers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -294,7 +302,7 @@ const AdminTeachers = () => {
   const handleCreateTeacher = async (event) => {
     event.preventDefault();
     if (!teacherName.trim() || !teacherEmail.trim()) {
-      setError({ message: 'Teacher name and email are required' });
+      setError({ message: t('admin.teachers.nameEmailRequired') });
       return;
     }
     const invalidEmail = emailValidationError(teacherEmail);
@@ -379,11 +387,11 @@ const AdminTeachers = () => {
     const batchCount = Number(teacher.batchCount || 0);
     if (nextStatus === 'suspended') {
       const warning = batchCount > 0
-        ? `Is teacher ke ${batchCount} active batch(es) hain. Suspend karne se teacher turant logout ho jayega aur dobara login nahi kar payega. Batches record mein rahengi (reassign zarurat ho to pehle karein).\n\nSuspend karein?`
-        : 'Suspend karne se teacher turant logout ho jayega aur dobara login nahi kar payega.\n\nSuspend karein?';
+        ? t('admin.teachers.suspendConfirmWithBatches', { count: batchCount })
+        : t('admin.teachers.suspendConfirm');
       if (!window.confirm(warning)) return;
     } else {
-      if (!window.confirm('Teacher ko activate karein? (Dobara login karna hoga.)')) return;
+      if (!window.confirm(t('admin.teachers.activateConfirm'))) return;
     }
 
     doStatusUpdate(teacher.id, nextStatus);
@@ -520,7 +528,7 @@ const AdminTeachers = () => {
 
   const renderBatch = (batch) => {
     const detail = batchDetails?.[batch.id];
-    const scheduleText = formatSchedule(detail?.schedule);
+    const scheduleText = formatSchedule(detail?.schedule, t);
     return (
       <li key={batch.id} className="admin-teachers-batch">
         <span className="admin-teachers-batch-name">{batch.name}</span>
@@ -551,24 +559,19 @@ const AdminTeachers = () => {
         <div className="admin-teachers-profile">
           <p className="admin-teachers-profile-name">{selectedTeacher.name}</p>
           <p className="admin-teachers-profile-text">
-            Specialization: {selectedTeacher.specialization || '-'}
+            {t('admin.teachers.specializationLabel', { value: selectedTeacher.specialization || '-' })}
           </p>
           <p className="admin-teachers-profile-text">
-            Status:{' '}
-            <span
-              className={`admin-teachers-status admin-teachers-status-${selectedTeacher.accountStatus}`}
-            >
-              {selectedTeacher.accountStatus}
-            </span>
+            {t('admin.teachers.statusLabel', { value: t(selectedTeacher.accountStatus === 'active' ? 'admin.teachers.statusActive' : selectedTeacher.accountStatus === 'suspended' ? 'admin.teachers.statusSuspended' : 'admin.teachers.statusDeactivated') })}
           </p>
           {/* Email/phone sirf is detail mein (list card par kabhi nahi) */}
-          <p className="admin-teachers-profile-text">Email: {selectedTeacher.email || '-'}</p>
-          <p className="admin-teachers-profile-text">Phone: {selectedTeacher.phone || '-'}</p>
+          <p className="admin-teachers-profile-text">{t('admin.teachers.emailLabel', { value: selectedTeacher.email || '-' })}</p>
+          <p className="admin-teachers-profile-text">{t('admin.teachers.phoneLabel', { value: selectedTeacher.phone || '-' })}</p>
 
           {/* STEP TEACHER-STATUS ? Active / Inactive (suspended) segmented control */}
           <div className="admin-teachers-status-toggle">
-            <span className="admin-teachers-status-toggle-label">Account status</span>
-            <div className="admin-teachers-segmented" role="group" aria-label="Teacher account status">
+            <span className="admin-teachers-status-toggle-label">{t('admin.teachers.accountStatus')}</span>
+            <div className="admin-teachers-segmented" role="group" aria-label={t('admin.teachers.accountStatusAria')}>
               <button
                 type="button"
                 className={`admin-teachers-segment${selectedTeacher.accountStatus === 'active' ? ' is-active' : ''}`}
@@ -576,7 +579,7 @@ const AdminTeachers = () => {
                 disabled={statusSaving || reauthLoading}
                 onClick={() => handleStatusChange(selectedTeacher, 'active')}
               >
-                Active
+                {t('admin.teachers.statusActive')}
               </button>
               <button
                 type="button"
@@ -585,33 +588,33 @@ const AdminTeachers = () => {
                 disabled={statusSaving || reauthLoading}
                 onClick={() => handleStatusChange(selectedTeacher, 'suspended')}
               >
-                Inactive
+                {t('admin.teachers.inactiveLabel')}
               </button>
             </div>
             <p className="admin-teachers-status-toggle-hint">
-              Inactive = suspended (login band). Batches record mein rehti hain.
+              {t('admin.teachers.inactiveHint')}
             </p>
           </div>
         </div>
 
-        <h3 className="admin-teachers-section-title">Batches</h3>
+        <h3 className="admin-teachers-section-title">{t('admin.teachers.batches')}</h3>
 
         {batchDetails === null ? <Loader /> : null}
 
         {batchDetails !== null && selectedTeacher.batches.length === 0 ? (
-          <p className="admin-teachers-empty">Is teacher ka koi batch nahi</p>
+          <p className="admin-teachers-empty">{t('admin.teachers.noBatches')}</p>
         ) : null}
 
         {groupBatches.length > 0 ? (
           <div className="admin-teachers-batch-group">
-            <p className="admin-teachers-section-sub">Group ({groupBatches.length})</p>
+            <p className="admin-teachers-section-sub">{t('admin.teachers.groupCount', { count: groupBatches.length })}</p>
             <ul className="admin-teachers-batches">{groupBatches.map(renderBatch)}</ul>
           </div>
         ) : null}
 
         {oneToOneBatches.length > 0 ? (
           <div className="admin-teachers-batch-group">
-            <p className="admin-teachers-section-sub">1-to-1 ({oneToOneBatches.length})</p>
+            <p className="admin-teachers-section-sub">{t('admin.teachers.oneToOneHeading', { count: oneToOneBatches.length })}</p>
             <ul className="admin-teachers-batches">{oneToOneBatches.map(renderBatch)}</ul>
           </div>
         ) : null}
@@ -624,19 +627,19 @@ const AdminTeachers = () => {
       {editError ? <p className="admin-teachers-form-error" role="alert">{editError?.message || 'Could not save changes.'}</p> : null}
 
       <div className="admin-teachers-field">
-        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-name">Name</label>
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-name">{t('admin.teachers.name')}</label>
         <input
           id="admin-teacher-edit-name"
           className="admin-teachers-input"
           type="text"
           value={editName}
           onChange={(event) => setEditName(event.target.value)}
-          placeholder="Teacher name"
+          placeholder={t('admin.teachers.namePlaceholder')}
         />
       </div>
 
       <div className="admin-teachers-field">
-        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-email">Email</label>
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-email">{t('admin.teachers.email')}</label>
         <input
           id="admin-teacher-edit-email"
           className="admin-teachers-input"
@@ -647,7 +650,7 @@ const AdminTeachers = () => {
             setEditEmailError('');
             setEditEmailSuggestion('');
           }}
-          placeholder="teacher@example.com"
+          placeholder={t('admin.teachers.emailPlaceholder')}
           autoComplete="email"
           aria-invalid={Boolean(editEmailError)}
         />
@@ -660,31 +663,31 @@ const AdminTeachers = () => {
       </div>
 
       <div className="admin-teachers-field">
-        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-phone">Phone</label>
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-phone">{t('admin.teachers.phone')}</label>
         <input
           id="admin-teacher-edit-phone"
           className="admin-teachers-input"
           type="text"
           value={editPhone}
           onChange={(event) => setEditPhone(event.target.value)}
-          placeholder="Phone number"
+          placeholder={t('admin.teachers.phonePlaceholder')}
         />
       </div>
 
       <div className="admin-teachers-field">
-        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-specialization">Specialization</label>
+        <label className="admin-teachers-label" htmlFor="admin-teacher-edit-specialization">{t('admin.teachers.specialization')}</label>
         <input
           id="admin-teacher-edit-specialization"
           className="admin-teachers-input"
           type="text"
           value={editSpecialization}
           onChange={(event) => setEditSpecialization(event.target.value)}
-          placeholder="e.g. Quran, Grammar"
+          placeholder={t('admin.teachers.specializationPlaceholder')}
         />
       </div>
 
       <div className="admin-teachers-field">
-        <span className="admin-teachers-label" id="admin-teacher-edit-modes-label">Teaching modes</span>
+        <span className="admin-teachers-label" id="admin-teacher-edit-modes-label">{t('admin.teachers.teachingModes')}</span>
         <div className="admin-teachers-modes" role="group" aria-labelledby="admin-teacher-edit-modes-label">
           {MODE_OPTIONS.map((mode) => {
             const isOn = editTeachingModes.includes(mode.value);
@@ -696,7 +699,7 @@ const AdminTeachers = () => {
                   checked={isOn}
                   onChange={() => toggleEditTeachingMode(mode.value)}
                 />
-                {mode.label}
+                {t(mode.labelKey)}
               </label>
             );
           })}
@@ -717,7 +720,7 @@ const AdminTeachers = () => {
           type="text"
           value={teacherName}
           onChange={(event) => setTeacherName(event.target.value)}
-          placeholder="Teacher name"
+          placeholder={t('admin.teachers.namePlaceholder')}
         />
       </div>
 
@@ -735,7 +738,7 @@ const AdminTeachers = () => {
             setTeacherEmailError('');
             setTeacherEmailSuggestion('');
           }}
-          placeholder="teacher@example.com"
+          placeholder={t('admin.teachers.emailPlaceholder')}
           autoComplete="email"
           aria-invalid={Boolean(teacherEmailError)}
         />
@@ -757,7 +760,7 @@ const AdminTeachers = () => {
           type="text"
           value={teacherPhone}
           onChange={(event) => setTeacherPhone(event.target.value)}
-          placeholder="Phone number"
+          placeholder={t('admin.teachers.phonePlaceholder')}
         />
       </div>
 
@@ -771,7 +774,7 @@ const AdminTeachers = () => {
           type="text"
           value={teacherSpecialization}
           onChange={(event) => setTeacherSpecialization(event.target.value)}
-          placeholder="e.g. Quran, Grammar"
+          placeholder={t('admin.teachers.specializationPlaceholder')}
         />
       </div>
 
@@ -823,7 +826,7 @@ const AdminTeachers = () => {
     <section className="admin-teachers">
       <div className="admin-teachers-container">
         <header className="admin-teachers-head">
-          <h1 className="admin-teachers-title">Teachers</h1>
+          <h1 className="admin-teachers-title">{t('admin.teachers.title')}</h1>
           <Button variant="primary" className="admin-teachers-create" onClick={openCreate}>
             + Create
           </Button>
@@ -840,7 +843,7 @@ const AdminTeachers = () => {
           {/* ---------- Left: search + filters + cards ---------- */}
           <div className="admin-teachers-list-col glass-card">
             <div className="admin-teachers-tools">
-              <div className="admin-teachers-chips" role="group" aria-label="Filter teachers">
+              <div className="admin-teachers-chips" role="group" aria-label={t('admin.teachers.filterAria')}>
                 {FILTERS.map((item) => (
                   <button
                     key={item.key}
@@ -849,7 +852,7 @@ const AdminTeachers = () => {
                     aria-pressed={filter === item.key}
                     onClick={() => setFilter(item.key)}
                   >
-                    {item.label} ({counts[item.key]})
+                    {t(item.labelKey)} ({counts[item.key]})
                   </button>
                 ))}
               </div>
@@ -858,7 +861,7 @@ const AdminTeachers = () => {
                 id="admin-teachers-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search by name"
+                placeholder={t('admin.teachers.searchPlaceholder')}
                 ariaLabel="Search teachers by name"
               />
             </div>
@@ -880,7 +883,7 @@ const AdminTeachers = () => {
                     status={teacher.accountStatus}
                     tone={TEACHER_STATUS_TONE[teacher.accountStatus] || 'muted'}
                     chips={[
-                      `Batches: ${teacher.batchCount}`,
+                      t('admin.teachers.batchesCount', { count: teacher.batchCount ?? 0 }),
                       `Group: ${teacher.groupCount}`,
                       `1-to-1: ${teacher.oneToOneCount}`,
                     ]}
@@ -898,7 +901,7 @@ const AdminTeachers = () => {
             <button
               className="admin-teachers-panel-backdrop"
               type="button"
-              aria-label="Close panel"
+              aria-label={t('admin.teachers.closePanelAria')}
               onClick={closePanel}
             />
             <div className="admin-teachers-panel-card glass-card">
@@ -908,7 +911,7 @@ const AdminTeachers = () => {
                 <button
                   className="admin-teachers-panel-close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={closePanel}
                 >
                   <svg
@@ -945,7 +948,7 @@ const AdminTeachers = () => {
                     className="admin-teachers-reauth-confirm"
                     disabled={editSaving || !editHasChanges}
                   >
-                    {editSaving ? 'Saving...' : 'Save changes'}
+                    {editSaving ? t('portal.common.saving') : 'Save changes'}
                   </Button>
                 </div>
               ) : !createOpen && selectedTeacher ? (
@@ -959,7 +962,7 @@ const AdminTeachers = () => {
                       <path d="M12 20h9" />
                       <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                     </svg>
-                    <span>Edit</span>
+                    <span>{t('admin.teachers.edit')}</span>
                   </button>
                 </div>
               ) : null}
@@ -970,30 +973,30 @@ const AdminTeachers = () => {
         {/* STEP REAUTH-SHEET – bottom sheet (mobile) / side panel (laptop).
             Section-relative absolute overlay (position: fixed nahi). */}
         {reauthRequired ? (
-          <div className="admin-teachers-reauth-overlay" role="dialog" aria-modal="true" aria-label="Confirm action">
+          <div className="admin-teachers-reauth-overlay" role="dialog" aria-modal="true" aria-label={t('admin.teachers.confirmActionAria')}>
             <button
               type="button"
               className="admin-teachers-reauth-backdrop"
-              aria-label="Close reauth sheet"
+              aria-label={t('admin.teachers.closeReauthSheetAria')}
               onClick={closeReauthSheet}
             />
             <div className="admin-teachers-reauth-sheet glass-card">
               <div className="admin-teachers-reauth-handle" aria-hidden="true" />
               <div className="admin-teachers-reauth-head">
                 <div className="admin-teachers-reauth-head-copy">
-                  <h2 className="admin-teachers-reauth-title">Confirm karein</h2>
+                  <h2 className="admin-teachers-reauth-title">{t('admin.common.confirmAction')}</h2>
                   <p className="admin-teachers-reauth-sub">
                     {pendingAction?.type === 'edit'
-                      ? 'Teacher email change karne ke liye verify karein.'
+                      ? t('admin.teachers.verifyEmailChange')
                       : pendingAction?.nextStatus === 'suspended'
-                        ? 'Teacher ko inactive (suspend) karne ke liye verify karein.'
-                        : 'Teacher ko active karne ke liye verify karein.'}
+                        ? t('admin.teachers.verifySuspend')
+                        : t('admin.teachers.verifyActivate')}
                   </p>
                 </div>
                 <button
                   type="button"
                   className="admin-teachers-panel-close"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={closeReauthSheet}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

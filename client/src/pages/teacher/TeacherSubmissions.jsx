@@ -4,12 +4,21 @@ import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
 import { ListSearch } from '../../components/common/ListSearch';
+import { useTranslate } from '../../hooks/useTranslate';
 import { listAssignments, getSubmissions, reviewSubmission, getRoster, listStudents } from '../../services/teacherService';
 import { matchesQuery } from '../../utils/normalizeText';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './TeacherSubmissions.css';
+
+const STATUS_KEY = {
+  approved: 'status.approved',
+  rejected: 'status.rejected',
+  submitted: 'status.sent', // fallback-ish; better use specific
+  resubmitted: 'status.sent',
+  pending: 'status.pending',
+};
 
 const getStatusTone = (status) => {
   if (status === 'approved' || status === 'Approved') return 'ok';
@@ -18,12 +27,8 @@ const getStatusTone = (status) => {
   return 'muted';
 };
 
-const statusLabel = (status) => {
-  if (!status) return 'Not submitted';
-  return String(status);
-};
-
 const TeacherSubmissions = () => {
+  const t = useTranslate();
   const { id } = useParams();
   const navigate = useNavigate();
   const [assignment, setAssignment] = useState(null);
@@ -35,6 +40,15 @@ const TeacherSubmissions = () => {
   const [query, setQuery] = useState('');
   const [reviewingId, setReviewingId] = useState(null);
   const [feedbackMap, setFeedbackMap] = useState({});
+
+  const statusLabel = (status) => {
+    if (!status) return t('teacher.submissions.notSubmitted');
+    const normalized = String(status).toLowerCase();
+    if (normalized === 'submitted' || normalized === 'resubmitted') return t('teacher.submissions.submitted');
+    const key = STATUS_KEY[normalized];
+    if (key) return t(key);
+    return String(status);
+  };
 
   const load = async ({ silent = false } = {}) => {
     if (!silent) setLoading(true);
@@ -68,17 +82,17 @@ const TeacherSubmissions = () => {
             const students = Array.isArray(studentsRes?.data) ? studentsRes.data : [];
             const match = students.find((s) => String(s.id || s._id) === targetId);
             if (match) {
-              setRoster([{ id: targetId, name: match.name || 'Student' }]);
+              setRoster([{ id: targetId, name: match.name || t('common.student') }]);
             } else {
-              setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || 'Student' }]);
+              setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || t('common.student') }]);
             }
           } catch {
-            setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || 'Student' }]);
+            setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || t('common.student') }]);
           }
         } else {
           const derived = subs.map((sub) => ({
             id: String(sub.studentId || sub.student?._id || sub.student?.id || ''),
-            name: sub.studentName || sub.student?.name || sub.name || 'Student',
+            name: sub.studentName || sub.student?.name || sub.name || t('common.student'),
           })).filter((s) => s.id);
           const seen = new Set();
           setRoster(derived.filter((s) => {
@@ -133,14 +147,14 @@ const TeacherSubmissions = () => {
               if (cancelled) return;
               const students = Array.isArray(studentsRes?.data) ? studentsRes.data : [];
               const match = students.find((s) => String(s.id || s._id) === targetId);
-              setRoster([{ id: targetId, name: match?.name || found?.targetName || found?.target?.name || 'Student' }]);
+              setRoster([{ id: targetId, name: match?.name || found?.targetName || found?.target?.name || t('common.student') }]);
             } catch {
-              if (!cancelled) setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || 'Student' }]);
+              if (!cancelled) setRoster([{ id: targetId, name: found?.targetName || found?.target?.name || t('common.student') }]);
             }
           } else {
             const derived = subs.map((sub) => ({
               id: String(sub.studentId || sub.student?._id || sub.student?.id || ''),
-              name: sub.studentName || sub.student?.name || sub.name || 'Student',
+              name: sub.studentName || sub.student?.name || sub.name || t('common.student'),
             })).filter((s) => s.id);
             const seen = new Set();
             setRoster(derived.filter((s) => {
@@ -164,7 +178,7 @@ const TeacherSubmissions = () => {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, t]);
 
   const merged = useMemo(() => {
     const subByStudent = new Map();
@@ -182,20 +196,19 @@ const TeacherSubmissions = () => {
       };
     });
 
-    // include submissions not in roster
     submissions.forEach((sub) => {
       const sid = String(sub.studentId || sub.student?._id || sub.student?.id || '');
       if (!sid) return;
       if (rows.some((r) => r.studentId === sid)) return;
       rows.push({
         studentId: sid,
-        name: sub.studentName || sub.student?.name || sub.name || 'Student',
+        name: sub.studentName || sub.student?.name || sub.name || t('common.student'),
         submission: sub,
       });
     });
 
     return rows;
-  }, [roster, submissions]);
+  }, [roster, submissions, t]);
 
   const filtered = useMemo(
     () => merged.filter((row) => matchesQuery(row.name, query)),
@@ -222,7 +235,7 @@ const TeacherSubmissions = () => {
     }
   };
 
-  const title = assignment?.title || 'Assignment';
+  const title = assignment?.title || t('term.assignment');
 
   return (
     <section className="teacher-submissions">
@@ -230,7 +243,7 @@ const TeacherSubmissions = () => {
         <div className="teacher-submissions-shell">
           <div className="teacher-submissions-head">
             <button type="button" className="teacher-submissions-back" onClick={() => navigate('/teacher/assignments')}>
-              ← Back
+              ← {t('teacher.submissions.back')}
             </button>
             <h1 className="teacher-submissions-title">{title}</h1>
           </div>
@@ -238,14 +251,14 @@ const TeacherSubmissions = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load submissions. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('teacher.submissions.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && rosterError ? (
             <div className="teacher-submissions-card teacher-submissions-card--state">
-              <p className="teacher-submissions-empty">Is assignment ke students nahi mil sake.</p>
+              <p className="teacher-submissions-empty">{t('teacher.submissions.rosterError')}</p>
               <div className="teacher-submissions-actions">
-                <Button variant="ghost" onClick={() => navigate('/teacher/assignments')}>Back to assignments</Button>
+                <Button variant="ghost" onClick={() => navigate('/teacher/assignments')}>{t('teacher.submissions.backToAssignments')}</Button>
               </div>
             </div>
           ) : null}
@@ -257,20 +270,20 @@ const TeacherSubmissions = () => {
                   id="teacher-submissions-search"
                   value={query}
                   onChange={setQuery}
-                  placeholder="Search student name"
-                  ariaLabel="Search students by name"
+                  placeholder={t('teacher.submissions.searchPlaceholder')}
+                  ariaLabel={t('teacher.submissions.searchAria')}
                 />
               </div>
 
               <div className="teacher-submissions-section">
                 <div className="teacher-submissions-section-head">
-                  <h2 className="teacher-submissions-section-title">Submitted</h2>
-                  <span className="teacher-submissions-count">{submittedRows.length}</span>
+                  <h2 className="teacher-submissions-section-title">{t('teacher.submissions.submitted')}</h2>
+                  <span className="teacher-submissions-count">{new Intl.NumberFormat(t.lang || 'en').format(submittedRows.length)}</span>
                 </div>
 
                 {submittedRows.length === 0 ? (
                   <div className="teacher-submissions-card">
-                    <p className="teacher-submissions-empty">No submissions yet</p>
+                    <p className="teacher-submissions-empty">{t('teacher.submissions.empty')}</p>
                   </div>
                 ) : (
                   <div className="teacher-submissions-list">
@@ -288,19 +301,19 @@ const TeacherSubmissions = () => {
                           </div>
 
                           {sub?.text ? <p className="teacher-submissions-text">{sub.text}</p> : null}
-                          {sub?.feedback ? <p className="teacher-submissions-meta">Feedback: {sub.feedback}</p> : null}
+                          {sub?.feedback ? <p className="teacher-submissions-meta">{t('teacher.submissions.feedbackPrefix', { feedback: sub.feedback })}</p> : null}
 
                           {isReviewable ? (
                             <>
                               <div className="teacher-submissions-field">
-                                <label className="teacher-submissions-label" htmlFor={`feedback-${row.studentId}`}>Feedback</label>
+                                <label className="teacher-submissions-label" htmlFor={`feedback-${row.studentId}`}>{t('teacher.submissions.feedbackLabel')}</label>
                                 <input
                                   id={`feedback-${row.studentId}`}
                                   className="teacher-submissions-input"
                                   type="text"
                                   value={feedbackMap[row.studentId] ?? sub?.feedback ?? ''}
                                   onChange={(event) => setFeedbackMap((prev) => ({ ...prev, [row.studentId]: event.target.value }))}
-                                  placeholder="Optional feedback"
+                                  placeholder={t('teacher.submissions.feedbackPlaceholder')}
                                 />
                               </div>
                               <div className="teacher-submissions-actions">
@@ -309,14 +322,14 @@ const TeacherSubmissions = () => {
                                   disabled={reviewingId === row.studentId}
                                   onClick={() => handleReview(row, 'approved')}
                                 >
-                                  {reviewingId === row.studentId ? 'Saving...' : 'Approve'}
+                                  {reviewingId === row.studentId ? t('common.saving') : t('common.approve')}
                                 </Button>
                                 <Button
                                   variant="ghost"
                                   disabled={reviewingId === row.studentId}
                                   onClick={() => handleReview(row, 'rejected')}
                                 >
-                                  Reject
+                                  {t('common.reject')}
                                 </Button>
                               </div>
                             </>
@@ -330,13 +343,13 @@ const TeacherSubmissions = () => {
 
               <div className="teacher-submissions-section">
                 <div className="teacher-submissions-section-head">
-                  <h2 className="teacher-submissions-section-title">Not submitted</h2>
-                  <span className="teacher-submissions-count">{notSubmittedRows.length}</span>
+                  <h2 className="teacher-submissions-section-title">{t('teacher.submissions.notSubmitted')}</h2>
+                  <span className="teacher-submissions-count">{new Intl.NumberFormat(t.lang || 'en').format(notSubmittedRows.length)}</span>
                 </div>
 
                 {notSubmittedRows.length === 0 ? (
                   <div className="teacher-submissions-card">
-                    <p className="teacher-submissions-empty">All students have submitted</p>
+                    <p className="teacher-submissions-empty">{t('teacher.submissions.allSubmitted')}</p>
                   </div>
                 ) : (
                   <div className="teacher-submissions-list">
@@ -344,7 +357,7 @@ const TeacherSubmissions = () => {
                       <div key={row.studentId} className="teacher-submissions-card">
                         <div className="teacher-submissions-card-top">
                           <p className="teacher-submissions-name">{row.name}</p>
-                          <span className="teacher-submissions-pill teacher-submissions-pill--muted">Not submitted</span>
+                          <span className="teacher-submissions-pill teacher-submissions-pill--muted">{t('teacher.submissions.notSubmitted')}</span>
                         </div>
                       </div>
                     ))}

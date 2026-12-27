@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -29,10 +30,10 @@ const classifyStatus = (review) => (
   REVIEW_STATUS_VALUES.includes(review?.status) ? review.status : 'pending'
 );
 
-const STATUS_LABELS = {
-  pending: 'Pending',
-  approved: 'Approved',
-  hidden: 'Hidden',
+const STATUS_LABEL_KEY = {
+  pending: 'status.pending',
+  approved: 'status.approved',
+  hidden: 'status.hidden',
 };
 
 // STEP CARDS-SEARCH – review status -> PortalCard status tone
@@ -45,6 +46,8 @@ const STATUS_TONES = {
 const TAB_KEYS = ['pending', 'approved', 'hidden'];
 
 const AdminReviews = () => {
+  const t = useTranslate();
+  const statusLabel = (status) => t(STATUS_LABEL_KEY[status] || 'status.unknown');
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -82,10 +85,10 @@ const AdminReviews = () => {
       else await approveReview(id);
       setSuccess(
         action === 'hide'
-          ? 'Review hidden.'
+          ? t('admin.reviews.hiddenMsg')
           : action === 'unhide'
-            ? 'Review unhided.'
-            : 'Review approved.',
+            ? t('admin.reviews.unhiddenMsg')
+            : t('admin.reviews.approvedMsg'),
       );
       await load();
     } catch (err) {
@@ -116,7 +119,7 @@ const AdminReviews = () => {
     <section className="admin-reviews">
       <div className="admin-reviews-container">
         <div className="glass-card admin-reviews-card">
-          <h1 className="admin-reviews-title">Reviews</h1>
+          <h1 className="admin-reviews-title">{t('portal.title.reviews')}</h1>
 
           {success ? <Banner type="success">{success}</Banner> : null}
 
@@ -126,8 +129,8 @@ const AdminReviews = () => {
               id="admin-reviews-search"
               value={query}
               onChange={setQuery}
-              placeholder="Search by student name or comment"
-              ariaLabel="Search reviews by student name or comment"
+              placeholder={t('admin.reviews.searchPlaceholder')}
+              ariaLabel={t('admin.reviews.searchAria')}
             />
           </div>
 
@@ -137,7 +140,7 @@ const AdminReviews = () => {
               STEP REVIEWS-TAB-DOT – counts tab label mein nahi; Pending par
               sirf chhota dot (jab pending > 0). Counts list ke upar summary
               ke liye `counts` se aa rahe hain. */}
-          <div className="admin-reviews-tabs" role="group" aria-label="Review status">
+          <div className="admin-reviews-tabs" role="group" aria-label={t('admin.reviews.statusAria')}>
             {TAB_KEYS.map((key) => (
               <button
                 key={key}
@@ -146,7 +149,7 @@ const AdminReviews = () => {
                 aria-pressed={activeTab === key}
                 onClick={() => setActiveTab(key)}
               >
-                <span className="admin-reviews-tab-label">{STATUS_LABELS[key]}</span>
+                <span className="admin-reviews-tab-label">{statusLabel(key)}</span>
                 {key === 'pending' && counts.pending > 0 ? (
                   <span className="admin-reviews-tab-dot" aria-hidden="true" />
                 ) : null}
@@ -157,24 +160,24 @@ const AdminReviews = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load reviews. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.reviews.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && reviews.length === 0 ? (
-            <p className="admin-reviews-empty">No reviews</p>
+            <p className="admin-reviews-empty">{t('admin.reviews.empty')}</p>
           ) : null}
 
           {!loading && !error && reviews.length > 0 && visibleReviews.length === 0 ? (
             <p className="admin-reviews-empty">
               {search
-                ? `No reviews match "${query.trim()}"`
-                : `No ${STATUS_LABELS[activeTab].toLowerCase()} reviews`}
+                ? t('admin.reviews.emptyMatch', { query: query.trim() })
+                : t('admin.reviews.emptyStatus', { status: statusLabel(activeTab).toLowerCase() })}
             </p>
           ) : null}
 
           {/* STEP REVIEWS-TAB-DOT – list ke upar chhota summary (sirf > 5) */}
           {!loading && !error && counts.pending > 5 ? (
-            <p className="admin-reviews-pending-summary">{counts.pending} pending reviews</p>
+            <p className="admin-reviews-pending-summary">{t('admin.reviews.pendingSummary', { count: counts.pending })}</p>
           ) : null}
 
           {!loading && !error && visibleReviews.length > 0 ? (
@@ -186,11 +189,11 @@ const AdminReviews = () => {
                   <PortalCard
                     key={id}
                     title={review.studentName}
-                    status={STATUS_LABELS[status]}
+                    status={statusLabel(status)}
                     tone={STATUS_TONES[status]}
                     chips={[
-                      `Rating: ${review.rating}`,
-                      `Date: ${formatDate(review.createdAt)}`,
+                      t('admin.reviews.rating', { rating: review.rating ?? '-' }),
+                      t('admin.reviews.date', { date: formatDate(review.createdAt) }),
                     ]}
                     actions={
                       <>
@@ -201,7 +204,7 @@ const AdminReviews = () => {
                             disabled={actionId === id}
                             onClick={() => handleAction(id, 'approve')}
                           >
-                            {actionId === id ? 'Approving...' : 'Approve'}
+                            {actionId === id ? t('admin.reviews.approving') : t('admin.reviews.approve')}
                           </Button>
                         ) : null}
                         {/* Pending / Approved: Hide */}
@@ -211,7 +214,7 @@ const AdminReviews = () => {
                             disabled={actionId === id}
                             onClick={() => handleAction(id, 'hide')}
                           >
-                            {actionId === id ? 'Hiding...' : 'Hide'}
+                            {actionId === id ? t('admin.reviews.hiding') : t('admin.reviews.hide')}
                           </Button>
                         ) : null}
                         {/* Hidden: Unhide (approveReview wahi existing call) */}
@@ -221,13 +224,13 @@ const AdminReviews = () => {
                             disabled={actionId === id}
                             onClick={() => handleAction(id, 'unhide')}
                           >
-                            {actionId === id ? 'Unhiding...' : 'Unhide'}
+                            {actionId === id ? t('admin.reviews.unhiding') : t('admin.reviews.unhide')}
                           </Button>
                         ) : null}
                       </>
                     }
                   >
-                    <p className="admin-reviews-item-comment">Comment: {review.comment}</p>
+                    <p className="admin-reviews-item-comment">{t('admin.reviews.comment', { comment: review.comment || '' })}</p>
                   </PortalCard>
                 );
               })}

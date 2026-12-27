@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { useTranslate } from '../../hooks/useTranslate';
 import { checkInMyAttendance, getMyAttendance, listBatches } from '../../services/teacherService';
 import { TeacherMyLeavePanel } from './TeacherMyLeave';
 import '../../components/common/Banner.css';
@@ -11,18 +12,26 @@ import '../../components/common/Button.css';
 import './TeacherMyAttendance.css';
 import './TeacherMyLeave.css';
 
-const formatDate = (value) => {
+const STATUS_KEY = {
+  present: 'status.present',
+  absent: 'status.absent',
+  leave: 'status.leave',
+  late: 'status.late',
+  excused: 'status.excused',
+};
+
+const formatDate = (value, lang) => {
   if (!value) return '-';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '-';
-  return date.toLocaleDateString();
+  return new Intl.DateTimeFormat(lang || 'en', { year: 'numeric', month: 'short', day: 'numeric' }).format(date);
 };
 
-const formatTime = (value) => {
+const formatTime = (value, lang) => {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return new Intl.DateTimeFormat(lang || 'en', { hour: '2-digit', minute: '2-digit' }).format(date);
 };
 
 const calendarDateInTz = (date, timeZone) => {
@@ -30,7 +39,7 @@ const calendarDateInTz = (date, timeZone) => {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-    ...(timeZone ? { timeZone } : {})
+    ...(timeZone ? { timeZone } : {}),
   }).formatToParts(date);
   const get = (type) => Number(parts.find((part) => part.type === type)?.value);
   return { year: get('year'), month: get('month') - 1, day: get('day') };
@@ -89,6 +98,8 @@ const getTodaySelfPresent = (history, today) => {
 
 const TeacherMyAttendance = () => {
   const location = useLocation();
+  const t = useTranslate();
+  const lang = t.lang;
   const [activeTab, setActiveTab] = useState(location.hash === '#leave' ? 'leave' : 'attendance');
   const [data, setData] = useState(null);
   const [batches, setBatches] = useState([]);
@@ -124,6 +135,11 @@ const TeacherMyAttendance = () => {
   const todayInfo = useMemo(() => computeTodayClass(batches), [batches]);
   const todayPresent = useMemo(() => getTodaySelfPresent(history, todayInfo.today), [history, todayInfo.today]);
 
+  const statusLabel = (status) => {
+    const key = STATUS_KEY[String(status || '').toLowerCase()];
+    return key ? t(key) : (status || t('status.unknown'));
+  };
+
   const handleCheckIn = async () => {
     setCheckingIn(true);
     setActionError(null);
@@ -132,7 +148,7 @@ const TeacherMyAttendance = () => {
       const res = await checkInMyAttendance();
       const rec = res?.data;
       if (rec?.checkedInAt) setCheckedInAt(rec.checkedInAt);
-      setActionSuccess('Attendance marked present.');
+      setActionSuccess(t('teacher.myAttendance.markedSuccess'));
       await load();
     } catch (err) {
       setActionError(err);
@@ -147,65 +163,67 @@ const TeacherMyAttendance = () => {
     <section className="teacher-my-attendance">
       <div className="teacher-my-attendance-container">
         <div className="glass-card teacher-my-attendance-card">
-          <h1 className="teacher-my-attendance-title">Attendance</h1>
+          <h1 className="teacher-my-attendance-title">{t('teacher.myAttendance.title')}</h1>
 
-          <div className="teacher-my-attendance-tabs" role="group" aria-label="Attendance tabs">
-            <button type="button" className={`teacher-my-attendance-tab${activeTab === 'attendance' ? ' teacher-my-attendance-tab--active' : ''}`} aria-pressed={activeTab === 'attendance'} onClick={() => setActiveTab('attendance')}>Attendance</button>
-            <button type="button" className={`teacher-my-attendance-tab${activeTab === 'leave' ? ' teacher-my-attendance-tab--active' : ''}`} aria-pressed={activeTab === 'leave'} onClick={() => setActiveTab('leave')}>My Leave</button>
+          <div className="teacher-my-attendance-tabs" role="group" aria-label={t('teacher.myAttendance.tabsAria')}>
+            <button type="button" className={`teacher-my-attendance-tab${activeTab === 'attendance' ? ' teacher-my-attendance-tab--active' : ''}`} aria-pressed={activeTab === 'attendance'} onClick={() => setActiveTab('attendance')}>{t('teacher.myAttendance.tabAttendance')}</button>
+            <button type="button" className={`teacher-my-attendance-tab${activeTab === 'leave' ? ' teacher-my-attendance-tab--active' : ''}`} aria-pressed={activeTab === 'leave'} onClick={() => setActiveTab('leave')}>{t('teacher.myAttendance.tabLeave')}</button>
           </div>
 
           {activeTab === 'attendance' ? (
             <>
               {loading ? <Loader /> : null}
-              {!loading && error ? <Banner type="error">{error?.message || 'We could not load your attendance. Please try again.'}</Banner> : null}
+              {!loading && error ? <Banner type="error">{error?.message || t('teacher.myAttendance.loadError')}</Banner> : null}
               {!loading && !error ? (
                 <>
                   <div className="teacher-my-attendance-today">
                     <div className="teacher-my-attendance-today-top">
                       <div>
-                        <p className="teacher-my-attendance-today-label">Aaj</p>
-                        <p className="teacher-my-attendance-today-date">{formatDate(todayInfo.today)}</p>
+                        <p className="teacher-my-attendance-today-label">{t('teacher.myAttendance.today')}</p>
+                        <p className="teacher-my-attendance-today-date">{formatDate(todayInfo.today, lang)}</p>
                       </div>
                       <div className="teacher-my-attendance-today-action">
                         {todayPresent ? (
-                          <span className="teacher-my-attendance-pill teacher-my-attendance-pill--ok">Present{checkedTime ? ` · ${formatTime(checkedTime)}` : ''}</span>
+                          <span className="teacher-my-attendance-pill teacher-my-attendance-pill--ok">
+                            {t('teacher.myAttendance.present')}{checkedTime ? ` · ${formatTime(checkedTime, lang)}` : ''}
+                          </span>
                         ) : todayInfo.isClassDay ? (
                           <Button type="button" variant="primary" onClick={handleCheckIn} disabled={checkingIn}>
-                            {checkingIn ? 'Marking...' : 'Mark present'}
+                            {checkingIn ? t('teacher.myAttendance.marking') : t('teacher.myAttendance.markPresent')}
                           </Button>
                         ) : (
-                          <span className="teacher-my-attendance-today-note">Aaj koi class nahi</span>
+                          <span className="teacher-my-attendance-today-note">{t('teacher.myAttendance.noClassToday')}</span>
                         )}
                       </div>
                     </div>
-                    {actionError ? <p className="teacher-my-attendance-inline-error">{actionError?.message || 'Could not mark attendance.'}</p> : null}
+                    {actionError ? <p className="teacher-my-attendance-inline-error">{actionError?.message || t('teacher.myAttendance.markError')}</p> : null}
                     {actionSuccess ? <p className="teacher-my-attendance-inline-success">{actionSuccess}</p> : null}
                   </div>
 
                   <div className="teacher-my-attendance-totals">
                     <div className="teacher-my-attendance-total">
-                      <span className="teacher-my-attendance-total-label">Present</span>
-                      <span className="teacher-my-attendance-total-value">{totals.present}</span>
+                      <span className="teacher-my-attendance-total-label">{t('teacher.myAttendance.present')}</span>
+                      <span className="teacher-my-attendance-total-value">{new Intl.NumberFormat(lang || 'en').format(totals.present)}</span>
                     </div>
                     <div className="teacher-my-attendance-total">
-                      <span className="teacher-my-attendance-total-label">Absent</span>
-                      <span className="teacher-my-attendance-total-value">{totals.absent}</span>
+                      <span className="teacher-my-attendance-total-label">{t('teacher.myAttendance.absent')}</span>
+                      <span className="teacher-my-attendance-total-value">{new Intl.NumberFormat(lang || 'en').format(totals.absent)}</span>
                     </div>
                     <div className="teacher-my-attendance-total">
-                      <span className="teacher-my-attendance-total-label">Leave</span>
-                      <span className="teacher-my-attendance-total-value">{totals.leave}</span>
+                      <span className="teacher-my-attendance-total-label">{t('teacher.myAttendance.leave')}</span>
+                      <span className="teacher-my-attendance-total-value">{new Intl.NumberFormat(lang || 'en').format(totals.leave)}</span>
                     </div>
                   </div>
 
                   {history.length === 0 ? (
-                    <p className="teacher-my-attendance-empty">No attendance records yet</p>
+                    <p className="teacher-my-attendance-empty">{t('teacher.myAttendance.empty')}</p>
                   ) : (
                     <div className="teacher-my-attendance-list">
                       {history.map((record, index) => (
                         <div key={`${record.batchId || 'self'}-${record.date}-${index}`} className="teacher-my-attendance-item">
-                          <p className="teacher-my-attendance-item-text">Date: {formatDate(record.date)}</p>
-                          <p className="teacher-my-attendance-item-text">Batch: {record.batchName || '-'}</p>
-                          <p className="teacher-my-attendance-item-text">Status: {record.status}</p>
+                          <p className="teacher-my-attendance-item-text">{t('teacher.myAttendance.dateLabel', { date: formatDate(record.date, lang) })}</p>
+                          <p className="teacher-my-attendance-item-text">{t('teacher.myAttendance.batchLabel', { name: record.batchName || '-' })}</p>
+                          <p className="teacher-my-attendance-item-text">{t('teacher.myAttendance.statusLabel', { status: statusLabel(record.status) })}</p>
                         </div>
                       ))}
                     </div>

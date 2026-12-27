@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -17,6 +18,7 @@ const formatDate = (value) => {
 };
 
 const AdminSentNotifications = () => {
+  const t = useTranslate();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -60,7 +62,7 @@ const AdminSentNotifications = () => {
     setSuccess(null);
     try {
       await hideNotification(notification.id);
-      setSuccess('Notification hidden.');
+      setSuccess(t('admin.sentNotifications.hiddenSuccess'));
       await load();
     } catch (err) {
       setError(err);
@@ -75,7 +77,7 @@ const AdminSentNotifications = () => {
     setSuccess(null);
     try {
       await unhideNotification(notification.id);
-      setSuccess('Notification unhidden.');
+      setSuccess(t('admin.sentNotifications.unhiddenSuccess'));
       await load();
     } catch (err) {
       setError(err);
@@ -85,7 +87,7 @@ const AdminSentNotifications = () => {
   };
 
   const handleDelete = (notification) => {
-    if (!window.confirm('Delete this notification?')) {
+    if (!window.confirm(t('admin.sentNotifications.deleteConfirm'))) {
       return;
     }
     setSuccess(null);
@@ -104,7 +106,7 @@ const AdminSentNotifications = () => {
       setSuccess(null);
       try {
         await deleteNotification(action.id, reauthToken);
-        setSuccess('Notification deleted.');
+        setSuccess(t('admin.sentNotifications.deletedSuccess'));
         await load();
       } catch (err) {
         setError(err);
@@ -118,7 +120,7 @@ const AdminSentNotifications = () => {
   const handleVerifyReauth = async (event) => {
     event.preventDefault();
     if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
-      setError({ message: 'Both codes must be exactly 6 digits' });
+      setError({ message: t('admin.common.bothCodesSixDigits') });
       return;
     }
     setReauthLoading(true);
@@ -146,9 +148,9 @@ const AdminSentNotifications = () => {
     <section className="admin-sent-notifications">
       <div className="admin-sent-notifications-container">
         <div className="glass-card admin-sent-notifications-card">
-          <h1 className="admin-sent-notifications-title">Sent notifications</h1>
+          <h1 className="admin-sent-notifications-title" >{t('admin.sentNotifications.title')}</h1>
 
-          {error ? <Banner type="error">{error?.message || 'We could not load the sent notifications. Please try again.'}</Banner> : null}
+          {error ? <Banner type="error">{error?.message || t('admin.sentNotifications.loadError')}</Banner> : null}
           {success ? <Banner type="success">{success}</Banner> : null}
 
           {reauthRequired ? (
@@ -157,7 +159,7 @@ const AdminSentNotifications = () => {
               <p className="admin-sent-notifications-reauth-text">Please enter the verification code sent to your email to complete this action.</p>
               <form className="admin-sent-notifications-reauth-form" onSubmit={handleVerifyReauth}>
                 <div className="admin-sent-notifications-reauth-field">
-                  <label className="admin-sent-notifications-reauth-label" htmlFor="admin-sent-notifications-reauth-email-code">Email code</label>
+                  <label className="admin-sent-notifications-reauth-label" htmlFor="admin-sent-notifications-reauth-email-code" >{t('admin.sentNotifications.emailCode')}</label>
                   <input
                     id="admin-sent-notifications-reauth-email-code"
                     className="admin-sent-notifications-reauth-input"
@@ -170,7 +172,7 @@ const AdminSentNotifications = () => {
                   />
                 </div>
                 <div className="admin-sent-notifications-reauth-field">
-                  <label className="admin-sent-notifications-reauth-label" htmlFor="admin-sent-notifications-reauth-totp-code">Authenticator code</label>
+                  <label className="admin-sent-notifications-reauth-label" htmlFor="admin-sent-notifications-reauth-totp-code" >{t('admin.sentNotifications.totpCode')}</label>
                   <input
                     id="admin-sent-notifications-reauth-totp-code"
                     className="admin-sent-notifications-reauth-input"
@@ -183,7 +185,7 @@ const AdminSentNotifications = () => {
                   />
                 </div>
                 <Button type="submit" variant="primary" className="admin-sent-notifications-reauth-verify" disabled={reauthLoading}>
-                  {reauthLoading ? 'Verifying...' : 'Verify'}
+                  {reauthLoading ? t('admin.sentNotifications.verifying') : 'Verify'}
                 </Button>
                 <button type="button" className="admin-sent-notifications-reauth-cancel" onClick={handleCancelReauth}>
                   Cancel
@@ -195,7 +197,7 @@ const AdminSentNotifications = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load the sent notifications. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.sentNotifications.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && notifications.length === 0 ? (
@@ -221,11 +223,11 @@ const AdminSentNotifications = () => {
                     <div className="admin-sent-notifications-actions">
                       {notification.isHidden ? (
                         <Button variant="primary" disabled={actionId === id} onClick={() => handleUnhide(notification)}>
-                          {actionId === id ? 'Unhiding...' : 'Unhide'}
+                          {actionId === id ? t('admin.sentNotifications.unhiding') : 'Unhide'}
                         </Button>
                       ) : (
                         <Button variant="primary" disabled={actionId === id} onClick={() => handleHide(notification)}>
-                          {actionId === id ? 'Hiding...' : 'Hide'}
+                          {actionId === id ? t('admin.sentNotifications.hiding') : 'Hide'}
                         </Button>
                       )}
                       <Button variant="ghost" disabled={actionId === id} onClick={() => handleDelete(notification)}>

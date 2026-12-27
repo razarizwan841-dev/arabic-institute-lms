@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -7,6 +7,8 @@ import { ListSearch } from '../../components/common/ListSearch';
 import { matchesQuery } from '../../utils/normalizeText';
 import { formatTime12 } from '../../utils/formatTime';
 import { StudentPicker } from '../../components/common/StudentPicker';
+import { useTranslate } from '../../hooks/useTranslate';
+import { weekdayLabel } from '../../utils/weekdayLabel';
 import {
   listActiveBatches,
   listTeacherOptions,
@@ -20,14 +22,19 @@ import '../../components/common/Button.css';
 import { BatchEditSheet } from './BatchEditSheet';
 import './AdminBatches.css';
 
-// Hardcoded day labels (0 = Sunday ... 6 = Saturday) – matches Batch.schedule.daysOfWeek
-const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// REVIEW: admin batches portal strings use t() keys; verify Urdu/Arabic with a native speaker.
+
+// Hardcoded day labels (0 = Sunday ... 6 = Saturday) â€“ matches Batch.schedule.daysOfWeek
+
+const getLocale = (lang) => (lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar-SA' : 'en-US');
 
 const TIMEZONES = ['Asia/Karachi', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'UTC'];
 
-const statusLabel = (status) => {
-  if (!status) return 'Unknown';
-  return String(status).charAt(0).toUpperCase() + String(status).slice(1);
+const statusLabel = (status, t) => {
+  if (!status) return t('portal.common.unknown');
+  const key = 'portal.common.' + status;
+  const translated = t(key);
+  return translated === key ? String(status).charAt(0).toUpperCase() + String(status).slice(1) : translated;
 };
 
 const TicketIcon = () => (
@@ -74,19 +81,23 @@ const toMinutes = (value) => {
   return hours * 60 + minutes;
 };
 
-const formatDateOnly = (value) => {
+const formatDateOnly = (value, lang = 'en') => {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toISOString().split('T')[0];
+  return new Intl.DateTimeFormat(getLocale(lang), { year: 'numeric', month: 'short', day: 'numeric' }).format(date);
 };
 
-const formatDays = (daysOfWeek = []) => {
-  if (daysOfWeek.length === 0) return '—';
-  return [...daysOfWeek].sort((a, b) => a - b).map((day) => DAY_LABELS[day] || '?').join(', ');
+const formatDays = (daysOfWeek = [], lang = 'en', style = 'short') => {
+  if (daysOfWeek.length === 0) return '-';
+  return [...daysOfWeek]
+    .sort((a, b) => a - b)
+    .map((day) => weekdayLabel(day, lang, style) || '?')
+    .join(', ');
 };
 
 const AdminBatches = () => {
+  const { t, lang } = useTranslate();
   const [batches, setBatches] = useState([]);
   const [teachers, setTeachers] = useState([]);
   const [studentOptions, setStudentOptions] = useState([]);
@@ -95,17 +106,17 @@ const AdminBatches = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
 
-  // STEP BATCHES-CREATE-SHEET – create form ab sheet (mobile) / side panel (laptop) mein
+  // STEP BATCHES-CREATE-SHEET â€“ create form ab sheet (mobile) / side panel (laptop) mein
   const [createOpen, setCreateOpen] = useState(false);
 
-  // STEP BATCH-EDIT-SHEET – edit sheet (card tap / Edit button), purane /admin/batches/:id/edit ki jagah
+  // STEP BATCH-EDIT-SHEET â€“ edit sheet (card tap / Edit button), purane /admin/batches/:id/edit ki jagah
   const [editingId, setEditingId] = useState(null);
   const [editWarnings, setEditWarnings] = useState([]);
 
-  // STEP CARDS-SEARCH – search (name / level / mode / status)
+  // STEP CARDS-SEARCH â€“ search (name / level / mode / status)
   const [query, setQuery] = useState('');
 
-  // BCRUD-C1 – create batch form (list page par create + summary; edit /admin/batches/:id/edit par)
+  // BCRUD-C1 â€“ create batch form (list page par create + summary; edit /admin/batches/:id/edit par)
   const [createName, setCreateName] = useState('');
   const [createLevelId, setCreateLevelId] = useState('');
   const [createTeacherId, setCreateTeacherId] = useState('');
@@ -116,7 +127,7 @@ const AdminBatches = () => {
   const [createEndTime, setCreateEndTime] = useState('19:00');
   const [createTimezone, setCreateTimezone] = useState('Asia/Karachi');
   const [creating, setCreating] = useState(false);
-  // BCRUD-C1 – overlap warnings from the create call (STUDENT_OVERLAP / OVERLAP)
+  // BCRUD-C1 â€“ overlap warnings from the create call (STUDENT_OVERLAP / OVERLAP)
   const [createWarnings, setCreateWarnings] = useState([]);
   const [createErrors, setCreateErrors] = useState({});
 
@@ -156,13 +167,13 @@ const AdminBatches = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // STEP CARDS-SEARCH – search filter (client-side, matchesQuery/normalizeText)
+  // STEP CARDS-SEARCH â€“ search filter (client-side, matchesQuery/normalizeText)
   const visibleBatches = useMemo(() => batches.filter((batch) => matchesQuery(
     `${batch.name || ''} ${batch.levelName || ''} ${batch.classMode || ''} ${batch.status || ''}`,
     query,
   )), [batches, query]);
 
-  // BCRUD-C1 – toggle a day in the create form's schedule
+  // BCRUD-C1 â€“ toggle a day in the create form's schedule
   const toggleCreateDay = (day) => {
     setCreateDays((prev) => (prev.includes(day) ? prev.filter((value) => value !== day) : [...prev, day]));
     setCreateErrors((prev) => ({ ...prev, daysOfWeek: undefined }));
@@ -196,7 +207,7 @@ const AdminBatches = () => {
     resetCreateForm();
   };
 
-  // STEP BATCH-EDIT-SHEET – card tap / Edit button par edit sheet
+  // STEP BATCH-EDIT-SHEET â€“ card tap / Edit button par edit sheet
   const openEdit = (batchId) => {
     setCreateOpen(false);
     setEditWarnings([]);
@@ -207,10 +218,10 @@ const AdminBatches = () => {
 
   const closeEdit = () => setEditingId(null);
 
-  // Edit sheet se save hua → success + overlap warnings list par, list refresh
+  // Edit sheet se save hua â†’ success + overlap warnings list par, list refresh
   const handleEditSaved = async ({ warnings = [] } = {}) => {
     setEditWarnings(warnings);
-    setSuccess('Batch saved.');
+    setSuccess(t('admin.batches.saveSuccess'));
     await loadData();
   };
 
@@ -241,25 +252,25 @@ const AdminBatches = () => {
 
     // Client-side validation (server also validates; this gives instant feedback)
     const errors = {};
-    if (!createLevelId) errors.levelId = 'Level is required';
-    if (!createTeacherId) errors.teacherId = 'Teacher is required';
+    if (!createLevelId) errors.levelId = t('admin.batches.errLevelRequired');
+    if (!createTeacherId) errors.teacherId = t('admin.batches.errTeacherRequired');
     if (createClassMode !== 'one_to_one' && !createName.trim()) {
-      errors.name = 'Name is required';
+      errors.name = t('admin.batches.errNameRequired');
     }
     if (createClassMode === 'one_to_one' && createStudents.length !== 1) {
-      errors.students = 'Select exactly one student';
+      errors.students = t('admin.batches.errOneStudent');
     }
-    // BATCH-MIN2 – group batch mein kam az kam 2 students
+    // BATCH-MIN2 â€“ group batch mein kam az kam 2 students
     if (createClassMode !== 'one_to_one' && createStudents.length < 2) {
-      errors.students = 'Group mein kam az kam 2 students chahiye';
+      errors.students = t('admin.batches.errMinTwoStudents');
     }
-    if (createDays.length === 0) errors.daysOfWeek = 'Select at least one day';
+    if (createDays.length === 0) errors.daysOfWeek = t('admin.batches.errDaysRequired');
     const start = toMinutes(createStartTime);
     const end = toMinutes(createEndTime);
     if (start === null || end === null) {
-      errors.startTime = 'Start and end time are required';
+      errors.startTime = t('admin.batches.errTimeRequired');
     } else if (end <= start) {
-      errors.endTime = 'endTime must be after startTime';
+      errors.endTime = t('admin.batches.errEndAfterStart');
     }
     setCreateErrors(errors);
     if (Object.keys(errors).length > 0) return;
@@ -280,7 +291,7 @@ const AdminBatches = () => {
         },
       });
       setCreateWarnings(Array.isArray(res?.warnings) ? res.warnings : []);
-      setSuccess('Batch created.');
+      setSuccess(t('admin.batches.createSuccess'));
       resetCreateForm();
       setCreateOpen(false);
       // Create ke baad list upar: naya id top par pin (search/filter state nahi chhti)
@@ -314,15 +325,15 @@ const AdminBatches = () => {
     <section className="admin-batches">
       <div className="admin-batches-container">
         <header className="admin-batches-head">
-          <h1 className="admin-batches-title">Batches & Schedule</h1>
+          <h1 className="admin-batches-title">{t('admin.batches.title')}</h1>
           <Button variant="primary" className="admin-batches-create" onClick={openCreate}>
-            + Create
+            {t('admin.batches.createCta')}
           </Button>
         </header>
 
         {/* List-level banners (sheet band hone par yahan dikhte hain) */}
         {!anyPanelOpen && error ? (
-          <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
+          <Banner type="error">{error?.message || t('portal.common.errorGeneric')}</Banner>
         ) : null}
 
         {!anyPanelOpen && success ? <Banner type="success">{success}</Banner> : null}
@@ -354,25 +365,25 @@ const AdminBatches = () => {
                 id="admin-batches-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search by name or level"
-                ariaLabel="Search batches by name or level"
+                placeholder={t('admin.batches.searchPlaceholder')}
+                ariaLabel={t('admin.batches.searchAria')}
               />
             ) : null}
 
             {!loading && batches.length === 0 ? (
-              <p className="admin-batches-empty">No batches</p>
+              <p className="admin-batches-empty">{t('admin.batches.empty')}</p>
             ) : null}
 
             {!loading && batches.length > 0 && visibleBatches.length === 0 ? (
               <p className="admin-batches-empty">
-                {`No batches match "${query.trim()}"`}
+                {t('admin.batches.noMatch', { query: query.trim() })}
               </p>
             ) : null}
 
             {!loading && visibleBatches.length > 0 ? (
               <div className="admin-batches-list">
                 {visibleBatches.map((batch) => {
-                  const days = formatDays(batch.schedule?.daysOfWeek);
+                  const days = formatDays(batch.schedule?.daysOfWeek, lang);
                   const timeRange = batch.schedule
                     ? `${formatTime12(batch.schedule.startTime)} - ${formatTime12(batch.schedule.endTime)}`
                     : '?';
@@ -384,7 +395,7 @@ const AdminBatches = () => {
                       className="admin-batch-card"
                       role="button"
                       tabIndex={0}
-                      aria-label={`Edit ${batch.name || 'batch'}`}
+                      aria-label={t('admin.batches.editAria', { name: batch.name || t('admin.batchEdit.title') })}
                       onClick={() => openEdit(batch.id)}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
@@ -400,18 +411,18 @@ const AdminBatches = () => {
                         </div>
                         <span className={`admin-batch-card-pill is-${status}`}>
                           <span className="admin-batch-card-pill-dot" aria-hidden="true" />
-                          {statusLabel(status)}
+                          {statusLabel(status, t)}
                         </span>
                       </div>
 
                       <div className="admin-batch-card-chips">
                         <span className="admin-batch-card-chip is-level">
                           <span className="admin-batch-card-chip-icon" aria-hidden="true"><BookIcon /></span>
-                          <span className="admin-batch-card-chip-text">Level: {batch.levelName || '?'}</span>
+                          <span className="admin-batch-card-chip-text">{t('admin.batches.levelLabel', { level: batch.levelName || '-' })}</span>
                         </span>
                         <span className="admin-batch-card-chip">
                           <span className="admin-batch-card-chip-icon" aria-hidden="true"><PeopleIcon /></span>
-                          <span className="admin-batch-card-chip-text">{batch.classMode === 'one_to_one' ? '1-to-1' : 'Group'}</span>
+                          <span className="admin-batch-card-chip-text">{batch.classMode === 'one_to_one' ? t('admin.batches.modeOneToOne') : t('admin.batches.modeGroup')}</span>
                         </span>
                       </div>
 
@@ -428,11 +439,11 @@ const AdminBatches = () => {
 
                       {(batch.cancelledDates || []).length > 0 ? (
                         <div className="admin-batch-card-cancelled">
-                          <p className="admin-batch-card-cancelled-label">Cancelled Sessions</p>
+                          <p className="admin-batch-card-cancelled-label">{t('admin.batches.cancelledSessions')}</p>
                           <div className="admin-batch-card-cancelled-chips">
                             {batch.cancelledDates.map((date) => (
                               <span key={date} className="admin-batch-card-cancelled-chip">
-                                {formatDateOnly(date)}
+                                {formatDateOnly(date, lang)}
                               </span>
                             ))}
                           </div>
@@ -450,7 +461,7 @@ const AdminBatches = () => {
                             openEdit(batch.id);
                           }}
                         >
-                          Edit Batch
+                          {t('admin.batches.editBatch')}
                         </Button>
                       </div>
                     </article>
@@ -465,16 +476,16 @@ const AdminBatches = () => {
             <button
               className="admin-batches-create-backdrop"
               type="button"
-              aria-label="Close create form"
+              aria-label={t('admin.batches.createFormCloseAria')}
               onClick={closeCreate}
             />
             <div className="admin-batches-create-card glass-card">
               <div className="admin-batches-create-head">
-                <h2 className="admin-batches-create-title">Create batch</h2>
+                <h2 className="admin-batches-create-title">{t('admin.batches.createTitle')}</h2>
                 <button
                   className="admin-batches-create-close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={closeCreate}
                 >
                   <svg
@@ -492,7 +503,7 @@ const AdminBatches = () => {
 
               {/* Sheet ke andar error/warning banner (list ke peeche chhup na jaye) */}
               {error ? (
-                <Banner type="error">{error?.message || 'Something went wrong. Please try again.'}</Banner>
+                <Banner type="error">{error?.message || t('portal.common.errorGeneric')}</Banner>
               ) : null}
 
               {renderWarnings()}
@@ -500,7 +511,7 @@ const AdminBatches = () => {
               <form className="admin-batches-form" onSubmit={handleCreate}>
                 <div className="admin-batches-field-row">
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-name">Name</label>
+                    <label className="admin-batches-label" htmlFor="create-name">{t('admin.batches.nameLabel')}</label>
                     <input
                       id="create-name"
                       className="admin-batches-input"
@@ -510,14 +521,14 @@ const AdminBatches = () => {
                         setCreateName(event.target.value);
                         setCreateErrors((prev) => ({ ...prev, name: undefined }));
                       }}
-                      placeholder={createClassMode === 'one_to_one' ? 'Optional (auto from student)' : 'Batch name'}
+                      placeholder={createClassMode === 'one_to_one' ? t('admin.batches.namePlaceholderOneToOne') : t('admin.batches.namePlaceholderGroup')}
                     />
                     {createErrors.name ? (
                       <p className="admin-batches-field-error">{createErrors.name}</p>
                     ) : null}
                   </div>
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-level">Level</label>
+                    <label className="admin-batches-label" htmlFor="create-level">{t('admin.batches.levelField')}</label>
                     <select
                       id="create-level"
                       className="admin-batches-input"
@@ -527,7 +538,7 @@ const AdminBatches = () => {
                         setCreateErrors((prev) => ({ ...prev, levelId: undefined }));
                       }}
                     >
-                      <option value="">Select level</option>
+                      <option value="">{t('admin.batches.selectLevel')}</option>
                       {levels.map((level) => (
                         <option key={level.id} value={level.id}>
                           {`Level ${level.number} - ${level.name}`}
@@ -539,7 +550,7 @@ const AdminBatches = () => {
                     ) : null}
                   </div>
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-teacher">Teacher</label>
+                    <label className="admin-batches-label" htmlFor="create-teacher">{t('admin.batches.teacherField')}</label>
                     <select
                       id="create-teacher"
                       className="admin-batches-input"
@@ -549,7 +560,7 @@ const AdminBatches = () => {
                         setCreateErrors((prev) => ({ ...prev, teacherId: undefined }));
                       }}
                     >
-                      <option value="">Select teacher</option>
+                      <option value="">{t('admin.batches.selectTeacher')}</option>
                       {teachers.map((teacher) => (
                         <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
                       ))}
@@ -559,7 +570,7 @@ const AdminBatches = () => {
                     ) : null}
                   </div>
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-class-mode">Class Mode</label>
+                    <label className="admin-batches-label" htmlFor="create-class-mode">{t('admin.batches.classModeField')}</label>
                     <select
                       id="create-class-mode"
                       className="admin-batches-input"
@@ -567,22 +578,22 @@ const AdminBatches = () => {
                       onChange={(event) => {
                         const value = event.target.value;
                         setCreateClassMode(value);
-                        // one_to_one par single select – pehle selected student ko hi rakho
+                        // one_to_one par single select â€“ pehle selected student ko hi rakho
                         if (value === 'one_to_one') {
                           setCreateStudents((prev) => prev.slice(0, 1));
                         }
                         setCreateErrors((prev) => ({ ...prev, students: undefined }));
                       }}
                     >
-                      <option value="group">Group</option>
-                      <option value="one_to_one">1-to-1</option>
+                      <option value="group">{t('admin.batches.modeGroup')}</option>
+                      <option value="one_to_one">{t('admin.batches.modeOneToOne')}</option>
                     </select>
                   </div>
                 </div>
 
                 <fieldset className="admin-batches-fieldset">
-                  <legend className="admin-batches-label">Students</legend>
-                  {/* UX-S2-CREATE-PICKER – searchable picker (1-to-1 single / group multi);
+                  <legend className="admin-batches-label">{t('admin.batches.studentsField')}</legend>
+                  {/* UX-S2-CREATE-PICKER â€“ searchable picker (1-to-1 single / group multi);
                       wahi createStudents state + create validation */}
                   <StudentPicker
                     id="create-students"
@@ -601,16 +612,16 @@ const AdminBatches = () => {
                 </fieldset>
 
                 <fieldset className="admin-batches-fieldset">
-                  <legend className="admin-batches-label">Days</legend>
+                  <legend className="admin-batches-label">{t('admin.batches.daysField')}</legend>
                   <div className="admin-batches-days">
-                    {DAY_LABELS.map((label, index) => (
-                      <label key={label} className="admin-batches-day">
+                    {[0, 1, 2, 3, 4, 5, 6].map((index) => (
+                      <label key={index} className="admin-batches-day">
                         <input
                           type="checkbox"
                           checked={createDays.includes(index)}
                           onChange={() => toggleCreateDay(index)}
                         />
-                        {label}
+                        {weekdayLabel(index, lang, 'short')}
                       </label>
                     ))}
                   </div>
@@ -621,7 +632,7 @@ const AdminBatches = () => {
 
                 <div className="admin-batches-field-row">
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-start-time">Start Time</label>
+                    <label className="admin-batches-label" htmlFor="create-start-time">{t('admin.batches.startTime')}</label>
                     <input
                       id="create-start-time"
                       className="admin-batches-input"
@@ -638,7 +649,7 @@ const AdminBatches = () => {
                     ) : null}
                   </div>
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-end-time">End Time</label>
+                    <label className="admin-batches-label" htmlFor="create-end-time">{t('admin.batches.endTime')}</label>
                     <input
                       id="create-end-time"
                       className="admin-batches-input"
@@ -655,7 +666,7 @@ const AdminBatches = () => {
                     ) : null}
                   </div>
                   <div className="admin-batches-field">
-                    <label className="admin-batches-label" htmlFor="create-timezone">Timezone</label>
+                    <label className="admin-batches-label" htmlFor="create-timezone">{t('admin.batches.timezone')}</label>
                     <select
                       id="create-timezone"
                       className="admin-batches-input"
@@ -671,17 +682,17 @@ const AdminBatches = () => {
 
                 <div className="admin-batches-actions">
                   <Button type="submit" variant="primary" disabled={creating}>
-                    {creating ? 'Creating...' : 'Create batch'}
+                    {creating ? t('admin.batches.creating') : t('admin.batches.createBatch')}
                   </Button>
                   <Button type="button" variant="ghost" onClick={closeCreate}>
-                    Cancel
+                    {t('portal.common.cancel')}
                   </Button>
                 </div>
               </form>
             </div>
           </div>
 
-          {/* STEP BATCH-EDIT-SHEET – edit sheet (mobile: neeche se, laptop: right side panel) */}
+          {/* STEP BATCH-EDIT-SHEET â€“ edit sheet (mobile: neeche se, laptop: right side panel) */}
           {editingId ? (
             <BatchEditSheet
               batchId={editingId}
@@ -698,3 +709,4 @@ const AdminBatches = () => {
 
 export { AdminBatches };
 export default AdminBatches;
+

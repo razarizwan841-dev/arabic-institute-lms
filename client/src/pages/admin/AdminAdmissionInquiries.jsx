@@ -3,6 +3,7 @@ import { Banner } from "../../components/common/Banner";
 import { Loader } from "../../components/common/Loader";
 import { Button } from "../../components/common/Button";
 import { ListSearch } from "../../components/common/ListSearch";
+import { useTranslate } from "../../hooks/useTranslate";
 import {
   listAdmissionInquiries,
   updateAdmissionInquiryStatus,
@@ -22,11 +23,6 @@ const formatDate = (value) => {
   return date.toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" });
 };
 
-const statusLabel = (status) => {
-  const map = { new: "New", contacted: "Contacted", enrolled: "Enrolled", dropped: "Dropped" };
-  return map[status] || status || "New";
-};
-
 const MailIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M4 6h16v12H4z" />
@@ -40,15 +36,24 @@ const PhoneIcon = () => (
   </svg>
 );
 
-const FILTERS = [
-  { key: "all", label: "All" },
-  { key: "new", label: "New" },
-  { key: "contacted", label: "Contacted" },
-  { key: "enrolled", label: "Enrolled" },
-  { key: "dropped", label: "Dropped" },
-];
-
 const AdminAdmissionInquiries = () => {
+  const t = useTranslate();
+  const statusLabel = (status) => {
+    const map = {
+      new: t('admin.inquiries.statusNew'),
+      contacted: t('admin.inquiries.statusContacted'),
+      enrolled: t('admin.inquiries.statusEnrolled'),
+      dropped: t('admin.inquiries.statusDropped'),
+    };
+    return map[status] || status || t('admin.inquiries.statusNew');
+  };
+  const filters = [
+    { key: "all", label: t('admin.inquiries.filterAll') },
+    { key: "new", label: t('admin.inquiries.statusNew') },
+    { key: "contacted", label: t('admin.inquiries.statusContacted') },
+    { key: "enrolled", label: t('admin.inquiries.statusEnrolled') },
+    { key: "dropped", label: t('admin.inquiries.statusDropped') },
+  ];
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -63,8 +68,8 @@ const AdminAdmissionInquiries = () => {
   const requestIdRef = useRef(0);
 
   useEffect(() => {
-    const t = setTimeout(() => setDebouncedQuery(query.trim()), 300);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setDebouncedQuery(query.trim()), 300);
+    return () => clearTimeout(timer);
   }, [query]);
 
   useEffect(() => {
@@ -159,20 +164,20 @@ const AdminAdmissionInquiries = () => {
     <section className="admin-admission-inquiries">
       <div className="admin-admission-inquiries-container">
         <div className="admin-admission-inquiries-header">
-          <h1 className="admin-admission-inquiries-title">Admission Inquiries</h1>
+          <h1 className="admin-admission-inquiries-title">{t('admin.inquiries.title')}</h1>
         </div>
 
         <ListSearch
           id="admin-admission-inquiries-search"
           value={query}
           onChange={setQuery}
-          placeholder="Search by name, email, or phone"
+          placeholder={t('admin.inquiries.searchPlaceholder')}
           ariaLabel="Search admission inquiries"
           className="admin-admission-inquiries-search"
         />
 
-        <div className="admin-admission-inquiries-filters" aria-label="Filter inquiries">
-          {FILTERS.map((item) => (
+        <div className="admin-admission-inquiries-filters" aria-label={t('admin.inquiries.filterAria')}>
+          {filters.map((item) => (
             <button
               key={item.key}
               type="button"
@@ -195,7 +200,7 @@ const AdminAdmissionInquiries = () => {
 
         {!loading && !error && items.length === 0 ? (
           <p className="admin-admission-inquiries-empty">
-            {isFiltering ? "No matching inquiries." : "No inquiries yet."}
+            {isFiltering ? t('admin.inquiries.noMatch') : t('admin.inquiries.empty')}
           </p>
         ) : null}
 
@@ -271,7 +276,7 @@ const AdminAdmissionInquiries = () => {
                       {hasBatch ? (
                         <span className="admin-inquiry-card-meta-batch" title={batchName}>{batchName}</span>
                       ) : (
-                        <span className="admin-inquiry-card-meta-batch is-empty">No batch</span>
+                        <span className="admin-inquiry-card-meta-batch is-empty">{t('admin.inquiries.noBatch')}</span>
                       )}
                     </p>
                   ) : null}
@@ -286,12 +291,12 @@ const AdminAdmissionInquiries = () => {
                           [id]: event.target.value,
                         }))
                       }
-                      aria-label="Inquiry status"
+                      aria-label={t('admin.inquiries.statusAria')}
                     >
-                      <option value="new">New</option>
-                      <option value="contacted">Contacted</option>
-                      <option value="enrolled">Enrolled</option>
-                      <option value="dropped">Dropped</option>
+                      <option value="new">{t('admin.inquiries.statusNew')}</option>
+                      <option value="contacted">{t('admin.inquiries.statusContacted')}</option>
+                      <option value="enrolled">{t('admin.inquiries.statusEnrolled')}</option>
+                      <option value="dropped">{t('admin.inquiries.statusDropped')}</option>
                     </select>
                     <Button
                       variant="primary"
@@ -299,7 +304,7 @@ const AdminAdmissionInquiries = () => {
                       disabled={savingId === id || !isDirty}
                       onClick={() => handleSave(id)}
                     >
-                      {savingId === id ? "Saving..." : "Save"}
+                      {savingId === id ? t('admin.inquiries.saving') : t('admin.inquiries.save')}
                     </Button>
                   </div>
                 </article>
@@ -311,7 +316,7 @@ const AdminAdmissionInquiries = () => {
         {!loading && !error && hasMore ? (
           <div className="admin-admission-inquiries-load-more">
             <Button variant="secondary" disabled={loadingMore} onClick={handleLoadMore}>
-              {loadingMore ? "Loading..." : "Load more"}
+              {loadingMore ? t('admin.inquiries.loading') : t('admin.inquiries.loadMore')}
             </Button>
           </div>
         ) : null}

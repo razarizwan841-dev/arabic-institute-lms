@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Loader } from '../common/Loader';
+import { useTranslate } from '../../hooks/useTranslate';
 import { listStudents, listBatches } from '../../services/teacherService';
 import './TargetPicker.css';
 
 const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
+  const t = useTranslate();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +46,7 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
         if (requestId !== requestIdRef.current) {
           return;
         }
-        setError(err?.message || 'Could not load results. Please try again.');
+        setError(err?.message || t('teacher.targetPicker.loadError'));
         setResults([]);
       } finally {
         if (requestId === requestIdRef.current) {
@@ -59,10 +61,10 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
         abortControllerRef.current.abort();
       }
     };
-  }, [query, targetType, limit, retryToken]);
+  }, [query, targetType, limit, retryToken, t]);
 
   const handleSelect = (item) => {
-    const label = targetType === 'student' ? item.name : item.name;
+    const label = item.name;
     onSelect({ id: item.id, label });
   };
 
@@ -70,7 +72,10 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
     onSelect(null);
   };
 
-  const emptyMessage = targetType === 'student' ? 'No students found' : 'No batches found';
+  const emptyMessage = targetType === 'student' ? t('teacher.targetPicker.noStudents') : t('teacher.targetPicker.noBatches');
+  const searchPlaceholder = targetType === 'student' ? t('teacher.targetPicker.searchStudents') : t('teacher.targetPicker.searchBatches');
+  const searchAria = targetType === 'student' ? t('teacher.targetPicker.searchStudentsAria') : t('teacher.targetPicker.searchBatchesAria');
+  const listAria = targetType === 'student' ? t('teacher.targetPicker.studentsList') : t('teacher.targetPicker.batchesList');
 
   return (
     <div className="target-picker">
@@ -78,13 +83,13 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
         <input
           type="search"
           className="target-picker-input"
-          placeholder={targetType === 'student' ? 'Search students...' : 'Search batches...'}
+          placeholder={searchPlaceholder}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label={targetType === 'student' ? 'Search students' : 'Search batches'}
+          aria-label={searchAria}
         />
         {selected ? (
-          <button type="button" className="target-picker-clear" onClick={handleClear} aria-label="Clear selection">
+          <button type="button" className="target-picker-clear" onClick={handleClear} aria-label={t('teacher.targetPicker.clearSelection')}>
             ×
           </button>
         ) : null}
@@ -93,7 +98,7 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
       {selected ? (
         <div className="target-picker-selected">
           <span className="target-picker-selected-label">{selected.label}</span>
-          <button type="button" className="target-picker-clear" onClick={handleClear} aria-label="Clear selection">
+          <button type="button" className="target-picker-clear" onClick={handleClear} aria-label={t('teacher.targetPicker.clearSelection')}>
             ×
           </button>
         </div>
@@ -109,7 +114,7 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
         <div className="target-picker-error">
           <span>{error}</span>
           <button type="button" className="target-picker-retry" onClick={() => setRetryToken((n) => n + 1)}>
-            Retry
+            {t('teacher.targetPicker.retry')}
           </button>
         </div>
       ) : null}
@@ -120,7 +125,7 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
 
       {!loading && !error && results.length > 0 ? (
         <>
-          <ul className="target-picker-list" role="listbox" aria-label={targetType === 'student' ? 'Students' : 'Batches'}>
+          <ul className="target-picker-list" role="listbox" aria-label={listAria}>
             {results.map((item) => {
               const isSelected = selected?.id === item.id;
               return (
@@ -140,7 +145,7 @@ const TargetPicker = ({ targetType, selected, onSelect, limit = 20 }) => {
             })}
           </ul>
           {results.length >= limit ? (
-            <p className="target-picker-more">Showing first {limit} — refine search</p>
+            <p className="target-picker-more">{t('teacher.targetPicker.showingFirst', { limit: new Intl.NumberFormat(t.lang || 'en').format(limit) })}</p>
           ) : null}
         </>
       ) : null}

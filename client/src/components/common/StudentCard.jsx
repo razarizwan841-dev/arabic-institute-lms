@@ -1,19 +1,7 @@
+﻿import { useTranslate } from '../../hooks/useTranslate';
 import './StudentCard.css';
 
-// UX-S2-STUDENT-CARD – student picker results ke liye detailed card (client-only).
-// Props:
-//   student : option object – zaroori { id, name }; agar data mein ho to
-//             level (level | confirmedLevel), mode (mode | classMode),
-//             batches (batches[] | batches | batchCount | batchId) aur
-//             status (status | isLocked | accountStatus) bhi.
-//   selected: chune ja chuke student ka visual tick.
-//   onSelect: click/tap par yahi option StudentPicker ko deta hai (handleSelect).
-// Data optional hai: level/mode/batches/status na aayein to sirf naam + chip
-// (listStudentOptions sirf { id, name } deta hai). Email/phone kabhi nahi.
-// Mobile-first 360px, touch target 44px+, glass theme variables.
-
-const MODE_LABELS = { group: 'Group', one_to_one: '1-to-1' };
-
+const MODE_LABEL_KEYS = { group: 'portal.studentCard.modeGroup', one_to_one: 'portal.studentCard.modeOneToOne' };
 const WARN_STATUS = /lock|suspend|inactive|block|reject/i;
 
 const getLevel = (student) => {
@@ -23,7 +11,7 @@ const getLevel = (student) => {
 
 const getMode = (student) => {
   const value = student.mode ?? student.classMode;
-  return typeof value === 'string' && value ? MODE_LABELS[value] || value : null;
+  return typeof value === 'string' && value ? value : null;
 };
 
 const getBatchCount = (student) => {
@@ -34,26 +22,38 @@ const getBatchCount = (student) => {
   return null;
 };
 
-const getStatus = (student) => {
+const getStatusRaw = (student) => {
   if (typeof student.status === 'string' && student.status) return student.status;
-  if (typeof student.isLocked === 'boolean') return student.isLocked ? 'Locked' : 'Active';
+  if (typeof student.isLocked === 'boolean') return student.isLocked ? 'locked' : 'active';
   if (typeof student.accountStatus === 'string' && student.accountStatus) {
-    return student.accountStatus === 'active' ? 'Active' : student.accountStatus;
+    return student.accountStatus;
   }
   return null;
 };
 
+const STATUS_KEY = {
+  active: 'portal.studentCard.statusActive',
+  locked: 'portal.studentCard.statusLocked',
+  suspended: 'portal.studentCard.statusSuspended',
+  inactive: 'portal.studentCard.statusInactive',
+};
+
 const StudentCard = ({ student, selected = false, onSelect }) => {
+  const t = useTranslate();
   const name = student?.name || '';
-  const status = student ? getStatus(student) : null;
+  const statusRaw = student ? getStatusRaw(student) : null;
   const level = student ? getLevel(student) : null;
   const mode = student ? getMode(student) : null;
   const batches = student ? getBatchCount(student) : null;
 
+  const status = statusRaw
+    ? (STATUS_KEY[String(statusRaw).toLowerCase()] ? t(STATUS_KEY[String(statusRaw).toLowerCase()]) : statusRaw)
+    : null;
+
   const meta = [];
-  if (level !== null) meta.push(`Level ${level}`);
-  if (mode) meta.push(mode);
-  if (batches !== null) meta.push(`${batches} ${batches === 1 ? 'batch' : 'batches'}`);
+  if (level !== null) meta.push(t('portal.studentCard.level', { n: level }));
+  if (mode) meta.push(MODE_LABEL_KEYS[mode] ? t(MODE_LABEL_KEYS[mode]) : mode);
+  if (batches !== null) meta.push(batches === 1 ? t('portal.studentCard.batchOne', { n: batches }) : t('portal.studentCard.batches', { n: batches }));
 
   return (
     <div
@@ -65,7 +65,7 @@ const StudentCard = ({ student, selected = false, onSelect }) => {
         {status ? (
           <span
             className={`student-card-status${
-              WARN_STATUS.test(status) ? ' student-card-status--warn' : ' student-card-status--ok'
+              WARN_STATUS.test(String(statusRaw)) ? ' student-card-status--warn' : ' student-card-status--ok'
             }`}
           >
             {status}
@@ -73,11 +73,11 @@ const StudentCard = ({ student, selected = false, onSelect }) => {
         ) : null}
         {selected ? (
           <span className="student-card-tick" aria-hidden="true">
-            ✓
+            {'\u2713'}
           </span>
         ) : null}
       </span>
-      {meta.length > 0 ? <span className="student-card-meta">{meta.join(' · ')}</span> : null}
+      {meta.length > 0 ? <span className="student-card-meta">{meta.join(' \u00B7 ')}</span> : null}
     </div>
   );
 };

@@ -53,6 +53,15 @@ body {
   margin: 0;
 }
 
+html[lang='ar'] body {
+  font-family: 'Noto Naskh Arabic', var(--sans);
+}
+
+html[lang='ur'] body {
+  font-family: 'Noto Nastaliq Urdu', var(--sans);
+  line-height: 2;
+}
+
 #root {
   width: 1126px;
   max-width: 100%;

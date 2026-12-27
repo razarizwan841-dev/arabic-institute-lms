@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -44,20 +45,20 @@ const formatSize = (bytes) => {
   return `${value} B`;
 };
 
-const messageForError = (err) => {
+const messageForError = (err, t) => {
   switch (err?.code) {
     case 'STORAGE_BLOCKED':
-      return 'Storage free limit khatam ho gayi hai. Pehle kuch purani books delete karein, phir upload karein.';
+      return t('admin.books.errStorageFull');
     case 'UPLOAD_LIMIT_REACHED':
-      return 'Cloudflare operations limit aa gayi hai. Kuch der baad upload dobara karein.';
+      return t('admin.books.errOpsLimit');
     case 'FILE_TOO_LARGE':
-      return 'File size 100 MB se zyada hai. Chhoti PDF upload karein.';
+      return t('admin.books.errFileTooLarge');
     case 'FILE_REJECTED':
-      return 'File reject ho gayi (PDF magic bytes nahi mile). Sahi PDF file upload karein.';
+      return t('admin.books.errFileRejected');
     case 'FILE_TYPE_NOT_ALLOWED':
-      return 'Sirf PDF files allow hain.';
+      return t('admin.books.errPdfOnly');
     default:
-      return err?.message || 'We could not upload the book. Please try again.';
+      return err?.message || t('admin.books.errUploadFailed');
   }
 };
 
@@ -84,6 +85,7 @@ const putFileToR2 = (url, file, onProgress) =>
   });
 
 const AdminBooks = () => {
+  const t = useTranslate();
   const [levels, setLevels] = useState([]);
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -189,7 +191,7 @@ const AdminBooks = () => {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      setError(new Error('Only PDF files are allowed'));
+      setError(new Error(t('admin.books.errPdfOnly')));
       return;
     }
 
@@ -198,7 +200,7 @@ const AdminBooks = () => {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      setError(new Error(t('admin.books.errFileTooLarge')));
       return;
     }
 
@@ -212,17 +214,17 @@ const AdminBooks = () => {
     event.preventDefault();
 
     if (!levelId || !title.trim()) {
-      setError(new Error('levelId and title are required'));
+      setError(new Error(t('admin.books.errRequiredFields')));
       return;
     }
 
     if (!file) {
-      setError(new Error('PDF file is required'));
+      setError(new Error(t('admin.books.errPdfRequired')));
       return;
     }
 
     if (file.size > MAX_BOOK_SIZE_BYTES) {
-      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      setError(new Error(t('admin.books.errFileTooLarge')));
       return;
     }
 
@@ -243,9 +245,7 @@ const AdminBooks = () => {
 
       const usage = presigned?.data?.usage;
       if (usage?.storage?.level === 'warning' || usage?.classA?.level === 'warning') {
-        setWarning(
-          'Cloudflare free limit 80% se upar hai. Naya upload chalta rahega, par limit khatam hone se pehle kuch files delete kar lein.'
-        );
+        setWarning(t('admin.books.warnNearLimit'));
       }
 
       // 2. Browser se seedha R2 PUT
@@ -259,7 +259,7 @@ const AdminBooks = () => {
         isPublic,
       });
 
-      setSuccess('Book uploaded and verified.');
+      setSuccess(t('admin.books.uploadSuccess'));
       resetForm();
       setUploadOpen(false);
       await loadBooks();
@@ -272,12 +272,12 @@ const AdminBooks = () => {
   };
 
   const handleDelete = async (book) => {
-    if (!window.confirm(`Delete "${book.title}"?`)) return;
+    if (!window.confirm(t('admin.books.deleteConfirm', { title: book.title || '' }))) return;
     setError(null);
     setSuccess(null);
     try {
       await deleteBook(book.id || book._id);
-      setSuccess('Book deleted.');
+      setSuccess(t('admin.books.deleteSuccess'));
       await loadBooks();
     } catch (err) {
       setError(err);
@@ -289,7 +289,7 @@ const AdminBooks = () => {
     setSuccess(null);
     try {
       await setBookHidden(book.id || book._id, !book.isHidden);
-      setSuccess(book.isHidden ? 'Book shown again.' : 'Book hidden.');
+      setSuccess(book.isHidden ? t('admin.books.showSuccess') : t('admin.books.hideSuccess'));
       await loadBooks();
     } catch (err) {
       setError(err);
@@ -330,7 +330,7 @@ const AdminBooks = () => {
 
   const banners = (
     <>
-      {error ? <Banner type="error">{messageForError(error)}</Banner> : null}
+      {error ? <Banner type="error">{messageForError(error, t)}</Banner> : null}
       {warning ? <Banner type="warning">{warning}</Banner> : null}
       {success ? <Banner type="success">{success}</Banner> : null}
     </>
@@ -339,9 +339,9 @@ const AdminBooks = () => {
   return (
     <section className="admin-books">
       <div className={`admin-books-container${uploadOpen ? ' is-panel-open' : ''}`}>
-        {/* Header: title + "+ Upload" (sheet kholta hai) */}
+        {/* Header: title + "{t('admin.books.uploadCta')}" (sheet kholta hai) */}
         <div className="admin-books-header">
-          <h1 className="admin-books-title">Books</h1>
+          <h1 className="admin-books-title">{t('admin.books.title')}</h1>
           <Button
             type="button"
             variant="primary"
@@ -349,14 +349,14 @@ const AdminBooks = () => {
             onClick={openUpload}
             disabled={uploading}
           >
-            + Upload
+            {t('admin.books.uploadCta')}
           </Button>
         </div>
 
         {/* STEP BOOKS-UI – Storage usage card (upar, existing books data se) */}
         <div className="glass-card admin-books-storage">
           <div className="admin-books-storage-head">
-            <h2 className="admin-books-storage-title">Storage usage</h2>
+            <h2 className="admin-books-storage-title">{t('admin.books.storageUsage')}</h2>
             <span className={`admin-books-usage-percent admin-books-usage-percent--${storage.level}`}>
               {storage.percent}%
             </span>
@@ -372,16 +372,16 @@ const AdminBooks = () => {
           </p>
           {storage.level === 'block' ? (
             <p className="admin-books-storage-note admin-books-storage-note--block">
-              Free limit khatam ho gayi hai — nayi uploads block hain. Pehle kuch books delete karein.
+              {t('admin.books.warnFull')}
             </p>
           ) : null}
           {storage.level === 'warning' ? (
             <p className="admin-books-storage-note admin-books-storage-note--warning">
-              Free limit 80% se upar hai — limit khatam hone se pehle kuch files delete kar lein.
+              {t('admin.books.warnNearLimit')}
             </p>
           ) : null}
           <p className="admin-books-storage-hint">
-            Ready aur visible books ke total size se calculate (server jaisa formula). Limit: R2 free tier 10 GB.
+            {t('admin.books.storageHint')}
           </p>
         </div>
 
@@ -396,17 +396,17 @@ const AdminBooks = () => {
                 id="admin-books-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search by title"
-                ariaLabel="Search books by title"
+                placeholder={t('admin.books.searchPlaceholder')}
+                ariaLabel={t('admin.books.searchAria')}
               />
-              <div className="admin-books-tabs" role="group" aria-label="Books visibility">
+              <div className="admin-books-tabs" role="group" aria-label={t('admin.books.visibilityAria')}>
                 <button
                   type="button"
                   className={`admin-books-tab${!showHidden ? ' admin-books-tab--active' : ''}`}
                   aria-pressed={!showHidden}
                   onClick={() => setShowHidden(false)}
                 >
-                  Active ({activeBooks.length})
+                  {t('admin.books.activeTab', { count: activeBooks.length })}
                 </button>
                 <button
                   type="button"
@@ -414,14 +414,14 @@ const AdminBooks = () => {
                   aria-pressed={showHidden}
                   onClick={() => setShowHidden(true)}
                 >
-                  Hidden ({hiddenBooks.length})
+                  {t('admin.books.hiddenTab', { count: hiddenBooks.length })}
                 </button>
               </div>
             </div>
 
             <div className="admin-books-list-section">
               <h2 className="admin-books-list-title">
-                {showHidden ? 'Hidden books' : 'Uploaded books'}
+                {showHidden ? t('admin.books.hiddenBooks') : t('admin.books.uploadedBooks')}
               </h2>
 
               {loading ? <Loader /> : null}
@@ -431,7 +431,7 @@ const AdminBooks = () => {
               ) : null}
 
               {!loading && !listError && books.length === 0 ? (
-                <p className="admin-books-empty">No books yet</p>
+                <p className="admin-books-empty">{t('admin.books.empty')}</p>
               ) : null}
 
               {!loading && !listError && books.length > 0 && filteredBooks.length === 0 ? (
@@ -450,13 +450,13 @@ const AdminBooks = () => {
                       <PortalCard
                         key={id}
                         title={book.title}
-                        status={book.status}
+                        status={book.status ? (t(`status.${book.status}`) === `status.${book.status}` ? book.status : t(`status.${book.status}`)) : t('status.unknown')}
                         tone={BOOK_STATUS_TONE[book.status] || 'muted'}
                         chips={[
-                          book.levelNumber ? `Level ${book.levelNumber}` : '',
+                          book.levelNumber ? t('admin.books.levelChip', { n: book.levelNumber }) : '',
                           formatSize(book.fileSize),
-                          book.isPublic ? 'Public' : 'Portal only',
-                          book.isHidden ? 'Hidden' : '',
+                          book.isPublic ? t('admin.books.public') : t('admin.books.portalOnly'),
+                          book.isHidden ? t('status.hidden') : '',
                         ]}
                         dimmed={book.isHidden}
                         actions={(
@@ -467,14 +467,14 @@ const AdminBooks = () => {
                               onClick={() => handleToggleHidden(book)}
                               disabled={uploading}
                             >
-                              {book.isHidden ? 'Show' : 'Hide'}
+                              {book.isHidden ? t('common.show') : t('common.hide')}
                             </Button>
                             <Button
                               variant="ghost"
                               onClick={() => handleDelete(book)}
                               disabled={uploading}
                             >
-                              Delete
+                              {t('common.delete')}
                             </Button>
                           </>
                         )}
@@ -492,12 +492,12 @@ const AdminBooks = () => {
               className="admin-books-sheet is-open"
               role="dialog"
               aria-modal="true"
-              aria-label="Upload book"
+              aria-label={t('admin.books.uploadAria')}
             >
               <button
                 className="admin-books-sheet-backdrop"
                 type="button"
-                aria-label="Close upload sheet"
+                aria-label={t('admin.books.closeUploadAria')}
                 onClick={closeUpload}
                 disabled={uploading}
               />
@@ -505,11 +505,11 @@ const AdminBooks = () => {
                 <div className="admin-books-sheet-handle" aria-hidden="true" />
 
                 <header className="admin-books-sheet-head">
-                  <p className="admin-books-sheet-name">Upload book</p>
+                  <p className="admin-books-sheet-name">{t('admin.books.uploadTitle')}</p>
                   <button
                     className="admin-books-sheet-close"
                     type="button"
-                    aria-label="Close"
+                    aria-label={t('portal.common.close')}
                     onClick={closeUpload}
                     disabled={uploading}
                   >
@@ -532,7 +532,7 @@ const AdminBooks = () => {
 
                   <form className="admin-books-form" onSubmit={handleSubmit}>
                     <div className="admin-books-field">
-                      <label className="admin-books-label" htmlFor="admin-books-level">Level</label>
+                      <label className="admin-books-label" htmlFor="admin-books-level">{t('admin.books.level')}</label>
                       <select
                         id="admin-books-level"
                         className="admin-books-input"
@@ -541,17 +541,17 @@ const AdminBooks = () => {
                         disabled={uploading}
                         required
                       >
-                        <option value="">Select level</option>
+                        <option value="">{t('admin.books.selectLevel')}</option>
                         {levels.map((level) => (
                           <option key={level.id} value={level.id}>
-                            {`Level ${level.number} - ${level.name}`}
+                            {t('admin.books.levelOption', { number: level.number, name: level.name })}
                           </option>
                         ))}
                       </select>
                     </div>
 
                     <div className="admin-books-field">
-                      <label className="admin-books-label" htmlFor="admin-books-title">Title</label>
+                      <label className="admin-books-label" htmlFor="admin-books-title">{t('admin.books.bookTitle')}</label>
                       <input
                         id="admin-books-title"
                         className="admin-books-input"
@@ -571,12 +571,12 @@ const AdminBooks = () => {
                           onChange={(event) => setIsPublic(event.target.checked)}
                           disabled={uploading}
                         />
-                        Public (band = portal only)
+                        {t('admin.books.publicLabel')}
                       </label>
                     </div>
 
                     <div className="admin-books-field">
-                      <label className="admin-books-label" htmlFor="admin-books-file">Book PDF</label>
+                      <label className="admin-books-label" htmlFor="admin-books-file">{t('admin.books.bookPdf')}</label>
                       <input
                         id="admin-books-file"
                         ref={fileInputRef}
@@ -586,7 +586,7 @@ const AdminBooks = () => {
                         onChange={handleFileChange}
                         disabled={uploading}
                       />
-                      <p className="admin-books-hint">PDF only, max 100 MB. File seedha Cloudflare R2 par jati hai.</p>
+                      <p className="admin-books-hint">{t('admin.books.uploadHint')}</p>
                     </div>
 
                     {uploading ? (
@@ -595,7 +595,7 @@ const AdminBooks = () => {
                           className="admin-books-progress-bar"
                           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
                         />
-                        <span className="admin-books-progress-text">{`Uploading ${Math.min(100, progress)}%`}</span>
+                        <span className="admin-books-progress-text">{t('admin.books.uploadingProgress', { percent: Math.min(100, progress) })}</span>
                       </div>
                     ) : null}
 
@@ -604,10 +604,10 @@ const AdminBooks = () => {
                         {uploading ? (
                           <span className="admin-books-uploading">
                             <Loader />
-                            Uploading...
+                            {t('admin.books.uploading')}
                           </span>
                         ) : (
-                          'Upload'
+                          t('common.upload')
                         )}
                       </Button>
                     </div>

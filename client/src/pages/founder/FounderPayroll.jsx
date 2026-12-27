@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -25,12 +26,29 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './FounderPayroll.css';
 
+const getLocale = (lang) => (lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar-SA' : 'en-US');
+const fmtMoney = (amount, lang) => new Intl.NumberFormat(getLocale(lang), { style: 'currency', currency: 'PKR', maximumFractionDigits: 0 }).format(Number(amount) || 0);
+const fmtMonth = (month, lang) => { if(!month || typeof month !== 'string') return month || ''; const m=month.match(/^(\d{4})-(\d{2})$/); if(!m) return month; const d=new Date(Date.UTC(Number(m[1]), Number(m[2])-1,1)); return new Intl.DateTimeFormat(getLocale(lang), { month:'long', year:'numeric', timeZone:'UTC' }).format(d); };
+const fmtDate = (value, lang) => { if(!value) return '-'; const d=new Date(value); if(Number.isNaN(d.getTime())) return '-'; return new Intl.DateTimeFormat(getLocale(lang), { dateStyle:'medium', timeStyle:'short' }).format(d); };
+
+const getPayrollErrorMessage = (err, t) => {
+  const code = err?.code || err?.data?.code || err?.response?.data?.code;
+  const status = err?.status || err?.response?.status;
+  const msg = String(err?.message || err?.data?.message || '').toLowerCase();
+  if (code === 'PAYROLL_ALREADY_GENERATED' || status === 409 || msg.includes('already generated')) {
+    return t('founder.payroll.alreadyGenerated');
+  }
+  return t('founder.payroll.generateError');
+};
+
 const FounderPayroll = () => {
+  const { t, lang } = useTranslate();
   const [month, setMonth] = useState('');
   const [payrollRecords, setPayrollRecords] = useState([]);
   const [teachers, setTeachers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [actionLoadingId, setActionLoadingId] = useState(null);
 
@@ -92,16 +110,18 @@ const FounderPayroll = () => {
 
   const handleGenerate = async (event) => {
     event.preventDefault();
-    if (!month.trim()) { setError({ message: 'Month is required (YYYY-MM format)' }); return; }
+    if (!month.trim()) { setError({ message: t('founder.payroll.monthRequired') }); return; }
     setGenerating(true);
     setError(null);
+    setSuccess(null);
     try {
       await generatePayroll(month.trim());
       await loadAll();
       setGenerateOpen(false);
       setMonth('');
+      setSuccess(t('founder.payroll.generateSuccess'));
     } catch (err) {
-      setError(err);
+      setError({ message: getPayrollErrorMessage(err, t) });
     } finally {
       setGenerating(false);
     }
@@ -111,7 +131,7 @@ const FounderPayroll = () => {
     const teacherName = record?.teacherId?.name || 'this teacher';
     const amount = Number(record?.netAmount ?? 0).toLocaleString('en-US');
     const monthLabel = record?.month || '';
-    if (!window.confirm(`Rs ${amount}, ${teacherName}, ${monthLabel} paid mark karein?`)) return;
+    if (!window.confirm(t('founder.payroll.payConfirm', { amount: fmtMoney(amount, lang), teacher: teacherName, month: fmtMonth(monthLabel, lang) }))) return;
     setActionLoadingId(record._id);
     setError(null);
     try {
@@ -193,7 +213,7 @@ const FounderPayroll = () => {
   const handleVerifyReauth = async (event) => {
     event.preventDefault();
     if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
-      setSaveError({ message: 'Both codes must be exactly 6 digits' });
+      setSaveError({ message: t('founder.payroll.codesError') });
       return;
     }
     setReauthLoading(true);
@@ -275,8 +295,8 @@ const FounderPayroll = () => {
       <div className="founder-payroll-container">
         <div className="founder-payroll-shell">
           <div className="founder-payroll-header">
-            <h1 className="founder-payroll-title">Payroll</h1>
-            <Button type="button" variant="primary" onClick={() => { setError(null); setGenerateOpen(true); }}>+ Generate</Button>
+            <h1 className="founder-payroll-title">{t('founder.payroll.title')}</h1>
+            <Button type="button" variant="primary" onClick={() => { setError(null); setSuccess(null); setGenerateOpen(true); }}>{t('founder.payroll.generate')}</Button>
           </div>
 
           {loading ? <Loader /> : null}
@@ -286,16 +306,16 @@ const FounderPayroll = () => {
             <>
               <div className="founder-payroll-block">
                 <div className="founder-payroll-card-head">
-                  <h2 className="founder-payroll-block-title">Payroll records</h2>
+                  <h2 className="founder-payroll-block-title">{t('founder.payroll.records')}</h2>
                   <span className="founder-payroll-count">{payrollRecords.length}</span>
                 </div>
                 <div className="founder-payroll-toolbar">
-                  <ListSearch id="founder-payroll-search" value={query} onChange={setQuery} placeholder="Search by teacher or month" ariaLabel="Search payroll records" />
-                  <div className="founder-payroll-tabs" role="group" aria-label="Payroll filter">
+                  <ListSearch id="founder-payroll-search" value={query} onChange={setQuery} placeholder={t('founder.payroll.searchPlaceholder')} ariaLabel="Search payroll records" />
+                  <div className="founder-payroll-tabs" role="group" aria-label={t('founder.payroll.filterAria')}>
                     {[
-                      { key: 'all', label: `All (${counts.all})` },
-                      { key: 'unpaid', label: `Unpaid (${counts.unpaid})` },
-                      { key: 'paid', label: `Paid (${counts.paid})` },
+                      { key: 'all', label: t('founder.payroll.allCount', { count: counts.all }) },
+                      { key: 'unpaid', label: t('founder.payroll.unpaidCount', { count: counts.unpaid }) },
+                      { key: 'paid', label: t('founder.payroll.paidCount', { count: counts.paid }) },
                     ].map((tab) => (
                       <button key={tab.key} type="button" className={`founder-payroll-tab${filter === tab.key ? ' founder-payroll-tab--active' : ''}`} aria-pressed={filter === tab.key} onClick={() => setFilter(tab.key)}>
                         {tab.label}
@@ -305,9 +325,9 @@ const FounderPayroll = () => {
                 </div>
 
                 {payrollRecords.length === 0 ? (
-                  <p className="founder-payroll-hint">Pehle Generate payroll karein</p>
+                  <p className="founder-payroll-hint">{t('founder.payroll.emptyGenerateFirst')}</p>
                 ) : filteredRecords.length === 0 ? (
-                  <p className="founder-payroll-empty">No payroll records found</p>
+                  <p className="founder-payroll-empty">{t('founder.payroll.empty')}</p>
                 ) : (
                   <div className="founder-payroll-list">
                     {filteredRecords.map((record) => {
@@ -321,9 +341,9 @@ const FounderPayroll = () => {
                             </span>
                           </div>
                           <p className="founder-payroll-item-text">Month: {record?.month || '-'}</p>
-                          <p className="founder-payroll-item-text">Net Amount: {formatMoney(Number(record?.netAmount ?? 0))}</p>
+                          <p className="founder-payroll-item-text">{t('founder.payroll.netLabel', { amount: fmtMoney(Number(record?.netAmount ?? 0), lang) })}</p>
                           {isPaid && record?.paidAt ? (
-                            <p className="founder-payroll-item-text">Paid on: {formatDate(record.paidAt) || '-'}</p>
+                            <p className="founder-payroll-item-text">{t('founder.payroll.paidOnLabel', { date: fmtDate(record.paidAt, lang) })}</p>
                           ) : null}
                           {!isPaid ? (
                             <div className="founder-payroll-item-actions">
@@ -334,7 +354,7 @@ const FounderPayroll = () => {
                                 disabled={actionLoadingId === record._id}
                                 onClick={() => handleMarkPaid(record)}
                               >
-                                {actionLoadingId === record._id ? 'Marking...' : 'Mark Paid'}
+                                {actionLoadingId === record._id ? t('founder.payroll.marking') : t('common.markPaid')}
                               </Button>
                             </div>
                           ) : null}
@@ -347,11 +367,11 @@ const FounderPayroll = () => {
 
               <div className="founder-payroll-block">
                 <div className="founder-payroll-card-head">
-                  <h2 className="founder-payroll-block-title">Teacher salaries</h2>
+                  <h2 className="founder-payroll-block-title">{t('founder.payroll.teacherSalaries')}</h2>
                   <span className="founder-payroll-count">{teachers.length}</span>
                 </div>
                 {filteredTeachers.length === 0 ? (
-                  <p className="founder-payroll-empty">No teachers found</p>
+                  <p className="founder-payroll-empty">{t('founder.payroll.noTeachers')}</p>
                 ) : (
                   <div className="founder-payroll-list">
                     {filteredTeachers.map((teacher) => {
@@ -373,17 +393,17 @@ const FounderPayroll = () => {
                                     ? 'founder-payroll-status-unpaid'
                                     : 'founder-payroll-status-not-generated'
                               }`}>
-                                {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}
+                                {monthStatus === 'paid' ? t('common.paid') : monthStatus === 'unpaid' ? t('common.unpaid') : t('founder.payroll.notGenerated')}
                               </span>
                             ) : null}
                           </div>
-                          <p className="founder-payroll-item-text">Monthly salary: {hasSalary ? formatMoney(Number(teacher?.teacherProfile?.monthlySalary ?? 0)) : 'Not set'}</p>
-                          <p className="founder-payroll-item-text">Email: {teacher?.email || '-'}</p>
+                          <p className="founder-payroll-item-text">{t('founder.payroll.salaryLabel', { amount: hasSalary ? fmtMoney(Number(teacher?.teacherProfile?.monthlySalary ?? 0), lang) : t('founder.payroll.notSet') })}</p>
+                          <p className="founder-payroll-item-text">{t('founder.payroll.emailLabel', { email: teacher?.email || '-' })}</p>
                           {hasSalary ? (
-                            <p className="founder-payroll-item-text">This month ({currentMonth}): {monthStatus === 'paid' ? 'Paid' : monthStatus === 'unpaid' ? 'Unpaid' : 'Not generated'}</p>
+                            <p className="founder-payroll-item-text">{t('founder.payroll.thisMonthLabel', { month: fmtMonth(currentMonth, lang), status: monthStatus === 'paid' ? t('common.paid') : monthStatus === 'unpaid' ? t('common.unpaid') : t('founder.payroll.notGenerated') })}</p>
                           ) : null}
                           {hasSalary && monthStatus === 'not_generated' ? (
-                            <p className="founder-payroll-hint founder-payroll-hint--inline">Generate payroll karein</p>
+                            <p className="founder-payroll-hint founder-payroll-hint--inline">{t('founder.payroll.generateTitle')}</p>
                           ) : null}
                           <div className="founder-payroll-item-actions">
                             {hasSalary && monthStatus === 'unpaid' && monthRecord ? (
@@ -394,10 +414,10 @@ const FounderPayroll = () => {
                                 disabled={actionLoadingId === monthRecord._id}
                                 onClick={() => handleMarkPaid(monthRecord)}
                               >
-                                {actionLoadingId === monthRecord._id ? 'Marking...' : 'Mark Paid'}
+                                {actionLoadingId === monthRecord._id ? t('founder.payroll.marking') : t('common.markPaid')}
                               </Button>
                             ) : null}
-                            <Button type="button" variant="ghost" onClick={() => openSalarySheet(teacher)}>{hasSalary ? 'Edit salary' : 'Set salary'}</Button>
+                            <Button type="button" variant="ghost" onClick={() => openSalarySheet(teacher)}>{hasSalary ? t('founder.payroll.editSalary') : t('founder.payroll.setSalary')}</Button>
                           </div>
                         </div>
                       );
@@ -409,26 +429,28 @@ const FounderPayroll = () => {
           ) : null}
 
           {generateOpen ? (
-            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label="Generate payroll">
-              <button className="founder-payroll-sheet-backdrop" type="button" aria-label="Close" onClick={() => !generating && setGenerateOpen(false)} />
+            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label={t('founder.payroll.generateTitle')}>
+              <button className="founder-payroll-sheet-backdrop" type="button" aria-label={t('portal.common.close')} onClick={() => !generating && setGenerateOpen(false)} />
               <div className="founder-payroll-sheet-card">
                 <div className="founder-payroll-sheet-handle" aria-hidden="true" />
                 <header className="founder-payroll-sheet-head">
-                  <p className="founder-payroll-sheet-name">Generate payroll</p>
-                  <button className="founder-payroll-sheet-close" type="button" aria-label="Close" onClick={() => !generating && setGenerateOpen(false)} disabled={generating}>
+                  <p className="founder-payroll-sheet-name">{t('founder.payroll.generateTitle')}</p>
+                  <button className="founder-payroll-sheet-close" type="button" aria-label={t('portal.common.close')} onClick={() => !generating && setGenerateOpen(false)} disabled={generating}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 </header>
                 <form className="founder-payroll-sheet-form" onSubmit={handleGenerate}>
                   <div className="founder-payroll-sheet-body">
-                    {error ? <Banner type="error">{error?.message || 'Could not generate payroll.'}</Banner> : null}
+                    {error ? <Banner type="error">{error?.message || t('founder.payroll.generateError')}</Banner> : null}
+          {success ? <Banner type="success">{success}</Banner> : null}
                     <div className="founder-payroll-generate-field">
-                      <label className="founder-payroll-generate-label" htmlFor="founder-payroll-month">Month (YYYY-MM)</label>
+                      <label className="founder-payroll-generate-label" htmlFor="founder-payroll-month">{t('founder.payroll.monthField')}</label>
                       <input id="founder-payroll-month" className="founder-payroll-generate-input" type="month" value={month} onChange={(event) => setMonth(event.target.value)} required />
                     </div>
                   </div>
                   <div className="founder-payroll-sheet-footer">
-                    <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={generating}>{generating ? 'Generating...' : 'Generate'}</Button>
+                    <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={generating}>{generating ? t('founder.payroll.generating') : t('founder.payroll.generate')}</Button>
+                    <Button type="button" variant="ghost" className="founder-payroll-sheet-submit" onClick={() => !generating && setGenerateOpen(false)} disabled={generating}>{t('common.cancel')}</Button>
                   </div>
                 </form>
               </div>
@@ -436,13 +458,13 @@ const FounderPayroll = () => {
           ) : null}
 
           {salaryTarget ? (
-            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label="Set salary">
-              <button className="founder-payroll-sheet-backdrop" type="button" aria-label="Close" onClick={closeSalarySheet} />
+            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label={t('founder.payroll.setSalary')}>
+              <button className="founder-payroll-sheet-backdrop" type="button" aria-label={t('portal.common.close')} onClick={closeSalarySheet} />
               <div className="founder-payroll-sheet-card">
                 <div className="founder-payroll-sheet-handle" aria-hidden="true" />
                 <header className="founder-payroll-sheet-head">
-                  <p className="founder-payroll-sheet-name">Set salary</p>
-                  <button className="founder-payroll-sheet-close" type="button" aria-label="Close" onClick={closeSalarySheet} disabled={savingSalary || reauthLoading}>
+                  <p className="founder-payroll-sheet-name">{(Number(salaryTarget?.teacherProfile?.monthlySalary) > 0) ? t('founder.payroll.editSalaryTitle') : t('founder.payroll.setSalary')}</p>
+                  <button className="founder-payroll-sheet-close" type="button" aria-label={t('portal.common.close')} onClick={closeSalarySheet} disabled={savingSalary || reauthLoading}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 </header>
@@ -453,7 +475,7 @@ const FounderPayroll = () => {
                       <p className="founder-payroll-item-text">Teacher: {salaryTarget?.name || '—'}</p>
                       {saveError ? <Banner type="error">{saveError?.message || 'Could not save salary.'}</Banner> : null}
                       <div className="founder-payroll-generate-field">
-                        <label className="founder-payroll-generate-label" htmlFor="founder-salary-input">Monthly salary</label>
+                        <label className="founder-payroll-generate-label" htmlFor="founder-salary-input">{t('founder.payroll.monthlySalary')}</label>
                         <input id="founder-salary-input" className="founder-payroll-generate-input" type="number" min="0" value={salaryValue} onChange={(event) => setSalaryValue(event.target.value)} />
                       </div>
                     </div>
@@ -466,18 +488,18 @@ const FounderPayroll = () => {
                     <div className="founder-payroll-sheet-body">
                       <p className="founder-payroll-item-text">Teacher: {salaryTarget?.name || '—'}</p>
                       {saveError ? <Banner type="error">{saveError?.message || 'Could not save salary.'}</Banner> : null}
-                      <p className="founder-dashboard-reauth-text">Re-authentication required. Enter codes sent to your email/authenticator.</p>
+                      <p className="founder-dashboard-reauth-text">{t('founder.payroll.reauthText')}</p>
                       <div className="founder-dashboard-reauth-field">
-                        <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-email-code">Email code</label>
+                        <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-email-code">{t('founder.payroll.emailCode')}</label>
                         <input id="founder-reauth-email-code" className="founder-dashboard-reauth-input" type="text" inputMode="numeric" maxLength={6} value={reauthEmailCode} onChange={(event) => setReauthEmailCode(event.target.value.replace(/\D/g, ''))} placeholder="123456" />
                       </div>
                       <div className="founder-dashboard-reauth-field">
-                        <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-totp-code">Authenticator code</label>
+                        <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-totp-code">{t('founder.payroll.authCode')}</label>
                         <input id="founder-reauth-totp-code" className="founder-dashboard-reauth-input" type="text" inputMode="numeric" maxLength={6} value={reauthTotpCode} onChange={(event) => setReauthTotpCode(event.target.value.replace(/\D/g, ''))} placeholder="123456" />
                       </div>
                     </div>
                     <div className="founder-payroll-sheet-footer">
-                      <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={reauthLoading}>{reauthLoading ? 'Verifying...' : 'Verify & Save'}</Button>
+                      <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={reauthLoading}>{reauthLoading ? t('founder.payroll.verifying') : 'Verify & Save'}</Button>
                     </div>
                   </form>
                 )}
@@ -486,13 +508,13 @@ const FounderPayroll = () => {
           ) : null}
 
           {showStandaloneReauth ? (
-            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label="Re-authentication required">
-              <button className="founder-payroll-sheet-backdrop" type="button" aria-label="Close" onClick={closeReauthSheet} />
+            <div className="founder-payroll-sheet is-open" role="dialog" aria-modal="true" aria-label={t('founder.payroll.reauthTitle')}>
+              <button className="founder-payroll-sheet-backdrop" type="button" aria-label={t('portal.common.close')} onClick={closeReauthSheet} />
               <div className="founder-payroll-sheet-card">
                 <div className="founder-payroll-sheet-handle" aria-hidden="true" />
                 <header className="founder-payroll-sheet-head">
-                  <p className="founder-payroll-sheet-name">Verify to continue</p>
-                  <button className="founder-payroll-sheet-close" type="button" aria-label="Close" onClick={closeReauthSheet} disabled={reauthLoading}>
+                  <p className="founder-payroll-sheet-name">{t('founder.payroll.verifyContinue')}</p>
+                  <button className="founder-payroll-sheet-close" type="button" aria-label={t('portal.common.close')} onClick={closeReauthSheet} disabled={reauthLoading}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 </header>
@@ -500,18 +522,18 @@ const FounderPayroll = () => {
                   <div className="founder-payroll-sheet-body">
                     {pendingAction?.label ? <p className="founder-payroll-item-text">Action: {pendingAction.label}</p> : null}
                     {saveError ? <Banner type="error">{saveError?.message || 'Could not verify.'}</Banner> : null}
-                    <p className="founder-dashboard-reauth-text">Re-authentication required. Enter codes sent to your email/authenticator.</p>
+                    <p className="founder-dashboard-reauth-text">{t('founder.payroll.reauthText')}</p>
                     <div className="founder-dashboard-reauth-field">
-                      <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-email-code-standalone">Email code</label>
+                      <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-email-code-standalone">{t('founder.payroll.emailCode')}</label>
                       <input id="founder-reauth-email-code-standalone" className="founder-dashboard-reauth-input" type="text" inputMode="numeric" maxLength={6} value={reauthEmailCode} onChange={(event) => setReauthEmailCode(event.target.value.replace(/\D/g, ''))} placeholder="123456" />
                     </div>
                     <div className="founder-dashboard-reauth-field">
-                      <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-totp-code-standalone">Authenticator code</label>
+                      <label className="founder-dashboard-reauth-label" htmlFor="founder-reauth-totp-code-standalone">{t('founder.payroll.authCode')}</label>
                       <input id="founder-reauth-totp-code-standalone" className="founder-dashboard-reauth-input" type="text" inputMode="numeric" maxLength={6} value={reauthTotpCode} onChange={(event) => setReauthTotpCode(event.target.value.replace(/\D/g, ''))} placeholder="123456" />
                     </div>
                   </div>
                   <div className="founder-payroll-sheet-footer">
-                    <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={reauthLoading}>{reauthLoading ? 'Verifying...' : 'Verify & Continue'}</Button>
+                    <Button type="submit" variant="primary" className="founder-payroll-sheet-submit" disabled={reauthLoading}>{reauthLoading ? t('founder.payroll.verifying') : 'Verify & Continue'}</Button>
                   </div>
                 </form>
               </div>

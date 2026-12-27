@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -15,6 +16,7 @@ import './AdminTeamMembers.css';
 const STANDARD_ROLES = ['Founder', 'Arabic Teacher', 'Quranic Teacher'];
 
 const AdminTeamMembers = () => {
+  const t = useTranslate();
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -141,7 +143,7 @@ const AdminTeamMembers = () => {
     try {
       const trimmedPhotoUrl = photoUrl.trim();
       if (trimmedPhotoUrl && !/^https?:\/\//i.test(trimmedPhotoUrl)) {
-        setError(new Error('Photo URL must start with http:// or https://'));
+        setError(new Error(t('admin.teamMembers.photoUrlError')));
         return;
       }
       const finalRoleEn = isCustomRole ? (customRoleEn.trim() || roleEn.trim()) : (roleEn.trim());
@@ -164,11 +166,11 @@ const AdminTeamMembers = () => {
       let createdId = null;
       if (editingId) {
         await updateTeamMember(editingId, body);
-        setSuccess('Team member updated.');
+        setSuccess(t('admin.teamMembers.updated'));
       } else {
         const response = await createTeamMember(body);
         createdId = response?.data?.id || response?.data?._id || null;
-        setSuccess('Team member created.');
+        setSuccess(t('admin.teamMembers.created'));
       }
       closePanel();
       // Create ke baad list upar: search reset + reload (naya item top par)
@@ -182,7 +184,7 @@ const AdminTeamMembers = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this team member?')) return;
+    if (!window.confirm(t('admin.teamMembers.deleteConfirm'))) return;
     setError(null);
     try {
       await deleteTeamMember(id);
@@ -200,20 +202,20 @@ const AdminTeamMembers = () => {
     query,
   )), [members, query]);
 
-  const panelTitle = editingId ? 'Edit team member' : 'Create team member';
+  const panelTitle = editingId ? t('admin.teamMembers.editTitle') : t('admin.teamMembers.createTitle');
 
   return (
     <section className="admin-team-members">
       <div className="admin-team-members-container">
         <header className="admin-team-members-head">
-          <h1 className="admin-team-members-title">Team Members</h1>
+          <h1 className="admin-team-members-title" >{t('admin.teamMembers.title')}</h1>
           <Button variant="primary" className="admin-team-members-create" onClick={openCreate}>
-            + Create
+            {t('common.create')}
           </Button>
         </header>
 
         {!panelOpen && error ? (
-          <Banner type="error">{error?.message || 'We could not load team members. Please try again.'}</Banner>
+          <Banner type="error">{error?.message || t('admin.teamMembers.loadError')}</Banner>
         ) : null}
 
         {!panelOpen && success ? (
@@ -229,7 +231,7 @@ const AdminTeamMembers = () => {
               id="admin-team-members-search"
               value={query}
               onChange={setQuery}
-              placeholder="Search by name or role"
+              placeholder={t('admin.teamMembers.searchPlaceholder')}
               ariaLabel="Search team members by name or role"
             />
 
@@ -250,15 +252,15 @@ const AdminTeamMembers = () => {
                     <PortalCard
                       key={id}
                       title={member.name?.en}
-                      status={member.isVisible ? 'visible' : 'hidden'}
+                      status={member.isVisible ? t('status.visible') : t('status.hidden')}
                       tone={member.isVisible ? 'ok' : 'muted'}
                       chips={[
-                        `Role: ${member.roleTitle?.en || '—'}`,
-                        `Order: ${member.order}`,
+                        t('admin.teamMembers.roleLabel', { role: member.roleTitle?.en || '—' }),
+                        t('admin.teamMembers.orderLabel', { order: member.order ?? '-' }),
                       ]}
                       selected={isSelected}
                       onClick={() => handleEdit(member)}
-                      aria-label={`Edit ${member.name?.en || 'team member'}`}
+                      aria-label={t('admin.teamMembers.edit')}
                       actions={
                         <>
                           <Button
@@ -268,7 +270,7 @@ const AdminTeamMembers = () => {
                               handleEdit(member);
                             }}
                           >
-                            Edit
+                            {t('common.edit')}
                           </Button>
                           <Button
                             variant="ghost"
@@ -277,7 +279,7 @@ const AdminTeamMembers = () => {
                               handleDelete(id);
                             }}
                           >
-                            Delete
+                            {t('common.delete')}
                           </Button>
                         </>
                       }
@@ -293,7 +295,7 @@ const AdminTeamMembers = () => {
             <button
               className="admin-team-members-panel-backdrop"
               type="button"
-              aria-label="Close form"
+              aria-label={t('admin.teamMembers.closeForm')}
               onClick={closePanel}
             />
             <div className="admin-team-members-panel-card glass-card">
@@ -302,7 +304,7 @@ const AdminTeamMembers = () => {
                 <button
                   className="admin-team-members-panel-close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={closePanel}
                 >
                   <svg
@@ -319,24 +321,24 @@ const AdminTeamMembers = () => {
               </div>
 
               {error ? (
-                <Banner type="error">{error?.message || 'We could not save team member. Please try again.'}</Banner>
+                <Banner type="error">{error?.message || t('admin.teamMembers.saveError')}</Banner>
               ) : null}
 
               <form className="admin-team-members-form" onSubmit={handleSubmit}>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="name-en">Name (EN)</label>
+                  <label className="admin-team-members-label" htmlFor="name-en">{t('admin.teamMembers.nameEn')}</label>
                   <input id="name-en" className="admin-team-members-input" type="text" value={nameEn} onChange={(e) => setNameEn(e.target.value)} required />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="name-ur">Name (UR)</label>
+                  <label className="admin-team-members-label" htmlFor="name-ur">{t('admin.teamMembers.nameUr')}</label>
                   <input id="name-ur" className="admin-team-members-input" type="text" value={nameUr} onChange={(e) => setNameUr(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="name-ar">Name (AR)</label>
+                  <label className="admin-team-members-label" htmlFor="name-ar">{t('admin.teamMembers.nameAr')}</label>
                   <input id="name-ar" className="admin-team-members-input" type="text" value={nameAr} onChange={(e) => setNameAr(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="role-en">Role Title (EN)</label>
+                  <label className="admin-team-members-label" htmlFor="role-en">{t('admin.teamMembers.roleEn')}</label>
                   <select
                     id="role-en"
                     className="admin-team-members-input"
@@ -353,10 +355,10 @@ const AdminTeamMembers = () => {
                     }}
                     required
                   >
-                    <option value="Founder">Founder</option>
-                    <option value="Arabic Teacher">Arabic Teacher</option>
-                    <option value="Quranic Teacher">Quranic Teacher</option>
-                    <option value="Other">Other</option>
+                    <option value="Founder" >{t('admin.teamMembers.roleFounder')}</option>
+                    <option value="Arabic Teacher" >{t('admin.teamMembers.roleArabicTeacher')}</option>
+                    <option value="Quranic Teacher" >{t('admin.teamMembers.roleQuranicTeacher')}</option>
+                    <option value="Other" >{t('admin.teamMembers.roleOther')}</option>
                   </select>
                   {isCustomRole ? (
                     <input
@@ -367,39 +369,39 @@ const AdminTeamMembers = () => {
                         setCustomRoleEn(event.target.value);
                         setRoleEn(event.target.value);
                       }}
-                      placeholder="Enter custom role"
+                      placeholder={t('admin.teamMembers.customRolePlaceholder')}
                     />
                   ) : null}
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="role-ur">Role Title (UR)</label>
+                  <label className="admin-team-members-label" htmlFor="role-ur">{t('admin.teamMembers.roleUr')}</label>
                   <input id="role-ur" className="admin-team-members-input" type="text" value={roleUr} onChange={(e) => setRoleUr(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="role-ar">Role Title (AR)</label>
+                  <label className="admin-team-members-label" htmlFor="role-ar">{t('admin.teamMembers.roleAr')}</label>
                   <input id="role-ar" className="admin-team-members-input" type="text" value={roleAr} onChange={(e) => setRoleAr(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="bio">Bio</label>
+                  <label className="admin-team-members-label" htmlFor="bio">{t('admin.teamMembers.bio')}</label>
                   <textarea id="bio" className="admin-team-members-input" rows={3} value={bio} onChange={(e) => setBio(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="photo-url">Photo URL</label>
+                  <label className="admin-team-members-label" htmlFor="photo-url">{t('admin.teamMembers.photoUrl')}</label>
                   <input id="photo-url" className="admin-team-members-input" type="text" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} />
                 </div>
                 <div className="admin-team-members-field admin-team-members-checkbox">
                   <label className="admin-team-members-label">
                     <input type="checkbox" checked={isVisible} onChange={(e) => setIsVisible(e.target.checked)} />
-                    Visible
+                    {t('status.visible')}
                   </label>
                 </div>
                 <div className="admin-team-members-field">
-                  <label className="admin-team-members-label" htmlFor="order">Order</label>
+                  <label className="admin-team-members-label" htmlFor="order">{t('admin.teamMembers.order')}</label>
                   <input id="order" className="admin-team-members-input" type="number" value={order} onChange={(e) => setOrder(e.target.value)} />
                 </div>
                 <div className="admin-team-members-actions">
                   <Button type="submit" variant="primary" disabled={saving}>
-                    {saving ? 'Saving...' : editingId ? 'Update' : 'Create'}
+                    {saving ? t('portal.common.saving') : (editingId ? t('common.edit') : t('common.create'))}
                   </Button>
                   <Button type="button" variant="ghost" onClick={closePanel}>
                     Cancel

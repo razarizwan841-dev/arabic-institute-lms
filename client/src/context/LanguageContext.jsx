@@ -1,12 +1,20 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { t, tf } from '../i18n';
 
 const LanguageContext = createContext(null);
 
+const STORAGE_KEY = 'public_lang';
+const SUPPORTED = ['en', 'ur', 'ar'];
+
 const getInitialLang = () => {
-  const savedLang = localStorage.getItem('lang');
-  if (savedLang === 'ur' || savedLang === 'ar') {
-    return savedLang;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (SUPPORTED.includes(saved)) return saved;
+    // Migrate legacy key (kept separate from portal_lang).
+    const legacy = localStorage.getItem('lang');
+    if (SUPPORTED.includes(legacy)) return legacy;
+  } catch {
+    // ignore
   }
   return 'en';
 };
@@ -14,14 +22,14 @@ const getInitialLang = () => {
 const LanguageContextProvider = ({ children }) => {
   const [lang, setLang] = useState(getInitialLang);
 
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
-  }, [lang]);
-
   const changeLanguage = (nextLang) => {
-    setLang(nextLang);
-    localStorage.setItem('lang', nextLang);
+    const safe = SUPPORTED.includes(nextLang) ? nextLang : 'en';
+    setLang(safe);
+    try {
+      localStorage.setItem(STORAGE_KEY, safe);
+    } catch {
+      // ignore
+    }
   };
 
   const value = { lang, setLang: changeLanguage, t, tf };

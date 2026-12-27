@@ -40,10 +40,7 @@
   color: var(--text);
   line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   min-width: 0;
-  max-width: 46vw;
 }
 
 .navbar-brand-text {
@@ -321,15 +318,37 @@
 }
 
 .navbar-drawer-lang-label {
-  font-size: 13px;
+  margin: 0;
+  font-size: 12px;
   font-weight: 600;
   color: #475569;
 }
 
-.navbar-language--drawer {
+.navbar-drawer-lang-row {
+  display: flex;
+  gap: 8px;
   width: 100%;
-  min-height: 48px;
-  height: 48px;
+}
+
+.navbar-drawer-lang-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  padding-inline: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: transparent;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navbar-drawer-lang-btn.is-active {
+  background: #34d399;
+  border-color: #34d399;
+  color: #022c22;
 }
 
 /* ---------- Tablet and up ---------- */
@@ -376,6 +395,8 @@
 [data-theme='dark'] .navbar-drawer-link:hover { background: #14233a; color: #f1f5f9; }
 [data-theme='dark'] .navbar-drawer-link.is-active { color: #6ee7b7; background: rgba(16,185,129,0.12); border-left-color: #10b981; }
 [data-theme='dark'] .navbar-drawer-lang-label { color: #94a3b8; }
+[data-theme='dark'] .navbar-drawer-lang-btn { background: #0f1a2b; border-color: #334155; color: #e2e8f0; }
+[data-theme='dark'] .navbar-drawer-lang-btn.is-active { background: #34d399; border-color: #34d399; color: #022c22; }
 
 /* ============================================================
    UX-S1: Portal navigation (UI_DECISIONS.md section 2)
@@ -547,6 +568,58 @@ body.portal-nav .public-shell {
 .portal-more-item.is-active {
   background: var(--surface);
   color: var(--emerald);
+}
+
+.portal-more-lang {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.portal-more-lang-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.portal-more-lang-row {
+  display: flex;
+  gap: 8px;
+}
+
+.portal-more-lang-row--grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.portal-more-lang-btn {
+  min-height: 44px;
+  height: 44px;
+  border: 0;
+  border-inline-end: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.portal-more-lang-btn:last-child {
+  border-inline-end: 0;
+}
+
+.portal-more-lang-btn.is-active {
+  background: rgba(15, 138, 95, 0.12);
+  color: var(--emerald);
+  box-shadow: inset 0 0 0 1px rgba(15, 138, 95, 0.35);
 }
 
 .portal-side {

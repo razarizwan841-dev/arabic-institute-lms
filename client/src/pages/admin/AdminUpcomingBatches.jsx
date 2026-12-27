@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -11,14 +12,27 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './AdminUpcomingBatches.css';
 
-const formatDate = (value) => {
-  if (!value) return '—';
+const getLocale = (lang) => (lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar-SA' : 'en-US');
+const getLang = () => {
+  if (typeof document === 'undefined') return 'en';
+  return document.documentElement.lang || 'en';
+};
+
+const toIsoDate = (value) => {
+  if (!value) return '';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '';
   return date.toISOString().split('T')[0];
 };
 
-// STEP CREATE-UB-TM – level ka display text (card + search dono ke liye)
+const formatDisplayDate = (value, lang) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat(getLocale(lang), { year: 'numeric', month: 'short', day: 'numeric' }).format(date);
+};
+
+// STEP CREATE-UB-TM — level ka display text (card + search dono ke liye)
 const levelText = (batch) => {
   const level = batch?.levelId;
   if (level && typeof level === 'object') {
@@ -30,6 +44,8 @@ const levelText = (batch) => {
 };
 
 const AdminUpcomingBatches = () => {
+  const t = useTranslate();
+  const lang = getLang();
   const [levels, setLevels] = useState([]);
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -37,9 +53,9 @@ const AdminUpcomingBatches = () => {
   const [success, setSuccess] = useState(null);
   const [editingId, setEditingId] = useState(null);
 
-  // STEP CREATE-UB-TM – create/edit sheet (mobile: neeche se, laptop: side panel)
+  // STEP CREATE-UB-TM — create/edit sheet (mobile: neeche se, laptop: side panel)
   const [panelOpen, setPanelOpen] = useState(false);
-  // STEP CREATE-UB-TM – search (title / level)
+  // STEP CREATE-UB-TM — search (title / level)
   const [query, setQuery] = useState('');
   // STEP UPCOMING-MANAGE — visibility filter (All / Visible / Hidden)
   const [visibility, setVisibility] = useState('all');
@@ -114,7 +130,7 @@ const AdminUpcomingBatches = () => {
     setTitleUr(batch.title?.ur || '');
     setTitleAr(batch.title?.ar || '');
     setLevelId(batch.levelId?._id || batch.levelId || '');
-    setStartDate(formatDate(batch.startDate));
+    setStartDate(toIsoDate(batch.startDate));
     setIsActive(batch.isActive !== false);
     setSuccess(null);
     setPanelOpen(true);
@@ -151,11 +167,11 @@ const AdminUpcomingBatches = () => {
       let createdId = null;
       if (editingId) {
         await updateUpcomingBatch(editingId, body);
-        setSuccess('Upcoming batch updated.');
+        setSuccess(t('admin.upcomingBatches.updated'));
       } else {
         const response = await createUpcomingBatch(body);
         createdId = response?.data?.id || response?.data?._id || null;
-        setSuccess('Upcoming batch created.');
+        setSuccess(t('admin.upcomingBatches.created'));
       }
       closePanel();
       // Create ke baad list upar: search reset + reload (naya item top par)
@@ -169,7 +185,7 @@ const AdminUpcomingBatches = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this upcoming batch?')) return;
+    if (!window.confirm(t('admin.upcomingBatches.deleteConfirm'))) return;
     setError(null);
     try {
       await deleteUpcomingBatch(id);
@@ -189,13 +205,13 @@ const AdminUpcomingBatches = () => {
         const itemId = item.id || item._id;
         return String(itemId) === String(id) ? { ...item, isHidden: next } : item;
       }));
-      setSuccess(next ? 'Upcoming batch hidden.' : 'Upcoming batch is now visible.');
+      setSuccess(next ? t('admin.upcomingBatches.hidden') : t('admin.upcomingBatches.visible'));
     } catch (err) {
       setError(err);
     }
   };
 
-  // STEP CREATE-UB-TM + CARDS-SEARCH – search: title (en/ur/ar) ya level
+  // STEP CREATE-UB-TM + CARDS-SEARCH — search: title (en/ur/ar) ya level
   // (matchesQuery = normalizeText-based, utils/normalizeText.js)
   const visibleBatches = useMemo(() => batches.filter((batch) => {
     if (visibility === 'visible' && batch.isHidden) return false;
@@ -206,20 +222,20 @@ const AdminUpcomingBatches = () => {
     );
   }), [batches, query, visibility]);
 
-  const panelTitle = editingId ? 'Edit upcoming batch' : 'Create upcoming batch';
+  const panelTitle = editingId ? t('admin.upcomingBatches.editTitle') : t('admin.upcomingBatches.createTitle');
 
   return (
     <section className="admin-upcoming-batches">
       <div className="admin-upcoming-batches-container">
         <header className="admin-upcoming-batches-head">
-          <h1 className="admin-upcoming-batches-title">Upcoming Batches</h1>
+          <h1 className="admin-upcoming-batches-title">{t('admin.upcomingBatches.title')}</h1>
           <Button variant="primary" className="admin-upcoming-batches-create" onClick={openCreate}>
-            + Create
+            {t('admin.upcomingBatches.createCta')}
           </Button>
         </header>
 
         {!panelOpen && error ? (
-          <Banner type="error">{error?.message || 'We could not load upcoming batches. Please try again.'}</Banner>
+          <Banner type="error">{error?.message || t('admin.upcomingBatches.loadError')}</Banner>
         ) : null}
 
         {!panelOpen && success ? (
@@ -235,19 +251,23 @@ const AdminUpcomingBatches = () => {
               id="admin-upcoming-batches-search"
               value={query}
               onChange={setQuery}
-              placeholder="Search by title or level"
-              ariaLabel="Search upcoming batches by title or level"
+              placeholder={t('admin.upcomingBatches.searchPlaceholder')}
+              ariaLabel={t('admin.upcomingBatches.searchAria')}
             />
-            <div className="admin-upcoming-batches-filters" aria-label="Visibility filter">
-              {['all', 'visible', 'hidden'].map((key) => (
+            <div className="admin-upcoming-batches-filters" aria-label={t('admin.upcomingBatches.filterAria')}>
+              {[
+                { key: 'all', label: t('admin.upcomingBatches.filterAll') },
+                { key: 'visible', label: t('admin.upcomingBatches.filterVisible') },
+                { key: 'hidden', label: t('admin.upcomingBatches.filterHidden') },
+              ].map((item) => (
                 <button
-                  key={key}
+                  key={item.key}
                   type="button"
-                  className={`admin-upcoming-batches-filter${visibility === key ? ' is-active' : ''}`}
-                  aria-pressed={visibility === key}
-                  onClick={() => setVisibility(key)}
+                  className={`admin-upcoming-batches-filter${visibility === item.key ? ' is-active' : ''}`}
+                  aria-pressed={visibility === item.key}
+                  onClick={() => setVisibility(item.key)}
                 >
-                  {key === 'all' ? 'All' : key === 'visible' ? 'Visible' : 'Hidden'}
+                  {item.label}
                 </button>
               ))}
             </div>
@@ -256,7 +276,7 @@ const AdminUpcomingBatches = () => {
 
             {!loading && visibleBatches.length === 0 ? (
               <p className="admin-upcoming-batches-empty">
-                {batches.length === 0 ? 'No upcoming batches' : 'No upcoming batches match this search'}
+                {batches.length === 0 ? t('admin.upcomingBatches.empty') : t('admin.upcomingBatches.noMatch')}
               </p>
             ) : null}
 
@@ -266,19 +286,20 @@ const AdminUpcomingBatches = () => {
                   const id = batch.id || batch._id;
                   const isSelected = editingId === id;
                   const hidden = Boolean(batch.isHidden);
+                  const levelValue = levelText(batch) || '-';
                   return (
                     <PortalCard
                       key={id}
-                      title={batch.title?.en}
-                      status={hidden ? 'Hidden' : (batch.isActive ? 'active' : 'paused')}
+                      title={batch.title?.en || batch.title?.ur || batch.title?.ar || '-'}
+                      status={hidden ? t('admin.upcomingBatches.statusHidden') : (batch.isActive ? t('admin.upcomingBatches.statusActive') : t('admin.upcomingBatches.statusPaused'))}
                       tone={hidden ? 'muted' : (batch.isActive ? 'ok' : 'muted')}
                       chips={[
-                        `Level: ${levelText(batch) || '-'}`,
-                        `Start: ${formatDate(batch.startDate)}`,
+                        t('admin.upcomingBatches.levelChip', { value: levelValue }),
+                        t('admin.upcomingBatches.startChip', { value: formatDisplayDate(batch.startDate, lang) }),
                       ]}
                       selected={isSelected}
                       onClick={() => handleEdit(batch)}
-                      aria-label={`Edit ${batch.title?.en || 'upcoming batch'}`}
+                      aria-label={t('admin.upcomingBatches.edit')}
                       actions={
                         <>
                           <Button
@@ -288,7 +309,7 @@ const AdminUpcomingBatches = () => {
                               handleEdit(batch);
                             }}
                           >
-                            Edit
+                            {t('admin.upcomingBatches.edit')}
                           </Button>
                           <Button
                             variant="ghost"
@@ -297,7 +318,7 @@ const AdminUpcomingBatches = () => {
                               handleToggleHidden(batch);
                             }}
                           >
-                            {hidden ? 'Show' : 'Hide'}
+                            {hidden ? t('admin.upcomingBatches.show') : t('admin.upcomingBatches.hide')}
                           </Button>
                           <Button
                             variant="ghost"
@@ -306,7 +327,7 @@ const AdminUpcomingBatches = () => {
                               handleDelete(id);
                             }}
                           >
-                            Delete
+                            {t('admin.upcomingBatches.delete')}
                           </Button>
                         </>
                       }
@@ -322,7 +343,7 @@ const AdminUpcomingBatches = () => {
             <button
               className="admin-upcoming-batches-panel-backdrop"
               type="button"
-              aria-label="Close form"
+              aria-label={t('admin.upcomingBatches.closeForm')}
               onClick={closePanel}
             />
             <div className="admin-upcoming-batches-panel-card glass-card">
@@ -331,7 +352,7 @@ const AdminUpcomingBatches = () => {
                 <button
                   className="admin-upcoming-batches-panel-close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={closePanel}
                 >
                   <svg
@@ -348,12 +369,12 @@ const AdminUpcomingBatches = () => {
               </div>
 
               {error ? (
-                <Banner type="error">{error?.message || 'We could not save upcoming batch. Please try again.'}</Banner>
+                <Banner type="error">{error?.message || t('admin.upcomingBatches.saveError')}</Banner>
               ) : null}
 
               <form className="admin-upcoming-batches-form" onSubmit={handleSubmit}>
                 <div className="admin-upcoming-batches-field">
-                  <label className="admin-upcoming-batches-label" htmlFor="title-en">Title (EN)</label>
+                  <label className="admin-upcoming-batches-label" htmlFor="title-en">{t('admin.upcomingBatches.titleEn')}</label>
                   <input
                     id="title-en"
                     className="admin-upcoming-batches-input"
@@ -364,7 +385,7 @@ const AdminUpcomingBatches = () => {
                   />
                 </div>
                 <div className="admin-upcoming-batches-field">
-                  <label className="admin-upcoming-batches-label" htmlFor="title-ur">Title (UR)</label>
+                  <label className="admin-upcoming-batches-label" htmlFor="title-ur">{t('admin.upcomingBatches.titleUr')}</label>
                   <input
                     id="title-ur"
                     className="admin-upcoming-batches-input"
@@ -374,7 +395,7 @@ const AdminUpcomingBatches = () => {
                   />
                 </div>
                 <div className="admin-upcoming-batches-field">
-                  <label className="admin-upcoming-batches-label" htmlFor="title-ar">Title (AR)</label>
+                  <label className="admin-upcoming-batches-label" htmlFor="title-ar">{t('admin.upcomingBatches.titleAr')}</label>
                   <input
                     id="title-ar"
                     className="admin-upcoming-batches-input"
@@ -384,7 +405,7 @@ const AdminUpcomingBatches = () => {
                   />
                 </div>
                 <div className="admin-upcoming-batches-field">
-                  <label className="admin-upcoming-batches-label" htmlFor="level-id">Level</label>
+                  <label className="admin-upcoming-batches-label" htmlFor="level-id">{t('admin.upcomingBatches.level')}</label>
                   <select
                     id="level-id"
                     className="admin-upcoming-batches-input"
@@ -392,14 +413,16 @@ const AdminUpcomingBatches = () => {
                     onChange={(event) => setLevelId(event.target.value)}
                     required
                   >
-                    <option value="">Select level</option>
+                    <option value="">{t('admin.upcomingBatches.selectLevel')}</option>
                     {levels.map((level) => (
-                      <option key={level.id} value={level.id}>{`Level ${level.number} - ${level.name}`}</option>
+                      <option key={level.id} value={level.id}>
+                        {t('admin.upcomingBatches.levelOption', { number: level.number, name: level.name })}
+                      </option>
                     ))}
                   </select>
                 </div>
                 <div className="admin-upcoming-batches-field">
-                  <label className="admin-upcoming-batches-label" htmlFor="start-date">Start Date</label>
+                  <label className="admin-upcoming-batches-label" htmlFor="start-date">{t('admin.upcomingBatches.startDate')}</label>
                   <input
                     id="start-date"
                     className="admin-upcoming-batches-input"
@@ -416,15 +439,15 @@ const AdminUpcomingBatches = () => {
                       checked={isActive}
                       onChange={(event) => setIsActive(event.target.checked)}
                     />
-                    Active
+                    {t('admin.upcomingBatches.active')}
                   </label>
                 </div>
                 <div className="admin-upcoming-batches-actions">
                   <Button type="submit" variant="primary" disabled={saving}>
-                    {saving ? 'Saving...' : editingId ? 'Update' : 'Create'}
+                    {saving ? t('portal.common.saving') : (editingId ? t('admin.upcomingBatches.update') : t('admin.upcomingBatches.create'))}
                   </Button>
                   <Button type="button" variant="ghost" onClick={closePanel}>
-                    Cancel
+                    {t('admin.upcomingBatches.cancel')}
                   </Button>
                 </div>
               </form>

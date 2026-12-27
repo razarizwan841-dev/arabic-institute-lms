@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -48,10 +49,10 @@ const Icon = ({ name, className = '' }) => (
   </svg>
 );
 
-const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'sent', label: 'Sent' },
-  { key: 'hidden', label: 'Hidden' },
+const FILTER_KEYS = [
+  { key: 'all', labelKey: 'common.all' },
+  { key: 'sent', labelKey: 'admin.notifications.filterSent' },
+  { key: 'hidden', labelKey: 'admin.notifications.filterHidden' },
 ];
 
 const formatDate = (value) => {
@@ -62,6 +63,8 @@ const formatDate = (value) => {
 };
 
 const AdminNotifications = () => {
+  const { t, lang } = useTranslate();
+  const filters = FILTER_KEYS.map((f) => ({ ...f, label: t(f.labelKey) }));
   // ---------- Sent list (AdminSentNotifications ka logic) ----------
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -170,7 +173,7 @@ const AdminNotifications = () => {
     setSuccess(null);
     try {
       await hideNotification(id);
-      setSuccess('Notification hidden.');
+      setSuccess(t('admin.notifications.hiddenSuccess'));
       await load();
     } catch (err) {
       setError(err);
@@ -186,7 +189,7 @@ const AdminNotifications = () => {
     setSuccess(null);
     try {
       await unhideNotification(id);
-      setSuccess('Notification unhidden.');
+      setSuccess(t('admin.notifications.unhiddenSuccess'));
       await load();
     } catch (err) {
       setError(err);
@@ -196,7 +199,7 @@ const AdminNotifications = () => {
   };
 
   const handleDelete = (notification) => {
-    if (!window.confirm('Delete this notification?')) {
+    if (!window.confirm(t('admin.notifications.deleteConfirm'))) {
       return;
     }
     setSuccess(null);
@@ -215,7 +218,7 @@ const AdminNotifications = () => {
       setSuccess(null);
       try {
         await deleteNotification(action.id, reauthToken);
-        setSuccess('Notification deleted.');
+        setSuccess(t('admin.notifications.deletedSuccess'));
         await load();
       } catch (err) {
         setError(err);
@@ -228,7 +231,7 @@ const AdminNotifications = () => {
   const handleVerifyReauth = async (event) => {
     event.preventDefault();
     if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
-      setError({ message: 'Both codes must be exactly 6 digits' });
+      setError({ message: t('admin.common.bothCodesSixDigits') });
       return;
     }
     setReauthLoading(true);
@@ -284,7 +287,7 @@ const AdminNotifications = () => {
 
       const response = await sendAdminNotification(body);
       const sentCount = response?.data?.sentCount;
-      setSuccess(`Notification sent to ${sentCount}.`);
+      setSuccess(t('admin.notifications.sentSuccess', { count: sentCount ?? 0 }));
       resetForm();
       setPanelOpen(false);
       // List refresh – naya card foran upar
@@ -314,27 +317,27 @@ const AdminNotifications = () => {
         <header className="admin-notifications-head">
           <h1 className="admin-notifications-title">
             <Icon name="bell" className="admin-notifications-title-ico" />
-            Notifications
+            {t('admin.notifications.title')}
           </h1>
           <Button
             variant="primary"
             className="admin-notifications-create"
             onClick={() => setPanelOpen(true)}
           >
+            {t('common.create')}
             <Icon name="plus" className="admin-notifications-create-ico" />
-            Create
           </Button>
         </header>
 
         {error ? (
           <Banner type="error">
-            {error?.message || 'We could not complete that action. Please try again.'}
+            {error?.message || t('admin.notifications.errorGeneric')}
           </Banner>
         ) : null}
         {success ? <Banner type="success">{success}</Banner> : null}
         {optionsError ? (
           <Banner type="error">
-            {optionsError?.message || 'We could not load the options. Please try again.'}
+            {optionsError?.message || t('admin.notifications.optionsLoadError')}
           </Banner>
         ) : null}
 
@@ -342,8 +345,8 @@ const AdminNotifications = () => {
           {/* ---------- Left: filter + sent list ---------- */}
           <div className="admin-notifications-list-col glass-card">
             <div className="admin-notifications-tools">
-              <div className="admin-notifications-chips" role="group" aria-label="Filter notifications">
-                {FILTERS.map((item) => (
+              <div className="admin-notifications-chips" role="group" aria-label={t('admin.notifications.filterAria')}>
+                {filters.map((item) => (
                   <button
                     key={item.key}
                     type="button"
@@ -360,16 +363,16 @@ const AdminNotifications = () => {
                 id="admin-notifications-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search title or message"
-                ariaLabel="Search notifications by title or message"
+                placeholder={t('admin.notifications.searchPlaceholder')}
+                ariaLabel={t('admin.notifications.searchAria')}
               />
             </div>
 
             {reauthRequired ? (
               <div className="admin-notifications-reauth">
-                <h3 className="admin-notifications-reauth-title">Re-authentication required</h3>
+                <h3 className="admin-notifications-reauth-title">{t('admin.common.reauthRequired')}</h3>
                 <p className="admin-notifications-reauth-text">
-                  Please enter the verification code sent to your email to complete this action.
+                  {t('admin.notifications.reauthText')}
                 </p>
                 <form className="admin-notifications-reauth-form" onSubmit={handleVerifyReauth}>
                   <div className="admin-notifications-reauth-field">
@@ -377,7 +380,7 @@ const AdminNotifications = () => {
                       className="admin-notifications-reauth-label"
                       htmlFor="admin-notifications-reauth-email-code"
                     >
-                      Email code
+                      {t('admin.notifications.emailCode')}
                     </label>
                     <input
                       id="admin-notifications-reauth-email-code"
@@ -397,7 +400,7 @@ const AdminNotifications = () => {
                       className="admin-notifications-reauth-label"
                       htmlFor="admin-notifications-reauth-totp-code"
                     >
-                      Authenticator code
+                      {t('admin.notifications.authCode')}
                     </label>
                     <input
                       id="admin-notifications-reauth-totp-code"
@@ -418,7 +421,7 @@ const AdminNotifications = () => {
                     className="admin-notifications-reauth-verify"
                     disabled={reauthLoading}
                   >
-                    {reauthLoading ? 'Verifying...' : 'Verify'}
+                    {reauthLoading ? t('admin.notifications.verifying') : t('admin.notifications.verify')}
                   </Button>
                   <button
                     type="button"
@@ -435,7 +438,7 @@ const AdminNotifications = () => {
 
             {!loading && visibleNotifications.length === 0 ? (
               <p className="admin-notifications-empty">
-                {notifications.length === 0 ? 'No sent notifications' : 'No notifications match'}
+                {notifications.length === 0 ? t('admin.notifications.empty') : t('admin.notifications.noMatch')}
               </p>
             ) : null}
 
@@ -447,11 +450,11 @@ const AdminNotifications = () => {
                     <PortalCard
                       key={id}
                       title={notification.title || targetLabel(notification)}
-                      status={notification.isHidden ? 'hidden' : 'sent'}
+                      status={notification.isHidden ? t('status.hidden') : t('status.sent')}
                       tone={notification.isHidden ? 'muted' : 'ok'}
                       chips={[
                         notification.title ? targetLabel(notification) : '',
-                        formatDate(notification.createdAt),
+                        formatDate(notification.createdAt, lang),
                         notification.senderName || '',
                       ]}
                       dimmed={notification.isHidden}
@@ -463,7 +466,7 @@ const AdminNotifications = () => {
                               disabled={actionId === id}
                               onClick={() => handleUnhide(notification)}
                             >
-                              {actionId === id ? 'Unhiding...' : 'Unhide'}
+                              {actionId === id ? t('admin.notifications.unhiding') : t('admin.notifications.unhide')}
                             </Button>
                           ) : (
                             <Button
@@ -471,7 +474,7 @@ const AdminNotifications = () => {
                               disabled={actionId === id}
                               onClick={() => handleHide(notification)}
                             >
-                              {actionId === id ? 'Hiding...' : 'Hide'}
+                              {actionId === id ? t('admin.notifications.hiding') : t('admin.notifications.hide')}
                             </Button>
                           )}
                           <Button
@@ -479,7 +482,7 @@ const AdminNotifications = () => {
                             disabled={actionId === id}
                             onClick={() => handleDelete(notification)}
                           >
-                            Delete
+                            {t('common.delete')}
                           </Button>
                         </>
                       )}
@@ -497,16 +500,16 @@ const AdminNotifications = () => {
             <button
               className="admin-notifications-panel-backdrop"
               type="button"
-              aria-label="Close create panel"
+              aria-label={t('admin.notifications.closeCreatePanel')}
               onClick={() => setPanelOpen(false)}
             />
             <div className="admin-notifications-panel-card glass-card">
               <div className="admin-notifications-panel-head">
-                <h2 className="admin-notifications-panel-title">Create notification</h2>
+                <h2 className="admin-notifications-panel-title">{t('admin.notifications.createTitle')}</h2>
                 <button
                   className="admin-notifications-panel-close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t('portal.common.close')}
                   onClick={() => setPanelOpen(false)}
                 >
                   <Icon name="x" />
@@ -518,7 +521,7 @@ const AdminNotifications = () => {
               <form className="admin-notifications-form" onSubmit={handleSubmit}>
                 <div className="admin-notifications-field">
                   <label className="admin-notifications-label" htmlFor="admin-notif-target-type">
-                    Target
+                    {t('admin.notifications.target')}
                   </label>
                   <select
                     id="admin-notif-target-type"
@@ -532,17 +535,17 @@ const AdminNotifications = () => {
                     }}
                     required
                   >
-                    <option value="student">Student</option>
-                    <option value="batch">Batch</option>
-                    <option value="teacher">Teacher</option>
-                    <option value="all">All</option>
+                    <option value="student">{t('admin.notifications.audienceStudent')}</option>
+                    <option value="batch">{t('admin.notifications.audienceBatch')}</option>
+                    <option value="teacher">{t('admin.notifications.audienceTeacher')}</option>
+                    <option value="all">{t('admin.notifications.audienceAll')}</option>
                   </select>
                 </div>
 
                 {targetType === 'student' ? (
                   <div className="admin-notifications-field">
                     <label className="admin-notifications-label" htmlFor="admin-notif-student-id">
-                      Student
+                      {t('admin.notifications.student')}
                     </label>
                     <select
                       id="admin-notif-student-id"
@@ -551,7 +554,7 @@ const AdminNotifications = () => {
                       onChange={(event) => setStudentId(event.target.value)}
                       required
                     >
-                      <option value="">Student chunein</option>
+                      <option value="">{t('admin.notify.selectStudent')}</option>
                       {options.students.map((student) => (
                         <option key={student.id} value={student.id}>
                           {student.name}
@@ -564,7 +567,7 @@ const AdminNotifications = () => {
                 {targetType === 'batch' ? (
                   <div className="admin-notifications-field">
                     <label className="admin-notifications-label" htmlFor="admin-notif-batch-id">
-                      Batch
+                      {t('admin.notifications.batch')}
                     </label>
                     <select
                       id="admin-notif-batch-id"
@@ -573,7 +576,7 @@ const AdminNotifications = () => {
                       onChange={(event) => setBatchId(event.target.value)}
                       required
                     >
-                      <option value="">Batch chunein</option>
+                      <option value="">{t('admin.notify.selectBatch')}</option>
                       {options.batches.map((batch) => (
                         <option key={batch.id} value={batch.id}>
                           {`${batch.name} - ${batch.levelName || ''}`}
@@ -586,7 +589,7 @@ const AdminNotifications = () => {
                 {targetType === 'teacher' ? (
                   <div className="admin-notifications-field">
                     <label className="admin-notifications-label" htmlFor="admin-notif-teacher-id">
-                      Teacher
+                      {t('admin.notifications.teacher')}
                     </label>
                     <select
                       id="admin-notif-teacher-id"
@@ -595,7 +598,7 @@ const AdminNotifications = () => {
                       onChange={(event) => setTeacherId(event.target.value)}
                       required
                     >
-                      <option value="">Teacher chunein</option>
+                      <option value="">{t('admin.notify.selectTeacher')}</option>
                       {options.teachers.map((teacher) => (
                         <option key={teacher.id} value={teacher.id}>
                           {teacher.name}
@@ -607,7 +610,7 @@ const AdminNotifications = () => {
 
                 <div className="admin-notifications-field">
                   <label className="admin-notifications-label" htmlFor="admin-notif-title">
-                    Title
+                    {t('admin.notifications.titleLabel')}
                   </label>
                   <input
                     id="admin-notif-title"
@@ -622,7 +625,7 @@ const AdminNotifications = () => {
 
                 <div className="admin-notifications-field">
                   <label className="admin-notifications-label" htmlFor="admin-notif-message">
-                    Message
+                    {t('admin.notifications.messageLabel')}
                   </label>
                   <textarea
                     id="admin-notif-message"
@@ -637,7 +640,7 @@ const AdminNotifications = () => {
 
                 <div className="admin-notifications-form-actions">
                   <Button type="submit" variant="primary" disabled={sending}>
-                    {sending ? 'Sending...' : 'Send'}
+                    {sending ? t('admin.notifications.sending') : t('admin.notifications.send')}
                   </Button>
                 </div>
               </form>

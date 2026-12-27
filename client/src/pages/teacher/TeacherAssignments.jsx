@@ -13,19 +13,20 @@ import '../../components/teacher/TargetPicker.css';
 import './TeacherAssignments.css';
 
 const ASSIGNMENT_TARGET_TYPES = [
-  { value: 'student', label: 'Student' },
-  { value: 'batch', label: 'Batch' },
+  { value: 'student', key: 'teacher.assignments.targetStudent' },
+  { value: 'batch', key: 'teacher.assignments.targetBatch' },
 ];
 
-const formatDate = (value) => {
+const formatDate = (value, lang) => {
   if (!value) return '-';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '-';
-  return date.toLocaleDateString();
+  return new Intl.DateTimeFormat(lang || 'en', { year: 'numeric', month: 'short', day: 'numeric' }).format(date);
 };
 
 const TeacherAssignments = () => {
-  const translate = useTranslate();
+  const t = useTranslate();
+  const lang = t.lang;
   const navigate = useNavigate();
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -106,7 +107,7 @@ const TeacherAssignments = () => {
       });
       resetForm();
       setPanelOpen(false);
-      setSuccess('Assignment created.');
+      setSuccess(t('teacher.assignments.created'));
       await loadAssignments();
     } catch (err) {
       setError(err);
@@ -120,14 +121,14 @@ const TeacherAssignments = () => {
       <div className="teacher-assignments-container">
         <div className="teacher-assignments-shell">
           <header className="teacher-assignments-head">
-            <h1 className="teacher-assignments-title">{translate('term.assignment')}</h1>
+            <h1 className="teacher-assignments-title">{t('term.assignment')}</h1>
             <Button variant="primary" className="teacher-assignments-create" onClick={() => setPanelOpen(true)}>
-              + Create
+              {t('teacher.assignments.createCta')}
             </Button>
           </header>
 
           {error ? (
-            <Banner type="error">{error?.message || 'We could not complete that action. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('teacher.assignments.loadError')}</Banner>
           ) : null}
           {success ? <Banner type="success">{success}</Banner> : null}
           {loading ? <Loader /> : null}
@@ -135,7 +136,7 @@ const TeacherAssignments = () => {
           {!loading ? (
             assignments.length === 0 ? (
               <div className="teacher-assignments-card">
-                <p className="teacher-assignments-empty">No assignments yet</p>
+                <p className="teacher-assignments-empty">{t('teacher.assignments.empty')}</p>
               </div>
             ) : (
               <div className="teacher-assignments-list">
@@ -147,11 +148,11 @@ const TeacherAssignments = () => {
                     <div key={id} className="teacher-assignments-card">
                       <div className="teacher-assignments-card-top">
                         <p className="teacher-assignments-item-title">{assignment.title}</p>
-                        <span className="teacher-assignments-count">{submitted} submitted</span>
+                        <span className="teacher-assignments-count">{t('teacher.assignments.submittedCount', { count: new Intl.NumberFormat(lang || 'en').format(submitted) })}</span>
                       </div>
                       <div className="teacher-assignments-meta">
                         <span className="teacher-assignments-target">{targetLabel}</span>
-                        <span className="teacher-assignments-due">Due: {formatDate(assignment.dueDate)}</span>
+                        <span className="teacher-assignments-due">{t('teacher.assignments.dueLabel', { date: formatDate(assignment.dueDate, lang) })}</span>
                       </div>
                       <div className="teacher-assignments-card-actions">
                         <Button
@@ -159,7 +160,7 @@ const TeacherAssignments = () => {
                           className="teacher-assignments-view"
                           onClick={() => navigate(`/teacher/assignments/${id}`)}
                         >
-                          View submissions
+                          {t('teacher.assignments.viewSubmissions')}
                         </Button>
                       </div>
                     </div>
@@ -171,24 +172,24 @@ const TeacherAssignments = () => {
         </div>
 
         {panelOpen ? (
-          <div className="teacher-assignments-sheet-overlay" role="dialog" aria-modal="true" aria-label="Create assignment">
+          <div className="teacher-assignments-sheet-overlay" role="dialog" aria-modal="true" aria-label={t('teacher.assignments.sheetTitle')}>
             <button
               type="button"
               className="teacher-assignments-sheet-backdrop"
-              aria-label="Close"
+              aria-label={t('common.close')}
               onClick={() => setPanelOpen(false)}
             />
             <div className="teacher-assignments-sheet">
               <div className="teacher-assignments-sheet-head">
                 <div>
-                  <p className="teacher-assignments-sheet-title">Create assignment</p>
-                  <p className="teacher-assignments-sheet-sub">Add a new assignment for a student or batch.</p>
+                  <p className="teacher-assignments-sheet-title">{t('teacher.assignments.sheetTitle')}</p>
+                  <p className="teacher-assignments-sheet-sub">{t('teacher.assignments.sheetSub')}</p>
                 </div>
                 <button
                   type="button"
                   className="teacher-assignments-sheet-close"
                   onClick={() => setPanelOpen(false)}
-                  aria-label="Close"
+                  aria-label={t('common.close')}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18" />
@@ -200,7 +201,7 @@ const TeacherAssignments = () => {
               <form className="teacher-assignments-form" onSubmit={handleCreate}>
                 <div className="teacher-assignments-sheet-body">
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-title">Title</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-title">{t('teacher.assignments.titleLabel')}</label>
                     <input
                       id="teacher-assignment-title"
                       className="teacher-assignments-input"
@@ -211,7 +212,7 @@ const TeacherAssignments = () => {
                     />
                   </div>
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-details">Details</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-details">{t('teacher.assignments.detailsLabel')}</label>
                     <textarea
                       id="teacher-assignment-details"
                       className="teacher-assignments-input teacher-assignments-input--textarea"
@@ -221,7 +222,7 @@ const TeacherAssignments = () => {
                     />
                   </div>
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-target-type">Target Type</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-target-type">{t('teacher.assignments.targetTypeLabel')}</label>
                     <select
                       id="teacher-assignment-target-type"
                       className="teacher-assignments-input"
@@ -232,12 +233,12 @@ const TeacherAssignments = () => {
                       }}
                     >
                       {ASSIGNMENT_TARGET_TYPES.map((type) => (
-                        <option key={type.value} value={type.value}>{type.label}</option>
+                        <option key={type.value} value={type.value}>{t(type.key)}</option>
                       ))}
                     </select>
                   </div>
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-target-picker">Target</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-target-picker">{t('teacher.assignments.targetLabel')}</label>
                     <div className="teacher-assignments-picker">
                       <TargetPicker
                         targetType={targetType}
@@ -247,7 +248,7 @@ const TeacherAssignments = () => {
                     </div>
                   </div>
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-due-date">Due Date</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-due-date">{t('teacher.assignments.dueDateLabel')}</label>
                     <input
                       id="teacher-assignment-due-date"
                       className="teacher-assignments-input"
@@ -257,7 +258,7 @@ const TeacherAssignments = () => {
                     />
                   </div>
                   <div className="teacher-assignments-field">
-                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-file-key">File Key (optional)</label>
+                    <label className="teacher-assignments-label" htmlFor="teacher-assignment-file-key">{t('teacher.assignments.fileKeyLabel')}</label>
                     <input
                       id="teacher-assignment-file-key"
                       className="teacher-assignments-input"
@@ -270,7 +271,7 @@ const TeacherAssignments = () => {
 
                 <div className="teacher-assignments-form-actions">
                   <Button type="submit" variant="primary" className="teacher-assignments-submit" disabled={creating || !selectedTarget?.id}>
-                    {creating ? 'Creating...' : 'Create'}
+                    {creating ? t('common.creating') : t('teacher.assignments.createAction')}
                   </Button>
                 </div>
               </form>

@@ -1,0 +1,5228 @@
+{
+  "_review": "REVIEW: Portal translations (common strings). Verify Urdu/Arabic wording with native review.",
+  "portal.nav.dashboard": {
+    "en": "Dashboard",
+    "ur": "ڈیش بورڈ",
+    "ar": "لوحة التحكم"
+  },
+  "portal.nav.attendance": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "portal.nav.assignments": {
+    "en": "Assignments",
+    "ur": "اسائنمنٹس",
+    "ar": "الواجبات"
+  },
+  "portal.nav.recordings": {
+    "en": "Recordings",
+    "ur": "ریکارڈنگز",
+    "ar": "التسجيلات"
+  },
+  "portal.nav.fees": {
+    "en": "Fees",
+    "ur": "فیس",
+    "ar": "الرسوم"
+  },
+  "portal.nav.leaves": {
+    "en": "Leaves",
+    "ur": "چھٹیاں",
+    "ar": "الإجازات"
+  },
+  "portal.nav.books": {
+    "en": "Books",
+    "ur": "کتابیں",
+    "ar": "الكتب"
+  },
+  "portal.nav.batches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "portal.nav.classAttendance": {
+    "en": "Class Attendance",
+    "ur": "کلاس حاضری",
+    "ar": "حضور الصف"
+  },
+  "portal.nav.salary": {
+    "en": "Salary",
+    "ur": "تنخواہ",
+    "ar": "الراتب"
+  },
+  "portal.nav.sendNotification": {
+    "en": "Send Notification",
+    "ur": "اطلاع بھیجیں",
+    "ar": "إرسال إشعار"
+  },
+  "portal.nav.payments": {
+    "en": "Payments",
+    "ur": "ادائیگیاں",
+    "ar": "المدفوعات"
+  },
+  "portal.nav.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "portal.nav.teachers": {
+    "en": "Teachers",
+    "ur": "اساتذہ",
+    "ar": "المعلمون"
+  },
+  "portal.nav.notifications": {
+    "en": "Notifications",
+    "ur": "اطلاعات",
+    "ar": "الإشعارات"
+  },
+  "portal.nav.upcomingBatches": {
+    "en": "Upcoming Batches",
+    "ur": "آنے والے بیچز",
+    "ar": "الدفعات القادمة"
+  },
+  "portal.nav.teamMembers": {
+    "en": "Team Members",
+    "ur": "ٹیم ممبرز",
+    "ar": "أعضاء الفريق"
+  },
+  "portal.nav.reviews": {
+    "en": "Reviews",
+    "ur": "جائزے",
+    "ar": "المراجعات"
+  },
+  "portal.nav.contact": {
+    "en": "Contact",
+    "ur": "رابطہ",
+    "ar": "التواصل"
+  },
+  "portal.nav.inquiries": {
+    "en": "Inquiries",
+    "ur": "استفسارات",
+    "ar": "الاستفسارات"
+  },
+  "portal.nav.settings": {
+    "en": "Settings",
+    "ur": "ترتیبات",
+    "ar": "الإعدادات"
+  },
+  "portal.nav.payroll": {
+    "en": "Payroll",
+    "ur": "پے رول",
+    "ar": "كشف الرواتب"
+  },
+  "portal.nav.staff": {
+    "en": "Staff",
+    "ur": "عملہ",
+    "ar": "الموظفون"
+  },
+  "portal.nav.more": {
+    "en": "More",
+    "ur": "مزید",
+    "ar": "المزيد"
+  },
+  "portal.language.label": {
+    "en": "Language",
+    "ur": "زبان",
+    "ar": "اللغة"
+  },
+  "action.logout": {
+    "en": "Logout",
+    "ur": "لاگ آؤٹ",
+    "ar": "تسجيل الخروج"
+  },
+  "action.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "action.goBack": {
+    "en": "Go back",
+    "ur": "واپس جائیں",
+    "ar": "رجوع"
+  },
+  "action.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "action.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "action.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "action.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "action.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "action.search": {
+    "en": "Search",
+    "ur": "تلاش کریں",
+    "ar": "بحث"
+  },
+  "action.update": {
+    "en": "Update",
+    "ur": "اپ ڈیٹ کریں",
+    "ar": "تحديث"
+  },
+  "action.show": {
+    "en": "Show",
+    "ur": "دکھائیں",
+    "ar": "إظهار"
+  },
+  "action.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "status.active": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "status.paused": {
+    "en": "Paused",
+    "ur": "موقوف",
+    "ar": "متوقف"
+  },
+  "status.hidden": {
+    "en": "Hidden",
+    "ur": "چھپا ہوا",
+    "ar": "مخفي"
+  },
+  "status.visible": {
+    "en": "Visible",
+    "ur": "ظاهر",
+    "ar": "ظاهر"
+  },
+  "status.pending": {
+    "en": "Pending",
+    "ur": "زیر التواء",
+    "ar": "قيد الانتظار"
+  },
+  "status.approved": {
+    "en": "Approved",
+    "ur": "منظور شدہ",
+    "ar": "مقبول"
+  },
+  "status.rejected": {
+    "en": "Rejected",
+    "ur": "مسترد",
+    "ar": "مرفوض"
+  },
+  "common.empty": {
+    "en": "No records found",
+    "ur": "کوئی ریکارڈ نہیں ملا",
+    "ar": "لا توجد سجلات"
+  },
+  "common.loading": {
+    "en": "Loading...",
+    "ur": "لوڈ ہو رہا ہے...",
+    "ar": "جارٍ التحميل..."
+  },
+  "common.searchPlaceholder": {
+    "en": "Search...",
+    "ur": "تلاش کریں...",
+    "ar": "ابحث..."
+  },
+  "portal.title.dashboard": {
+    "en": "Dashboard",
+    "ur": "ڈیش بورڈ",
+    "ar": "لوحة التحكم"
+  },
+  "portal.title.payments": {
+    "en": "Payments",
+    "ur": "ادائیگیاں",
+    "ar": "المدفوعات"
+  },
+  "portal.title.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "portal.title.teachers": {
+    "en": "Teachers",
+    "ur": "اساتذہ",
+    "ar": "المعلمون"
+  },
+  "portal.title.batches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "portal.title.notifications": {
+    "en": "Notifications",
+    "ur": "اطلاعات",
+    "ar": "الإشعارات"
+  },
+  "portal.title.upcomingBatches": {
+    "en": "Upcoming Batches",
+    "ur": "آنے والے بیچز",
+    "ar": "الدفعات القادمة"
+  },
+  "portal.title.teamMembers": {
+    "en": "Team Members",
+    "ur": "ٹیم ممبرز",
+    "ar": "أعضاء الفريق"
+  },
+  "portal.title.books": {
+    "en": "Books",
+    "ur": "کتابیں",
+    "ar": "الكتب"
+  },
+  "portal.title.reviews": {
+    "en": "Reviews",
+    "ur": "جائزے",
+    "ar": "المراجعات"
+  },
+  "portal.title.leaves": {
+    "en": "Leaves",
+    "ur": "چھٹیاں",
+    "ar": "الإجازات"
+  },
+  "portal.title.attendance": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "portal.title.recordings": {
+    "en": "Recordings",
+    "ur": "ریکارڈنگز",
+    "ar": "التسجيلات"
+  },
+  "portal.title.contact": {
+    "en": "Contact Messages",
+    "ur": "رابطہ پیغامات",
+    "ar": "رسائل التواصل"
+  },
+  "portal.title.inquiries": {
+    "en": "Admission Inquiries",
+    "ur": "داخلہ استفسارات",
+    "ar": "استفسارات القبول"
+  },
+  "portal.title.settings": {
+    "en": "Settings",
+    "ur": "ترتیبات",
+    "ar": "الإعدادات"
+  },
+  "portal.title.payroll": {
+    "en": "Payroll",
+    "ur": "پے رول",
+    "ar": "كشف الرواتب"
+  },
+  "portal.title.staff": {
+    "en": "Staff",
+    "ur": "عملہ",
+    "ar": "الموظفون"
+  },
+  "portal.common.errorGeneric": {
+    "en": "Something went wrong. Please try again.",
+    "ur": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "portal.common.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "portal.common.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "portal.common.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "portal.common.saving": {
+    "en": "Saving...",
+    "ur": "محفوظ ہو رہا ہے...",
+    "ar": "جارٍ الحفظ..."
+  },
+  "portal.common.loading": {
+    "en": "Loading...",
+    "ur": "لوڈ ہو رہا ہے...",
+    "ar": "جارٍ التحميل..."
+  },
+  "portal.common.updating": {
+    "en": "Updating...",
+    "ur": "اپ ڈیٹ ہو رہا ہے...",
+    "ar": "جارٍ التحديث..."
+  },
+  "portal.common.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "portal.common.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "portal.common.search": {
+    "en": "Search",
+    "ur": "تلاش کریں",
+    "ar": "بحث"
+  },
+  "portal.common.unknown": {
+    "en": "Unknown",
+    "ur": "نامعلوم",
+    "ar": "غير معروف"
+  },
+  "portal.common.yes": {
+    "en": "Yes",
+    "ur": "ہاں",
+    "ar": "نعم"
+  },
+  "portal.common.no": {
+    "en": "No",
+    "ur": "نہیں",
+    "ar": "لا"
+  },
+  "portal.common.notAvailable": {
+    "en": "Not available",
+    "ur": "دستیاب نہیں",
+    "ar": "غير متوفر"
+  },
+  "admin.dashboard.welcome": {
+    "en": "Assalam o alaikum, {name}",
+    "ur": "السلام علیکم، {name}",
+    "ar": "السلام عليكم، {name}"
+  },
+  "admin.dashboard.teachersLabel": {
+    "en": "Teachers",
+    "ur": "اساتذہ",
+    "ar": "المعلمون"
+  },
+  "admin.dashboard.studentsLabel": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.dashboard.viewHint": {
+    "en": "View →",
+    "ur": "دیکھیں →",
+    "ar": "عرض ←"
+  },
+  "admin.dashboard.todayClassesTitle": {
+    "en": "Today's classes",
+    "ur": "آج کی کلاسز",
+    "ar": "حصص اليوم"
+  },
+  "admin.dashboard.todayClassesAria": {
+    "en": "View today's classes",
+    "ur": "آج کی کلاسز دیکھیں",
+    "ar": "عرض حصص اليوم"
+  },
+  "admin.dashboard.todayOneClass": {
+    "en": "1 class today",
+    "ur": "آج 1 کلاس ہے",
+    "ar": "حصة واحدة اليوم"
+  },
+  "admin.dashboard.todayManyClasses": {
+    "en": "{count} classes today",
+    "ur": "آج {count} کلاسز ہیں",
+    "ar": "{count} حصص اليوم"
+  },
+  "admin.dashboard.noClassesToday": {
+    "en": "No classes today",
+    "ur": "آج کوئی کلاس نہیں",
+    "ar": "لا توجد حصص اليوم"
+  },
+  "admin.dashboard.oneClass": {
+    "en": "1 class",
+    "ur": "1 کلاس",
+    "ar": "حصة واحدة"
+  },
+  "admin.dashboard.manyClasses": {
+    "en": "{count} classes",
+    "ur": "{count} کلاسز",
+    "ar": "{count} حصص"
+  },
+  "admin.dashboard.quickLinksAria": {
+    "en": "Quick links",
+    "ur": "فوری روابط",
+    "ar": "روابط سريعة"
+  },
+  "admin.dashboard.studentCount": {
+    "en": "{count} students",
+    "ur": "{count} طلبہ",
+    "ar": "{count} طلاب"
+  },
+  "admin.batches.title": {
+    "en": "Batches & Schedule",
+    "ur": "بیچز اور شیڈول",
+    "ar": "الدفعات والجدول"
+  },
+  "admin.batches.createCta": {
+    "en": "+ Create",
+    "ur": "+ نیا بنائیں",
+    "ar": "+ إنشاء"
+  },
+  "admin.batches.createTitle": {
+    "en": "Create batch",
+    "ur": "نیا بیچ بنائیں",
+    "ar": "إنشاء دفعة"
+  },
+  "admin.batches.searchPlaceholder": {
+    "en": "Search by name or level",
+    "ur": "نام یا لیول سے تلاش کریں",
+    "ar": "ابحث بالاسم أو المستوى"
+  },
+  "admin.batches.searchAria": {
+    "en": "Search batches by name or level",
+    "ur": "نام یا لیول سے بیچ تلاش کریں",
+    "ar": "ابحث عن الدفعات بالاسم أو المستوى"
+  },
+  "admin.batches.empty": {
+    "en": "No batches",
+    "ur": "کوئی بیچ نہیں",
+    "ar": "لا توجد دفعات"
+  },
+  "admin.batches.noMatch": {
+    "en": "No batches match \"{query}\"",
+    "ur": "\"{query}\" سے کوئی بیچ نہیں ملا",
+    "ar": "لا توجد دفعات تطابق \"{query}\""
+  },
+  "admin.batches.editAria": {
+    "en": "Edit {name}",
+    "ur": "{name} میں ترمیم کریں",
+    "ar": "تعديل {name}"
+  },
+  "admin.batches.levelLabel": {
+    "en": "Level: {level}",
+    "ur": "لیول: {level}",
+    "ar": "المستوى: {level}"
+  },
+  "admin.batches.modeGroup": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "admin.batches.modeOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "admin.batches.cancelledSessions": {
+    "en": "Cancelled Sessions",
+    "ur": "منسوخ شدہ کلاسز",
+    "ar": "الحصص الملغاة"
+  },
+  "admin.batches.editBatch": {
+    "en": "Edit Batch",
+    "ur": "بیچ میں ترمیم",
+    "ar": "تعديل الدفعة"
+  },
+  "admin.batches.nameLabel": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.batches.namePlaceholderGroup": {
+    "en": "Batch name",
+    "ur": "بیچ کا نام",
+    "ar": "اسم الدفعة"
+  },
+  "admin.batches.namePlaceholderOneToOne": {
+    "en": "Optional (auto from student)",
+    "ur": "اختیاری (طالب علم سے خودکار)",
+    "ar": "اختياري (تلقائي من الطالب)"
+  },
+  "admin.batches.levelField": {
+    "en": "Level",
+    "ur": "لیول",
+    "ar": "المستوى"
+  },
+  "admin.batches.selectLevel": {
+    "en": "Select level",
+    "ur": "لیول منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "admin.batches.teacherField": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "المعلم"
+  },
+  "admin.batches.selectTeacher": {
+    "en": "Select teacher",
+    "ur": "استاد منتخب کریں",
+    "ar": "اختر المعلم"
+  },
+  "admin.batches.classModeField": {
+    "en": "Class Mode",
+    "ur": "کلاس موڈ",
+    "ar": "نوع الحصة"
+  },
+  "admin.batches.studentsField": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.batches.daysField": {
+    "en": "Days",
+    "ur": "دن",
+    "ar": "الأيام"
+  },
+  "admin.batches.startTime": {
+    "en": "Start Time",
+    "ur": "شروع کا وقت",
+    "ar": "وقت البدء"
+  },
+  "admin.batches.endTime": {
+    "en": "End Time",
+    "ur": "اختتام کا وقت",
+    "ar": "وقت الانتهاء"
+  },
+  "admin.batches.timezone": {
+    "en": "Timezone",
+    "ur": "ٹائم زون",
+    "ar": "المنطقة الزمنية"
+  },
+  "admin.batches.createBatch": {
+    "en": "Create batch",
+    "ur": "بیچ بنائیں",
+    "ar": "إنشاء الدفعة"
+  },
+  "admin.batches.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "admin.batches.createSuccess": {
+    "en": "Batch created.",
+    "ur": "بیچ بن گیا۔",
+    "ar": "تم إنشاء الدفعة."
+  },
+  "admin.batches.saveSuccess": {
+    "en": "Batch saved.",
+    "ur": "بیچ محفوظ ہو گیا۔",
+    "ar": "تم حفظ الدفعة."
+  },
+  "admin.batches.createFormCloseAria": {
+    "en": "Close create form",
+    "ur": "بنانے کا فارم بند کریں",
+    "ar": "إغلاق نموذج الإنشاء"
+  },
+  "admin.batches.errLevelRequired": {
+    "en": "Level is required",
+    "ur": "لیول ضروری ہے",
+    "ar": "المستوى مطلوب"
+  },
+  "admin.batches.errTeacherRequired": {
+    "en": "Teacher is required",
+    "ur": "استاد ضروری ہے",
+    "ar": "المعلم مطلوب"
+  },
+  "admin.batches.errNameRequired": {
+    "en": "Name is required",
+    "ur": "نام ضروری ہے",
+    "ar": "الاسم مطلوب"
+  },
+  "admin.batches.errOneStudent": {
+    "en": "Select exactly one student",
+    "ur": "بالکل ایک طالب علم منتخب کریں",
+    "ar": "اختر طالبًا واحدًا فقط"
+  },
+  "admin.batches.errMinTwoStudents": {
+    "en": "At least 2 students are required for a group",
+    "ur": "گروپ کے لیے کم از کم 2 طلبہ ضروری ہیں",
+    "ar": "مطلوب طالبان على الأقل للمجموعة"
+  },
+  "admin.batches.errDaysRequired": {
+    "en": "Select at least one day",
+    "ur": "کم از کم ایک دن منتخب کریں",
+    "ar": "اختر يومًا واحدًا على الأقل"
+  },
+  "admin.batches.errTimeRequired": {
+    "en": "Start and end time are required",
+    "ur": "شروع اور اختتام کا وقت ضروری ہے",
+    "ar": "وقت البدء والانتهاء مطلوبان"
+  },
+  "admin.batches.errEndAfterStart": {
+    "en": "End time must be after start time",
+    "ur": "اختتام کا وقت شروع کے وقت کے بعد ہونا چاہیے",
+    "ar": "يجب أن يكون وقت الانتهاء بعد وقت البدء"
+  },
+  "admin.batchEdit.aria": {
+    "en": "Edit batch",
+    "ur": "بیچ میں ترمیم",
+    "ar": "تعديل الدفعة"
+  },
+  "admin.batchEdit.closeAria": {
+    "en": "Close edit sheet",
+    "ur": "ترمیم کی شیٹ بند کریں",
+    "ar": "إغلاق لوحة التعديل"
+  },
+  "admin.batchEdit.title": {
+    "en": "Edit batch",
+    "ur": "بیچ میں ترمیم",
+    "ar": "تعديل الدفعة"
+  },
+  "admin.batchEdit.notFound": {
+    "en": "Batch not found.",
+    "ur": "بیچ نہیں ملا۔",
+    "ar": "لم يتم العثور على الدفعة."
+  },
+  "admin.batchEdit.loadError": {
+    "en": "Could not load this batch. Please try again.",
+    "ur": "یہ بیچ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل هذه الدفعة. يرجى المحاولة مرة أخرى."
+  },
+  "admin.batchEdit.saveFailed": {
+    "en": "Could not save. Please try again.",
+    "ur": "محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر الحفظ. يرجى المحاولة مرة أخرى."
+  },
+  "admin.batchEdit.partialSaved": {
+    "en": "Saved. Fix the remaining fields and try again.",
+    "ur": "محفوظ ہو گیا۔ باقی فیلڈز درست کریں اور دوبارہ کوشش کریں۔",
+    "ar": "تم الحفظ. أصلح الحقول المتبقية وحاول مرة أخرى."
+  },
+  "admin.batchEdit.saved": {
+    "en": "Saved.",
+    "ur": "محفوظ ہو گیا۔",
+    "ar": "تم الحفظ."
+  },
+  "admin.batchEdit.fixFields": {
+    "en": "Please fix some fields: {fields}",
+    "ur": "کچھ فیلڈز درست کریں: {fields}",
+    "ar": "يرجى إصلاح بعض الحقول: {fields}"
+  },
+  "admin.batchEdit.nameSection": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.batchEdit.scheduleSection": {
+    "en": "Schedule",
+    "ur": "شیڈول",
+    "ar": "الجدول"
+  },
+  "admin.batchEdit.assignmentSection": {
+    "en": "Assignment",
+    "ur": "تفویض",
+    "ar": "التعيين"
+  },
+  "admin.batchEdit.cancelledSection": {
+    "en": "Cancelled classes",
+    "ur": "منسوخ شدہ کلاسز",
+    "ar": "الحصص الملغاة"
+  },
+  "admin.batchEdit.cancelDate": {
+    "en": "Cancel a class (date)",
+    "ur": "کلاس منسوخ کریں (تاریخ)",
+    "ar": "إلغاء حصة (تاريخ)"
+  },
+  "admin.batchEdit.cancelClass": {
+    "en": "Cancel class",
+    "ur": "کلاس منسوخ کریں",
+    "ar": "إلغاء الحصة"
+  },
+  "admin.batchEdit.cancelling": {
+    "en": "Cancelling...",
+    "ur": "منسوخ ہو رہا ہے...",
+    "ar": "جارٍ الإلغاء..."
+  },
+  "admin.batchEdit.addSubstitute": {
+    "en": "Add substitute",
+    "ur": "متبادل شامل کریں",
+    "ar": "إضافة بديل"
+  },
+  "admin.batchEdit.saveChanges": {
+    "en": "Save changes",
+    "ur": "تبدیلیاں محفوظ کریں",
+    "ar": "حفظ التغييرات"
+  },
+  "admin.batchEdit.saving": {
+    "en": "Saving...",
+    "ur": "محفوظ ہو رہا ہے...",
+    "ar": "جارٍ الحفظ..."
+  },
+  "admin.students.searchPlaceholder": {
+    "en": "Search by name or email",
+    "ur": "نام یا ای میل سے تلاش کریں",
+    "ar": "ابحث بالاسم أو البريد الإلكتروني"
+  },
+  "admin.students.searchAria": {
+    "en": "Search students by name or email",
+    "ur": "نام یا ای میل سے طلبہ تلاش کریں",
+    "ar": "ابحث عن الطلاب بالاسم أو البريد الإلكتروني"
+  },
+  "admin.students.loadError": {
+    "en": "We could not load students. Please try again.",
+    "ur": "ہم طلبہ لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الطلاب. يرجى المحاولة مرة أخرى."
+  },
+  "admin.students.empty": {
+    "en": "No students found",
+    "ur": "کوئی طالب علم نہیں ملا",
+    "ar": "لم يتم العثور على طلاب"
+  },
+  "admin.students.noMatch": {
+    "en": "No students match \"{query}\"",
+    "ur": "\"{query}\" سے کوئی طالب علم نہیں ملا",
+    "ar": "لا يوجد طلاب يطابقون \"{query}\""
+  },
+  "admin.students.requestedLevel": {
+    "en": "Requested Level: {level}",
+    "ur": "درخواست کردہ لیول: {level}",
+    "ar": "المستوى المطلوب: {level}"
+  },
+  "admin.students.locked": {
+    "en": "Locked: {value}",
+    "ur": "لاک: {value}",
+    "ar": "مقفل: {value}"
+  },
+  "admin.students.confirmLevel": {
+    "en": "Confirm Level",
+    "ur": "لیول کی تصدیق کریں",
+    "ar": "تأكيد المستوى"
+  },
+  "admin.students.lock": {
+    "en": "Lock",
+    "ur": "لاک کریں",
+    "ar": "قفل"
+  },
+  "admin.students.unlock": {
+    "en": "Unlock",
+    "ur": "ان لاک کریں",
+    "ar": "فتح القفل"
+  },
+  "admin.batchEdit.fieldName": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.batchEdit.fieldDays": {
+    "en": "Days",
+    "ur": "دن",
+    "ar": "الأيام"
+  },
+  "admin.batchEdit.fieldTiming": {
+    "en": "Timing",
+    "ur": "وقت",
+    "ar": "الوقت"
+  },
+  "admin.batchEdit.fieldTeacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "المعلم"
+  },
+  "admin.batchEdit.fieldStudents": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.batchEdit.sectionName": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.batchEdit.sectionSchedule": {
+    "en": "Schedule",
+    "ur": "شیڈول",
+    "ar": "الجدول"
+  },
+  "admin.batchEdit.sectionAssignment": {
+    "en": "Assignment",
+    "ur": "تفویض",
+    "ar": "التعيين"
+  },
+  "admin.batchEdit.selectLevel": {
+    "en": "Select level",
+    "ur": "لیول منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "admin.batchEdit.selectTeacher": {
+    "en": "Select teacher",
+    "ur": "استاد منتخب کریں",
+    "ar": "اختر المعلم"
+  },
+  "admin.batchEdit.classMode": {
+    "en": "Class Mode",
+    "ur": "کلاس موڈ",
+    "ar": "نوع الحصة"
+  },
+  "admin.batchEdit.modeGroup": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "admin.batchEdit.modeOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "admin.batchEdit.daysLegend": {
+    "en": "Days",
+    "ur": "دن",
+    "ar": "الأيام"
+  },
+  "admin.batchEdit.startTime": {
+    "en": "Start Time",
+    "ur": "شروع کا وقت",
+    "ar": "وقت البدء"
+  },
+  "admin.batchEdit.endTime": {
+    "en": "End Time",
+    "ur": "اختتام کا وقت",
+    "ar": "وقت الانتهاء"
+  },
+  "admin.batchEdit.timezone": {
+    "en": "Timezone",
+    "ur": "ٹائم زون",
+    "ar": "المنطقة الزمنية"
+  },
+  "admin.batchEdit.studentsLegend": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.batchEdit.cancelledTitle": {
+    "en": "Cancelled classes",
+    "ur": "منسوخ شدہ کلاسز",
+    "ar": "الحصص الملغاة"
+  },
+  "admin.batchEdit.cancelDateLabel": {
+    "en": "Cancel a class (date)",
+    "ur": "کلاس منسوخ کریں (تاریخ)",
+    "ar": "إلغاء حصة (تاريخ)"
+  },
+  "admin.batchEdit.cancelBtn": {
+    "en": "Cancel class",
+    "ur": "کلاس منسوخ کریں",
+    "ar": "إلغاء الحصة"
+  },
+  "admin.batchEdit.subNote": {
+    "en": "Pick a date and a substitute teacher for that class.",
+    "ur": "اس کلاس کے لیے تاریخ اور متبادل استاد منتخب کریں۔",
+    "ar": "اختر تاريخًا ومعلمًا بديلًا لهذه الحصة."
+  },
+  "admin.batchEdit.remove": {
+    "en": "Remove",
+    "ur": "ہٹائیں",
+    "ar": "إزالة"
+  },
+  "admin.batchEdit.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "admin.batchEdit.errEndAfterStart": {
+    "en": "End time must be after start time",
+    "ur": "اختتام کا وقت شروع کے وقت کے بعد ہونا چاہیے",
+    "ar": "يجب أن يكون وقت الانتهاء بعد وقت البدء"
+  },
+  "admin.batchEdit.errOneStudent": {
+    "en": "Select exactly one student for 1-to-1",
+    "ur": "1-to-1 کے لیے بالکل ایک طالب علم منتخب کریں",
+    "ar": "اختر طالبًا واحدًا فقط للحصة الفردية"
+  },
+  "admin.batchEdit.errMinTwoStudents": {
+    "en": "At least 2 students are required for a group",
+    "ur": "گروپ کے لیے کم از کم 2 طلبہ ضروری ہیں",
+    "ar": "مطلوب طالبان على الأقل للمجموعة"
+  },
+  "admin.batchEdit.errDaysRequired": {
+    "en": "Select at least one day",
+    "ur": "کم از کم ایک دن منتخب کریں",
+    "ar": "اختر يومًا واحدًا على الأقل"
+  },
+  "admin.batchEdit.errNameRequired": {
+    "en": "Name is required",
+    "ur": "نام ضروری ہے",
+    "ar": "الاسم مطلوب"
+  },
+  "portal.common.errorTryAgain": {
+    "en": "Something went wrong. Please try again.",
+    "ur": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "portal.common.noData": {
+    "en": "No data found",
+    "ur": "کوئی ڈیٹا نہیں ملا",
+    "ar": "لم يتم العثور على بيانات"
+  },
+  "portal.common.showMore": {
+    "en": "Show more",
+    "ur": "مزید دکھائیں",
+    "ar": "عرض المزيد"
+  },
+  "portal.common.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "portal.common.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "portal.common.confirm": {
+    "en": "Confirm",
+    "ur": "تصدیق کریں",
+    "ar": "تأكيد"
+  },
+  "portal.common.reject": {
+    "en": "Reject",
+    "ur": "مسترد کریں",
+    "ar": "رفض"
+  },
+  "portal.common.approve": {
+    "en": "Approve",
+    "ur": "منظور کریں",
+    "ar": "موافقة"
+  },
+  "portal.common.status": {
+    "en": "Status",
+    "ur": "حالت",
+    "ar": "الحالة"
+  },
+  "portal.common.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "portal.common.amount": {
+    "en": "Amount",
+    "ur": "رقم",
+    "ar": "المبلغ"
+  },
+  "portal.common.note": {
+    "en": "Note",
+    "ur": "نوٹ",
+    "ar": "ملاحظة"
+  },
+  "portal.common.submit": {
+    "en": "Submit",
+    "ur": "جمع کرائیں",
+    "ar": "إرسال"
+  },
+  "portal.common.send": {
+    "en": "Send",
+    "ur": "بھیجیں",
+    "ar": "إرسال"
+  },
+  "portal.common.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "portal.common.back": {
+    "en": "Back",
+    "ur": "واپس",
+    "ar": "رجوع"
+  },
+  "admin.common.reauthResendWait": {
+    "en": "Request a new code after 20-60 seconds",
+    "ur": "20-60 سیکنڈ بعد نیا کوڈ مانگیں",
+    "ar": "اطلب رمزًا جديدًا بعد 20-60 ثانية"
+  },
+  "admin.common.reauthTokenMissing": {
+    "en": "Re-authentication token not found",
+    "ur": "دوبارہ تصدیقی ٹوکن نہیں ملا",
+    "ar": "لم يتم العثور على رمز إعادة التحقق"
+  },
+  "admin.common.reauthRequired": {
+    "en": "Re-authentication required",
+    "ur": "دوبارہ تصدیق درکار ہے",
+    "ar": "إعادة التحقق مطلوبة"
+  },
+  "admin.common.reauthEnterCode": {
+    "en": "Enter the verification code sent to your email.",
+    "ur": "اپنے ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔",
+    "ar": "أدخل رمز التحقق المرسل إلى بريدك الإلكتروني."
+  },
+  "admin.common.reauthEnterCodeAction": {
+    "en": "Please enter the verification code sent to your email to complete this action.",
+    "ur": "اس کارروائی کو مکمل کرنے کے لیے اپنے ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔",
+    "ar": "يرجى إدخال رمز التحقق المرسل إلى بريدك الإلكتروني لإكمال هذا الإجراء."
+  },
+  "admin.common.emailCode": {
+    "en": "Email code",
+    "ur": "ای میل کوڈ",
+    "ar": "رمز البريد الإلكتروني"
+  },
+  "admin.common.authenticatorCode": {
+    "en": "Authenticator code",
+    "ur": "اتھینٹیکیٹر کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "admin.common.verify": {
+    "en": "Verify",
+    "ur": "تصدیق کریں",
+    "ar": "تحقق"
+  },
+  "admin.common.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "admin.common.confirmAction": {
+    "en": "Confirm",
+    "ur": "تصدیق کریں",
+    "ar": "تأكيد"
+  },
+  "admin.common.codesMustBe6Digits": {
+    "en": "Both codes must be exactly 6 digits",
+    "ur": "دونوں کوڈ بالکل 6 ہندسوں کے ہونے چاہئیں",
+    "ar": "يجب أن يتكون كلا الرمزين من 6 أرقام بالضبط"
+  },
+  "admin.books.errStorageFull": {
+    "en": "Storage free limit has been reached. Delete some old books, then upload again.",
+    "ur": "اسٹوریج کی مفت حد ختم ہو گئی ہے۔ پہلے کچھ پرانی کتابیں حذف کریں، پھر دوبارہ اپ لوڈ کریں۔",
+    "ar": "تم الوصول إلى الحد المجاني للتخزين. احذف بعض الكتب القديمة ثم أعد الرفع."
+  },
+  "admin.books.errOpsLimit": {
+    "en": "Cloudflare operations limit was reached. Please try uploading again after a while.",
+    "ur": "Cloudflare آپریشنز کی حد آ گئی ہے۔ کچھ دیر بعد دوبارہ اپ لوڈ کریں۔",
+    "ar": "تم الوصول إلى حد عمليات Cloudflare. يرجى المحاولة مرة أخرى بعد قليل."
+  },
+  "admin.books.errFileTooLarge": {
+    "en": "File size is greater than 100 MB. Please upload a smaller PDF.",
+    "ur": "فائل کا سائز 100 ایم بی سے زیادہ ہے۔ چھوٹی PDF اپ لوڈ کریں۔",
+    "ar": "حجم الملف أكبر من 100 ميغابايت. يرجى رفع ملف PDF أصغر."
+  },
+  "admin.books.errFileRejected": {
+    "en": "File was rejected (PDF magic bytes not found). Please upload a valid PDF file.",
+    "ur": "فائل مسترد ہو گئی (PDF میجک بائٹس نہیں ملے)۔ درست PDF فائل اپ لوڈ کریں۔",
+    "ar": "تم رفض الملف (لم يتم العثور على بصمة PDF). يرجى رفع ملف PDF صالح."
+  },
+  "admin.books.uploadHint": {
+    "en": "PDF only, max 100 MB. The file is uploaded directly to Cloudflare R2.",
+    "ur": "صرف PDF، زیادہ سے زیادہ 100 ایم بی۔ فائل براہِ راست Cloudflare R2 پر اپ لوڈ ہوتی ہے۔",
+    "ar": "ملف PDF فقط، بحد أقصى 100 ميغابايت. يتم رفع الملف مباشرة إلى Cloudflare R2."
+  },
+  "admin.books.warnNearLimit": {
+    "en": "Free limit is above 80%. New uploads will continue, but delete some files before the limit is reached.",
+    "ur": "مفت حد 80٪ سے اوپر ہے۔ نئی اپ لوڈز جاری رہیں گی، لیکن حد ختم ہونے سے پہلے کچھ فائلیں حذف کر لیں۔",
+    "ar": "تجاوز الحد المجاني 80٪. ستستمر الرفوعات الجديدة، لكن احذف بعض الملفات قبل بلوغ الحد."
+  },
+  "admin.books.warnFull": {
+    "en": "Free limit has been reached - new uploads are blocked. Delete some books first.",
+    "ur": "مفت حد ختم ہو گئی ہے - نئی اپ لوڈز بند ہیں۔ پہلے کچھ کتابیں حذف کریں۔",
+    "ar": "تم الوصول إلى الحد المجاني - الرفوعات الجديدة محظورة. احذف بعض الكتب أولاً."
+  },
+  "admin.notify.selectStudent": {
+    "en": "Select student",
+    "ur": "طالب علم منتخب کریں",
+    "ar": "اختر طالبًا"
+  },
+  "admin.notify.selectBatch": {
+    "en": "Select batch",
+    "ur": "بیچ منتخب کریں",
+    "ar": "اختر دفعة"
+  },
+  "admin.notify.selectTeacher": {
+    "en": "Select teacher",
+    "ur": "استاد منتخب کریں",
+    "ar": "اختر معلمًا"
+  },
+  "admin.teachers.suspendConfirmWithBatches": {
+    "en": "This teacher has {count} active batch(es). Suspending will log the teacher out immediately and they will not be able to log in again. Batches will remain on record (reassign first if needed).\n\nSuspend teacher?",
+    "ur": "اس استاد کے {count} فعال بیچ ہیں۔ معطل کرنے سے استاد فوراً لاگ آؤٹ ہو جائے گا اور دوبارہ لاگ اِن نہیں کر سکے گا۔ بیچز ریکارڈ میں رہیں گے (ضرورت ہو تو پہلے دوبارہ تفویض کریں)۔\n\nاستاد کو معطل کریں؟",
+    "ar": "لدى هذا المعلم {count} دفعة/دفعات نشطة. سيؤدي التعليق إلى تسجيل خروج المعلم فورًا ولن يتمكن من تسجيل الدخول مرة أخرى. ستبقى الدفعات في السجل (أعد التعيين أولاً إذا لزم الأمر).\n\nهل تريد تعليق المعلم؟"
+  },
+  "admin.teachers.suspendConfirm": {
+    "en": "Suspending will log the teacher out immediately and they will not be able to log in again.\n\nSuspend teacher?",
+    "ur": "معطل کرنے سے استاد فوراً لاگ آؤٹ ہو جائے گا اور دوبارہ لاگ اِن نہیں کر سکے گا۔\n\nاستاد کو معطل کریں؟",
+    "ar": "سيؤدي التعليق إلى تسجيل خروج المعلم فورًا ولن يتمكن من تسجيل الدخول مرة أخرى.\n\nهل تريد تعليق المعلم؟"
+  },
+  "admin.teachers.activateConfirm": {
+    "en": "Activate this teacher? (They will need to log in again.)",
+    "ur": "اس استاد کو فعال کریں؟ (انہیں دوبارہ لاگ اِن کرنا ہوگا۔)",
+    "ar": "هل تريد تفعيل هذا المعلم؟ (سيحتاج إلى تسجيل الدخول مرة أخرى.)"
+  },
+  "admin.teachers.noBatches": {
+    "en": "This teacher has no batches",
+    "ur": "اس استاد کا کوئی بیچ نہیں ہے",
+    "ar": "لا توجد دفعات لهذا المعلم"
+  },
+  "admin.teachers.verifyEmailChange": {
+    "en": "Verify to change the teacher's email.",
+    "ur": "استاد کا ای میل تبدیل کرنے کے لیے تصدیق کریں۔",
+    "ar": "تحقق لتغيير البريد الإلكتروني للمعلم."
+  },
+  "admin.teachers.verifySuspend": {
+    "en": "Verify to suspend (deactivate) this teacher.",
+    "ur": "اس استاد کو معطل (غیر فعال) کرنے کے لیے تصدیق کریں۔",
+    "ar": "تحقق لتعليق (إلغاء تفعيل) هذا المعلم."
+  },
+  "admin.teachers.verifyActivate": {
+    "en": "Verify to activate this teacher.",
+    "ur": "اس استاد کو فعال کرنے کے لیے تصدیق کریں۔",
+    "ar": "تحقق لتفعيل هذا المعلم."
+  },
+  "admin.leaves.title": {
+    "en": "Leave Requests",
+    "ur": "رخصت کی درخواستیں",
+    "ar": "طلبات الإجازة"
+  },
+  "admin.leaves.status": {
+    "en": "Status",
+    "ur": "حالت",
+    "ar": "الحالة"
+  },
+  "admin.leaves.noRequests": {
+    "en": "No leave requests",
+    "ur": "کوئی رخصت کی درخواست نہیں",
+    "ar": "لا توجد طلبات إجازة"
+  },
+  "admin.leaves.reasonRequired": {
+    "en": "Reason is required for rejection",
+    "ur": "مسترد کرنے کے لیے وجہ درج کرنا ضروری ہے",
+    "ar": "سبب الرفض مطلوب"
+  },
+  "admin.leaves.reasonPlaceholder": {
+    "en": "Reason (for reject)",
+    "ur": "وجہ (مستردی کے لیے)",
+    "ar": "السبب (للرفض)"
+  },
+  "admin.leaves.rejectedByAdmin": {
+    "en": "Rejected by admin",
+    "ur": "ایڈمن نے مسترد کیا",
+    "ar": "مرفوض من قبل المسؤول"
+  },
+  "admin.leaves.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.common.reason": {
+    "en": "Reason",
+    "ur": "وجہ",
+    "ar": "السبب"
+  },
+  "admin.common.approve": {
+    "en": "Approve",
+    "ur": "منظور کریں",
+    "ar": "موافقة"
+  },
+  "admin.common.approving": {
+    "en": "Approving...",
+    "ur": "منظور کیا جا رہا ہے...",
+    "ar": "جارٍ الموافقة..."
+  },
+  "admin.common.reject": {
+    "en": "Reject",
+    "ur": "مسترد کریں",
+    "ar": "رفض"
+  },
+  "admin.common.rejecting": {
+    "en": "Rejecting...",
+    "ur": "مسترد کیا جا رہا ہے...",
+    "ar": "جارٍ الرفض..."
+  },
+  "admin.books.errPdfOnly": {
+    "en": "Only PDF files are allowed.",
+    "ur": "صرف PDF فائلیں اجازت یافتہ ہیں۔",
+    "ar": "يُسمح بملفات PDF فقط."
+  },
+  "admin.books.errUploadFailed": {
+    "en": "We could not upload the book. Please try again.",
+    "ur": "کتاب اپ لوڈ نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر رفع الكتاب. يرجى المحاولة مرة أخرى."
+  },
+  "admin.payments.searchPlaceholder": {
+    "en": "Search by student or amount",
+    "ur": "طالب علم یا رقم سے تلاش کریں",
+    "ar": "ابحث باسم الطالب أو المبلغ"
+  },
+  "admin.payments.searchAria": {
+    "en": "Search payments by student or amount",
+    "ur": "طالب علم یا رقم سے ادائیگیاں تلاش کریں",
+    "ar": "ابحث في المدفوعات باسم الطالب أو المبلغ"
+  },
+  "admin.payments.empty": {
+    "en": "No payments found",
+    "ur": "کوئی ادائیگی نہیں ملی",
+    "ar": "لم يتم العثور على مدفوعات"
+  },
+  "admin.payments.emptyMatch": {
+    "en": "No payments match \"{query}\"",
+    "ur": "\"{query}\" سے کوئی ادائیگی مطابقت نہیں کرتی",
+    "ar": "لا توجد مدفوعات تطابق \"{query}\""
+  },
+  "admin.payments.amount": {
+    "en": "Amount: {amount}",
+    "ur": "رقم: {amount}",
+    "ar": "المبلغ: {amount}"
+  },
+  "admin.payments.date": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "admin.payments.paidOn": {
+    "en": "Paid on: {date}",
+    "ur": "ادائیگی کی تاریخ: {date}",
+    "ar": "تاريخ الدفع: {date}"
+  },
+  "admin.payments.viewReceipt": {
+    "en": "View receipt",
+    "ur": "رسید دیکھیں",
+    "ar": "عرض الإيصال"
+  },
+  "admin.payments.opening": {
+    "en": "Opening...",
+    "ur": "کھل رہا ہے...",
+    "ar": "جارٍ الفتح..."
+  },
+  "admin.payments.rejectReasonRequired": {
+    "en": "Rejection reason is required",
+    "ur": "مسترد کرنے کی وجہ درکار ہے",
+    "ar": "سبب الرفض مطلوب"
+  },
+  "admin.payments.rejectionReasonPlaceholder": {
+    "en": "Rejection reason",
+    "ur": "مستردی کی وجہ",
+    "ar": "سبب الرفض"
+  },
+  "admin.payments.confirmReject": {
+    "en": "Confirm Reject",
+    "ur": "مستردی کی تصدیق کریں",
+    "ar": "تأكيد الرفض"
+  },
+  "admin.payments.loadError": {
+    "en": "We could not load payments. Please try again.",
+    "ur": "ادائیگیاں لوڈ نہیں ہو سکیں۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل المدفوعات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.common.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.common.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "status.unknown": {
+    "en": "Unknown",
+    "ur": "نامعلوم",
+    "ar": "غير معروف"
+  },
+  "portal.studentPicker.selectedStudents": {
+    "en": "Selected students",
+    "ur": "منتخب طلبہ",
+    "ar": "الطلاب المحددون"
+  },
+  "portal.studentPicker.remove": {
+    "en": "Remove {name}",
+    "ur": "{name} ہٹائیں",
+    "ar": "إزالة {name}"
+  },
+  "portal.studentPicker.searchPlaceholder": {
+    "en": "Search by name",
+    "ur": "نام سے تلاش کریں",
+    "ar": "ابحث بالاسم"
+  },
+  "portal.studentPicker.noResults": {
+    "en": "No student found",
+    "ur": "کوئی طالب علم نہیں ملا",
+    "ar": "لم يتم العثور على طالب"
+  },
+  "portal.studentPicker.studentsList": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.attendance.selectBatch": {
+    "en": "Select a batch",
+    "ur": "بیچ منتخب کریں",
+    "ar": "اختر دفعة"
+  },
+  "admin.attendance.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "admin.attendance.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "admin.attendance.empty": {
+    "en": "No attendance records",
+    "ur": "حاضری کا کوئی ریکارڈ نہیں",
+    "ar": "لا توجد سجلات حضور"
+  },
+  "admin.attendance.loadError": {
+    "en": "We could not load attendance. Please try again.",
+    "ur": "حاضری لوڈ نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الحضور. يرجى المحاولة مرة أخرى."
+  },
+  "status.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "status.absent": {
+    "en": "Absent",
+    "ur": "غائب",
+    "ar": "غائب"
+  },
+  "status.late": {
+    "en": "Late",
+    "ur": "تاخیر",
+    "ar": "متأخر"
+  },
+  "status.excused": {
+    "en": "Excused",
+    "ur": "معذور",
+    "ar": "بعذر"
+  },
+  "status.leave": {
+    "en": "Leave",
+    "ur": "رخصت",
+    "ar": "إجازة"
+  },
+  "admin.recordings.allBatches": {
+    "en": "All batches",
+    "ur": "تمام بیچز",
+    "ar": "كل الدفعات"
+  },
+  "admin.recordings.empty": {
+    "en": "No recordings yet",
+    "ur": "ابھی تک کوئی ریکارڈنگ نہیں",
+    "ar": "لا توجد تسجيلات بعد"
+  },
+  "admin.recordings.loadError": {
+    "en": "We could not load recordings. Please try again.",
+    "ur": "ریکارڈنگز لوڈ نہیں ہو سکیں۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل التسجيلات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.recordings.titleLabel": {
+    "en": "Title: {title}",
+    "ur": "عنوان: {title}",
+    "ar": "العنوان: {title}"
+  },
+  "admin.recordings.dateLabel": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "admin.recordings.statusLabel": {
+    "en": "Status: {status}",
+    "ur": "حالت: {status}",
+    "ar": "الحالة: {status}"
+  },
+  "admin.recordings.visibleLabel": {
+    "en": "Visible: {value}",
+    "ur": "مرئی: {value}",
+    "ar": "مرئي: {value}"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "ur": "ہاں",
+    "ar": "نعم"
+  },
+  "common.no": {
+    "en": "No",
+    "ur": "نہیں",
+    "ar": "لا"
+  },
+  "admin.recordings.statusProcessing": {
+    "en": "Processing",
+    "ur": "زیرِ عمل",
+    "ar": "قيد المعالجة"
+  },
+  "admin.settings.paymentMethods": {
+    "en": "Payment methods (one per line)",
+    "ur": "ادائیگی کے طریقے (ایک فی سطر)",
+    "ar": "طرق الدفع (واحد في كل سطر)"
+  },
+  "admin.settings.graceDays": {
+    "en": "Grace days",
+    "ur": "مہلت کے دن",
+    "ar": "أيام السماح"
+  },
+  "admin.settings.saveSettings": {
+    "en": "Save Settings",
+    "ur": "ترتیبات محفوظ کریں",
+    "ar": "حفظ الإعدادات"
+  },
+  "admin.settings.saved": {
+    "en": "Settings saved.",
+    "ur": "ترتیبات محفوظ ہو گئیں۔",
+    "ar": "تم حفظ الإعدادات."
+  },
+  "admin.settings.loadError": {
+    "en": "We could not load settings. Please try again.",
+    "ur": "ترتیبات لوڈ نہیں ہو سکیں۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الإعدادات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.reviews.searchPlaceholder": {
+    "en": "Search by student name or comment",
+    "ur": "طالب علم کے نام یا تبصرے سے تلاش کریں",
+    "ar": "ابحث باسم الطالب أو التعليق"
+  },
+  "admin.reviews.searchAria": {
+    "en": "Search reviews by student name or comment",
+    "ur": "طالب علم کے نام یا تبصرے سے جائزے تلاش کریں",
+    "ar": "ابحث في المراجعات باسم الطالب أو التعليق"
+  },
+  "admin.reviews.loadError": {
+    "en": "We could not load reviews. Please try again.",
+    "ur": "جائزے لوڈ نہیں ہو سکے۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل المراجعات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.reviews.empty": {
+    "en": "No reviews",
+    "ur": "کوئی جائزہ نہیں",
+    "ar": "لا توجد مراجعات"
+  },
+  "admin.reviews.emptyMatch": {
+    "en": "No reviews match \"{query}\"",
+    "ur": "\"{query}\" سے کوئی جائزہ مطابقت نہیں کرتا",
+    "ar": "لا توجد مراجعات تطابق \"{query}\""
+  },
+  "admin.reviews.emptyStatus": {
+    "en": "No {status} reviews",
+    "ur": "کوئی {status} جائزہ نہیں",
+    "ar": "لا توجد مراجعات {status}"
+  },
+  "admin.reviews.pendingSummary": {
+    "en": "{count} pending reviews",
+    "ur": "{count} زیرِ التواء جائزے",
+    "ar": "{count} مراجعات قيد الانتظار"
+  },
+  "admin.reviews.rating": {
+    "en": "Rating: {rating}",
+    "ur": "درجہ بندی: {rating}",
+    "ar": "التقييم: {rating}"
+  },
+  "admin.reviews.date": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "admin.reviews.comment": {
+    "en": "Comment: {comment}",
+    "ur": "تبصرہ: {comment}",
+    "ar": "التعليق: {comment}"
+  },
+  "admin.reviews.approvedMsg": {
+    "en": "Review approved.",
+    "ur": "جائزہ منظور ہو گیا۔",
+    "ar": "تمت الموافقة على المراجعة."
+  },
+  "admin.reviews.hiddenMsg": {
+    "en": "Review hidden.",
+    "ur": "جائزہ چھپا دیا گیا۔",
+    "ar": "تم إخفاء المراجعة."
+  },
+  "admin.reviews.unhiddenMsg": {
+    "en": "Review unhidden.",
+    "ur": "جائزہ ظاہر کر دیا گیا۔",
+    "ar": "تم إظهار المراجعة."
+  },
+  "admin.reviews.approve": {
+    "en": "Approve",
+    "ur": "منظور کریں",
+    "ar": "موافقة"
+  },
+  "admin.reviews.approving": {
+    "en": "Approving...",
+    "ur": "منظور کیا جا رہا ہے...",
+    "ar": "جارٍ الموافقة..."
+  },
+  "admin.reviews.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "admin.reviews.hiding": {
+    "en": "Hiding...",
+    "ur": "چھپایا جا رہا ہے...",
+    "ar": "جارٍ الإخفاء..."
+  },
+  "admin.reviews.unhide": {
+    "en": "Unhide",
+    "ur": "ظاہر کریں",
+    "ar": "إظهار"
+  },
+  "admin.reviews.unhiding": {
+    "en": "Unhiding...",
+    "ur": "ظاہر کیا جا رہا ہے...",
+    "ar": "جارٍ الإظهار..."
+  },
+  "admin.reviews.statusAria": {
+    "en": "Review status",
+    "ur": "جائزے کی حالت",
+    "ar": "حالة المراجعة"
+  },
+  "admin.batchEdit.basic": {
+    "en": "Basic",
+    "ur": "بنیادی",
+    "ar": "أساسي"
+  },
+  "admin.batchEdit.name": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.batchEdit.group": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "admin.batchEdit.oneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "admin.batchEdit.schedule": {
+    "en": "Schedule",
+    "ur": "شیڈول",
+    "ar": "الجدول"
+  },
+  "admin.batchEdit.days": {
+    "en": "Days",
+    "ur": "دن",
+    "ar": "الأيام"
+  },
+  "admin.batchEdit.teacherAndStudents": {
+    "en": "Teacher & Students",
+    "ur": "استاد اور طلبہ",
+    "ar": "المعلم والطلاب"
+  },
+  "admin.batchEdit.teacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "المعلم"
+  },
+  "admin.batchEdit.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "admin.batchEdit.cancelledClasses": {
+    "en": "Cancelled classes",
+    "ur": "منسوخ کلاسز",
+    "ar": "الحصص الملغاة"
+  },
+  "admin.batchEdit.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "admin.batchEdit.noCancelledDates": {
+    "en": "No cancelled dates",
+    "ur": "کوئی منسوخ تاریخ نہیں",
+    "ar": "لا توجد تواريخ ملغاة"
+  },
+  "admin.batchEdit.substitutions": {
+    "en": "Substitutions",
+    "ur": "متبادل اساتذہ",
+    "ar": "البدائل"
+  },
+  "admin.batchEdit.assign": {
+    "en": "Assign",
+    "ur": "تفویض کریں",
+    "ar": "تعيين"
+  },
+  "admin.batchEdit.assigning": {
+    "en": "Assigning...",
+    "ur": "تفویض کیا جا رہا ہے...",
+    "ar": "جارٍ التعيين..."
+  },
+  "admin.batchEdit.noSubstitutions": {
+    "en": "No substitutions",
+    "ur": "کوئی متبادل نہیں",
+    "ar": "لا توجد بدائل"
+  },
+  "admin.batchEdit.editBatch": {
+    "en": "Edit batch",
+    "ur": "بیچ میں ترمیم کریں",
+    "ar": "تعديل الدفعة"
+  },
+  "admin.batchEdit.closeSheet": {
+    "en": "Close edit sheet",
+    "ur": "ترمیمی شیٹ بند کریں",
+    "ar": "إغلاق لوحة التعديل"
+  },
+  "admin.batchEdit.addStudent": {
+    "en": "Add student",
+    "ur": "طالب علم شامل کریں",
+    "ar": "إضافة طالب"
+  },
+  "admin.batchEdit.selectStudents": {
+    "en": "Select students",
+    "ur": "طلبہ منتخب کریں",
+    "ar": "اختر الطلاب"
+  },
+  "admin.batchEdit.errDaysRange": {
+    "en": "All days must be between 0 and 6",
+    "ur": "تمام دن 0 سے 6 کے درمیان ہونے چاہئیں",
+    "ar": "يجب أن تكون جميع الأيام بين 0 و6"
+  },
+  "admin.batchEdit.errStartTime": {
+    "en": "Start time is invalid",
+    "ur": "شروع کا وقت درست نہیں",
+    "ar": "وقت البدء غير صالح"
+  },
+  "admin.batchEdit.errEndTime": {
+    "en": "End time is invalid",
+    "ur": "اختتام کا وقت درست نہیں",
+    "ar": "وقت الانتهاء غير صالح"
+  },
+  "admin.batchEdit.errTeacherRequired": {
+    "en": "Teacher is required",
+    "ur": "استاد درکار ہے",
+    "ar": "المعلم مطلوب"
+  },
+  "admin.batchEdit.errOneToOne": {
+    "en": "1-to-1 batch must have exactly 1 student",
+    "ur": "1-to-1 بیچ میں بالکل 1 طالب علم ہونا چاہیے",
+    "ar": "يجب أن تحتوي دفعة 1-إلى-1 على طالب واحد فقط"
+  },
+  "admin.batchEdit.errGroupMin": {
+    "en": "Group batch must have at least 2 students",
+    "ur": "گروپ بیچ میں کم از کم 2 طلبہ ہونے چاہئیں",
+    "ar": "يجب أن تحتوي الدفعة الجماعية على طالبين على الأقل"
+  },
+  "admin.notify.title": {
+    "en": "Send Notification",
+    "ur": "اطلاع بھیجیں",
+    "ar": "إرسال إشعار"
+  },
+  "admin.notify.target": {
+    "en": "Target",
+    "ur": "ہدف",
+    "ar": "الهدف"
+  },
+  "admin.notify.student": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "admin.notify.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "admin.notify.teacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "معلم"
+  },
+  "admin.notify.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.notify.studentId": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "الطالب"
+  },
+  "admin.notify.batchId": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "admin.notify.titleLabel": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "admin.notify.messageLabel": {
+    "en": "Message",
+    "ur": "پیغام",
+    "ar": "الرسالة"
+  },
+  "admin.notify.send": {
+    "en": "Send notification",
+    "ur": "اطلاع بھیجیں",
+    "ar": "إرسال الإشعار"
+  },
+  "admin.notify.sending": {
+    "en": "Sending...",
+    "ur": "بھیجا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "admin.notify.sentSuccess": {
+    "en": "Notification sent to {count} recipient(s).",
+    "ur": "اطلاع {count} وصول کنندہ(گان) کو بھیج دی گئی۔",
+    "ar": "تم إرسال الإشعار إلى {count} مستلم(ين)."
+  },
+  "admin.notify.sendError": {
+    "en": "We could not send the notification. Please try again.",
+    "ur": "اطلاع نہیں بھیجی جا سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إرسال الإشعار. يرجى المحاولة مرة أخرى."
+  },
+  "admin.notify.loadOptionsError": {
+    "en": "We could not load options. Please try again.",
+    "ur": "اختیارات لوڈ نہیں ہو سکے۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الخيارات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.teachers.title": {
+    "en": "Teachers",
+    "ur": "اساتذہ",
+    "ar": "المعلمون"
+  },
+  "admin.teachers.create": {
+    "en": "Create teacher",
+    "ur": "استاد بنائیں",
+    "ar": "إنشاء معلم"
+  },
+  "admin.teachers.createTitle": {
+    "en": "Create Teacher",
+    "ur": "استاد بنائیں",
+    "ar": "إنشاء معلم"
+  },
+  "admin.teachers.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "admin.teachers.detailsTitle": {
+    "en": "Teacher details",
+    "ur": "استاد کی تفصیلات",
+    "ar": "تفاصيل المعلم"
+  },
+  "admin.teachers.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.teachers.filterActive": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "admin.teachers.filterInactive": {
+    "en": "Inactive",
+    "ur": "غیر فعال",
+    "ar": "غير نشط"
+  },
+  "admin.teachers.filterAria": {
+    "en": "Filter teachers",
+    "ur": "اساتذہ فلٹر کریں",
+    "ar": "تصفية المعلمين"
+  },
+  "admin.teachers.searchPlaceholder": {
+    "en": "Search by name",
+    "ur": "نام سے تلاش کریں",
+    "ar": "ابحث بالاسم"
+  },
+  "admin.teachers.searchAria": {
+    "en": "Search teachers by name",
+    "ur": "نام سے اساتذہ تلاش کریں",
+    "ar": "ابحث عن المعلمين بالاسم"
+  },
+  "admin.teachers.empty": {
+    "en": "No teachers found",
+    "ur": "کوئی استاد نہیں ملا",
+    "ar": "لم يتم العثور على معلمين"
+  },
+  "admin.teachers.emptyFilter": {
+    "en": "No teachers match this filter",
+    "ur": "اس فلٹر سے کوئی استاد مطابقت نہیں کرتا",
+    "ar": "لا يوجد معلمون يطابقون هذا الفلتر"
+  },
+  "admin.teachers.name": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "admin.teachers.email": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "admin.teachers.phone": {
+    "en": "Phone",
+    "ur": "فون",
+    "ar": "الهاتف"
+  },
+  "admin.teachers.specialization": {
+    "en": "Specialization",
+    "ur": "مہارت",
+    "ar": "التخصص"
+  },
+  "admin.teachers.teachingModes": {
+    "en": "Teaching modes",
+    "ur": "تدریسی طریقے",
+    "ar": "طرق التدريس"
+  },
+  "admin.teachers.namePlaceholder": {
+    "en": "Teacher name",
+    "ur": "استاد کا نام",
+    "ar": "اسم المعلم"
+  },
+  "admin.teachers.emailPlaceholder": {
+    "en": "teacher@example.com",
+    "ur": "teacher@example.com",
+    "ar": "teacher@example.com"
+  },
+  "admin.teachers.phonePlaceholder": {
+    "en": "Phone number",
+    "ur": "فون نمبر",
+    "ar": "رقم الهاتف"
+  },
+  "admin.teachers.specializationPlaceholder": {
+    "en": "e.g. Quran, Grammar",
+    "ur": "مثلاً قرآن، گرامر",
+    "ar": "مثال: القرآن، النحو"
+  },
+  "admin.teachers.accountStatus": {
+    "en": "Account status",
+    "ur": "اکاؤنٹ کی حالت",
+    "ar": "حالة الحساب"
+  },
+  "admin.teachers.accountStatusAria": {
+    "en": "Teacher account status",
+    "ur": "استاد کے اکاؤنٹ کی حالت",
+    "ar": "حالة حساب المعلم"
+  },
+  "admin.teachers.batches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "admin.teachers.batchesCount": {
+    "en": "Batches: {count}",
+    "ur": "بیچز: {count}",
+    "ar": "الدفعات: {count}"
+  },
+  "admin.teachers.group": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "admin.teachers.oneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "admin.teachers.saveChanges": {
+    "en": "Save changes",
+    "ur": "تبدیلیاں محفوظ کریں",
+    "ar": "حفظ التغييرات"
+  },
+  "admin.teachers.saving": {
+    "en": "Saving...",
+    "ur": "محفوظ کیا جا رہا ہے...",
+    "ar": "جارٍ الحفظ..."
+  },
+  "admin.teachers.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "admin.teachers.closePanelAria": {
+    "en": "Close panel",
+    "ur": "پینل بند کریں",
+    "ar": "إغلاق اللوحة"
+  },
+  "admin.teachers.closeAria": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "admin.teachers.confirmActionAria": {
+    "en": "Confirm action",
+    "ur": "کارروائی کی تصدیق کریں",
+    "ar": "تأكيد الإجراء"
+  },
+  "admin.teachers.closeReauthSheetAria": {
+    "en": "Close reauth sheet",
+    "ur": "دوبارہ تصدیقی شیٹ بند کریں",
+    "ar": "إغلاق لوحة إعادة التحقق"
+  },
+  "admin.teachers.confirm": {
+    "en": "Confirm",
+    "ur": "تصدیق کریں",
+    "ar": "تأكيد"
+  },
+  "admin.teachers.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "admin.teachers.nameEmailRequired": {
+    "en": "Teacher name and email are required",
+    "ur": "استاد کا نام اور ای میل درکار ہے",
+    "ar": "اسم المعلم والبريد الإلكتروني مطلوبان"
+  },
+  "admin.teachers.activated": {
+    "en": "Teacher activated.",
+    "ur": "استاد فعال ہو گیا۔",
+    "ar": "تم تفعيل المعلم."
+  },
+  "admin.teachers.suspended": {
+    "en": "Teacher suspended.",
+    "ur": "استاد معطل ہو گیا۔",
+    "ar": "تم تعليق المعلم."
+  },
+  "admin.teachers.created": {
+    "en": "Teacher created.",
+    "ur": "استاد بنا دیا گیا۔",
+    "ar": "تم إنشاء المعلم."
+  },
+  "admin.teachers.updated": {
+    "en": "Teacher updated.",
+    "ur": "استاد کی معلومات اپ ڈیٹ ہو گئیں۔",
+    "ar": "تم تحديث المعلم."
+  },
+  "portal.common.searchPlaceholder": {
+    "en": "Search...",
+    "ur": "تلاش کریں...",
+    "ar": "ابحث..."
+  },
+  "portal.studentCard.modeGroup": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "portal.studentCard.modeOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "portal.studentCard.level": {
+    "en": "Level {n}",
+    "ur": "لیول {n}",
+    "ar": "المستوى {n}"
+  },
+  "portal.studentCard.batchOne": {
+    "en": "{n} batch",
+    "ur": "{n} بیچ",
+    "ar": "دفعة {n}"
+  },
+  "portal.studentCard.batches": {
+    "en": "{n} batches",
+    "ur": "{n} بیچ",
+    "ar": "{n} دفعات"
+  },
+  "portal.studentCard.statusActive": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "portal.studentCard.statusLocked": {
+    "en": "Locked",
+    "ur": "مقفل",
+    "ar": "مقفل"
+  },
+  "portal.studentCard.statusSuspended": {
+    "en": "Suspended",
+    "ur": "معطل",
+    "ar": "معلّق"
+  },
+  "portal.studentCard.statusInactive": {
+    "en": "Inactive",
+    "ur": "غیر فعال",
+    "ar": "غير نشط"
+  },
+  "admin.leaves.studentLine": {
+    "en": "Student: {name}",
+    "ur": "طالب علم: {name}",
+    "ar": "الطالب: {name}"
+  },
+  "admin.leaves.statusLine": {
+    "en": "Status: {status}",
+    "ur": "حیثیت: {status}",
+    "ar": "الحالة: {status}"
+  },
+  "admin.leaves.loadError": {
+    "en": "Failed to load leave requests.",
+    "ur": "چھٹی کی درخواستیں لوڈ نہیں ہو سکیں۔",
+    "ar": "تعذر تحميل طلبات الإجازة."
+  },
+  "admin.teachers.addTeacher": {
+    "en": "Add teacher",
+    "ur": "استاد شامل کریں",
+    "ar": "إضافة معلم"
+  },
+  "admin.teachers.noMatch": {
+    "en": "No teachers match \"{query}\".",
+    "ur": "\"{query}\" سے کوئی استاد مماثل نہیں۔",
+    "ar": "لا يوجد معلمون يطابقون \"{query}\"."
+  },
+  "admin.teachers.loadError": {
+    "en": "Failed to load teachers.",
+    "ur": "اساتذہ لوڈ نہیں ہو سکے۔",
+    "ar": "تعذر تحميل المعلمين."
+  },
+  "admin.teachers.emailLabel": {
+    "en": "Email: {value}",
+    "ur": "ای میل: {value}",
+    "ar": "البريد الإلكتروني: {value}"
+  },
+  "admin.teachers.phoneLabel": {
+    "en": "Phone: {value}",
+    "ur": "فون: {value}",
+    "ar": "الهاتف: {value}"
+  },
+  "admin.teachers.groupCount": {
+    "en": "Group ({count})",
+    "ur": "گروپ ({count})",
+    "ar": "مجموعة ({count})"
+  },
+  "admin.teachers.oneToOneCount": {
+    "en": "1-to-1 ({count})",
+    "ur": "ایک بہ ایک ({count})",
+    "ar": "فردي ({count})"
+  },
+  "admin.teachers.createSubtitle": {
+    "en": "Create a teacher account and share credentials securely.",
+    "ur": "استاد کا اکاؤنٹ بنائیں اور اسناد محفوظ طریقے سے شیئر کریں۔",
+    "ar": "أنشئ حساب معلم وشارك بيانات الدخول بأمان."
+  },
+  "admin.teachers.editTitle": {
+    "en": "Edit teacher",
+    "ur": "استاد میں ترمیم کریں",
+    "ar": "تعديل المعلم"
+  },
+  "admin.teachers.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "admin.teachers.activate": {
+    "en": "Activate",
+    "ur": "فعال کریں",
+    "ar": "تفعيل"
+  },
+  "admin.teachers.suspend": {
+    "en": "Suspend",
+    "ur": "معطل کریں",
+    "ar": "تعليق"
+  },
+  "admin.teachers.statusActive": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "admin.teachers.statusSuspended": {
+    "en": "Suspended",
+    "ur": "معطل",
+    "ar": "معلّق"
+  },
+  "admin.teachers.statusDeactivated": {
+    "en": "Deactivated",
+    "ur": "غیر فعال",
+    "ar": "معطّل"
+  },
+  "admin.teachers.details": {
+    "en": "Details",
+    "ur": "تفصیلات",
+    "ar": "التفاصيل"
+  },
+  "admin.teachers.createSuccess": {
+    "en": "Teacher created.",
+    "ur": "استاد بنا دیا گیا۔",
+    "ar": "تم إنشاء المعلم."
+  },
+  "admin.teachers.updateSuccess": {
+    "en": "Teacher updated.",
+    "ur": "استاد اپ ڈیٹ ہو گیا۔",
+    "ar": "تم تحديث المعلم."
+  },
+  "admin.teachers.statusUpdateSuccess": {
+    "en": "Teacher status updated.",
+    "ur": "استاد کی حیثیت اپ ڈیٹ ہو گئی۔",
+    "ar": "تم تحديث حالة المعلم."
+  },
+  "admin.teachers.daySun": {
+    "en": "Sun",
+    "ur": "اتوار",
+    "ar": "الأحد"
+  },
+  "admin.teachers.dayMon": {
+    "en": "Mon",
+    "ur": "پیر",
+    "ar": "الاثنين"
+  },
+  "admin.teachers.dayTue": {
+    "en": "Tue",
+    "ur": "منگل",
+    "ar": "الثلاثاء"
+  },
+  "admin.teachers.dayWed": {
+    "en": "Wed",
+    "ur": "بدھ",
+    "ar": "الأربعاء"
+  },
+  "admin.teachers.dayThu": {
+    "en": "Thu",
+    "ur": "جمعرات",
+    "ar": "الخميس"
+  },
+  "admin.teachers.dayFri": {
+    "en": "Fri",
+    "ur": "جمعہ",
+    "ar": "الجمعة"
+  },
+  "admin.teachers.daySat": {
+    "en": "Sat",
+    "ur": "ہفتہ",
+    "ar": "السبت"
+  },
+  "admin.teachers.specializationLabel": {
+    "en": "Specialization: {value}",
+    "ur": "مہارت: {value}",
+    "ar": "التخصص: {value}"
+  },
+  "admin.teachers.statusLabel": {
+    "en": "Status: {value}",
+    "ur": "حیثیت: {value}",
+    "ar": "الحالة: {value}"
+  },
+  "admin.teachers.inactiveLabel": {
+    "en": "Inactive",
+    "ur": "غیر فعال",
+    "ar": "غير نشط"
+  },
+  "admin.teachers.inactiveHint": {
+    "en": "Inactive = suspended (login disabled). Batches remain on record.",
+    "ur": "غیر فعال = معطل (لاگ اِن بند)۔ بیچز ریکارڈ میں رہتے ہیں۔",
+    "ar": "غير نشط = معلق (تم تعطيل تسجيل الدخول). تبقى الدفعات في السجل."
+  },
+  "admin.teachers.oneToOneHeading": {
+    "en": "1-to-1 ({count})",
+    "ur": "ایک بہ ایک ({count})",
+    "ar": "فردي ({count})"
+  },
+  "admin.contact.title": {
+    "en": "Contact Messages",
+    "ur": "رابطہ پیغامات",
+    "ar": "رسائل التواصل"
+  },
+  "admin.contact.searchPlaceholder": {
+    "en": "Search by name, email, or message",
+    "ur": "نام، ای میل یا پیغام سے تلاش کریں",
+    "ar": "ابحث بالاسم أو البريد أو الرسالة"
+  },
+  "admin.contact.filterAria": {
+    "en": "Filter messages",
+    "ur": "پیغامات فلٹر کریں",
+    "ar": "تصفية الرسائل"
+  },
+  "admin.contact.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.contact.filterUnread": {
+    "en": "Unread",
+    "ur": "غیر پڑھا",
+    "ar": "غير مقروء"
+  },
+  "admin.contact.filterRead": {
+    "en": "Read",
+    "ur": "پڑھا ہوا",
+    "ar": "مقروء"
+  },
+  "admin.contact.empty": {
+    "en": "No contact messages yet.",
+    "ur": "ابھی کوئی رابطہ پیغام نہیں۔",
+    "ar": "لا توجد رسائل تواصل بعد."
+  },
+  "admin.contact.noMatch": {
+    "en": "No messages match \"{query}\".",
+    "ur": "\"{query}\" سے کوئی پیغام مماثل نہیں۔",
+    "ar": "لا توجد رسائل تطابق \"{query}\"."
+  },
+  "admin.contact.loadError": {
+    "en": "Failed to load contact messages.",
+    "ur": "رابطہ پیغامات لوڈ نہیں ہو سکے۔",
+    "ar": "تعذر تحميل رسائل التواصل."
+  },
+  "admin.contact.markRead": {
+    "en": "Mark read",
+    "ur": "پڑھا ہوا نشان زد کریں",
+    "ar": "وضع علامة مقروء"
+  },
+  "admin.contact.markUnread": {
+    "en": "Mark unread",
+    "ur": "غیر پڑھا نشان زد کریں",
+    "ar": "وضع علامة غير مقروء"
+  },
+  "admin.contact.read": {
+    "en": "Read",
+    "ur": "پڑھا ہوا",
+    "ar": "مقروء"
+  },
+  "admin.contact.unread": {
+    "en": "Unread",
+    "ur": "غیر پڑھا",
+    "ar": "غير مقروء"
+  },
+  "admin.contact.reply": {
+    "en": "Reply",
+    "ur": "جواب دیں",
+    "ar": "رد"
+  },
+  "admin.contact.copy": {
+    "en": "Copy contact",
+    "ur": "رابطہ کاپی کریں",
+    "ar": "نسخ جهة الاتصال"
+  },
+  "admin.contact.copied": {
+    "en": "Copied",
+    "ur": "کاپی ہو گیا",
+    "ar": "تم النسخ"
+  },
+  "admin.contact.showMore": {
+    "en": "Show more",
+    "ur": "مزید دکھائیں",
+    "ar": "عرض المزيد"
+  },
+  "admin.contact.showLess": {
+    "en": "Show less",
+    "ur": "کم دکھائیں",
+    "ar": "عرض أقل"
+  },
+  "admin.sentNotifications.title": {
+    "en": "Sent Notifications",
+    "ur": "بھیجے گئے نوٹیفیکیشن",
+    "ar": "الإشعارات المرسلة"
+  },
+  "admin.sentNotifications.searchPlaceholder": {
+    "en": "Search title or message",
+    "ur": "عنوان یا پیغام تلاش کریں",
+    "ar": "ابحث بالعنوان أو الرسالة"
+  },
+  "admin.sentNotifications.filterAria": {
+    "en": "Filter notifications",
+    "ur": "نوٹیفیکیشن فلٹر کریں",
+    "ar": "تصفية الإشعارات"
+  },
+  "admin.sentNotifications.empty": {
+    "en": "No notifications found.",
+    "ur": "کوئی نوٹیفیکیشن نہیں ملا۔",
+    "ar": "لم يتم العثور على إشعارات."
+  },
+  "admin.sentNotifications.noMatch": {
+    "en": "No notifications match \"{query}\".",
+    "ur": "\"{query}\" سے کوئی نوٹیفیکیشن مماثل نہیں۔",
+    "ar": "لا توجد إشعارات تطابق \"{query}\"."
+  },
+  "admin.sentNotifications.loadError": {
+    "en": "Failed to load notifications.",
+    "ur": "نوٹیفیکیشن لوڈ نہیں ہو سکے۔",
+    "ar": "تعذر تحميل الإشعارات."
+  },
+  "admin.sentNotifications.deleteConfirm": {
+    "en": "Delete this notification?",
+    "ur": "یہ نوٹیفیکیشن حذف کریں؟",
+    "ar": "حذف هذا الإشعار؟"
+  },
+  "admin.sentNotifications.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.sentNotifications.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.sentNotifications.deleting": {
+    "en": "Deleting...",
+    "ur": "حذف ہو رہا ہے...",
+    "ar": "جارٍ الحذف..."
+  },
+  "admin.sentNotifications.readCount": {
+    "en": "Read: {count}",
+    "ur": "پڑھے گئے: {count}",
+    "ar": "مقروء: {count}"
+  },
+  "admin.sentNotifications.unreadCount": {
+    "en": "Unread: {count}",
+    "ur": "غیر پڑھے: {count}",
+    "ar": "غير مقروء: {count}"
+  },
+  "admin.sentNotifications.totalCount": {
+    "en": "Total: {count}",
+    "ur": "کل: {count}",
+    "ar": "الإجمالي: {count}"
+  },
+  "admin.sentNotifications.audience": {
+    "en": "Audience: {value}",
+    "ur": "سامعین: {value}",
+    "ar": "الجمهور: {value}"
+  },
+  "admin.sentNotifications.status": {
+    "en": "Status: {value}",
+    "ur": "حیثیت: {value}",
+    "ar": "الحالة: {value}"
+  },
+  "admin.inquiries.title": {
+    "en": "Admission Inquiries",
+    "ur": "داخلہ استفسارات",
+    "ar": "استفسارات القبول"
+  },
+  "admin.inquiries.searchPlaceholder": {
+    "en": "Search by name, email, or phone",
+    "ur": "نام، ای میل یا فون سے تلاش کریں",
+    "ar": "ابحث بالاسم أو البريد أو الهاتف"
+  },
+  "admin.inquiries.filterAria": {
+    "en": "Filter inquiries",
+    "ur": "استفسارات فلٹر کریں",
+    "ar": "تصفية الاستفسارات"
+  },
+  "admin.inquiries.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.inquiries.empty": {
+    "en": "No inquiries yet.",
+    "ur": "ابھی کوئی استفسار نہیں۔",
+    "ar": "لا توجد استفسارات بعد."
+  },
+  "admin.inquiries.noMatch": {
+    "en": "No matching inquiries.",
+    "ur": "کوئی مماثل استفسار نہیں۔",
+    "ar": "لا توجد استفسارات مطابقة."
+  },
+  "admin.inquiries.loadError": {
+    "en": "Failed to load inquiries.",
+    "ur": "استفسارات لوڈ نہیں ہو سکے۔",
+    "ar": "تعذر تحميل الاستفسارات."
+  },
+  "admin.inquiries.statusAria": {
+    "en": "Inquiry status",
+    "ur": "استفسار کی حیثیت",
+    "ar": "حالة الاستفسار"
+  },
+  "admin.inquiries.statusNew": {
+    "en": "New",
+    "ur": "نیا",
+    "ar": "جديد"
+  },
+  "admin.inquiries.statusContacted": {
+    "en": "Contacted",
+    "ur": "رابطہ ہو گیا",
+    "ar": "تم التواصل"
+  },
+  "admin.inquiries.statusEnrolled": {
+    "en": "Enrolled",
+    "ur": "داخل ہو گیا",
+    "ar": "مسجّل"
+  },
+  "admin.inquiries.statusDropped": {
+    "en": "Dropped",
+    "ur": "چھوڑ دیا",
+    "ar": "منسحب"
+  },
+  "admin.inquiries.saving": {
+    "en": "Saving...",
+    "ur": "محفوظ ہو رہا ہے...",
+    "ar": "جارٍ الحفظ..."
+  },
+  "admin.inquiries.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "admin.inquiries.loadMore": {
+    "en": "Load more",
+    "ur": "مزید لوڈ کریں",
+    "ar": "تحميل المزيد"
+  },
+  "admin.inquiries.loading": {
+    "en": "Loading...",
+    "ur": "لوڈ ہو رہا ہے...",
+    "ar": "جارٍ التحميل..."
+  },
+  "admin.sentNotifications.hiddenSuccess": {
+    "en": "Notification hidden.",
+    "ur": "نوٹیفیکیشن چھپا دیا گیا۔",
+    "ar": "تم إخفاء الإشعار."
+  },
+  "admin.sentNotifications.unhiddenSuccess": {
+    "en": "Notification unhidden.",
+    "ur": "نوٹیفیکیشن ظاہر کر دیا گیا۔",
+    "ar": "تم إظهار الإشعار."
+  },
+  "admin.sentNotifications.deletedSuccess": {
+    "en": "Notification deleted.",
+    "ur": "نوٹیفیکیشن حذف کر دیا گیا۔",
+    "ar": "تم حذف الإشعار."
+  },
+  "admin.sentNotifications.codesError": {
+    "en": "Both codes must be exactly 6 digits",
+    "ur": "دونوں کوڈ درست 6 ہندسوں کے ہونے چاہئیں",
+    "ar": "يجب أن يتكون كلا الرمزين من 6 أرقام بالضبط"
+  },
+  "admin.sentNotifications.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "admin.sentNotifications.unhide": {
+    "en": "Unhide",
+    "ur": "ظاہر کریں",
+    "ar": "إظهار"
+  },
+  "admin.sentNotifications.hiding": {
+    "en": "Hiding...",
+    "ur": "چھپایا جا رہا ہے...",
+    "ar": "جارٍ الإخفاء..."
+  },
+  "admin.sentNotifications.unhiding": {
+    "en": "Unhiding...",
+    "ur": "ظاہر کیا جا رہا ہے...",
+    "ar": "جارٍ الإظهار..."
+  },
+  "admin.sentNotifications.confirmDeleteTitle": {
+    "en": "Confirm delete",
+    "ur": "حذف کی تصدیق کریں",
+    "ar": "تأكيد الحذف"
+  },
+  "admin.sentNotifications.confirmDeleteBody": {
+    "en": "Enter your codes to delete this notification.",
+    "ur": "یہ نوٹیفیکیشن حذف کرنے کے لیے اپنے کوڈ درج کریں۔",
+    "ar": "أدخل الرموز لحذف هذا الإشعار."
+  },
+  "admin.sentNotifications.verifyDelete": {
+    "en": "Verify & Delete",
+    "ur": "تصدیق کریں اور حذف کریں",
+    "ar": "تحقق واحذف"
+  },
+  "admin.sentNotifications.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "admin.sentNotifications.emailCode": {
+    "en": "Email code",
+    "ur": "ای میل کوڈ",
+    "ar": "رمز البريد الإلكتروني"
+  },
+  "admin.sentNotifications.totpCode": {
+    "en": "Authenticator code",
+    "ur": "اتھینٹی کیٹر کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "admin.common.bothCodesSixDigits": {
+    "en": "Both codes must be exactly 6 digits",
+    "ur": "دونوں کوڈ درست 6 ہندسوں کے ہونے چاہئیں",
+    "ar": "يجب أن يتكون كلا الرمزين من 6 أرقام بالضبط"
+  },
+  "term.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "term.teachers": {
+    "en": "Teachers",
+    "ur": "اساتذہ",
+    "ar": "المعلمون"
+  },
+  "admin.upcomingBatches.title": {
+    "en": "Upcoming Batches",
+    "ur": "آنے والے بیچز",
+    "ar": "الدفعات القادمة"
+  },
+  "admin.upcomingBatches.createCta": {
+    "en": "+ Create",
+    "ur": "+ بنائیں",
+    "ar": "+ إنشاء"
+  },
+  "admin.upcomingBatches.searchPlaceholder": {
+    "en": "Search by title or level",
+    "ur": "عنوان یا لیول سے تلاش کریں",
+    "ar": "ابحث بالعنوان أو المستوى"
+  },
+  "admin.upcomingBatches.searchAria": {
+    "en": "Search upcoming batches by title or level",
+    "ur": "عنوان یا لیول سے آنے والے بیچز تلاش کریں",
+    "ar": "ابحث في الدفعات القادمة بالعنوان أو المستوى"
+  },
+  "admin.upcomingBatches.filterAria": {
+    "en": "Visibility filter",
+    "ur": "نمائش کا فلٹر",
+    "ar": "تصفية الظهور"
+  },
+  "admin.upcomingBatches.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.upcomingBatches.filterVisible": {
+    "en": "Visible",
+    "ur": "ظاهر",
+    "ar": "ظاهر"
+  },
+  "admin.upcomingBatches.filterHidden": {
+    "en": "Hidden",
+    "ur": "چھپا ہوا",
+    "ar": "مخفي"
+  },
+  "admin.upcomingBatches.empty": {
+    "en": "No upcoming batches",
+    "ur": "کوئی آنے والا بیچ نہیں",
+    "ar": "لا توجد دفعات قادمة"
+  },
+  "admin.upcomingBatches.noMatch": {
+    "en": "No upcoming batches match this search",
+    "ur": "اس تلاش سے کوئی آنے والا بیچ مماثل نہیں",
+    "ar": "لا توجد دفعات قادمة تطابق هذا البحث"
+  },
+  "admin.upcomingBatches.statusActive": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "admin.upcomingBatches.statusPaused": {
+    "en": "Paused",
+    "ur": "موقوف",
+    "ar": "متوقف"
+  },
+  "admin.upcomingBatches.statusHidden": {
+    "en": "Hidden",
+    "ur": "چھپا ہوا",
+    "ar": "مخفي"
+  },
+  "admin.upcomingBatches.levelChip": {
+    "en": "Level: {value}",
+    "ur": "لیول: {value}",
+    "ar": "المستوى: {value}"
+  },
+  "admin.upcomingBatches.startChip": {
+    "en": "Start: {value}",
+    "ur": "شروع: {value}",
+    "ar": "البداية: {value}"
+  },
+  "admin.upcomingBatches.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "admin.upcomingBatches.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.upcomingBatches.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "admin.upcomingBatches.show": {
+    "en": "Show",
+    "ur": "دکھائیں",
+    "ar": "إظهار"
+  },
+  "admin.upcomingBatches.editTitle": {
+    "en": "Edit upcoming batch",
+    "ur": "آنے والے بیچ میں ترمیم",
+    "ar": "تعديل الدفعة القادمة"
+  },
+  "admin.upcomingBatches.createTitle": {
+    "en": "Create upcoming batch",
+    "ur": "آنے والا بیچ بنائیں",
+    "ar": "إنشاء دفعة قادمة"
+  },
+  "admin.upcomingBatches.closeForm": {
+    "en": "Close form",
+    "ur": "فارم بند کریں",
+    "ar": "إغلاق النموذج"
+  },
+  "admin.upcomingBatches.titleEn": {
+    "en": "Title (English)",
+    "ur": "عنوان (انگریزی)",
+    "ar": "العنوان (بالإنجليزية)"
+  },
+  "admin.upcomingBatches.titleUr": {
+    "en": "Title (Urdu)",
+    "ur": "عنوان (اردو)",
+    "ar": "العنوان (بالأردية)"
+  },
+  "admin.upcomingBatches.titleAr": {
+    "en": "Title (Arabic)",
+    "ur": "عنوان (عربی)",
+    "ar": "العنوان (بالعربية)"
+  },
+  "admin.upcomingBatches.level": {
+    "en": "Level",
+    "ur": "لیول",
+    "ar": "المستوى"
+  },
+  "admin.upcomingBatches.selectLevel": {
+    "en": "Select level",
+    "ur": "لیول منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "admin.upcomingBatches.startDate": {
+    "en": "Start Date",
+    "ur": "شروع کی تاریخ",
+    "ar": "تاريخ البدء"
+  },
+  "admin.upcomingBatches.active": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "admin.upcomingBatches.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "admin.upcomingBatches.update": {
+    "en": "Update",
+    "ur": "اپ ڈیٹ کریں",
+    "ar": "تحديث"
+  },
+  "admin.upcomingBatches.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.upcomingBatches.loadError": {
+    "en": "We could not load upcoming batches. Please try again.",
+    "ur": "آنے والے بیچز لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الدفعات القادمة. يرجى المحاولة مرة أخرى."
+  },
+  "admin.upcomingBatches.saveError": {
+    "en": "We could not save upcoming batch. Please try again.",
+    "ur": "آنے والا بیچ محفوظ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر حفظ الدفعة القادمة. يرجى المحاولة مرة أخرى."
+  },
+  "admin.upcomingBatches.created": {
+    "en": "Upcoming batch created.",
+    "ur": "آنے والا بیچ بن گیا۔",
+    "ar": "تم إنشاء الدفعة القادمة."
+  },
+  "admin.upcomingBatches.updated": {
+    "en": "Upcoming batch updated.",
+    "ur": "آنے والا بیچ اپ ڈیٹ ہو گیا۔",
+    "ar": "تم تحديث الدفعة القادمة."
+  },
+  "admin.upcomingBatches.hidden": {
+    "en": "Upcoming batch hidden.",
+    "ur": "آنے والا بیچ چھپا دیا گیا۔",
+    "ar": "تم إخفاء الدفعة القادمة."
+  },
+  "admin.upcomingBatches.visible": {
+    "en": "Upcoming batch is now visible.",
+    "ur": "آنے والا بیچ اب ظاہر ہے۔",
+    "ar": "الدفعة القادمة ظاهرة الآن."
+  },
+  "admin.upcomingBatches.deleteConfirm": {
+    "en": "Delete this upcoming batch?",
+    "ur": "یہ آنے والا بیچ حذف کریں؟",
+    "ar": "حذف هذه الدفعة القادمة؟"
+  },
+  "admin.upcomingBatches.levelOption": {
+    "en": "Level {number} - {name}",
+    "ur": "لیول {number} - {name}",
+    "ar": "المستوى {number} - {name}"
+  },
+  "admin.batchEdit.subAssigned": {
+    "en": "Substitute assigned.",
+    "ur": "متبادل استاد مقرر کر دیا گیا۔",
+    "ar": "تم تعيين معلم بديل."
+  },
+  "admin.batchEdit.fixFieldsPrefix": {
+    "en": "Please fix some fields: {fields}",
+    "ur": "کچھ فیلڈز درست کریں: {fields}",
+    "ar": "يرجى تصحيح بعض الحقول: {fields}"
+  },
+  "admin.batchEdit.cancelledOn": {
+    "en": "Cancelled on {date}",
+    "ur": "{date} کو منسوخ",
+    "ar": "أُلغي في {date}"
+  },
+  "admin.batchEdit.unknownDate": {
+    "en": "Unknown date",
+    "ur": "نامعلوم تاریخ",
+    "ar": "تاريخ غير معروف"
+  },
+  "admin.teamMembers.title": {
+    "en": "Team Members",
+    "ur": "ٹیم ممبرز",
+    "ar": "أعضاء الفريق"
+  },
+  "admin.teamMembers.createCta": {
+    "en": "+ Create",
+    "ur": "+ بنائیں",
+    "ar": "+ إنشاء"
+  },
+  "admin.teamMembers.created": {
+    "en": "Team member created.",
+    "ur": "ٹیم ممبر بنا دیا گیا۔",
+    "ar": "تم إنشاء عضو الفريق."
+  },
+  "admin.teamMembers.updated": {
+    "en": "Team member updated.",
+    "ur": "ٹیم ممبر اپ ڈیٹ ہو گیا۔",
+    "ar": "تم تحديث عضو الفريق."
+  },
+  "admin.teamMembers.deleteConfirm": {
+    "en": "Delete this team member?",
+    "ur": "یہ ٹیم ممبر حذف کریں؟",
+    "ar": "حذف عضو الفريق هذا؟"
+  },
+  "admin.teamMembers.editTitle": {
+    "en": "Edit team member",
+    "ur": "ٹیم ممبر میں ترمیم",
+    "ar": "تعديل عضو الفريق"
+  },
+  "admin.teamMembers.createTitle": {
+    "en": "Create team member",
+    "ur": "ٹیم ممبر بنائیں",
+    "ar": "إنشاء عضو فريق"
+  },
+  "admin.teamMembers.loadError": {
+    "en": "We could not load team members. Please try again.",
+    "ur": "ٹیم ممبرز لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل أعضاء الفريق. يرجى المحاولة مرة أخرى."
+  },
+  "admin.teamMembers.saveError": {
+    "en": "We could not save team member. Please try again.",
+    "ur": "ٹیم ممبر محفوظ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر حفظ عضو الفريق. يرجى المحاولة مرة أخرى."
+  },
+  "admin.teamMembers.searchPlaceholder": {
+    "en": "Search by name or role",
+    "ur": "نام یا کردار سے تلاش کریں",
+    "ar": "ابحث بالاسم أو الدور"
+  },
+  "admin.teamMembers.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "admin.teamMembers.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.teamMembers.closeForm": {
+    "en": "Close form",
+    "ur": "فارم بند کریں",
+    "ar": "إغلاق النموذج"
+  },
+  "admin.teamMembers.roleFounder": {
+    "en": "Founder",
+    "ur": "بانی",
+    "ar": "المؤسس"
+  },
+  "admin.teamMembers.roleArabicTeacher": {
+    "en": "Arabic Teacher",
+    "ur": "عربی استاد",
+    "ar": "معلم العربية"
+  },
+  "admin.teamMembers.roleQuranicTeacher": {
+    "en": "Quranic Teacher",
+    "ur": "قرآن استاد",
+    "ar": "معلم القرآن"
+  },
+  "admin.teamMembers.roleOther": {
+    "en": "Other",
+    "ur": "دیگر",
+    "ar": "أخرى"
+  },
+  "admin.teamMembers.customRolePlaceholder": {
+    "en": "Enter custom role",
+    "ur": "اپنا کردار درج کریں",
+    "ar": "أدخل دورًا مخصصًا"
+  },
+  "admin.teamMembers.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.teamMembers.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "admin.teamMembers.update": {
+    "en": "Update",
+    "ur": "اپ ڈیٹ کریں",
+    "ar": "تحديث"
+  },
+  "admin.teamMembers.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "admin.books.searchPlaceholder": {
+    "en": "Search by title",
+    "ur": "عنوان سے تلاش کریں",
+    "ar": "ابحث بالعنوان"
+  },
+  "admin.books.visibilityAria": {
+    "en": "Books visibility",
+    "ur": "کتابوں کی نمائش",
+    "ar": "ظهور الكتب"
+  },
+  "admin.books.uploadAria": {
+    "en": "Upload book",
+    "ur": "کتاب اپ لوڈ کریں",
+    "ar": "رفع كتاب"
+  },
+  "admin.books.closeUploadAria": {
+    "en": "Close upload sheet",
+    "ur": "اپ لوڈ شیٹ بند کریں",
+    "ar": "إغلاق لوحة الرفع"
+  },
+  "admin.books.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.books.selectLevel": {
+    "en": "Select level",
+    "ur": "لیول منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "admin.books.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.books.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "admin.books.upload": {
+    "en": "Upload",
+    "ur": "اپ لوڈ کریں",
+    "ar": "رفع"
+  },
+  "admin.books.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "admin.books.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "admin.books.show": {
+    "en": "Show",
+    "ur": "دکھائیں",
+    "ar": "إظهار"
+  },
+  "admin.books.deleteConfirm": {
+    "en": "Delete \"{title}\"?",
+    "ur": "\"{title}\" حذف کریں؟",
+    "ar": "حذف \"{title}\"؟"
+  },
+  "admin.notifications.deleteConfirm": {
+    "en": "Delete this notification?",
+    "ur": "یہ نوٹیفیکیشن حذف کریں؟",
+    "ar": "حذف هذا الإشعار؟"
+  },
+  "admin.notifications.filterAria": {
+    "en": "Filter notifications",
+    "ur": "نوٹیفیکیشن فلٹر کریں",
+    "ar": "تصفية الإشعارات"
+  },
+  "admin.notifications.searchPlaceholder": {
+    "en": "Search title or message",
+    "ur": "عنوان یا پیغام تلاش کریں",
+    "ar": "ابحث بالعنوان أو الرسالة"
+  },
+  "admin.notifications.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "admin.notifications.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.notifications.closeCreatePanel": {
+    "en": "Close create panel",
+    "ur": "بنانے کا پینل بند کریں",
+    "ar": "إغلاق لوحة الإنشاء"
+  },
+  "admin.notifications.audienceStudent": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "admin.notifications.audienceBatch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "admin.notifications.audienceTeacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "معلم"
+  },
+  "admin.notifications.audienceAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.notifications.sending": {
+    "en": "Sending...",
+    "ur": "بھیجا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "admin.notifications.send": {
+    "en": "Send",
+    "ur": "بھیجیں",
+    "ar": "إرسال"
+  },
+  "admin.notifications.loadError": {
+    "en": "We could not load notifications. Please try again.",
+    "ur": "نوٹیفیکیشن لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الإشعارات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.teamMembers.nameEn": {
+    "en": "Name (English)",
+    "ur": "نام (انگریزی)",
+    "ar": "الاسم (بالإنجليزية)"
+  },
+  "admin.teamMembers.nameUr": {
+    "en": "Name (Urdu)",
+    "ur": "نام (اردو)",
+    "ar": "الاسم (بالأردية)"
+  },
+  "admin.teamMembers.nameAr": {
+    "en": "Name (Arabic)",
+    "ur": "نام (عربی)",
+    "ar": "الاسم (بالعربية)"
+  },
+  "admin.teamMembers.roleEn": {
+    "en": "Role Title (English)",
+    "ur": "کردار کا عنوان (انگریزی)",
+    "ar": "المسمى الوظيفي (بالإنجليزية)"
+  },
+  "admin.teamMembers.roleUr": {
+    "en": "Role Title (Urdu)",
+    "ur": "کردار کا عنوان (اردو)",
+    "ar": "المسمى الوظيفي (بالأردية)"
+  },
+  "admin.teamMembers.roleAr": {
+    "en": "Role Title (Arabic)",
+    "ur": "کردار کا عنوان (عربی)",
+    "ar": "المسمى الوظيفي (بالعربية)"
+  },
+  "admin.teamMembers.bio": {
+    "en": "Bio",
+    "ur": "تعارف",
+    "ar": "نبذة"
+  },
+  "admin.teamMembers.photoUrl": {
+    "en": "Photo URL",
+    "ur": "تصویر کا لنک",
+    "ar": "رابط الصورة"
+  },
+  "admin.teamMembers.order": {
+    "en": "Order",
+    "ur": "ترتیب",
+    "ar": "الترتيب"
+  },
+  "admin.books.title": {
+    "en": "Books",
+    "ur": "کتابیں",
+    "ar": "الكتب"
+  },
+  "admin.books.storageUsage": {
+    "en": "Storage usage",
+    "ur": "اسٹوریج کا استعمال",
+    "ar": "استخدام التخزين"
+  },
+  "admin.books.searchAria": {
+    "en": "Search books by title",
+    "ur": "عنوان سے کتابیں تلاش کریں",
+    "ar": "ابحث عن الكتب بالعنوان"
+  },
+  "admin.books.activeTab": {
+    "en": "Active ({count})",
+    "ur": "فعال ({count})",
+    "ar": "نشط ({count})"
+  },
+  "admin.books.hiddenTab": {
+    "en": "Hidden ({count})",
+    "ur": "چھپا ہوا ({count})",
+    "ar": "مخفي ({count})"
+  },
+  "admin.books.storageDetail": {
+    "en": "{used} / {limit} · {count} ready · {hidden} hidden",
+    "ur": "{used} / {limit} · {count} تیار · {hidden} چھپی ہوئی",
+    "ar": "{used} / {limit} · {count} جاهز · {hidden} مخفي"
+  },
+  "admin.books.storageHint": {
+    "en": "Calculated from total size of ready and visible books (same formula as server). Limit: R2 free tier 10 GB.",
+    "ur": "تیار اور ظاہر کتابوں کے کل سائز سے حساب شدہ (سرور جیسا فارمولا)۔ حد: R2 فری ٹئیر 10 GB۔",
+    "ar": "محسوب من الحجم الإجمالي للكتب الجاهزة والظاهرة (نفس صيغة الخادم). الحد: الطبقة المجانية R2 بسعة 10 GB."
+  },
+  "admin.books.uploadCta": {
+    "en": "+ Upload",
+    "ur": "+ اپ لوڈ کریں",
+    "ar": "+ رفع"
+  },
+  "admin.notifications.createTitle": {
+    "en": "Create notification",
+    "ur": "نوٹیفیکیشن بنائیں",
+    "ar": "إنشاء إشعار"
+  },
+  "admin.inquiries.noBatch": {
+    "en": "No batch",
+    "ur": "کوئی بیچ نہیں",
+    "ar": "لا توجد دفعة"
+  },
+  "common.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "common.edit": {
+    "en": "Edit",
+    "ur": "ترمیم",
+    "ar": "تعديل"
+  },
+  "common.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "common.save": {
+    "en": "Save",
+    "ur": "محفوظ کریں",
+    "ar": "حفظ"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "ur": "منسوخ کریں",
+    "ar": "إلغاء"
+  },
+  "common.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "common.show": {
+    "en": "Show",
+    "ur": "دکھائیں",
+    "ar": "إظهار"
+  },
+  "common.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "admin.notifications.filterSent": {
+    "en": "Sent",
+    "ur": "بھیجے گئے",
+    "ar": "المرسلة"
+  },
+  "admin.notifications.filterHidden": {
+    "en": "Hidden",
+    "ur": "چھپے ہوئے",
+    "ar": "المخفية"
+  },
+  "admin.notifications.hiddenSuccess": {
+    "en": "Notification hidden.",
+    "ur": "نوٹیفیکیشن چھپا دیا گیا۔",
+    "ar": "تم إخفاء الإشعار."
+  },
+  "admin.notifications.unhiddenSuccess": {
+    "en": "Notification unhidden.",
+    "ur": "نوٹیفیکیشن ظاہر کر دیا گیا۔",
+    "ar": "تم إظهار الإشعار."
+  },
+  "admin.notifications.deletedSuccess": {
+    "en": "Notification deleted.",
+    "ur": "نوٹیفیکیشن حذف کر دیا گیا۔",
+    "ar": "تم حذف الإشعار."
+  },
+  "admin.books.errRequiredFields": {
+    "en": "Level and title are required",
+    "ur": "لیول اور عنوان ضروری ہیں",
+    "ar": "المستوى والعنوان مطلوبان"
+  },
+  "admin.books.errPdfRequired": {
+    "en": "PDF file is required",
+    "ur": "PDF فائل ضروری ہے",
+    "ar": "ملف PDF مطلوب"
+  },
+  "admin.books.uploadSuccess": {
+    "en": "Book uploaded and verified.",
+    "ur": "کتاب اپ لوڈ اور تصدیق ہو گئی۔",
+    "ar": "تم رفع الكتاب والتحقق منه."
+  },
+  "admin.books.deleteSuccess": {
+    "en": "Book deleted.",
+    "ur": "کتاب حذف کر دی گئی۔",
+    "ar": "تم حذف الكتاب."
+  },
+  "admin.books.showSuccess": {
+    "en": "Book shown again.",
+    "ur": "کتاب دوبارہ ظاہر کر دی گئی۔",
+    "ar": "تم إظهار الكتاب مرة أخرى."
+  },
+  "admin.books.hideSuccess": {
+    "en": "Book hidden.",
+    "ur": "کتاب چھپا دی گئی۔",
+    "ar": "تم إخفاء الكتاب."
+  },
+  "admin.books.empty": {
+    "en": "No books yet",
+    "ur": "ابھی کوئی کتاب نہیں",
+    "ar": "لا توجد كتب بعد"
+  },
+  "admin.books.uploadTitle": {
+    "en": "Upload book",
+    "ur": "کتاب اپ لوڈ کریں",
+    "ar": "رفع كتاب"
+  },
+  "admin.books.level": {
+    "en": "Level",
+    "ur": "لیول",
+    "ar": "المستوى"
+  },
+  "admin.books.bookTitle": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "admin.books.bookPdf": {
+    "en": "Book PDF",
+    "ur": "کتاب PDF",
+    "ar": "ملف PDF للكتاب"
+  },
+  "admin.teamMembers.photoUrlError": {
+    "en": "Photo URL must start with http:// or https://",
+    "ur": "تصویر کا لنک http:// یا https:// سے شروع ہونا چاہیے",
+    "ar": "يجب أن يبدأ رابط الصورة بـ http:// أو https://"
+  },
+  "common.unhide": {
+    "en": "Unhide",
+    "ur": "ظاہر کریں",
+    "ar": "إظهار"
+  },
+  "common.recall": {
+    "en": "Recall",
+    "ur": "واپس لیں",
+    "ar": "سحب"
+  },
+  "common.search": {
+    "en": "Search",
+    "ur": "تلاش",
+    "ar": "بحث"
+  },
+  "common.send": {
+    "en": "Send",
+    "ur": "بھیجیں",
+    "ar": "إرسال"
+  },
+  "status.ready": {
+    "en": "Ready",
+    "ur": "تیار",
+    "ar": "جاهز"
+  },
+  "status.uploading": {
+    "en": "Uploading",
+    "ur": "اپ لوڈ ہو رہا ہے",
+    "ar": "جارٍ الرفع"
+  },
+  "status.upload_failed": {
+    "en": "Upload failed",
+    "ur": "اپ لوڈ ناکام",
+    "ar": "فشل الرفع"
+  },
+  "status.sent": {
+    "en": "Sent",
+    "ur": "بھیجا گیا",
+    "ar": "مرسل"
+  },
+  "status.recalled": {
+    "en": "Recalled",
+    "ur": "واپس لیا گیا",
+    "ar": "تم السحب"
+  },
+  "admin.notifications.title": {
+    "en": "Notifications",
+    "ur": "نوٹیفیکیشنز",
+    "ar": "الإشعارات"
+  },
+  "admin.notifications.create": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "admin.notifications.errorGeneric": {
+    "en": "We could not complete that action. Please try again.",
+    "ur": "یہ عمل مکمل نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إكمال هذا الإجراء. يرجى المحاولة مرة أخرى."
+  },
+  "admin.notifications.optionsLoadError": {
+    "en": "We could not load the options. Please try again.",
+    "ur": "اختیارات لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الخيارات. يرجى المحاولة مرة أخرى."
+  },
+  "admin.notifications.searchAria": {
+    "en": "Search notifications by title or message",
+    "ur": "عنوان یا پیغام سے نوٹیفیکیشن تلاش کریں",
+    "ar": "ابحث في الإشعارات بالعنوان أو الرسالة"
+  },
+  "admin.notifications.reauthText": {
+    "en": "Please enter the verification codes to complete this action.",
+    "ur": "اس عمل کو مکمل کرنے کے لیے تصدیقی کوڈ درج کریں۔",
+    "ar": "يرجى إدخال رموز التحقق لإكمال هذا الإجراء."
+  },
+  "admin.notifications.emailCode": {
+    "en": "Email code",
+    "ur": "ای میل کوڈ",
+    "ar": "رمز البريد الإلكتروني"
+  },
+  "admin.notifications.authCode": {
+    "en": "Authenticator code",
+    "ur": "اتھینٹی کیٹر کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "admin.notifications.verify": {
+    "en": "Verify",
+    "ur": "تصدیق کریں",
+    "ar": "تحقق"
+  },
+  "admin.notifications.empty": {
+    "en": "No sent notifications",
+    "ur": "کوئی بھیجا گیا نوٹیفیکیشن نہیں",
+    "ar": "لا توجد إشعارات مرسلة"
+  },
+  "admin.notifications.noMatch": {
+    "en": "No notifications match",
+    "ur": "کوئی نوٹیفیکیشن مماثل نہیں",
+    "ar": "لا توجد إشعارات مطابقة"
+  },
+  "admin.notifications.unhide": {
+    "en": "Unhide",
+    "ur": "ظاہر کریں",
+    "ar": "إظهار"
+  },
+  "admin.notifications.unhiding": {
+    "en": "Unhiding...",
+    "ur": "ظاہر کیا جا رہا ہے...",
+    "ar": "جارٍ الإظهار..."
+  },
+  "admin.notifications.hide": {
+    "en": "Hide",
+    "ur": "چھپائیں",
+    "ar": "إخفاء"
+  },
+  "admin.notifications.hiding": {
+    "en": "Hiding...",
+    "ur": "چھپایا جا رہا ہے...",
+    "ar": "جارٍ الإخفاء..."
+  },
+  "admin.notifications.target": {
+    "en": "Target",
+    "ur": "ہدف",
+    "ar": "الهدف"
+  },
+  "admin.notifications.student": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "admin.notifications.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "admin.notifications.teacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "معلم"
+  },
+  "admin.notifications.titleLabel": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "admin.notifications.messageLabel": {
+    "en": "Message",
+    "ur": "پیغام",
+    "ar": "الرسالة"
+  },
+  "admin.notifications.sentSuccess": {
+    "en": "Notification sent to {count}.",
+    "ur": "نوٹیفیکیشن {count} کو بھیج دیا گیا۔",
+    "ar": "تم إرسال الإشعار إلى {count}."
+  },
+  "admin.teamMembers.roleLabel": {
+    "en": "Role: {role}",
+    "ur": "کردار: {role}",
+    "ar": "الدور: {role}"
+  },
+  "admin.teamMembers.orderLabel": {
+    "en": "Order: {order}",
+    "ur": "ترتیب: {order}",
+    "ar": "الترتيب: {order}"
+  },
+  "admin.books.uploadedBooks": {
+    "en": "Uploaded books",
+    "ur": "اپ لوڈ شدہ کتابیں",
+    "ar": "الكتب المرفوعة"
+  },
+  "admin.books.hiddenBooks": {
+    "en": "Hidden books",
+    "ur": "چھپی ہوئی کتابیں",
+    "ar": "الكتب المخفية"
+  },
+  "admin.books.levelChip": {
+    "en": "Level {n}",
+    "ur": "لیول {n}",
+    "ar": "المستوى {n}"
+  },
+  "admin.books.public": {
+    "en": "Public",
+    "ur": "عوامی",
+    "ar": "عام"
+  },
+  "admin.books.portalOnly": {
+    "en": "Portal only",
+    "ur": "صرف پورٹل",
+    "ar": "للبوابة فقط"
+  },
+  "admin.books.publicLabel": {
+    "en": "Public (portal only when off)",
+    "ur": "عوامی (بند ہو تو صرف پورٹل)",
+    "ar": "عام (عند الإيقاف للبوابة فقط)"
+  },
+  "admin.books.uploading": {
+    "en": "Uploading...",
+    "ur": "اپ لوڈ ہو رہا ہے...",
+    "ar": "جارٍ الرفع..."
+  },
+  "admin.books.uploadingProgress": {
+    "en": "Uploading {percent}%",
+    "ur": "اپ لوڈ ہو رہا ہے {percent}%",
+    "ar": "جارٍ الرفع {percent}%"
+  },
+  "admin.books.levelOption": {
+    "en": "Level {number} - {name}",
+    "ur": "لیول {number} - {name}",
+    "ar": "المستوى {number} - {name}"
+  },
+  "founder.dashboard.greeting": {
+    "en": "Assalam o alaikum, Founder",
+    "ur": "السلام علیکم، فاؤنڈر",
+    "ar": "السلام عليكم، أيها المؤسس"
+  },
+  "founder.dashboard.month": {
+    "en": "Month: {month}",
+    "ur": "مہینہ: {month}",
+    "ar": "الشهر: {month}"
+  },
+  "founder.dashboard.loadError": {
+    "en": "We could not load dashboard. Please try again.",
+    "ur": "ڈیش بورڈ لوڈ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل لوحة التحكم. يرجى المحاولة مرة أخرى."
+  },
+  "founder.dashboard.earnings": {
+    "en": "Earnings (this month)",
+    "ur": "آمدنی (اس مہینے)",
+    "ar": "الأرباح (هذا الشهر)"
+  },
+  "founder.dashboard.approved": {
+    "en": "Approved",
+    "ur": "منظور شدہ",
+    "ar": "المعتمد"
+  },
+  "founder.dashboard.openPendingPayments": {
+    "en": "Open pending payments",
+    "ur": "زیر التواء ادائیگیاں کھولیں",
+    "ar": "فتح المدفوعات المعلقة"
+  },
+  "founder.dashboard.pendingPayments": {
+    "en": "Pending payments",
+    "ur": "زیر التواء ادائیگیاں",
+    "ar": "المدفوعات المعلقة"
+  },
+  "founder.dashboard.thisMonth": {
+    "en": "This month",
+    "ur": "اس مہینے",
+    "ar": "هذا الشهر"
+  },
+  "founder.dashboard.openPayroll": {
+    "en": "Open payroll",
+    "ur": "پے رول کھولیں",
+    "ar": "فتح كشوف الرواتب"
+  },
+  "founder.dashboard.payrollDue": {
+    "en": "Payroll due",
+    "ur": "واجب الادا پے رول",
+    "ar": "الرواتب المستحقة"
+  },
+  "founder.dashboard.unpaidSalary": {
+    "en": "Unpaid salary",
+    "ur": "غیر ادا شدہ تنخواہ",
+    "ar": "راتب غير مدفوع"
+  },
+  "founder.dashboard.activeCountsLabel": {
+    "en": "Students / Teachers / Admins",
+    "ur": "طلبہ / اساتذہ / ایڈمنز",
+    "ar": "الطلاب / المعلمون / المشرفون"
+  },
+  "founder.dashboard.activeCounts": {
+    "en": "Active counts",
+    "ur": "فعال تعداد",
+    "ar": "الأعداد النشطة"
+  },
+  "founder.dashboard.storageTitle": {
+    "en": "R2 Storage",
+    "ur": "R2 اسٹوریج",
+    "ar": "تخزين R2"
+  },
+  "founder.dashboard.storageBlock": {
+    "en": "New uploads are blocked: free limit has reached 90%. Delete some files first.",
+    "ur": "نئی اپ لوڈز بند ہیں: مفت حد 90% تک پہنچ گئی ہے۔ پہلے کچھ فائلیں حذف کریں۔",
+    "ar": "تم حظر التحميلات الجديدة: وصلت الحد المجاني إلى 90%. احذف بعض الملفات أولاً."
+  },
+  "founder.dashboard.storageWarning": {
+    "en": "Free limit is above 80%. Uploads still work, but clean up soon.",
+    "ur": "مفت حد 80% سے اوپر ہے۔ اپ لوڈ ابھی چل رہی ہیں، لیکن جلد صاف کریں۔",
+    "ar": "الحد المجاني أعلى من 80%. ما زالت التحميلات تعمل، لكن نظّف قريبًا."
+  },
+  "founder.dashboard.storage": {
+    "en": "Storage",
+    "ur": "اسٹوریج",
+    "ar": "التخزين"
+  },
+  "founder.dashboard.classA": {
+    "en": "Class A (ops)",
+    "ur": "کلاس A (آپریشنز)",
+    "ar": "الفئة A (عمليات)"
+  },
+  "founder.dashboard.classB": {
+    "en": "Class B (downloads)",
+    "ur": "کلاس B (ڈاؤن لوڈز)",
+    "ar": "الفئة B (تنزيلات)"
+  },
+  "founder.dashboard.storageUnavailable": {
+    "en": "Storage data unavailable",
+    "ur": "اسٹوریج ڈیٹا دستیاب نہیں",
+    "ar": "بيانات التخزين غير متاحة"
+  },
+  "common.active": {
+    "en": "Active",
+    "ur": "فعال",
+    "ar": "نشط"
+  },
+  "common.suspended": {
+    "en": "Suspended",
+    "ur": "معطل",
+    "ar": "معلّق"
+  },
+  "common.deactivated": {
+    "en": "Deactivated",
+    "ur": "غیر فعال",
+    "ar": "معطّل"
+  },
+  "common.paid": {
+    "en": "Paid",
+    "ur": "ادا شدہ",
+    "ar": "مدفوع"
+  },
+  "common.unpaid": {
+    "en": "Unpaid",
+    "ur": "غیر ادا شدہ",
+    "ar": "غير مدفوع"
+  },
+  "common.suspend": {
+    "en": "Suspend",
+    "ur": "معطل کریں",
+    "ar": "تعليق"
+  },
+  "common.activate": {
+    "en": "Activate",
+    "ur": "فعال کریں",
+    "ar": "تفعيل"
+  },
+  "common.markPaid": {
+    "en": "Mark paid",
+    "ur": "ادا شدہ نشان زد کریں",
+    "ar": "تأكيد الدفع"
+  },
+  "founder.admins.title": {
+    "en": "Admins",
+    "ur": "ایڈمنز",
+    "ar": "المشرفون"
+  },
+  "founder.admins.createAdmin": {
+    "en": "Create admin",
+    "ur": "ایڈمن بنائیں",
+    "ar": "إنشاء مشرف"
+  },
+  "founder.admins.searchPlaceholder": {
+    "en": "Search by name or email",
+    "ur": "نام یا ای میل سے تلاش کریں",
+    "ar": "ابحث بالاسم أو البريد الإلكتروني"
+  },
+  "founder.admins.searchAria": {
+    "en": "Search admins",
+    "ur": "ایڈمنز تلاش کریں",
+    "ar": "البحث عن المشرفين"
+  },
+  "founder.admins.filterAria": {
+    "en": "Admin filter",
+    "ur": "ایڈمن فلٹر",
+    "ar": "تصفية المشرفين"
+  },
+  "founder.admins.allCount": {
+    "en": "All ({count})",
+    "ur": "سب ({count})",
+    "ar": "الكل ({count})"
+  },
+  "founder.admins.activeCount": {
+    "en": "Active ({count})",
+    "ur": "فعال ({count})",
+    "ar": "نشط ({count})"
+  },
+  "founder.admins.suspendedCount": {
+    "en": "Suspended ({count})",
+    "ur": "معطل ({count})",
+    "ar": "معلّق ({count})"
+  },
+  "founder.admins.empty": {
+    "en": "No admins found",
+    "ur": "کوئی ایڈمن نہیں ملا",
+    "ar": "لم يتم العثور على مشرفين"
+  },
+  "founder.admins.emailLabel": {
+    "en": "Email: {email}",
+    "ur": "ای میل: {email}",
+    "ar": "البريد الإلكتروني: {email}"
+  },
+  "founder.admins.phoneLabel": {
+    "en": "Phone: {phone}",
+    "ur": "فون: {phone}",
+    "ar": "الهاتف: {phone}"
+  },
+  "founder.admins.name": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "founder.admins.email": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "founder.admins.phone": {
+    "en": "Phone",
+    "ur": "فون",
+    "ar": "الهاتف"
+  },
+  "founder.admins.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "founder.admins.nameEmailRequired": {
+    "en": "Name and email are required",
+    "ur": "نام اور ای میل ضروری ہیں",
+    "ar": "الاسم والبريد الإلكتروني مطلوبان"
+  },
+  "founder.admins.createSuccess": {
+    "en": "Admin created.",
+    "ur": "ایڈمن بنا دیا گیا۔",
+    "ar": "تم إنشاء المشرف."
+  },
+  "founder.admins.suspendConfirm": {
+    "en": "Suspend this admin?",
+    "ur": "اس ایڈمن کو معطل کریں؟",
+    "ar": "تعليق هذا المشرف؟"
+  },
+  "founder.admins.activateConfirm": {
+    "en": "Activate this admin?",
+    "ur": "اس ایڈمن کو فعال کریں؟",
+    "ar": "تفعيل هذا المشرف؟"
+  },
+  "founder.admins.deleteConfirm": {
+    "en": "Delete this admin?",
+    "ur": "اس ایڈمن کو حذف کریں؟",
+    "ar": "حذف هذا المشرف؟"
+  },
+  "founder.admins.suspendSuccess": {
+    "en": "Admin suspended.",
+    "ur": "ایڈمن معطل کر دیا گیا۔",
+    "ar": "تم تعليق المشرف."
+  },
+  "founder.admins.activateSuccess": {
+    "en": "Admin activated.",
+    "ur": "ایڈمن فعال کر دیا گیا۔",
+    "ar": "تم تفعيل المشرف."
+  },
+  "founder.admins.deleteSuccess": {
+    "en": "Admin deleted.",
+    "ur": "ایڈمن حذف کر دیا گیا۔",
+    "ar": "تم حذف المشرف."
+  },
+  "founder.admins.actionError": {
+    "en": "We could not complete the action. Please try again.",
+    "ur": "یہ عمل مکمل نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إكمال الإجراء. يرجى المحاولة مرة أخرى."
+  },
+  "founder.admins.reauthTitle": {
+    "en": "Re-authentication required",
+    "ur": "دوبارہ تصدیق درکار ہے",
+    "ar": "إعادة المصادقة مطلوبة"
+  },
+  "founder.admins.reauthText": {
+    "en": "Enter the verification code sent to your email to complete this action.",
+    "ur": "اس عمل کو مکمل کرنے کے لیے اپنے ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔",
+    "ar": "أدخل رمز التحقق المرسل إلى بريدك الإلكتروني لإكمال هذا الإجراء."
+  },
+  "founder.admins.emailCode": {
+    "en": "Email code",
+    "ur": "ای میل کوڈ",
+    "ar": "رمز البريد الإلكتروني"
+  },
+  "founder.admins.authCode": {
+    "en": "Authenticator code",
+    "ur": "اتھینٹی کیٹر کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "founder.admins.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "founder.admins.verify": {
+    "en": "Verify",
+    "ur": "تصدیق کریں",
+    "ar": "تحقق"
+  },
+  "founder.admins.codesError": {
+    "en": "Both codes must be exactly 6 digits",
+    "ur": "دونوں کوڈ درست 6 ہندسوں کے ہونے چاہئیں",
+    "ar": "يجب أن يتكون كلا الرمزين من 6 أرقام بالضبط"
+  },
+  "founder.payroll.title": {
+    "en": "Payroll",
+    "ur": "پے رول",
+    "ar": "كشوف الرواتب"
+  },
+  "founder.payroll.generate": {
+    "en": "Generate payroll",
+    "ur": "تنخواہ تیار کریں",
+    "ar": "إنشاء الرواتب"
+  },
+  "founder.payroll.records": {
+    "en": "Payroll records",
+    "ur": "پے رول ریکارڈز",
+    "ar": "سجلات الرواتب"
+  },
+  "founder.payroll.searchPlaceholder": {
+    "en": "Search by teacher or month",
+    "ur": "استاد یا مہینے سے تلاش کریں",
+    "ar": "ابحث بالمعلم أو الشهر"
+  },
+  "founder.payroll.filterAria": {
+    "en": "Payroll filter",
+    "ur": "پے رول فلٹر",
+    "ar": "تصفية كشوف الرواتب"
+  },
+  "founder.payroll.allCount": {
+    "en": "All ({count})",
+    "ur": "سب ({count})",
+    "ar": "الكل ({count})"
+  },
+  "founder.payroll.unpaidCount": {
+    "en": "Unpaid ({count})",
+    "ur": "غیر ادا شدہ ({count})",
+    "ar": "غير مدفوع ({count})"
+  },
+  "founder.payroll.paidCount": {
+    "en": "Paid ({count})",
+    "ur": "ادا شدہ ({count})",
+    "ar": "مدفوع ({count})"
+  },
+  "founder.payroll.emptyGenerateFirst": {
+    "en": "Generate payroll first",
+    "ur": "پہلے تنخواہ تیار کریں",
+    "ar": "أنشئ الرواتب أولاً"
+  },
+  "founder.payroll.empty": {
+    "en": "No payroll records found",
+    "ur": "کوئی پے رول ریکارڈ نہیں ملا",
+    "ar": "لم يتم العثور على سجلات رواتب"
+  },
+  "founder.payroll.monthLabel": {
+    "en": "Month: {month}",
+    "ur": "مہینہ: {month}",
+    "ar": "الشهر: {month}"
+  },
+  "founder.payroll.netLabel": {
+    "en": "Net amount: {amount}",
+    "ur": "خالص رقم: {amount}",
+    "ar": "المبلغ الصافي: {amount}"
+  },
+  "founder.payroll.paidOnLabel": {
+    "en": "Paid on: {date}",
+    "ur": "ادائیگی کی تاریخ: {date}",
+    "ar": "تاريخ الدفع: {date}"
+  },
+  "founder.payroll.teacherSalaries": {
+    "en": "Teacher salaries",
+    "ur": "اساتذہ کی تنخواہیں",
+    "ar": "رواتب المعلمين"
+  },
+  "founder.payroll.noTeachers": {
+    "en": "No teachers found",
+    "ur": "کوئی استاد نہیں ملا",
+    "ar": "لم يتم العثور على معلمين"
+  },
+  "founder.payroll.salaryLabel": {
+    "en": "Monthly salary: {amount}",
+    "ur": "ماہانہ تنخواہ: {amount}",
+    "ar": "الراتب الشهري: {amount}"
+  },
+  "founder.payroll.notSet": {
+    "en": "Not set",
+    "ur": "مقرر نہیں",
+    "ar": "غير محدد"
+  },
+  "founder.payroll.setSalary": {
+    "en": "Set salary",
+    "ur": "تنخواہ مقرر کریں",
+    "ar": "تحديد الراتب"
+  },
+  "founder.payroll.editSalary": {
+    "en": "Edit salary",
+    "ur": "تنخواہ میں ترمیم",
+    "ar": "تعديل الراتب"
+  },
+  "founder.payroll.generateTitle": {
+    "en": "Generate monthly payroll",
+    "ur": "ماہانہ تنخواہ تیار کریں",
+    "ar": "إنشاء رواتب الشهر"
+  },
+  "founder.payroll.monthField": {
+    "en": "Month",
+    "ur": "مہینہ",
+    "ar": "الشهر"
+  },
+  "founder.payroll.monthRequired": {
+    "en": "Month is required (YYYY-MM format)",
+    "ur": "مہینہ ضروری ہے (YYYY-MM فارمیٹ)",
+    "ar": "الشهر مطلوب (تنسيق YYYY-MM)"
+  },
+  "founder.payroll.generateSuccess": {
+    "en": "Payroll generated successfully.",
+    "ur": "تنخواہیں کامیابی سے تیار ہو گئیں۔",
+    "ar": "تم إنشاء الرواتب بنجاح."
+  },
+  "founder.payroll.payConfirm": {
+    "en": "Mark {amount} for {teacher}, {month} as paid?",
+    "ur": "{teacher} کے لیے {month} کی {amount} ادائیگی کو ادا شدہ نشان زد کریں؟",
+    "ar": "هل تريد تحديد {amount} لـ {teacher}، {month} كمدفوع؟"
+  },
+  "founder.payroll.paySuccess": {
+    "en": "Payroll marked as paid.",
+    "ur": "پے رول ادا شدہ نشان زد ہو گیا۔",
+    "ar": "تم تحديد كشف الرواتب كمدفوع."
+  },
+  "founder.payroll.salarySuccess": {
+    "en": "Salary updated.",
+    "ur": "تنخواہ اپ ڈیٹ ہو گئی۔",
+    "ar": "تم تحديث الراتب."
+  },
+  "founder.payroll.monthlySalary": {
+    "en": "Monthly salary",
+    "ur": "ماہانہ تنخواہ",
+    "ar": "الراتب الشهري"
+  },
+  "founder.payroll.saveSalary": {
+    "en": "Save salary",
+    "ur": "تنخواہ محفوظ کریں",
+    "ar": "حفظ الراتب"
+  },
+  "founder.payroll.reauthTitle": {
+    "en": "Re-authentication required",
+    "ur": "دوبارہ تصدیق درکار ہے",
+    "ar": "إعادة المصادقة مطلوبة"
+  },
+  "founder.payroll.reauthText": {
+    "en": "Enter the verification codes to continue.",
+    "ur": "جاری رکھنے کے لیے تصدیقی کوڈ درج کریں۔",
+    "ar": "أدخل رموز التحقق للمتابعة."
+  },
+  "founder.payroll.emailCode": {
+    "en": "Email code",
+    "ur": "ای میل کوڈ",
+    "ar": "رمز البريد الإلكتروني"
+  },
+  "founder.payroll.authCode": {
+    "en": "Authenticator code",
+    "ur": "اتھینٹی کیٹر کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "founder.payroll.verifyContinue": {
+    "en": "Verify to continue",
+    "ur": "جاری رکھنے کے لیے تصدیق کریں",
+    "ar": "تحقق للمتابعة"
+  },
+  "founder.payroll.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "founder.payroll.codesError": {
+    "en": "Both codes must be exactly 6 digits",
+    "ur": "دونوں کوڈ درست 6 ہندسوں کے ہونے چاہئیں",
+    "ar": "يجب أن يتكون كلا الرمزين من 6 أرقام بالضبط"
+  },
+  "founder.payroll.loadError": {
+    "en": "We could not load payroll. Please try again.",
+    "ur": "پے رول لوڈ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل كشوف الرواتب. يرجى المحاولة مرة أخرى."
+  },
+  "founder.payroll.notGenerated": {
+    "en": "Not generated",
+    "ur": "تیار نہیں",
+    "ar": "لم يتم الإنشاء"
+  },
+  "founder.payroll.marking": {
+    "en": "Marking...",
+    "ur": "نشان زد کیا جا رہا ہے...",
+    "ar": "جارٍ التأكيد..."
+  },
+  "founder.payroll.thisMonthLabel": {
+    "en": "This month ({month}): {status}",
+    "ur": "اس مہینہ ({month}): {status}",
+    "ar": "هذا الشهر ({month}): {status}"
+  },
+  "founder.payroll.emailLabel": {
+    "en": "Email: {email}",
+    "ur": "ای میل: {email}",
+    "ar": "البريد الإلكتروني: {email}"
+  },
+  "founder.payroll.editSalaryTitle": {
+    "en": "Edit salary",
+    "ur": "تنخواہ میں ترمیم",
+    "ar": "تعديل الراتب"
+  },
+  "founder.payroll.generating": {
+    "en": "Generating...",
+    "ur": "تیار کیا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "founder.payroll.generateError": {
+    "en": "Could not generate payroll.",
+    "ur": "تنخواہ تیار نہیں ہو سکی۔",
+    "ar": "تعذر إنشاء الرواتب."
+  },
+  "founder.payroll.alreadyGenerated": {
+    "en": "Payroll for this month is already generated.",
+    "ur": "اس مہینے کی تنخواہ پہلے ہی تیار ہو چکی ہے۔",
+    "ar": "تم إنشاء رواتب هذا الشهر بالفعل."
+  },
+  "common.approve": {
+    "en": "Approve",
+    "ur": "منظور کریں",
+    "ar": "اعتماد"
+  },
+  "common.reject": {
+    "en": "Reject",
+    "ur": "مسترد کریں",
+    "ar": "رفض"
+  },
+  "common.back": {
+    "en": "Back",
+    "ur": "واپس",
+    "ar": "رجوع"
+  },
+  "common.close": {
+    "en": "Close",
+    "ur": "بند کریں",
+    "ar": "إغلاق"
+  },
+  "common.retry": {
+    "en": "Retry",
+    "ur": "دوبارہ کوشش کریں",
+    "ar": "إعادة المحاولة"
+  },
+  "common.today": {
+    "en": "Today",
+    "ur": "آج",
+    "ar": "اليوم"
+  },
+  "common.select": {
+    "en": "Select",
+    "ur": "منتخب کریں",
+    "ar": "اختر"
+  },
+  "common.submitting": {
+    "en": "Submitting...",
+    "ur": "جمع کیا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "common.saving": {
+    "en": "Saving...",
+    "ur": "محفوظ کیا جا رہا ہے...",
+    "ar": "جارٍ الحفظ..."
+  },
+  "common.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "common.approving": {
+    "en": "Approving...",
+    "ur": "منظور کیا جا رہا ہے...",
+    "ar": "جارٍ الاعتماد..."
+  },
+  "common.recalling": {
+    "en": "Recalling...",
+    "ur": "واپس لیا جا رہا ہے...",
+    "ar": "جارٍ السحب..."
+  },
+  "common.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "common.batches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "common.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "common.student": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "common.teacher": {
+    "en": "Teacher",
+    "ur": "استاد",
+    "ar": "معلم"
+  },
+  "common.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "common.status": {
+    "en": "Status",
+    "ur": "حیثیت",
+    "ar": "الحالة"
+  },
+  "common.reason": {
+    "en": "Reason",
+    "ur": "وجہ",
+    "ar": "السبب"
+  },
+  "common.title": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "common.message": {
+    "en": "Message",
+    "ur": "پیغام",
+    "ar": "الرسالة"
+  },
+  "common.details": {
+    "en": "Details",
+    "ur": "تفصیلات",
+    "ar": "التفاصيل"
+  },
+  "common.target": {
+    "en": "Target",
+    "ur": "ہدف",
+    "ar": "الهدف"
+  },
+  "common.feedback": {
+    "en": "Feedback",
+    "ur": "تبصرہ",
+    "ar": "ملاحظة"
+  },
+  "common.optionalFeedback": {
+    "en": "Optional feedback",
+    "ur": "اختیاری تبصرہ",
+    "ar": "ملاحظة اختيارية"
+  },
+  "common.level": {
+    "en": "Level",
+    "ur": "سطح",
+    "ar": "المستوى"
+  },
+  "common.month": {
+    "en": "Month",
+    "ur": "مہینہ",
+    "ar": "الشهر"
+  },
+  "common.total": {
+    "en": "Total",
+    "ur": "کل",
+    "ar": "الإجمالي"
+  },
+  "common.notSet": {
+    "en": "Not set",
+    "ur": "متعین نہیں",
+    "ar": "غير محدد"
+  },
+  "teacher.dashboard.greeting": {
+    "en": "Assalam o alaikum, {name}",
+    "ur": "السلام علیکم، {name}",
+    "ar": "السلام عليكم، {name}"
+  },
+  "teacher.dashboard.openMyAttendance": {
+    "en": "Open my attendance",
+    "ur": "میری حاضری کھولیں",
+    "ar": "افتح حضوري"
+  },
+  "teacher.dashboard.openSalary": {
+    "en": "Open salary",
+    "ur": "تنخواہ کھولیں",
+    "ar": "افتح الراتب"
+  },
+  "teacher.dashboard.openStudents": {
+    "en": "Open students",
+    "ur": "طلبہ کھولیں",
+    "ar": "افتح الطلاب"
+  },
+  "teacher.dashboard.openBatches": {
+    "en": "Open batches",
+    "ur": "بیچز کھولیں",
+    "ar": "افتح الدفعات"
+  },
+  "teacher.dashboard.myAttendance": {
+    "en": "My Attendance",
+    "ur": "میری حاضری",
+    "ar": "حضوري"
+  },
+  "teacher.dashboard.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "teacher.dashboard.salary": {
+    "en": "Salary",
+    "ur": "تنخواہ",
+    "ar": "الراتب"
+  },
+  "teacher.dashboard.students": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "teacher.dashboard.acrossBatches": {
+    "en": "Across batches",
+    "ur": "تمام بیچز میں",
+    "ar": "عبر الدفعات"
+  },
+  "teacher.dashboard.batches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "teacher.dashboard.total": {
+    "en": "Total",
+    "ur": "کل",
+    "ar": "الإجمالي"
+  },
+  "teacher.dashboard.today": {
+    "en": "Today",
+    "ur": "آج",
+    "ar": "اليوم"
+  },
+  "teacher.dashboard.noClassToday": {
+    "en": "No class today",
+    "ur": "آج کوئی کلاس نہیں",
+    "ar": "لا توجد حصة اليوم"
+  },
+  "teacher.dashboard.cancelled": {
+    "en": "Cancelled",
+    "ur": "منسوخ",
+    "ar": "ملغاة"
+  },
+  "teacher.dashboard.mySchedule": {
+    "en": "My Schedule",
+    "ur": "میرا شیڈول",
+    "ar": "جدولي"
+  },
+  "teacher.dashboard.scheduleLegend": {
+    "en": "Schedule legend",
+    "ur": "شیڈول کی وضاحت",
+    "ar": "دليل الجدول"
+  },
+  "teacher.dashboard.oneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "teacher.dashboard.group": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "teacher.dashboard.noClassesThisWeek": {
+    "en": "No classes this week",
+    "ur": "اس ہفتے کوئی کلاس نہیں",
+    "ar": "لا توجد حصص هذا الأسبوع"
+  },
+  "teacher.dashboard.myBatches": {
+    "en": "My Batches",
+    "ur": "میرے بیچز",
+    "ar": "دفعاتي"
+  },
+  "teacher.dashboard.noBatchesYet": {
+    "en": "No batches yet",
+    "ur": "ابھی کوئی بیچ نہیں",
+    "ar": "لا توجد دفعات بعد"
+  },
+  "teacher.dashboard.loadError": {
+    "en": "We could not load your dashboard. Please try again.",
+    "ur": "ہم آپ کا ڈیش بورڈ لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل لوحة التحكم. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.dashboard.studentsCount": {
+    "en": "{count} students",
+    "ur": "{count} طلبہ",
+    "ar": "{count} طلاب"
+  },
+  "teacher.dashboard.modeOneToOne": {
+    "en": "1-to-1 Teacher",
+    "ur": "ایک بہ ایک استاد",
+    "ar": "معلم فردي"
+  },
+  "teacher.dashboard.modeGroup": {
+    "en": "Group Teacher",
+    "ur": "گروپ استاد",
+    "ar": "معلم مجموعة"
+  },
+  "teacher.dashboard.modeBoth": {
+    "en": "1-to-1 + Group",
+    "ur": "ایک بہ ایک + گروپ",
+    "ar": "فردي + مجموعة"
+  },
+  "teacher.attendance.title": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "teacher.attendance.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "teacher.attendance.selectBatch": {
+    "en": "Select a batch",
+    "ur": "بیچ منتخب کریں",
+    "ar": "اختر دفعة"
+  },
+  "teacher.attendance.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "teacher.attendance.noStudents": {
+    "en": "No students in this batch",
+    "ur": "اس بیچ میں کوئی طالب علم نہیں",
+    "ar": "لا يوجد طلاب في هذه الدفعة"
+  },
+  "teacher.attendance.saved": {
+    "en": "Attendance saved successfully.",
+    "ur": "حاضری کامیابی سے محفوظ ہو گئی۔",
+    "ar": "تم حفظ الحضور بنجاح."
+  },
+  "teacher.attendance.saveError": {
+    "en": "We could not load attendance. Please try again.",
+    "ur": "ہم حاضری لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الحضور. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.attendance.saveAttendance": {
+    "en": "Save Attendance",
+    "ur": "حاضری محفوظ کریں",
+    "ar": "حفظ الحضور"
+  },
+  "teacher.myAttendance.title": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "teacher.myAttendance.tabsAria": {
+    "en": "Attendance tabs",
+    "ur": "حاضری کے ٹیب",
+    "ar": "تبويبات الحضور"
+  },
+  "teacher.myAttendance.tabAttendance": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "teacher.myAttendance.tabLeave": {
+    "en": "My Leave",
+    "ur": "میری رخصت",
+    "ar": "إجازتي"
+  },
+  "teacher.myAttendance.today": {
+    "en": "Today",
+    "ur": "آج",
+    "ar": "اليوم"
+  },
+  "teacher.myAttendance.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "teacher.myAttendance.absent": {
+    "en": "Absent",
+    "ur": "غائب",
+    "ar": "غائب"
+  },
+  "teacher.myAttendance.leave": {
+    "en": "Leave",
+    "ur": "رخصت",
+    "ar": "إجازة"
+  },
+  "teacher.myAttendance.markPresent": {
+    "en": "Mark present",
+    "ur": "حاضر نشان زد کریں",
+    "ar": "تسجيل الحضور"
+  },
+  "teacher.myAttendance.marking": {
+    "en": "Marking...",
+    "ur": "نشان زد کیا جا رہا ہے...",
+    "ar": "جارٍ التسجيل..."
+  },
+  "teacher.myAttendance.noClassToday": {
+    "en": "No class today",
+    "ur": "آج کوئی کلاس نہیں",
+    "ar": "لا توجد حصة اليوم"
+  },
+  "teacher.myAttendance.markedSuccess": {
+    "en": "Attendance marked present.",
+    "ur": "حاضری درج ہو گئی۔",
+    "ar": "تم تسجيل الحضور."
+  },
+  "teacher.myAttendance.markError": {
+    "en": "Could not mark attendance.",
+    "ur": "حاضری درج نہیں ہو سکی۔",
+    "ar": "تعذر تسجيل الحضور."
+  },
+  "teacher.myAttendance.loadError": {
+    "en": "We could not load your attendance. Please try again.",
+    "ur": "ہم آپ کی حاضری لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل حضورك. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.myAttendance.empty": {
+    "en": "No attendance records yet",
+    "ur": "ابھی کوئی حاضری کا ریکارڈ نہیں",
+    "ar": "لا توجد سجلات حضور بعد"
+  },
+  "teacher.myAttendance.dateLabel": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "teacher.myAttendance.batchLabel": {
+    "en": "Batch: {name}",
+    "ur": "بیچ: {name}",
+    "ar": "الدفعة: {name}"
+  },
+  "teacher.myAttendance.statusLabel": {
+    "en": "Status: {status}",
+    "ur": "حیثیت: {status}",
+    "ar": "الحالة: {status}"
+  },
+  "teacher.leave.requestCta": {
+    "en": "+ Request leave",
+    "ur": "+ رخصت کی درخواست",
+    "ar": "+ طلب إجازة"
+  },
+  "teacher.leave.empty": {
+    "en": "No leave requests yet",
+    "ur": "ابھی کوئی رخصت کی درخواست نہیں",
+    "ar": "لا توجد طلبات إجازة بعد"
+  },
+  "teacher.leave.loadError": {
+    "en": "We could not load your leave requests. Please try again.",
+    "ur": "ہم آپ کی رخصت کی درخواستیں لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل طلبات الإجازة. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.leave.submitError": {
+    "en": "We could not submit your leave request. Please try again.",
+    "ur": "ہم آپ کی رخصت کی درخواست جمع نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إرسال طلب الإجازة. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.leave.submitSuccess": {
+    "en": "Leave request submitted.",
+    "ur": "رخصت کی درخواست جمع ہو گئی۔",
+    "ar": "تم إرسال طلب الإجازة."
+  },
+  "teacher.leave.sheetTitle": {
+    "en": "Request leave",
+    "ur": "رخصت کی درخواست",
+    "ar": "طلب إجازة"
+  },
+  "teacher.leave.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "teacher.leave.reason": {
+    "en": "Reason",
+    "ur": "وجہ",
+    "ar": "السبب"
+  },
+  "teacher.leave.reasonPlaceholder": {
+    "en": "Reason for leave",
+    "ur": "رخصت کی وجہ",
+    "ar": "سبب الإجازة"
+  },
+  "teacher.leave.submit": {
+    "en": "Request Leave",
+    "ur": "رخصت درخواست کریں",
+    "ar": "إرسال طلب الإجازة"
+  },
+  "teacher.leave.dateLabel": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "teacher.leave.reasonLabel": {
+    "en": "Reason: {reason}",
+    "ur": "وجہ: {reason}",
+    "ar": "السبب: {reason}"
+  },
+  "teacher.leaves.title": {
+    "en": "Leave Requests",
+    "ur": "رخصت کی درخواستیں",
+    "ar": "طلبات الإجازة"
+  },
+  "teacher.leaves.status": {
+    "en": "Status",
+    "ur": "حیثیت",
+    "ar": "الحالة"
+  },
+  "teacher.leaves.loadError": {
+    "en": "We could not load leave requests. Please try again.",
+    "ur": "ہم رخصت کی درخواستیں لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل طلبات الإجازة. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.leaves.empty": {
+    "en": "No leave requests",
+    "ur": "کوئی رخصت کی درخواست نہیں",
+    "ar": "لا توجد طلبات إجازة"
+  },
+  "teacher.leaves.studentLabel": {
+    "en": "Student: {name}",
+    "ur": "طالب علم: {name}",
+    "ar": "الطالب: {name}"
+  },
+  "teacher.leaves.dateLabel": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "teacher.leaves.reasonLabel": {
+    "en": "Reason: {reason}",
+    "ur": "وجہ: {reason}",
+    "ar": "السبب: {reason}"
+  },
+  "teacher.leaves.statusLabel": {
+    "en": "Status: {status}",
+    "ur": "حیثیت: {status}",
+    "ar": "الحالة: {status}"
+  },
+  "teacher.leaves.feedbackPlaceholder": {
+    "en": "Feedback (optional)",
+    "ur": "تبصرہ (اختیاری)",
+    "ar": "ملاحظة (اختياري)"
+  },
+  "teacher.assignments.createCta": {
+    "en": "+ Create",
+    "ur": "+ بنائیں",
+    "ar": "+ إنشاء"
+  },
+  "teacher.assignments.empty": {
+    "en": "No assignments yet",
+    "ur": "ابھی کوئی اسائنمنٹ نہیں",
+    "ar": "لا توجد واجبات بعد"
+  },
+  "teacher.assignments.loadError": {
+    "en": "We could not complete that action. Please try again.",
+    "ur": "ہم یہ عمل مکمل نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إكمال هذا الإجراء. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.assignments.created": {
+    "en": "Assignment created.",
+    "ur": "اسائنمنٹ بن گئی۔",
+    "ar": "تم إنشاء الواجب."
+  },
+  "teacher.assignments.submittedCount": {
+    "en": "{count} submitted",
+    "ur": "{count} جمع شدہ",
+    "ar": "{count} تم التسليم"
+  },
+  "teacher.assignments.dueLabel": {
+    "en": "Due: {date}",
+    "ur": "آخری تاریخ: {date}",
+    "ar": "الموعد: {date}"
+  },
+  "teacher.assignments.viewSubmissions": {
+    "en": "View submissions",
+    "ur": "جمع شدہ دیکھیں",
+    "ar": "عرض التسليمات"
+  },
+  "teacher.assignments.sheetTitle": {
+    "en": "Create assignment",
+    "ur": "اسائنمنٹ بنائیں",
+    "ar": "إنشاء واجب"
+  },
+  "teacher.assignments.sheetSub": {
+    "en": "Add a new assignment for a student or batch.",
+    "ur": "طالب علم یا بیچ کے لیے نئی اسائنمنٹ شامل کریں۔",
+    "ar": "أضف واجبًا جديدًا لطالب أو دفعة."
+  },
+  "teacher.assignments.titleLabel": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "teacher.assignments.detailsLabel": {
+    "en": "Details",
+    "ur": "تفصیلات",
+    "ar": "التفاصيل"
+  },
+  "teacher.assignments.targetTypeLabel": {
+    "en": "Target Type",
+    "ur": "ہدف کی قسم",
+    "ar": "نوع الهدف"
+  },
+  "teacher.assignments.targetLabel": {
+    "en": "Target",
+    "ur": "ہدف",
+    "ar": "الهدف"
+  },
+  "teacher.assignments.dueDateLabel": {
+    "en": "Due Date",
+    "ur": "آخری تاریخ",
+    "ar": "تاريخ الاستحقاق"
+  },
+  "teacher.assignments.fileKeyLabel": {
+    "en": "File Key (optional)",
+    "ur": "فائل کی (اختیاری)",
+    "ar": "مفتاح الملف (اختياري)"
+  },
+  "teacher.assignments.createAction": {
+    "en": "Create",
+    "ur": "بنائیں",
+    "ar": "إنشاء"
+  },
+  "teacher.assignments.targetStudent": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "teacher.assignments.targetBatch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "teacher.submissions.back": {
+    "en": "Back",
+    "ur": "واپس",
+    "ar": "رجوع"
+  },
+  "teacher.submissions.backToAssignments": {
+    "en": "Back to assignments",
+    "ur": "اسائنمنٹس پر واپس",
+    "ar": "العودة إلى الواجبات"
+  },
+  "teacher.submissions.loadError": {
+    "en": "We could not load submissions. Please try again.",
+    "ur": "ہم جمع شدہ کام لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل التسليمات. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.submissions.rosterError": {
+    "en": "We could not load students for this assignment.",
+    "ur": "ہم اس اسائنمنٹ کے طلبہ لوڈ نہیں کر سکے۔",
+    "ar": "تعذر تحميل طلاب هذا الواجب."
+  },
+  "teacher.submissions.searchPlaceholder": {
+    "en": "Search student name",
+    "ur": "طالب علم کا نام تلاش کریں",
+    "ar": "ابحث باسم الطالب"
+  },
+  "teacher.submissions.searchAria": {
+    "en": "Search students by name",
+    "ur": "نام سے طالب علم تلاش کریں",
+    "ar": "ابحث عن الطلاب بالاسم"
+  },
+  "teacher.submissions.submitted": {
+    "en": "Submitted",
+    "ur": "جمع شدہ",
+    "ar": "تم التسليم"
+  },
+  "teacher.submissions.notSubmitted": {
+    "en": "Not submitted",
+    "ur": "جمع نہیں ہوا",
+    "ar": "لم يتم التسليم"
+  },
+  "teacher.submissions.empty": {
+    "en": "No submissions yet",
+    "ur": "ابھی کوئی جمع شدہ نہیں",
+    "ar": "لا توجد تسليمات بعد"
+  },
+  "teacher.submissions.allSubmitted": {
+    "en": "All students have submitted",
+    "ur": "تمام طلبہ نے جمع کر دیا ہے",
+    "ar": "لقد سلّم جميع الطلاب"
+  },
+  "teacher.submissions.feedbackLabel": {
+    "en": "Feedback",
+    "ur": "تبصرہ",
+    "ar": "ملاحظة"
+  },
+  "teacher.submissions.feedbackPlaceholder": {
+    "en": "Optional feedback",
+    "ur": "اختیاری تبصرہ",
+    "ar": "ملاحظة اختيارية"
+  },
+  "teacher.submissions.feedbackPrefix": {
+    "en": "Feedback: {feedback}",
+    "ur": "تبصرہ: {feedback}",
+    "ar": "ملاحظة: {feedback}"
+  },
+  "teacher.students.title": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "teacher.students.filterAria": {
+    "en": "Filter students",
+    "ur": "طلبہ فلٹر کریں",
+    "ar": "تصفية الطلاب"
+  },
+  "teacher.students.tabAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "teacher.students.tabOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک بہ ایک",
+    "ar": "فردي"
+  },
+  "teacher.students.tabBatches": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "teacher.students.searchPlaceholder": {
+    "en": "Search by name",
+    "ur": "نام سے تلاش کریں",
+    "ar": "ابحث بالاسم"
+  },
+  "teacher.students.searchAria": {
+    "en": "Search students by name",
+    "ur": "نام سے طالب علم تلاش کریں",
+    "ar": "ابحث عن الطلاب بالاسم"
+  },
+  "teacher.students.loadError": {
+    "en": "We could not load students. Please try again.",
+    "ur": "ہم طلبہ لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الطلاب. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.students.empty": {
+    "en": "No students found",
+    "ur": "کوئی طالب علم نہیں ملا",
+    "ar": "لم يتم العثور على طلاب"
+  },
+  "teacher.students.noBatches": {
+    "en": "No batches found",
+    "ur": "کوئی بیچ نہیں ملا",
+    "ar": "لم يتم العثور على دفعات"
+  },
+  "teacher.students.levelFallback": {
+    "en": "Level -",
+    "ur": "سطح -",
+    "ar": "المستوى -"
+  },
+  "teacher.students.studentsCount": {
+    "en": "Students: {count}",
+    "ur": "طلبہ: {count}",
+    "ar": "الطلاب: {count}"
+  },
+  "teacher.batchStudents.loadError": {
+    "en": "We could not load students. Please try again.",
+    "ur": "ہم طلبہ لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الطلاب. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.batchStudents.empty": {
+    "en": "No students found",
+    "ur": "کوئی طالب علم نہیں ملا",
+    "ar": "لم يتم العثور على طلاب"
+  },
+  "teacher.batchStudents.searchPlaceholder": {
+    "en": "Search by name",
+    "ur": "نام سے تلاش کریں",
+    "ar": "ابحث بالاسم"
+  },
+  "teacher.batchStudents.searchAria": {
+    "en": "Search students by name",
+    "ur": "نام سے طالب علم تلاش کریں",
+    "ar": "ابحث عن الطلاب بالاسم"
+  },
+  "teacher.batches.title": {
+    "en": "My Batches",
+    "ur": "میرے بیچز",
+    "ar": "دفعاتي"
+  },
+  "teacher.batches.loadError": {
+    "en": "We could not load your batches. Please try again.",
+    "ur": "ہم آپ کے بیچز لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل دفعاتك. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.batches.empty": {
+    "en": "No batches assigned yet",
+    "ur": "ابھی کوئی بیچ تفویض نہیں ہوا",
+    "ar": "لم يتم تعيين دفعات بعد"
+  },
+  "teacher.batches.studentsCount": {
+    "en": "Students: {count}",
+    "ur": "طلبہ: {count}",
+    "ar": "الطلاب: {count}"
+  },
+  "teacher.notify.title": {
+    "en": "Send Notification",
+    "ur": "اطلاع بھیجیں",
+    "ar": "إرسال إشعار"
+  },
+  "teacher.notify.createCta": {
+    "en": "+ Create",
+    "ur": "+ بنائیں",
+    "ar": "+ إنشاء"
+  },
+  "teacher.notify.actionError": {
+    "en": "We could not complete that action. Please try again.",
+    "ur": "ہم یہ عمل مکمل نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر إكمال هذا الإجراء. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.notify.optionsError": {
+    "en": "We could not load options. Please try again.",
+    "ur": "ہم اختیارات لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الخيارات. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.notify.filterAria": {
+    "en": "Filter notifications",
+    "ur": "اطلاعات فلٹر کریں",
+    "ar": "تصفية الإشعارات"
+  },
+  "teacher.notify.filterAll": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "teacher.notify.filterSent": {
+    "en": "Sent",
+    "ur": "بھیجے گئے",
+    "ar": "المرسلة"
+  },
+  "teacher.notify.filterRecalled": {
+    "en": "Recalled",
+    "ur": "واپس لیے گئے",
+    "ar": "المسحوبة"
+  },
+  "teacher.notify.searchPlaceholder": {
+    "en": "Search title or target",
+    "ur": "عنوان یا ہدف تلاش کریں",
+    "ar": "ابحث بالعنوان أو الهدف"
+  },
+  "teacher.notify.searchAria": {
+    "en": "Search notifications by title or target",
+    "ur": "عنوان یا ہدف سے اطلاع تلاش کریں",
+    "ar": "ابحث في الإشعارات بالعنوان أو الهدف"
+  },
+  "teacher.notify.empty": {
+    "en": "No sent notifications",
+    "ur": "کوئی بھیجی گئی اطلاع نہیں",
+    "ar": "لا توجد إشعارات مرسلة"
+  },
+  "teacher.notify.noMatch": {
+    "en": "No notifications match",
+    "ur": "کوئی اطلاع مماثل نہیں",
+    "ar": "لا توجد إشعارات مطابقة"
+  },
+  "teacher.notify.sentSuccess": {
+    "en": "Notification sent to {count}.",
+    "ur": "اطلاع {count} کو بھیج دی گئی۔",
+    "ar": "تم إرسال الإشعار إلى {count}."
+  },
+  "teacher.notify.recallConfirm": {
+    "en": "Recall this message?",
+    "ur": "یہ پیغام واپس لیں؟",
+    "ar": "سحب هذه الرسالة؟"
+  },
+  "teacher.notify.recalledSuccess": {
+    "en": "Message recalled.",
+    "ur": "پیغام واپس لے لیا گیا۔",
+    "ar": "تم سحب الرسالة."
+  },
+  "teacher.notify.toLabel": {
+    "en": "To: {target}",
+    "ur": "بنام: {target}",
+    "ar": "إلى: {target}"
+  },
+  "teacher.notify.recipientsLabel": {
+    "en": "Recipients: {count}",
+    "ur": "وصول کنندگان: {count}",
+    "ar": "المستلمون: {count}"
+  },
+  "teacher.notify.sheetTitle": {
+    "en": "Create notification",
+    "ur": "اطلاع بنائیں",
+    "ar": "إنشاء إشعار"
+  },
+  "teacher.notify.sheetSub": {
+    "en": "Send a message to a student or batch.",
+    "ur": "طالب علم یا بیچ کو پیغام بھیجیں۔",
+    "ar": "أرسل رسالة إلى طالب أو دفعة."
+  },
+  "teacher.notify.targetLabel": {
+    "en": "Target",
+    "ur": "ہدف",
+    "ar": "الهدف"
+  },
+  "teacher.notify.studentLabel": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "teacher.notify.batchLabel": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "دفعة"
+  },
+  "teacher.notify.selectStudent": {
+    "en": "Select a student",
+    "ur": "طالب علم منتخب کریں",
+    "ar": "اختر طالبًا"
+  },
+  "teacher.notify.selectBatch": {
+    "en": "Select a batch",
+    "ur": "بیچ منتخب کریں",
+    "ar": "اختر دفعة"
+  },
+  "teacher.notify.titleLabel": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "teacher.notify.messageLabel": {
+    "en": "Message",
+    "ur": "پیغام",
+    "ar": "الرسالة"
+  },
+  "teacher.books.title": {
+    "en": "Books",
+    "ur": "کتابیں",
+    "ar": "الكتب"
+  },
+  "teacher.books.uploadCta": {
+    "en": "+ Upload",
+    "ur": "+ اپ لوڈ",
+    "ar": "+ رفع"
+  },
+  "teacher.books.uploadTitle": {
+    "en": "Upload book",
+    "ur": "کتاب اپ لوڈ کریں",
+    "ar": "رفع كتاب"
+  },
+  "teacher.books.closeUploadAria": {
+    "en": "Close upload sheet",
+    "ur": "اپ لوڈ شیٹ بند کریں",
+    "ar": "إغلاق لوحة الرفع"
+  },
+  "teacher.books.searchPlaceholder": {
+    "en": "Search by title",
+    "ur": "عنوان سے تلاش کریں",
+    "ar": "ابحث بالعنوان"
+  },
+  "teacher.books.searchAria": {
+    "en": "Search books by title",
+    "ur": "عنوان سے کتاب تلاش کریں",
+    "ar": "ابحث عن الكتب بالعنوان"
+  },
+  "teacher.books.visibilityAria": {
+    "en": "Books visibility",
+    "ur": "کتابوں کی نمائش",
+    "ar": "عرض الكتب"
+  },
+  "teacher.books.activeTab": {
+    "en": "Active ({count})",
+    "ur": "فعال ({count})",
+    "ar": "نشط ({count})"
+  },
+  "teacher.books.hiddenTab": {
+    "en": "Hidden ({count})",
+    "ur": "پوشیدہ ({count})",
+    "ar": "مخفي ({count})"
+  },
+  "teacher.books.hiddenBooks": {
+    "en": "Hidden books",
+    "ur": "پوشیدہ کتابیں",
+    "ar": "الكتب المخفية"
+  },
+  "teacher.books.uploadedBooks": {
+    "en": "Uploaded books",
+    "ur": "اپ لوڈ شدہ کتابیں",
+    "ar": "الكتب المرفوعة"
+  },
+  "teacher.books.empty": {
+    "en": "No books yet",
+    "ur": "ابھی کوئی کتاب نہیں",
+    "ar": "لا توجد كتب بعد"
+  },
+  "teacher.books.noMatch": {
+    "en": "No books match \"{query}\"",
+    "ur": "\"{query}\" سے کوئی کتاب مماثل نہیں",
+    "ar": "لا توجد كتب تطابق \"{query}\""
+  },
+  "teacher.books.noHidden": {
+    "en": "No hidden books",
+    "ur": "کوئی پوشیدہ کتاب نہیں",
+    "ar": "لا توجد كتب مخفية"
+  },
+  "teacher.books.listError": {
+    "en": "We could not load the books.",
+    "ur": "ہم کتابیں لوڈ نہیں کر سکے۔",
+    "ar": "تعذر تحميل الكتب."
+  },
+  "teacher.books.levelLabel": {
+    "en": "Level",
+    "ur": "سطح",
+    "ar": "المستوى"
+  },
+  "teacher.books.selectLevel": {
+    "en": "Select level",
+    "ur": "سطح منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "teacher.books.levelOption": {
+    "en": "Level {number} - {name}",
+    "ur": "سطح {number} - {name}",
+    "ar": "المستوى {number} - {name}"
+  },
+  "teacher.books.titleLabel": {
+    "en": "Title",
+    "ur": "عنوان",
+    "ar": "العنوان"
+  },
+  "teacher.books.publicLabel": {
+    "en": "Public (portal only when off)",
+    "ur": "عوامی (بند ہو تو صرف پورٹل)",
+    "ar": "عام (عند الإيقاف للبوابة فقط)"
+  },
+  "teacher.books.pdfLabel": {
+    "en": "Book PDF",
+    "ur": "کتاب PDF",
+    "ar": "ملف PDF للكتاب"
+  },
+  "teacher.books.hint": {
+    "en": "PDF only, max 100 MB. The file uploads directly to Cloudflare R2.",
+    "ur": "صرف PDF، زیادہ سے زیادہ 100 MB۔ فائل براہ راست Cloudflare R2 پر اپ لوڈ ہوتی ہے۔",
+    "ar": "PDF فقط، بحد أقصى 100 ميجابايت. يتم رفع الملف مباشرة إلى Cloudflare R2."
+  },
+  "teacher.books.uploadAction": {
+    "en": "Upload",
+    "ur": "اپ لوڈ کریں",
+    "ar": "رفع"
+  },
+  "teacher.books.uploading": {
+    "en": "Uploading...",
+    "ur": "اپ لوڈ ہو رہا ہے...",
+    "ar": "جارٍ الرفع..."
+  },
+  "teacher.books.uploadingProgress": {
+    "en": "Uploading {percent}%",
+    "ur": "اپ لوڈ ہو رہا ہے {percent}%",
+    "ar": "جارٍ الرفع {percent}%"
+  },
+  "teacher.books.deleteConfirm": {
+    "en": "Delete \"{title}\"?",
+    "ur": "\"{title}\" حذف کریں؟",
+    "ar": "حذف \"{title}\"؟"
+  },
+  "teacher.books.deleted": {
+    "en": "Book deleted.",
+    "ur": "کتاب حذف ہو گئی۔",
+    "ar": "تم حذف الكتاب."
+  },
+  "teacher.books.shown": {
+    "en": "Book shown again.",
+    "ur": "کتاب دوبارہ دکھا دی گئی۔",
+    "ar": "تم إظهار الكتاب مرة أخرى."
+  },
+  "teacher.books.hidden": {
+    "en": "Book hidden.",
+    "ur": "کتاب چھپا دی گئی۔",
+    "ar": "تم إخفاء الكتاب."
+  },
+  "teacher.books.uploadedSuccess": {
+    "en": "Book uploaded and verified.",
+    "ur": "کتاب اپ لوڈ اور تصدیق ہو گئی۔",
+    "ar": "تم رفع الكتاب والتحقق منه."
+  },
+  "teacher.books.errRequired": {
+    "en": "Level and title are required",
+    "ur": "سطح اور عنوان ضروری ہیں",
+    "ar": "المستوى والعنوان مطلوبان"
+  },
+  "teacher.books.errPdfRequired": {
+    "en": "PDF file is required",
+    "ur": "PDF فائل ضروری ہے",
+    "ar": "ملف PDF مطلوب"
+  },
+  "teacher.books.errPdfOnly": {
+    "en": "Only PDF files are allowed",
+    "ur": "صرف PDF فائلیں اجازت یافتہ ہیں",
+    "ar": "ملفات PDF فقط مسموحة"
+  },
+  "teacher.books.errTooLarge": {
+    "en": "File size exceeds maximum limit of 100 MB",
+    "ur": "فائل کا سائز 100 MB کی حد سے زیادہ ہے",
+    "ar": "حجم الملف يتجاوز الحد الأقصى 100 ميجابايت"
+  },
+  "teacher.books.errStorageBlocked": {
+    "en": "Storage free limit has been reached. Delete some old books, then upload again.",
+    "ur": "اسٹوریج کی مفت حد ختم ہو گئی ہے۔ کچھ پرانی کتابیں حذف کریں، پھر دوبارہ اپ لوڈ کریں۔",
+    "ar": "تم بلوغ الحد المجاني للتخزين. احذف بعض الكتب القديمة ثم أعد الرفع."
+  },
+  "teacher.books.errUploadLimit": {
+    "en": "Cloudflare operations limit reached. Please try uploading again later.",
+    "ur": "Cloudflare آپریشنز کی حد پہنچ گئی ہے۔ براہ کرم کچھ دیر بعد دوبارہ اپ لوڈ کریں۔",
+    "ar": "تم بلوغ حد عمليات Cloudflare. يرجى المحاولة مرة أخرى لاحقًا."
+  },
+  "teacher.books.errRejected": {
+    "en": "File was rejected (invalid PDF). Please upload a valid PDF file.",
+    "ur": "فائل مسترد ہو گئی (غلط PDF)۔ براہ کرم درست PDF فائل اپ لوڈ کریں۔",
+    "ar": "تم رفض الملف (PDF غير صالح). يرجى رفع ملف PDF صالح."
+  },
+  "teacher.books.errTypeNotAllowed": {
+    "en": "Only PDF files are allowed.",
+    "ur": "صرف PDF فائلیں اجازت یافتہ ہیں۔",
+    "ar": "ملفات PDF فقط مسموحة."
+  },
+  "teacher.books.errGeneric": {
+    "en": "We could not upload the book. Please try again.",
+    "ur": "ہم کتاب اپ لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر رفع الكتاب. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.books.warningQuota": {
+    "en": "Cloudflare free limit is above 80%. Uploads will continue, but delete some files before the limit is reached.",
+    "ur": "Cloudflare کی مفت حد 80% سے اوپر ہے۔ اپ لوڈ جاری رہے گا، لیکن حد مکمل ہونے سے پہلے کچھ فائلیں حذف کر لیں۔",
+    "ar": "تجاوز الحد المجاني لـ Cloudflare نسبة 80%. ستستمر عمليات الرفع، لكن احذف بعض الملفات قبل بلوغ الحد."
+  },
+  "teacher.books.levelChip": {
+    "en": "Level {n}",
+    "ur": "سطح {n}",
+    "ar": "المستوى {n}"
+  },
+  "teacher.books.publicChip": {
+    "en": "Public",
+    "ur": "عوامی",
+    "ar": "عام"
+  },
+  "teacher.books.portalOnlyChip": {
+    "en": "Portal only",
+    "ur": "صرف پورٹل",
+    "ar": "للبوابة فقط"
+  },
+  "teacher.books.hiddenChip": {
+    "en": "Hidden",
+    "ur": "پوشیدہ",
+    "ar": "مخفي"
+  },
+  "teacher.salary.title": {
+    "en": "Salary",
+    "ur": "تنخواہ",
+    "ar": "الراتب"
+  },
+  "teacher.salary.loadError": {
+    "en": "We could not load your salary. Please try again.",
+    "ur": "ہم آپ کی تنخواہ لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل راتبك. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.salary.latest": {
+    "en": "Latest salary",
+    "ur": "تازہ ترین تنخواہ",
+    "ar": "آخر راتب"
+  },
+  "teacher.salary.monthLabel": {
+    "en": "Month: {month}",
+    "ur": "مہینہ: {month}",
+    "ar": "الشهر: {month}"
+  },
+  "teacher.salary.noRecord": {
+    "en": "No salary record yet",
+    "ur": "ابھی کوئی تنخواہ کا ریکارڈ نہیں",
+    "ar": "لا يوجد سجل راتب بعد"
+  },
+  "teacher.salary.history": {
+    "en": "History",
+    "ur": "تاریخچہ",
+    "ar": "السجل"
+  },
+  "teacher.salary.empty": {
+    "en": "No salary history yet",
+    "ur": "ابھی کوئی تنخواہ کی تاریخ نہیں",
+    "ar": "لا يوجد سجل رواتب بعد"
+  },
+  "teacher.recordings.title": {
+    "en": "Recordings",
+    "ur": "ریکارڈنگز",
+    "ar": "التسجيلات"
+  },
+  "teacher.recordings.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "teacher.recordings.allBatches": {
+    "en": "All batches",
+    "ur": "تمام بیچز",
+    "ar": "كل الدفعات"
+  },
+  "teacher.recordings.loadError": {
+    "en": "We could not load recordings. Please try again.",
+    "ur": "ہم ریکارڈنگز لوڈ نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل التسجيلات. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.recordings.empty": {
+    "en": "No recordings yet",
+    "ur": "ابھی کوئی ریکارڈنگ نہیں",
+    "ar": "لا توجد تسجيلات بعد"
+  },
+  "teacher.recordings.titleLabel": {
+    "en": "Title: {title}",
+    "ur": "عنوان: {title}",
+    "ar": "العنوان: {title}"
+  },
+  "teacher.recordings.dateLabel": {
+    "en": "Date: {date}",
+    "ur": "تاریخ: {date}",
+    "ar": "التاريخ: {date}"
+  },
+  "teacher.recordings.statusLabel": {
+    "en": "Status: {status}",
+    "ur": "حیثیت: {status}",
+    "ar": "الحالة: {status}"
+  },
+  "teacher.recordings.visibleLabel": {
+    "en": "Visible: {value}",
+    "ur": "مرئی: {value}",
+    "ar": "مرئي: {value}"
+  },
+  "teacher.recordings.sizeLabel": {
+    "en": "Size: {size}",
+    "ur": "سائز: {size}",
+    "ar": "الحجم: {size}"
+  },
+  "teacher.targetPicker.searchStudents": {
+    "en": "Search students...",
+    "ur": "طلبہ تلاش کریں...",
+    "ar": "ابحث عن الطلاب..."
+  },
+  "teacher.targetPicker.searchBatches": {
+    "en": "Search batches...",
+    "ur": "بیچز تلاش کریں...",
+    "ar": "ابحث عن الدفعات..."
+  },
+  "teacher.targetPicker.searchStudentsAria": {
+    "en": "Search students",
+    "ur": "طلبہ تلاش کریں",
+    "ar": "البحث عن الطلاب"
+  },
+  "teacher.targetPicker.searchBatchesAria": {
+    "en": "Search batches",
+    "ur": "بیچز تلاش کریں",
+    "ar": "البحث عن الدفعات"
+  },
+  "teacher.targetPicker.clearSelection": {
+    "en": "Clear selection",
+    "ur": "انتخاب صاف کریں",
+    "ar": "مسح الاختيار"
+  },
+  "teacher.targetPicker.noStudents": {
+    "en": "No students found",
+    "ur": "کوئی طالب علم نہیں ملا",
+    "ar": "لم يتم العثور على طلاب"
+  },
+  "teacher.targetPicker.noBatches": {
+    "en": "No batches found",
+    "ur": "کوئی بیچ نہیں ملا",
+    "ar": "لم يتم العثور على دفعات"
+  },
+  "teacher.targetPicker.loadError": {
+    "en": "Could not load results. Please try again.",
+    "ur": "نتائج لوڈ نہیں ہو سکیں۔ براہ کرم دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل النتائج. يرجى المحاولة مرة أخرى."
+  },
+  "teacher.targetPicker.retry": {
+    "en": "Retry",
+    "ur": "دوبارہ کوشش کریں",
+    "ar": "إعادة المحاولة"
+  },
+  "teacher.targetPicker.studentsList": {
+    "en": "Students",
+    "ur": "طلبہ",
+    "ar": "الطلاب"
+  },
+  "teacher.targetPicker.batchesList": {
+    "en": "Batches",
+    "ur": "بیچز",
+    "ar": "الدفعات"
+  },
+  "teacher.targetPicker.showingFirst": {
+    "en": "Showing first {limit} — refine search",
+    "ur": "پہلے {limit} دکھائے جا رہے ہیں — تلاش بہتر کریں",
+    "ar": "عرض أول {limit} — حسّن البحث"
+  },
+  "teacher.weekStrip.cancelledLabel": {
+    "en": "Class cancelled",
+    "ur": "کلاس منسوخ",
+    "ar": "الحصة ملغاة"
+  },
+  "teacher.weekStrip.todayCancelled": {
+    "en": "Today: class cancelled",
+    "ur": "آج: کلاس منسوخ ہے",
+    "ar": "اليوم: الحصة ملغاة"
+  },
+  "teacher.weekStrip.todayTimes": {
+    "en": "Today: {times}",
+    "ur": "آج: {times}",
+    "ar": "اليوم: {times}"
+  },
+  "common.sending": {
+    "en": "Sending...",
+    "ur": "بھیجا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  }
+}

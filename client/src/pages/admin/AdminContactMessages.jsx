@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { listContactMessages, markContactMessageRead } from '../../services/adminService';
@@ -63,6 +64,7 @@ const CopyIcon = () => (
 );
 
 const AdminContactMessages = () => {
+  const t = useTranslate();
   const [filter, setFilter] = useState('all');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -127,14 +129,14 @@ const AdminContactMessages = () => {
       <div className="admin-contact-messages-container">
         <div className="glass-card admin-contact-messages-card">
           <div className="admin-contact-messages-header">
-            <h1 className="admin-contact-messages-title">Contact Messages</h1>
+            <h1 className="admin-contact-messages-title">{t('admin.contact.title')}</h1>
           </div>
 
-          <div className="admin-contact-messages-filters" aria-label="Filter messages">
+          <div className="admin-contact-messages-filters" aria-label={t('admin.contact.filterAria')}>
             {[
-              { key: 'all', label: 'All', count: counts.all },
-              { key: 'unread', label: 'Unread', count: counts.unread },
-              { key: 'read', label: 'Read', count: counts.read },
+              { key: 'all', label: t('admin.contact.filterAll'), count: counts.all },
+              { key: 'unread', label: t('admin.contact.filterUnread'), count: counts.unread },
+              { key: 'read', label: t('admin.contact.filterRead'), count: counts.read },
             ].map((item) => (
               <button
                 key={item.key}
@@ -151,11 +153,11 @@ const AdminContactMessages = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load contact messages. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.contact.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && messages.length === 0 ? (
-            <p className="admin-contact-messages-empty">No contact messages</p>
+            <p className="admin-contact-messages-empty">{t('admin.contact.empty')}</p>
           ) : null}
 
           {!loading && !error && messages.length > 0 ? (
@@ -207,7 +209,7 @@ const AdminContactMessages = () => {
                           onClick={() => setExpandedId((prev) => (prev === id ? null : id))}
                           aria-expanded={isExpanded}
                         >
-                          {isExpanded ? 'Show less' : 'Show more'}
+                          {isExpanded ? t('admin.contact.showLess') : t('admin.contact.showMore')}
                         </button>
                       </div>
                     ) : null}
@@ -246,7 +248,7 @@ const AdminContactMessages = () => {
                         ) : (
                           <span className="admin-contact-card-read-note">
                             <CheckIcon />
-                            <span>Read</span>
+                            <span>{t('admin.contact.read')}</span>
                           </span>
                         )}
 
@@ -258,7 +260,7 @@ const AdminContactMessages = () => {
                             rel="noopener noreferrer"
                           >
                             <ReplyIcon />
-                            <span>Reply</span>
+                            <span>{t('admin.contact.reply')}</span>
                           </a>
                         ) : null}
                       </div>
@@ -267,8 +269,8 @@ const AdminContactMessages = () => {
                         <button
                           type="button"
                           className="admin-contact-card-icon-btn"
-                          aria-label="Copy contact"
-                          title="Copy contact"
+                          aria-label={t('admin.contact.copy')}
+                          title={t('admin.contact.copy')}
                           onClick={() => handleCopy(msg)}
                         >
                           <CopyIcon />
@@ -288,3 +290,4 @@ const AdminContactMessages = () => {
 
 export { AdminContactMessages };
 export default AdminContactMessages;
+

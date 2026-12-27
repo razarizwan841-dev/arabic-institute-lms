@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { ListSearch } from '../../components/common/ListSearch';
+import { useTranslate } from '../../hooks/useTranslate';
 import { listStudents, listBatches } from '../../services/teacherService';
 import { matchesQuery } from '../../utils/normalizeText';
 import '../../components/common/Banner.css';
@@ -10,9 +11,9 @@ import '../../components/common/Loader.css';
 import './TeacherStudents.css';
 
 const TABS = [
-  { key: 'all', label: 'All' },
-  { key: 'one_to_one', label: '1-to-1' },
-  { key: 'batches', label: 'Batches' },
+  { key: 'all', labelKey: 'teacher.students.tabAll' },
+  { key: 'one_to_one', labelKey: 'teacher.students.tabOneToOne' },
+  { key: 'batches', labelKey: 'teacher.students.tabBatches' },
 ];
 
 const getInitials = (name) => {
@@ -26,6 +27,8 @@ const getInitials = (name) => {
 const getPhoto = (person) => person?.photoUrl || person?.photo || person?.avatar || person?.profilePhoto || '';
 
 const TeacherStudents = () => {
+  const t = useTranslate();
+  const lang = t.lang;
   const navigate = useNavigate();
   const [tab, setTab] = useState('all');
   const [query, setQuery] = useState('');
@@ -112,18 +115,18 @@ const TeacherStudents = () => {
     <section className="teacher-students">
       <div className="teacher-students-container">
         <div className="teacher-students-shell">
-          <h1 className="teacher-students-title">Students</h1>
+          <h1 className="teacher-students-title">{t('teacher.students.title')}</h1>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load students. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('teacher.students.loadError')}</Banner>
           ) : null}
 
           {!loading && !error ? (
             <>
               <div className="teacher-students-tools">
-                <div className="teacher-students-chips" role="group" aria-label="Filter students">
+                <div className="teacher-students-chips" role="group" aria-label={t('teacher.students.filterAria')}>
                   {TABS.map((item) => (
                     <button
                       key={item.key}
@@ -132,7 +135,7 @@ const TeacherStudents = () => {
                       aria-pressed={tab === item.key}
                       onClick={() => setTab(item.key)}
                     >
-                      {item.label}
+                      {t(item.labelKey)}
                     </button>
                   ))}
                 </div>
@@ -141,15 +144,15 @@ const TeacherStudents = () => {
                   id="teacher-students-search"
                   value={query}
                   onChange={setQuery}
-                  placeholder="Search by name"
-                  ariaLabel="Search students by name"
+                  placeholder={t('teacher.students.searchPlaceholder')}
+                  ariaLabel={t('teacher.students.searchAria')}
                 />
               </div>
 
               {showStudents ? (
                 visibleStudents.length === 0 ? (
                   <div className="teacher-students-card">
-                    <p className="teacher-students-empty">No students found</p>
+                    <p className="teacher-students-empty">{t('teacher.students.empty')}</p>
                   </div>
                 ) : (
                   <div className="teacher-students-list">
@@ -166,7 +169,7 @@ const TeacherStudents = () => {
                           <div className="teacher-students-student-top">
                             <p className="teacher-students-name">{student.name}</p>
                             <span className={`teacher-students-pill ${student.isOneToOne ? 'teacher-students-pill--muted' : 'teacher-students-pill--ok'}`}>
-                              {student.isOneToOne ? '1-to-1' : 'Group'}
+                              {student.isOneToOne ? t('teacher.dashboard.oneToOne') : t('teacher.dashboard.group')}
                             </span>
                           </div>
                           <p className="teacher-students-meta">{student.batchName || '-'}</p>
@@ -180,7 +183,7 @@ const TeacherStudents = () => {
               {showBatches ? (
                 visibleBatches.length === 0 ? (
                   <div className="teacher-students-card">
-                    <p className="teacher-students-empty">No batches found</p>
+                    <p className="teacher-students-empty">{t('teacher.students.noBatches')}</p>
                   </div>
                 ) : (
                   <div className="teacher-students-list">
@@ -195,10 +198,10 @@ const TeacherStudents = () => {
                         >
                           <div className="teacher-students-student-top">
                             <p className="teacher-students-name">{batch.name || '-'}</p>
-                            <span className="teacher-students-pill teacher-students-pill--ok">Group</span>
+                            <span className="teacher-students-pill teacher-students-pill--ok">{t('teacher.dashboard.group')}</span>
                           </div>
-                          <p className="teacher-students-meta">{batch.levelName || 'Level -'}</p>
-                          <p className="teacher-students-meta">Students: {batch.studentCount ?? 0}</p>
+                          <p className="teacher-students-meta">{batch.levelName || t('teacher.students.levelFallback')}</p>
+                          <p className="teacher-students-meta">{t('teacher.students.studentsCount', { count: new Intl.NumberFormat(lang || 'en').format(batch.studentCount ?? 0) })}</p>
                         </button>
                       );
                     })}

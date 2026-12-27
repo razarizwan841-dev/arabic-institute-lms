@@ -4,6 +4,7 @@ import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
 import { ListSearch } from '../../components/common/ListSearch';
 import { PortalCard } from '../../components/common/PortalCard';
+import { useTranslate } from '../../hooks/useTranslate';
 import { matchesQuery } from '../../utils/normalizeText';
 import { listLevels } from '../../services/adminService';
 import {
@@ -36,20 +37,20 @@ const formatSize = (bytes) => {
   return `${value} B`;
 };
 
-const messageForError = (err) => {
+const messageForError = (err, t) => {
   switch (err?.code) {
     case 'STORAGE_BLOCKED':
-      return 'Storage free limit khatam ho gayi hai. Pehle kuch purani books delete karein, phir upload karein.';
+      return t('teacher.books.errStorageBlocked');
     case 'UPLOAD_LIMIT_REACHED':
-      return 'Cloudflare operations limit aa gayi hai. Kuch der baad upload dobara karein.';
+      return t('teacher.books.errUploadLimit');
     case 'FILE_TOO_LARGE':
-      return 'File size 100 MB se zyada hai. Chhoti PDF upload karein.';
+      return t('teacher.books.errTooLarge');
     case 'FILE_REJECTED':
-      return 'File reject ho gayi (PDF magic bytes nahi mile). Sahi PDF file upload karein.';
+      return t('teacher.books.errRejected');
     case 'FILE_TYPE_NOT_ALLOWED':
-      return 'Sirf PDF files allow hain.';
+      return t('teacher.books.errTypeNotAllowed');
     default:
-      return err?.message || 'We could not upload the book. Please try again.';
+      return err?.message || t('teacher.books.errGeneric');
   }
 };
 
@@ -76,6 +77,8 @@ const putFileToR2 = (url, file, onProgress) =>
   });
 
 const TeacherBooks = () => {
+  const t = useTranslate();
+  const lang = t.lang;
   const [levels, setLevels] = useState([]);
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -182,7 +185,7 @@ const TeacherBooks = () => {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      setError(new Error('Only PDF files are allowed'));
+      setError(new Error(t('teacher.books.errPdfOnly')));
       return;
     }
 
@@ -191,7 +194,7 @@ const TeacherBooks = () => {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      setError(new Error(t('teacher.books.errTooLarge')));
       return;
     }
 
@@ -205,17 +208,17 @@ const TeacherBooks = () => {
     event.preventDefault();
 
     if (!levelId || !title.trim()) {
-      setError(new Error('levelId and title are required'));
+      setError(new Error(t('teacher.books.errRequired')));
       return;
     }
 
     if (!file) {
-      setError(new Error('PDF file is required'));
+      setError(new Error(t('teacher.books.errPdfRequired')));
       return;
     }
 
     if (file.size > MAX_BOOK_SIZE_BYTES) {
-      setError(new Error('File size exceeds maximum limit of 100 MB'));
+      setError(new Error(t('teacher.books.errTooLarge')));
       return;
     }
 
@@ -236,9 +239,7 @@ const TeacherBooks = () => {
 
       const usage = presigned?.data?.usage;
       if (usage?.storage?.level === 'warning' || usage?.classA?.level === 'warning') {
-        setWarning(
-          'Cloudflare free limit 80% se upar hai. Naya upload chalta rahega, par limit khatam hone se pehle kuch files delete kar lein.'
-        );
+        setWarning(t('teacher.books.warningQuota'));
       }
 
       // 2. Browser se seedha R2 PUT
@@ -252,7 +253,7 @@ const TeacherBooks = () => {
         isPublic,
       });
 
-      setSuccess('Book uploaded and verified.');
+      setSuccess(t('teacher.books.uploadedSuccess'));
       resetForm();
       setUploadOpen(false);
       await loadBooks();
@@ -265,12 +266,12 @@ const TeacherBooks = () => {
   };
 
   const handleDelete = async (book) => {
-    if (!window.confirm(`Delete "${book.title}"?`)) return;
+    if (!window.confirm(t('teacher.books.deleteConfirm', { title: book.title }))) return;
     setError(null);
     setSuccess(null);
     try {
       await deleteBook(book.id || book._id);
-      setSuccess('Book deleted.');
+      setSuccess(t('teacher.books.deleted'));
       await loadBooks();
     } catch (err) {
       setError(err);
@@ -282,7 +283,7 @@ const TeacherBooks = () => {
     setSuccess(null);
     try {
       await setBookHidden(book.id || book._id, !book.isHidden);
-      setSuccess(book.isHidden ? 'Book shown again.' : 'Book hidden.');
+      setSuccess(book.isHidden ? t('teacher.books.shown') : t('teacher.books.hidden'));
       await loadBooks();
     } catch (err) {
       setError(err);
@@ -302,7 +303,7 @@ const TeacherBooks = () => {
 
   const banners = (
     <>
-      {error ? <Banner type="error">{messageForError(error)}</Banner> : null}
+      {error ? <Banner type="error">{messageForError(error, t)}</Banner> : null}
       {warning ? <Banner type="warning">{warning}</Banner> : null}
       {success ? <Banner type="success">{success}</Banner> : null}
     </>
@@ -313,7 +314,7 @@ const TeacherBooks = () => {
       <div className={`teacher-books-container${uploadOpen ? ' is-panel-open' : ''}`}>
         {/* Header: title + "+ Upload" (sheet kholta hai) */}
         <div className="teacher-books-header">
-          <h1 className="teacher-books-title">Books</h1>
+          <h1 className="teacher-books-title">{t('teacher.books.title')}</h1>
           <Button
             type="button"
             variant="primary"
@@ -321,7 +322,7 @@ const TeacherBooks = () => {
             onClick={openUpload}
             disabled={uploading}
           >
-            + Upload
+            {t('teacher.books.uploadCta')}
           </Button>
         </div>
 
@@ -336,17 +337,17 @@ const TeacherBooks = () => {
                 id="teacher-books-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search by title"
-                ariaLabel="Search books by title"
+                placeholder={t('teacher.books.searchPlaceholder')}
+                ariaLabel={t('teacher.books.searchAria')}
               />
-              <div className="teacher-books-tabs" role="group" aria-label="Books visibility">
+              <div className="teacher-books-tabs" role="group" aria-label={t('teacher.books.visibilityAria')}>
                 <button
                   type="button"
                   className={`teacher-books-tab${!showHidden ? ' teacher-books-tab--active' : ''}`}
                   aria-pressed={!showHidden}
                   onClick={() => setShowHidden(false)}
                 >
-                  Active ({activeBooks.length})
+                  {t('teacher.books.activeTab', { count: new Intl.NumberFormat(lang || 'en').format(activeBooks.length) })}
                 </button>
                 <button
                   type="button"
@@ -354,31 +355,31 @@ const TeacherBooks = () => {
                   aria-pressed={showHidden}
                   onClick={() => setShowHidden(true)}
                 >
-                  Hidden ({hiddenBooks.length})
+                  {t('teacher.books.hiddenTab', { count: new Intl.NumberFormat(lang || 'en').format(hiddenBooks.length) })}
                 </button>
               </div>
             </div>
 
             <div className="teacher-books-list-section">
               <h2 className="teacher-books-list-title">
-                {showHidden ? 'Hidden books' : 'Uploaded books'}
+                {showHidden ? t('teacher.books.hiddenBooks') : t('teacher.books.uploadedBooks')}
               </h2>
 
               {loading ? <Loader /> : null}
 
               {!loading && listError ? (
-                <Banner type="error">{listError?.message || 'We could not load the books.'}</Banner>
+                <Banner type="error">{listError?.message || t('teacher.books.listError')}</Banner>
               ) : null}
 
               {!loading && !listError && books.length === 0 ? (
-                <p className="teacher-books-empty">No books yet</p>
+                <p className="teacher-books-empty">{t('teacher.books.empty')}</p>
               ) : null}
 
               {!loading && !listError && books.length > 0 && filteredBooks.length === 0 ? (
                 <p className="teacher-books-empty">
                   {search
-                    ? `No books match "${query.trim()}"`
-                    : 'No hidden books'}
+                    ? t('teacher.books.noMatch', { query: query.trim() })
+                    : t('teacher.books.noHidden')}
                 </p>
               ) : null}
 
@@ -390,13 +391,13 @@ const TeacherBooks = () => {
                       <PortalCard
                         key={id}
                         title={book.title}
-                        status={book.status}
+                        status={t(BOOK_STATUS_TONE[book.status] ? `status.${book.status}` : 'status.unknown')}
                         tone={BOOK_STATUS_TONE[book.status] || 'muted'}
                         chips={[
-                          book.levelNumber ? `Level ${book.levelNumber}` : '',
+                          book.levelNumber ? t('teacher.books.levelChip', { n: new Intl.NumberFormat(lang || 'en').format(book.levelNumber) }) : '',
                           formatSize(book.fileSize),
-                          book.isPublic ? 'Public' : 'Portal only',
-                          book.isHidden ? 'Hidden' : '',
+                          book.isPublic ? t('teacher.books.publicChip') : t('teacher.books.portalOnlyChip'),
+                          book.isHidden ? t('teacher.books.hiddenChip') : '',
                         ]}
                         dimmed={book.isHidden}
                         actions={(
@@ -407,14 +408,14 @@ const TeacherBooks = () => {
                               onClick={() => handleToggleHidden(book)}
                               disabled={uploading}
                             >
-                              {book.isHidden ? 'Show' : 'Hide'}
+                              {book.isHidden ? t('common.show') : t('common.hide')}
                             </Button>
                             <Button
                               variant="ghost"
                               onClick={() => handleDelete(book)}
                               disabled={uploading}
                             >
-                              Delete
+                              {t('common.delete')}
                             </Button>
                           </>
                         )}
@@ -432,12 +433,12 @@ const TeacherBooks = () => {
               className="teacher-books-sheet is-open"
               role="dialog"
               aria-modal="true"
-              aria-label="Upload book"
+              aria-label={t('teacher.books.uploadTitle')}
             >
               <button
                 className="teacher-books-sheet-backdrop"
                 type="button"
-                aria-label="Close upload sheet"
+                aria-label={t('teacher.books.closeUploadAria')}
                 onClick={closeUpload}
                 disabled={uploading}
               />
@@ -445,11 +446,11 @@ const TeacherBooks = () => {
                 <div className="teacher-books-sheet-handle" aria-hidden="true" />
 
                 <header className="teacher-books-sheet-head">
-                  <p className="teacher-books-sheet-name">Upload book</p>
+                  <p className="teacher-books-sheet-name">{t('teacher.books.uploadTitle')}</p>
                   <button
                     className="teacher-books-sheet-close"
                     type="button"
-                    aria-label="Close"
+                    aria-label={t('common.close')}
                     onClick={closeUpload}
                     disabled={uploading}
                   >
@@ -472,7 +473,7 @@ const TeacherBooks = () => {
 
                   <form className="teacher-books-form" onSubmit={handleSubmit}>
                     <div className="teacher-books-field">
-                      <label className="teacher-books-label" htmlFor="teacher-books-level">Level</label>
+                      <label className="teacher-books-label" htmlFor="teacher-books-level">{t('teacher.books.levelLabel')}</label>
                       <select
                         id="teacher-books-level"
                         className="teacher-books-input"
@@ -481,17 +482,17 @@ const TeacherBooks = () => {
                         disabled={uploading}
                         required
                       >
-                        <option value="">Select level</option>
+                        <option value="">{t('teacher.books.selectLevel')}</option>
                         {levels.map((level) => (
                           <option key={level.id} value={level.id}>
-                            {`Level ${level.number} - ${level.name}`}
+                            {t('teacher.books.levelOption', { number: new Intl.NumberFormat(lang || 'en').format(level.number), name: level.name })}
                           </option>
                         ))}
                       </select>
                     </div>
 
                     <div className="teacher-books-field">
-                      <label className="teacher-books-label" htmlFor="teacher-books-title">Title</label>
+                      <label className="teacher-books-label" htmlFor="teacher-books-title">{t('teacher.books.titleLabel')}</label>
                       <input
                         id="teacher-books-title"
                         className="teacher-books-input"
@@ -511,12 +512,12 @@ const TeacherBooks = () => {
                           onChange={(event) => setIsPublic(event.target.checked)}
                           disabled={uploading}
                         />
-                        Public (band = portal only)
+                        {t('teacher.books.publicLabel')}
                       </label>
                     </div>
 
                     <div className="teacher-books-field">
-                      <label className="teacher-books-label" htmlFor="teacher-books-file">Book PDF</label>
+                      <label className="teacher-books-label" htmlFor="teacher-books-file">{t('teacher.books.pdfLabel')}</label>
                       <input
                         id="teacher-books-file"
                         ref={fileInputRef}
@@ -526,7 +527,7 @@ const TeacherBooks = () => {
                         onChange={handleFileChange}
                         disabled={uploading}
                       />
-                      <p className="teacher-books-hint">PDF only, max 100 MB. File seedha Cloudflare R2 par jati hai.</p>
+                      <p className="teacher-books-hint">{t('teacher.books.hint')}</p>
                     </div>
 
                     {uploading ? (
@@ -535,7 +536,7 @@ const TeacherBooks = () => {
                           className="teacher-books-progress-bar"
                           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
                         />
-                        <span className="teacher-books-progress-text">{`Uploading ${Math.min(100, progress)}%`}</span>
+                        <span className="teacher-books-progress-text">{t('teacher.books.uploadingProgress', { percent: new Intl.NumberFormat(lang || 'en').format(Math.min(100, progress)) })}</span>
                       </div>
                     ) : null}
 
@@ -544,10 +545,10 @@ const TeacherBooks = () => {
                         {uploading ? (
                           <span className="teacher-books-uploading">
                             <Loader />
-                            Uploading...
+                            {t('teacher.books.uploading')}
                           </span>
                         ) : (
-                          'Upload'
+                          t('teacher.books.uploadAction')
                         )}
                       </Button>
                     </div>

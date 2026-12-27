@@ -1,19 +1,15 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { normalizeText } from '../../utils/normalizeText';
 import { StudentCard } from './StudentCard';
 import './StudentPicker.css';
 
-// UX-S2-STUDENTS / UX-S2-PICKER – searchable student combobox (client-only, koi naya endpoint nahi).
-// options: listStudentOptions() ke [{ id, name }].
-// mode: 'single' (1-to-1) ya 'multi' (group) – dono same component.
-// selected: selected student ids ki array (wahi assignStudents state).
-// onChange: nayi ids array – parent apni state + validation khud sambhalta hai.
-// UX-S2-PICKER behaviour:
-//   multi (group): unlimited selection (koi count limit / koi soft warning nahi).
-//     Select par input khali + search results dobara khuli; selected students
-//     chips mein upar (har chip par × remove) aur results mein dobara nahi.
-//   single (1-to-1): select par input mein naam + search band. Naya student
-//     chunne se pehle chip ka × dabana zaroori.
+// REVIEW: Portal i18n strings - verify Urdu/Arabic with native review.
+// UX-S2-STUDENTS / UX-S2-PICKER - searchable student combobox (client-only, no new endpoint).
+// options: [{ id, name }] from listStudentOptions().
+// mode: 'single' (1-to-1) or 'multi' (group).
+// selected: selected student ids array.
+// onChange: new ids array.
 const MAX_RESULTS = 20;
 
 const StudentPicker = ({
@@ -24,6 +20,7 @@ const StudentPicker = ({
   invalid = false,
   id,
 }) => {
+  const t = useTranslate();
   const generatedId = useId();
   const baseId = id || generatedId;
 
@@ -35,18 +32,14 @@ const StudentPicker = ({
 
   const selectedIds = useMemo(() => new Set(selected), [selected]);
 
-  // Selected students (chips + single mode ka input label)
   const selectedOptions = useMemo(
     () => selected.map((sid) => options.find((option) => option.id === sid)).filter(Boolean),
     [selected, options],
   );
 
-  // Single mode + student selected → input locked: naam dikhta hai, search band.
+  // Single mode + student selected -> input locked: name shown, search closed.
   const singleLocked = mode === 'single' && selectedOptions.length > 0;
 
-  // Client-side search: normalizeText se lowercase/diacritics-free match.
-  // Selected students (dono modes) list mein dobara nahi aate.
-  // MAX_RESULTS slice → 1000 students par bhi DOM chhoti rehti hai.
   const results = useMemo(() => {
     const normalizedQuery = normalizeText(query);
     return options
@@ -55,7 +48,6 @@ const StudentPicker = ({
       .slice(0, MAX_RESULTS);
   }, [options, query, selectedIds]);
 
-  // Keyboard se active option ko list ke andar rakho
   useEffect(() => {
     if (!open || activeIndex < 0) return;
     const active = listRef.current?.querySelector('[data-active="true"]');
@@ -77,7 +69,6 @@ const StudentPicker = ({
       return;
     }
     onChange?.([...selected, option.id]);
-    // Group: input khali + list dobara khuli (dusra student search karne ke liye)
     setQuery('');
     setOpen(true);
     setActiveIndex(-1);
@@ -88,7 +79,6 @@ const StudentPicker = ({
   };
 
   const handleKeyDown = (event) => {
-    // Single mode + student selected: list band hai, naya student sirf chip × se
     if (singleLocked) {
       if (event.key === 'Escape') closeList();
       return;
@@ -111,7 +101,6 @@ const StudentPicker = ({
     }
 
     if (event.key === 'Enter') {
-      // List khuli ho to Enter form submit na kare
       if (!open) return;
       event.preventDefault();
       if (activeIndex >= 0 && results[activeIndex]) {
@@ -128,21 +117,19 @@ const StudentPicker = ({
     }
   };
 
-  // Single mode (locked): input mein selected student ka naam
   const inputValue = singleLocked ? selectedOptions[0].name : query;
 
   return (
     <div className="student-picker">
-      {/* Selected students chips (dono modes) – X se remove */}
       {selectedOptions.length > 0 ? (
-        <ul className="student-picker-chips" aria-label="Selected students">
+        <ul className="student-picker-chips" aria-label={t('portal.studentPicker.selectedStudents')}>
           {selectedOptions.map((option) => (
             <li key={option.id} className="student-picker-chip">
               <span className="student-picker-chip-name">{option.name}</span>
               <button
                 type="button"
                 className="student-picker-chip-remove"
-                aria-label={`${option.name} remove karein`}
+                aria-label={t('portal.studentPicker.remove', { name: option.name })}
                 onClick={() => handleRemove(option.id)}
               >
                 ×
@@ -155,7 +142,7 @@ const StudentPicker = ({
       <input
         type="text"
         className="student-picker-input"
-        placeholder="Naam se dhoondhein"
+        placeholder={t('portal.studentPicker.searchPlaceholder')}
         autoComplete="off"
         readOnly={singleLocked}
         role="combobox"
@@ -176,7 +163,6 @@ const StudentPicker = ({
           setActiveIndex(0);
         }}
         onFocus={() => {
-          // Locked single mode: naam dikhta rahe, search khuli na ho
           if (singleLocked) return;
           if (mode === 'single') setQuery('');
           setOpen(true);
@@ -186,7 +172,6 @@ const StudentPicker = ({
         onKeyDown={handleKeyDown}
       />
 
-      {/* Listbox – results (max 20), mouseDown par default rok taake blur se pehle click chale */}
       {open ? (
         results.length > 0 ? (
           <ul
@@ -194,7 +179,7 @@ const StudentPicker = ({
             ref={listRef}
             className="student-picker-list"
             role="listbox"
-            aria-label="Students"
+            aria-label={t('portal.studentPicker.studentsList')}
             onMouseDown={(event) => event.preventDefault()}
           >
             {results.map((option, index) => (
@@ -206,8 +191,6 @@ const StudentPicker = ({
                 data-active={index === activeIndex ? 'true' : undefined}
                 className={`student-picker-option${index === activeIndex ? ' is-active' : ''}`}
               >
-                {/* UX-S2-STUDENT-CARD – naam + status + Level · Mode · batches
-                    (data mein na ho to sirf naam). Click hi select karta hai. */}
                 <StudentCard
                   student={option}
                   selected={selectedIds.has(option.id)}
@@ -217,7 +200,7 @@ const StudentPicker = ({
             ))}
           </ul>
         ) : (
-          <p className="student-picker-empty">Koi student nahi mila</p>
+          <p className="student-picker-empty">{t('portal.studentPicker.noResults')}</p>
         )
       ) : null}
     </div>

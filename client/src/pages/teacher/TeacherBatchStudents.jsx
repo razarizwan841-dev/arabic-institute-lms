@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { ListSearch } from '../../components/common/ListSearch';
+import { useTranslate } from '../../hooks/useTranslate';
 import { getRoster, listBatches } from '../../services/teacherService';
 import { matchesQuery } from '../../utils/normalizeText';
 import '../../components/common/Banner.css';
@@ -21,6 +22,7 @@ const getPhoto = (person) => person?.photoUrl || person?.photo || person?.avatar
 
 const TeacherBatchStudents = () => {
   const { id } = useParams();
+  const t = useTranslate();
   const [batchName, setBatchName] = useState('');
   const [students, setStudents] = useState([]);
   const [query, setQuery] = useState('');
@@ -49,7 +51,7 @@ const TeacherBatchStudents = () => {
 
         const batches = Array.isArray(batchesRes?.data) ? batchesRes.data : [];
         const match = batches.find((batch) => String(batch._id || batch.id || '') === String(id));
-        setBatchName(match?.name || 'Batch');
+        setBatchName(match?.name || '');
       } catch (err) {
         if (!cancelled) setError(err);
       } finally {
@@ -72,12 +74,12 @@ const TeacherBatchStudents = () => {
     <section className="teacher-batch-students">
       <div className="teacher-batch-students-container">
         <div className="teacher-batch-students-shell">
-          <h1 className="teacher-batch-students-title">{batchName || 'Batch'}</h1>
+          <h1 className="teacher-batch-students-title">{batchName || t('common.batch')}</h1>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load students. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('teacher.batchStudents.loadError')}</Banner>
           ) : null}
 
           {!loading && !error ? (
@@ -87,14 +89,14 @@ const TeacherBatchStudents = () => {
                   id="teacher-batch-students-search"
                   value={query}
                   onChange={setQuery}
-                  placeholder="Search by name"
-                  ariaLabel="Search students by name"
+                  placeholder={t('teacher.batchStudents.searchPlaceholder')}
+                  ariaLabel={t('teacher.batchStudents.searchAria')}
                 />
               </div>
 
               {visibleStudents.length === 0 ? (
                 <div className="teacher-batch-students-card">
-                  <p className="teacher-batch-students-empty">No students found</p>
+                  <p className="teacher-batch-students-empty">{t('teacher.batchStudents.empty')}</p>
                 </div>
               ) : (
                 <div className="teacher-batch-students-list">

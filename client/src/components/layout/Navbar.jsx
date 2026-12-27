@@ -4,6 +4,7 @@ import { Button } from '../common/Button';
 import { NotificationBell } from '../notifications/NotificationBell';
 import { AuthContext } from '../../context/AuthContext';
 import { useLanguageContext } from '../../context/LanguageContext';
+import { usePortalLanguageContext } from '../../context/PortalLanguageContext';
 import { useThemeContext } from '../../context/ThemeContext';
 import { useTranslate } from '../../hooks/useTranslate';
 import './Navbar.css';
@@ -16,6 +17,24 @@ const NAV_LINKS = [
   { key: 'term.studentSuccess', to: '/student-success' },
   { key: 'term.contactUs', to: '/contact' },
   { key: 'action.admissionNow', to: '/admission' },
+];
+
+// REVIEW: public brand names (short = header, full = drawer)
+const PUBLIC_BRAND = {
+  short: { en: 'Arabic Institute', ur: 'عربی انسٹی ٹیوٹ', ar: 'المعهد' },
+  full: { en: 'Arabic Language Institute', ur: 'عربی لینگویج انسٹی ٹیوٹ', ar: 'معهد اللغة العربية' },
+};
+
+const LANG_OPTIONS = [
+  { value: 'en', label: 'English' },
+  { value: 'ur', label: 'اردو' },
+  { value: 'ar', label: 'العربية' },
+];
+
+const PORTAL_LANG_OPTIONS = [
+  { value: 'en', label: 'English' },
+  { value: 'ur', label: 'اردو' },
+  { value: 'ar', label: 'العربية' },
 ];
 
 const DASHBOARD_ROUTES = {
@@ -33,72 +52,72 @@ const PORTAL_NAV = {
   student: {
     root: '/student',
     main: [
-      { label: 'Dashboard', to: '/student', icon: 'dashboard' },
-      { label: 'Attendance', to: '/student/attendance', icon: 'classes' },
-      { label: 'Assignments', to: '/student/assignments', icon: 'assignments' },
-      { label: 'Recordings', to: '/student/lectures', icon: 'recordings' },
+      { labelKey: 'portal.nav.dashboard', to: '/student', icon: 'dashboard' },
+      { labelKey: 'portal.nav.attendance', to: '/student/attendance', icon: 'classes' },
+      { labelKey: 'portal.nav.assignments', to: '/student/assignments', icon: 'assignments' },
+      { labelKey: 'portal.nav.recordings', to: '/student/lectures', icon: 'recordings' },
     ],
     more: [
-      { label: 'Fees', to: '/student/fees', icon: 'fees' },
-      { label: 'Leaves', to: '/student/leaves', icon: 'leaves' },
-      { label: 'Books', to: '/student/books', icon: 'books' },
+      { labelKey: 'portal.nav.fees', to: '/student/fees', icon: 'fees' },
+      { labelKey: 'portal.nav.leaves', to: '/student/leaves', icon: 'leaves' },
+      { labelKey: 'portal.nav.books', to: '/student/books', icon: 'books' },
     ],
   },
   teacher: {
     root: '/teacher',
     main: [
-      { label: 'Dashboard', to: '/teacher', icon: 'dashboard' },
-      { label: 'Attendance', to: '/teacher/my-attendance', icon: 'classes' },
-      { label: 'Assignments', to: '/teacher/assignments', icon: 'assignments' },
-      { label: 'Batches', to: '/teacher/batches', icon: 'batches' },
+      { labelKey: 'portal.nav.dashboard', to: '/teacher', icon: 'dashboard' },
+      { labelKey: 'portal.nav.attendance', to: '/teacher/my-attendance', icon: 'classes' },
+      { labelKey: 'portal.nav.assignments', to: '/teacher/assignments', icon: 'assignments' },
+      { labelKey: 'portal.nav.batches', to: '/teacher/batches', icon: 'batches' },
     ],
     more: [
-      { label: 'Class Attendance', to: '/teacher/attendance', icon: 'attendance' },
-      { label: 'Salary', to: '/teacher/salary', icon: 'payroll' },
-      { label: 'Books', to: '/teacher/books', icon: 'books' },
-      { label: 'Leaves', to: '/teacher/leaves', icon: 'leaves' },
-      { label: 'Recordings', to: '/teacher/recordings', icon: 'recordings' },
-      { label: 'Send Notification', to: '/teacher/notify', icon: 'notify' },
+      { labelKey: 'portal.nav.classAttendance', to: '/teacher/attendance', icon: 'attendance' },
+      { labelKey: 'portal.nav.salary', to: '/teacher/salary', icon: 'payroll' },
+      { labelKey: 'portal.nav.books', to: '/teacher/books', icon: 'books' },
+      { labelKey: 'portal.nav.leaves', to: '/teacher/leaves', icon: 'leaves' },
+      { labelKey: 'portal.nav.recordings', to: '/teacher/recordings', icon: 'recordings' },
+      { labelKey: 'portal.nav.sendNotification', to: '/teacher/notify', icon: 'notify' },
     ],
   },
   admin: {
     root: '/admin',
     main: [
-      { label: 'Dashboard', to: '/admin', icon: 'dashboard' },
-      { label: 'Payments', to: '/admin/payments', icon: 'fees' },
-      { label: 'Students', to: '/admin/students', icon: 'students' },
-      { label: 'Teachers', to: '/admin/teachers', icon: 'staff' },
+      { labelKey: 'portal.nav.dashboard', to: '/admin', icon: 'dashboard' },
+      { labelKey: 'portal.nav.payments', to: '/admin/payments', icon: 'fees' },
+      { labelKey: 'portal.nav.students', to: '/admin/students', icon: 'students' },
+      { labelKey: 'portal.nav.teachers', to: '/admin/teachers', icon: 'staff' },
     ],
     more: [
-      { label: 'Batches', to: '/admin/batches', icon: 'batches' },
-      { label: 'Notifications', to: '/admin/notifications', icon: 'notify' },
-      { label: 'Upcoming Batches', to: '/admin/upcoming-batches', icon: 'batches' },
-      { label: 'Team Members', to: '/admin/team-members', icon: 'team' },
-      { label: 'Books', to: '/admin/books', icon: 'books' },
-      { label: 'Reviews', to: '/admin/reviews', icon: 'reviews' },
-      { label: 'Leaves', to: '/admin/leaves', icon: 'leaves' },
-      { label: 'Attendance', to: '/admin/attendance', icon: 'attendance' },
-      { label: 'Recordings', to: '/admin/recordings', icon: 'recordings' },
-      { label: 'Contact', to: '/admin/contact-messages', icon: 'contact' },
-      { label: 'Inquiries', to: '/admin/admission-inquiries', icon: 'inquiries' },
-      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
+      { labelKey: 'portal.nav.batches', to: '/admin/batches', icon: 'batches' },
+      { labelKey: 'portal.nav.notifications', to: '/admin/notifications', icon: 'notify' },
+      { labelKey: 'portal.nav.upcomingBatches', to: '/admin/upcoming-batches', icon: 'batches' },
+      { labelKey: 'portal.nav.teamMembers', to: '/admin/team-members', icon: 'team' },
+      { labelKey: 'portal.nav.books', to: '/admin/books', icon: 'books' },
+      { labelKey: 'portal.nav.reviews', to: '/admin/reviews', icon: 'reviews' },
+      { labelKey: 'portal.nav.leaves', to: '/admin/leaves', icon: 'leaves' },
+      { labelKey: 'portal.nav.attendance', to: '/admin/attendance', icon: 'attendance' },
+      { labelKey: 'portal.nav.recordings', to: '/admin/recordings', icon: 'recordings' },
+      { labelKey: 'portal.nav.contact', to: '/admin/contact-messages', icon: 'contact' },
+      { labelKey: 'portal.nav.inquiries', to: '/admin/admission-inquiries', icon: 'inquiries' },
+      { labelKey: 'portal.nav.settings', to: '/admin/settings', icon: 'settings' },
     ],
   },
   founder: {
     root: '/founder',
     main: [
-      { label: 'Dashboard', to: '/founder', icon: 'dashboard' },
-      { label: 'Payroll', to: '/founder/payroll', icon: 'payroll' },
-      { label: 'Staff', to: '/founder/admins', icon: 'staff' },
-      { label: 'Payments', to: '/admin/payments', icon: 'fees' },
+      { labelKey: 'portal.nav.dashboard', to: '/founder', icon: 'dashboard' },
+      { labelKey: 'portal.nav.payroll', to: '/founder/payroll', icon: 'payroll' },
+      { labelKey: 'portal.nav.staff', to: '/founder/admins', icon: 'staff' },
+      { labelKey: 'portal.nav.payments', to: '/admin/payments', icon: 'fees' },
     ],
     more: [
-      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
-      { label: 'Students', to: '/admin/students', icon: 'students' },
-      { label: 'Leaves', to: '/admin/leaves', icon: 'leaves' },
-      { label: 'Attendance', to: '/admin/attendance', icon: 'attendance' },
-      { label: 'Batches', to: '/admin/batches', icon: 'batches' },
-      { label: 'Books', to: '/admin/books', icon: 'books' },
+      { labelKey: 'portal.nav.settings', to: '/admin/settings', icon: 'settings' },
+      { labelKey: 'portal.nav.students', to: '/admin/students', icon: 'students' },
+      { labelKey: 'portal.nav.leaves', to: '/admin/leaves', icon: 'leaves' },
+      { labelKey: 'portal.nav.attendance', to: '/admin/attendance', icon: 'attendance' },
+      { labelKey: 'portal.nav.batches', to: '/admin/batches', icon: 'batches' },
+      { labelKey: 'portal.nav.books', to: '/admin/books', icon: 'books' },
     ],
   },
 };
@@ -251,7 +270,8 @@ const getFocusable = (root) => {
 };
 
 const Navbar = () => {
-  const { lang, setLang } = useLanguageContext();
+  const publicLangCtx = useLanguageContext();
+  const portalLangCtx = usePortalLanguageContext();
   const { theme, toggleTheme } = useThemeContext();
   const translate = useTranslate();
   const { user, loading, logout } = useContext(AuthContext) || {};
@@ -274,6 +294,12 @@ const Navbar = () => {
   const portalNav = user ? PORTAL_NAV[user.role] : null;
   const isPortal = Boolean(portalPrefix && portalNav);
   const isPortalHome = Boolean(isPortal && portalNav && pathname === portalNav.root);
+
+  const activeLangCtx = isPortal ? (portalLangCtx || publicLangCtx) : publicLangCtx;
+  const lang = activeLangCtx?.lang || 'en';
+  const setLang = activeLangCtx?.setLang || (() => {});
+  const publicBrandShort = PUBLIC_BRAND.short[publicLangCtx?.lang || 'en'] || PUBLIC_BRAND.short.en;
+  const publicBrandFull = PUBLIC_BRAND.full[publicLangCtx?.lang || 'en'] || PUBLIC_BRAND.full.en;
 
   const toggleMenu = () => setMenuOpen((open) => !open);
 
@@ -439,16 +465,16 @@ const Navbar = () => {
         <header className="portal-head nav-glass">
           <div className="portal-head-inner">
             {isPortalHome ? (
-              <Link className="portal-brand" to={portalNav.root} aria-label={translate('term.dashboard')}>
+              <Link className="portal-brand" to={portalNav.root} aria-label={translate('portal.nav.dashboard')}>
                 <img className="navbar-logo" src="/logo.png" alt="" />
-                <span className="portal-title">{translate('term.dashboard')}</span>
+                <span className="portal-title">{translate('portal.nav.dashboard')}</span>
               </Link>
             ) : (
               <button
                 className="portal-back"
                 type="button"
                 onClick={handleBack}
-                aria-label="Go back"
+                aria-label={translate('action.goBack')}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -490,8 +516,8 @@ const Navbar = () => {
                 className="navbar-theme-toggle navbar-theme-toggle--icon navbar-logout-btn"
                 type="button"
                 onClick={handleLogout}
-                aria-label="Logout"
-                title="Logout"
+                aria-label={translate('action.logout')}
+                title={translate('action.logout')}
               >
                 <svg
                   className="navbar-theme-ico"
@@ -513,17 +539,20 @@ const Navbar = () => {
         </header>
 
         <nav className="portal-bottom" aria-label="Portal navigation">
-          {portalNav.main.map((item) => (
-            <Link
-              key={item.label}
-              className={`portal-bottom-item${isMainActive(item) ? ' is-active' : ''}`}
-              to={item.to}
-              aria-current={isMainActive(item) ? 'page' : undefined}
-            >
-              <Icon name={item.icon} />
-              <span className="portal-bottom-label">{item.label}</span>
-            </Link>
-          ))}
+          {portalNav.main.map((item) => {
+            const label = translate(item.labelKey);
+            return (
+              <Link
+                key={item.labelKey}
+                className={`portal-bottom-item${isMainActive(item) ? ' is-active' : ''}`}
+                to={item.to}
+                aria-current={isMainActive(item) ? 'page' : undefined}
+              >
+                <Icon name={item.icon} />
+                <span className="portal-bottom-label">{label}</span>
+              </Link>
+            );
+          })}
           <button
             className={`portal-bottom-item${moreSectionActive ? ' is-active' : ''}`}
             type="button"
@@ -531,31 +560,51 @@ const Navbar = () => {
             onClick={() => setMoreOpen((open) => !open)}
           >
             <Icon name="more" />
-            <span className="portal-bottom-label">More</span>
+            <span className="portal-bottom-label">{translate('portal.nav.more')}</span>
           </button>
         </nav>
 
         {moreOpen ? (
-          <div className="portal-more" role="dialog" aria-modal="true" aria-label="More">
+          <div className="portal-more" role="dialog" aria-modal="true" aria-label={translate('portal.nav.more')}>
             <button
               className="portal-more-backdrop"
               type="button"
-              aria-label="Close menu"
+              aria-label={translate('action.close')}
               onClick={() => setMoreOpen(false)}
             />
             <div className="portal-more-sheet">
-              <p className="portal-more-title">More</p>
-              {portalNav.more.map((item) => (
-                <Link
-                  key={`${item.label}-${item.to}`}
-                  className={`portal-more-item${isMoreActive(item) ? ' is-active' : ''}`}
-                  to={item.to}
-                  onClick={() => setMoreOpen(false)}
-                >
-                  <Icon name={item.icon} />
-                  <span>{item.label}</span>
-                </Link>
-              ))}
+              <p className="portal-more-title">{translate('portal.nav.more')}</p>
+              {portalNav.more.map((item) => {
+                const label = translate(item.labelKey);
+                return (
+                  <Link
+                    key={`${item.labelKey}-${item.to}`}
+                    className={`portal-more-item${isMoreActive(item) ? ' is-active' : ''}`}
+                    to={item.to}
+                    onClick={() => setMoreOpen(false)}
+                  >
+                    <Icon name={item.icon} />
+                    <span>{label}</span>
+                  </Link>
+                );
+              })}
+
+              <div className="portal-more-lang" aria-label={translate('portal.language.label')}>
+                <p className="portal-more-lang-label">{translate('portal.language.label')}</p>
+                <div className="portal-more-lang-row portal-more-lang-row--grid">
+                  {PORTAL_LANG_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      className={`portal-more-lang-btn${lang === opt.value ? ' is-active' : ''}`}
+                      onClick={() => setLang(opt.value)}
+                      aria-pressed={lang === opt.value}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : null}
@@ -563,33 +612,39 @@ const Navbar = () => {
         <aside className={`portal-side${sideCollapsed ? ' is-collapsed' : ''}`} aria-label="Portal sidebar">
           <div className="portal-side-brand">
             <img className="navbar-logo" src="/logo.png" alt="" />
-            {!sideCollapsed ? <span className="portal-side-name">Arabic Institute</span> : null}
+            {!sideCollapsed ? <span className="portal-side-name">{PUBLIC_BRAND.short[lang] || PUBLIC_BRAND.short.en}</span> : null}
           </div>
           <nav className="portal-side-nav">
-            {portalNav.main.map((item) => (
-              <Link
-                key={item.label}
-                className={`portal-side-item${isMainActive(item) ? ' is-active' : ''}`}
-                to={item.to}
-                title={item.label}
-                aria-current={isMainActive(item) ? 'page' : undefined}
-              >
-                <Icon name={item.icon} />
-                {!sideCollapsed ? <span className="portal-side-label">{item.label}</span> : null}
-              </Link>
-            ))}
+            {portalNav.main.map((item) => {
+              const label = translate(item.labelKey);
+              return (
+                <Link
+                  key={item.labelKey}
+                  className={`portal-side-item${isMainActive(item) ? ' is-active' : ''}`}
+                  to={item.to}
+                  title={label}
+                  aria-current={isMainActive(item) ? 'page' : undefined}
+                >
+                  <Icon name={item.icon} />
+                  {!sideCollapsed ? <span className="portal-side-label">{label}</span> : null}
+                </Link>
+              );
+            })}
             <span className="portal-side-sep" aria-hidden="true" />
-            {portalNav.more.map((item) => (
-              <Link
-                key={`${item.label}-${item.to}`}
-                className={`portal-side-item${isMoreActive(item) ? ' is-active' : ''}`}
-                to={item.to}
-                title={item.label}
-              >
-                <Icon name={item.icon} />
-                {!sideCollapsed ? <span className="portal-side-label">{item.label}</span> : null}
-              </Link>
-            ))}
+            {portalNav.more.map((item) => {
+              const label = translate(item.labelKey);
+              return (
+                <Link
+                  key={`${item.labelKey}-${item.to}`}
+                  className={`portal-side-item${isMoreActive(item) ? ' is-active' : ''}`}
+                  to={item.to}
+                  title={label}
+                >
+                  <Icon name={item.icon} />
+                  {!sideCollapsed ? <span className="portal-side-label">{label}</span> : null}
+                </Link>
+              );
+            })}
           </nav>
           <button
             className="portal-side-toggle"
@@ -609,9 +664,9 @@ const Navbar = () => {
     <>
       <header className="nav-glass navbar-header">
         <div className="navbar-inner">
-                    <a className="navbar-brand" href="/">
-            <img className="navbar-logo" src="/logo.png" alt="Arabic Language Institute" />
-            <span className="navbar-brand-name">Arabic Language Institute</span>
+          <a className="navbar-brand" href="/">
+            <img className="navbar-logo" src="/logo.png" alt={publicBrandShort} />
+            <span className="navbar-brand-name">{publicBrandShort}</span>
           </a>
 
           <div className="navbar-right">
@@ -693,9 +748,9 @@ const Navbar = () => {
         >
           <div className="navbar-drawer-top">
             <a className="navbar-brand navbar-brand--drawer" href="/" onClick={handleDrawerClose}>
-              <img className="navbar-logo" src="/logo.png" alt="Arabic Institute" />
+              <img className="navbar-logo" src="/logo.png" alt={publicBrandFull} />
               <span className="navbar-brand-text navbar-brand-text--drawer">
-                <span className="navbar-brand-en">Arabic Language Institute</span>
+                <span className="navbar-brand-en">{publicBrandFull}</span>
               </span>
             </a>
             <button className="navbar-drawer-close" type="button" aria-label="Close menu" onClick={handleDrawerClose}>
@@ -725,19 +780,21 @@ const Navbar = () => {
 
           <div className="navbar-drawer-bottom">
             {drawerAuth}
-            <div className="navbar-drawer-lang">
-              <label className="navbar-drawer-lang-label" htmlFor="navbar-drawer-language">{translate('term.language')}</label>
-              <select
-                id="navbar-drawer-language"
-                className="navbar-language navbar-language--drawer"
-                value={lang}
-                onChange={(event) => setLang(event.target.value)}
-                aria-label={translate('term.language')}
-              >
-                <option value="en">English</option>
-                <option value="ur">Urdu</option>
-                <option value="ar">Arabic</option>
-              </select>
+            <div className="navbar-drawer-lang" aria-label={translate('term.language')}>
+              <p className="navbar-drawer-lang-label">{translate('term.language')}</p>
+              <div className="navbar-drawer-lang-row">
+                {LANG_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className={`navbar-drawer-lang-btn${lang === opt.value ? ' is-active' : ''}`}
+                    aria-pressed={lang === opt.value}
+                    onClick={() => setLang(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </aside>

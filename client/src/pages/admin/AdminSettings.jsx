@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -8,7 +9,9 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './AdminSettings.css';
 
+// REVIEW: Portal i18n strings - verify Urdu/Arabic with native review.
 const AdminSettings = () => {
+  const t = useTranslate();
   const [paymentMethodsText, setPaymentMethodsText] = useState('');
   const [graceDays, setGraceDays] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -48,7 +51,7 @@ const AdminSettings = () => {
         .filter(Boolean)
         .map((line) => ({ bankName: line }));
       await updateSettings({ paymentMethods, graceDays: Number(graceDays) });
-      setSuccess('Settings saved.');
+      setSuccess(t('admin.settings.saved'));
     } catch (err) {
       setError(err);
     } finally {
@@ -60,12 +63,12 @@ const AdminSettings = () => {
     <section className="admin-settings">
       <div className="admin-settings-container">
         <div className="glass-card admin-settings-card">
-          <h1 className="admin-settings-title">Settings</h1>
+          <h1 className="admin-settings-title">{t('portal.title.settings')}</h1>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load settings. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.settings.loadError')}</Banner>
           ) : null}
 
           {!loading && success ? (
@@ -75,7 +78,7 @@ const AdminSettings = () => {
           {!loading ? (
             <form className="admin-settings-form" onSubmit={handleSave}>
               <div className="admin-settings-field">
-                <label className="admin-settings-label" htmlFor="payment-methods">Payment methods (one per line)</label>
+                <label className="admin-settings-label" htmlFor="payment-methods">{t('admin.settings.paymentMethods')}</label>
                 <textarea
                   id="payment-methods"
                   className="admin-settings-input"
@@ -85,7 +88,7 @@ const AdminSettings = () => {
                 />
               </div>
               <div className="admin-settings-field">
-                <label className="admin-settings-label" htmlFor="grace-days">Grace days</label>
+                <label className="admin-settings-label" htmlFor="grace-days">{t('admin.settings.graceDays')}</label>
                 <input
                   id="grace-days"
                   className="admin-settings-input"
@@ -97,7 +100,7 @@ const AdminSettings = () => {
                 />
               </div>
               <Button type="submit" variant="primary" className="admin-settings-submit" disabled={saving}>
-                {saving ? 'Saving...' : 'Save Settings'}
+                {saving ? t('portal.common.saving') : t('admin.settings.saveSettings')}
               </Button>
             </form>
           ) : null}

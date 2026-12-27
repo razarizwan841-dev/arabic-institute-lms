@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -14,23 +14,28 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './AdminPayments.css';
 
+// REVIEW: Portal i18n strings - verify Urdu/Arabic with native review.
 const PAYMENT_STATUSES = ['pending', 'approved', 'rejected'];
 
-// STEP CARDS-SEARCH – payment status -> PortalCard status tone
 const PAYMENT_STATUS_TONE = {
   pending: 'warn',
   approved: 'ok',
   rejected: 'danger',
 };
 
+const statusLabelKey = (status) => {
+  if (status === 'approved') return 'status.approved';
+  if (status === 'rejected') return 'status.rejected';
+  if (status === 'pending') return 'status.pending';
+  return 'status.unknown';
+};
+
 const AdminPayments = () => {
-  const translate = useTranslate();
+  const t = useTranslate();
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [statusFilter, setStatusFilter] = useState('pending');
-  // STEP CARDS-SEARCH – search (student naam / amount / month) – client-side,
-  // server status filter waise hi rehta hai
   const [query, setQuery] = useState('');
   const [actionLoadingId, setActionLoadingId] = useState(null);
   const [receiptLoadingId, setReceiptLoadingId] = useState(null);
@@ -109,7 +114,7 @@ const AdminPayments = () => {
   const handleReject = async (paymentId, reason, reauthToken) => {
     const trimmedReason = reason?.trim() || '';
     if (!trimmedReason) {
-      setError({ message: 'Rejection reason is required' });
+      setError({ message: t('admin.payments.rejectReasonRequired') });
       return;
     }
     setActionLoadingId(paymentId);
@@ -143,7 +148,7 @@ const AdminPayments = () => {
   const handleVerifyReauth = async (event) => {
     event.preventDefault();
     if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
-      setError({ message: 'Both codes must be exactly 6 digits' });
+      setError({ message: t('admin.common.codesMustBe6Digits') });
       return;
     }
     setReauthLoading(true);
@@ -166,7 +171,6 @@ const AdminPayments = () => {
     }
   };
 
-  // STEP CARDS-SEARCH – search filter (client-side, matchesQuery/normalizeText)
   const visiblePayments = useMemo(() => payments.filter((payment) => matchesQuery(
     `${payment.studentId?.name || ''} ${payment.amount || ''} ${payment.forMonth || ''} ${payment.status || ''}`,
     query,
@@ -176,7 +180,7 @@ const AdminPayments = () => {
     <section className="admin-payments">
       <div className="admin-payments-container">
         <div className="glass-card admin-payments-card">
-          <h1 className="admin-payments-title">{translate('term.payment')}</h1>
+          <h1 className="admin-payments-title">{t('portal.title.payments')}</h1>
 
           <div className="admin-payments-filters">
             {PAYMENT_STATUSES.map((status) => (
@@ -186,7 +190,7 @@ const AdminPayments = () => {
                 className={`admin-payments-filter-btn${statusFilter === status ? ' admin-payments-filter-btn-active' : ''}`}
                 onClick={() => setStatusFilter(status)}
               >
-                {status}
+                {t(statusLabelKey(status))}
               </button>
             ))}
           </div>
@@ -196,19 +200,19 @@ const AdminPayments = () => {
               id="admin-payments-search"
               value={query}
               onChange={setQuery}
-              placeholder="Search by student or amount"
-              ariaLabel="Search payments by student or amount"
+              placeholder={t('admin.payments.searchPlaceholder')}
+              ariaLabel={t('admin.payments.searchAria')}
             />
           ) : null}
 
           {reauthRequired ? (
             <div className="admin-payments-reauth">
-              <h3 className="admin-payments-reauth-title">Re-authentication required</h3>
-              <p className="admin-payments-reauth-text">Please enter the verification code sent to your email to complete this action.</p>
+              <h3 className="admin-payments-reauth-title">{t('admin.common.reauthRequired')}</h3>
+              <p className="admin-payments-reauth-text">{t('admin.common.reauthEnterCodeAction')}</p>
               <form className="admin-payments-reauth-form" onSubmit={handleVerifyReauth}>
                 <div className="admin-payments-reauth-field">
                   <label className="admin-payments-reauth-label" htmlFor="admin-payments-reauth-email-code">
-                    Email code
+                    {t('admin.common.emailCode')}
                   </label>
                   <input
                     id="admin-payments-reauth-email-code"
@@ -224,7 +228,7 @@ const AdminPayments = () => {
                 </div>
                 <div className="admin-payments-reauth-field">
                   <label className="admin-payments-reauth-label" htmlFor="admin-payments-reauth-totp-code">
-                    Authenticator code
+                    {t('admin.common.authenticatorCode')}
                   </label>
                   <input
                     id="admin-payments-reauth-totp-code"
@@ -239,10 +243,10 @@ const AdminPayments = () => {
                   />
                 </div>
                 <Button type="submit" variant="primary" className="admin-payments-reauth-verify" disabled={reauthLoading}>
-                  {reauthLoading ? 'Verifying...' : 'Verify'}
+                  {reauthLoading ? t('admin.common.verifying') : t('admin.common.verify')}
                 </Button>
                 <button type="button" className="admin-payments-reauth-cancel" onClick={() => { setReauthRequired(false); setPendingAction(null); setReauthEmailCode(''); setReauthTotpCode(''); }}>
-                  Cancel
+                  {t('action.cancel')}
                 </button>
               </form>
             </div>
@@ -251,16 +255,16 @@ const AdminPayments = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load payments. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.payments.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && payments.length === 0 ? (
-            <p className="admin-payments-empty">No payments found</p>
+            <p className="admin-payments-empty">{t('admin.payments.empty')}</p>
           ) : null}
 
           {!loading && !error && payments.length > 0 && visiblePayments.length === 0 ? (
             <p className="admin-payments-empty">
-              {`No payments match "${query.trim()}"`}
+              {t('admin.payments.emptyMatch', { query: query.trim() })}
             </p>
           ) : null}
 
@@ -269,23 +273,23 @@ const AdminPayments = () => {
               {visiblePayments.map((payment) => (
                 <PortalCard
                   key={payment._id}
-                  title={payment.studentId?.name || '—'}
-                  status={payment.status || 'pending'}
+                  title={payment.studentId?.name || '-'}
+                  status={t(statusLabelKey(payment.status || 'pending'))}
                   tone={PAYMENT_STATUS_TONE[payment.status] || 'muted'}
                   chips={[
-                    `Amount: ${payment.amount}`,
-                    `Date: ${payment.forMonth || payment.createdAt}`,
-                    `Paid on: ${formatDate(payment.paidAt) || '-'}`,
+                    t('admin.payments.amount', { amount: payment.amount ?? '-' }),
+                    t('admin.payments.date', { date: payment.forMonth || payment.createdAt || '-' }),
+                    t('admin.payments.paidOn', { date: formatDate(payment.paidAt) || '-' }),
                   ]}
                   actions={
                     <>
                       {payment.receiptKey ? (
                         <Button type="button" variant="ghost" className="admin-payments-view" disabled={receiptLoadingId === payment._id} onClick={() => handleViewReceipt(payment._id)}>
-                          {receiptLoadingId === payment._id ? 'Opening...' : 'View receipt'}
+                          {receiptLoadingId === payment._id ? t('admin.payments.opening') : t('admin.payments.viewReceipt')}
                         </Button>
                       ) : null}
                       <Button type="button" variant="primary" className="admin-payments-approve" disabled={actionLoadingId === payment._id} onClick={() => handleApprove(payment._id)}>
-                        {actionLoadingId === payment._id ? 'Approving...' : 'Approve'}
+                        {actionLoadingId === payment._id ? t('admin.common.approving') : t('admin.common.approve')}
                       </Button>
                       <Button
                         type="button"
@@ -299,19 +303,19 @@ const AdminPayments = () => {
                           }
                         }}
                       >
-                        Reject
+                        {t('admin.common.reject')}
                       </Button>
                     </>
                   }
                 >
                   {rejectTargetId === payment._id ? (
                     <div className="admin-payments-reject-row">
-                      <input className="admin-payments-reject-input" type="text" value={rejectReason} onChange={(event) => setRejectReason(event.target.value)} placeholder="Rejection reason" />
+                      <input className="admin-payments-reject-input" type="text" value={rejectReason} onChange={(event) => setRejectReason(event.target.value)} placeholder={t('admin.payments.rejectionReasonPlaceholder')} />
                       <Button type="button" variant="primary" disabled={actionLoadingId === payment._id} onClick={() => handleReject(payment._id, rejectReason)}>
-                        Confirm Reject
+                        {t('admin.payments.confirmReject')}
                       </Button>
                       <button type="button" className="admin-payments-reject-cancel" onClick={() => { setRejectTargetId(null); setRejectReason(''); }}>
-                        Cancel
+                        {t('action.cancel')}
                       </button>
                     </div>
                   ) : null}

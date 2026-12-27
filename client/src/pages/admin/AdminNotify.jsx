@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -9,7 +10,9 @@ import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './AdminNotify.css';
 
+// REVIEW: Portal i18n strings - verify Urdu/Arabic with native review.
 const AdminNotify = () => {
+  const t = useTranslate();
   const [targetType, setTargetType] = useState('student');
   const [studentId, setStudentId] = useState('');
   const [batchId, setBatchId] = useState('');
@@ -75,7 +78,7 @@ const AdminNotify = () => {
 
       const response = await sendAdminNotification(body);
       const sentCount = response?.data?.sentCount;
-      setSuccess(`Notification sent to ${sentCount}.`);
+      setSuccess(t('admin.notify.sentSuccess', { count: sentCount ?? 0 }));
     } catch (err) {
       setError(err);
     } finally {
@@ -87,10 +90,10 @@ const AdminNotify = () => {
     <section className="admin-notify">
       <div className="admin-notify-container">
         <div className="glass-card admin-notify-card">
-          <h1 className="admin-notify-title">Notify</h1>
+          <h1 className="admin-notify-title">{t('admin.notify.title')}</h1>
 
           {error ? (
-            <Banner type="error">{error?.message || 'We could not send the notification. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.notify.sendError')}</Banner>
           ) : null}
 
           {success ? (
@@ -98,14 +101,14 @@ const AdminNotify = () => {
           ) : null}
 
           {optionsError ? (
-            <Banner type="error">{optionsError?.message || 'We could not load the options. Please try again.'}</Banner>
+            <Banner type="error">{optionsError?.message || t('admin.notify.loadOptionsError')}</Banner>
           ) : null}
 
           {optionsLoading ? <Loader /> : null}
 
           <form className="admin-notify-form" onSubmit={handleSubmit}>
             <div className="admin-notify-field">
-              <label className="admin-notify-label" htmlFor="target-type">Target</label>
+              <label className="admin-notify-label" htmlFor="target-type">{t('admin.notify.target')}</label>
               <select
                 id="target-type"
                 className="admin-notify-input"
@@ -118,16 +121,16 @@ const AdminNotify = () => {
                 }}
                 required
               >
-                <option value="student">Student</option>
-                <option value="batch">Batch</option>
-                <option value="teacher">Teacher</option>
-                <option value="all">All</option>
+                <option value="student">{t('admin.notify.student')}</option>
+                <option value="batch">{t('admin.notify.batch')}</option>
+                <option value="teacher">{t('admin.notify.teacher')}</option>
+                <option value="all">{t('admin.notify.all')}</option>
               </select>
             </div>
 
             {targetType === 'student' ? (
               <div className="admin-notify-field">
-                <label className="admin-notify-label" htmlFor="student-id">Student ID</label>
+                <label className="admin-notify-label" htmlFor="student-id">{t('admin.notify.studentId')}</label>
                 <select
                   id="student-id"
                   className="admin-notify-input"
@@ -135,7 +138,7 @@ const AdminNotify = () => {
                   onChange={(e) => setStudentId(e.target.value)}
                   required
                 >
-                  <option value="">Student chunein</option>
+                  <option value="">{t('admin.notify.selectStudent')}</option>
                   {students.map((student) => (
                     <option key={student.id} value={student.id}>{student.name}</option>
                   ))}
@@ -145,7 +148,7 @@ const AdminNotify = () => {
 
             {targetType === 'batch' ? (
               <div className="admin-notify-field">
-                <label className="admin-notify-label" htmlFor="batch-id">Batch ID</label>
+                <label className="admin-notify-label" htmlFor="batch-id">{t('admin.notify.batchId')}</label>
                 <select
                   id="batch-id"
                   className="admin-notify-input"
@@ -153,7 +156,7 @@ const AdminNotify = () => {
                   onChange={(e) => setBatchId(e.target.value)}
                   required
                 >
-                  <option value="">Batch chunein</option>
+                  <option value="">{t('admin.notify.selectBatch')}</option>
                   {batches.map((batch) => (
                     <option key={batch.id} value={batch.id}>{`${batch.name} - ${batch.levelName || ''}`}</option>
                   ))}
@@ -163,7 +166,7 @@ const AdminNotify = () => {
 
             {targetType === 'teacher' ? (
               <div className="admin-notify-field">
-                <label className="admin-notify-label" htmlFor="teacher-id">Teacher</label>
+                <label className="admin-notify-label" htmlFor="teacher-id">{t('admin.notify.teacher')}</label>
                 <select
                   id="teacher-id"
                   className="admin-notify-input"
@@ -171,7 +174,7 @@ const AdminNotify = () => {
                   onChange={(e) => setTeacherId(e.target.value)}
                   required
                 >
-                  <option value="">Teacher chunein</option>
+                  <option value="">{t('admin.notify.selectTeacher')}</option>
                   {teachers.map((teacher) => (
                     <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
                   ))}
@@ -180,7 +183,7 @@ const AdminNotify = () => {
             ) : null}
 
             <div className="admin-notify-field">
-              <label className="admin-notify-label" htmlFor="title">Title</label>
+              <label className="admin-notify-label" htmlFor="title">{t('admin.notify.titleLabel')}</label>
               <input
                 id="title"
                 className="admin-notify-input"
@@ -193,7 +196,7 @@ const AdminNotify = () => {
             </div>
 
             <div className="admin-notify-field">
-              <label className="admin-notify-label" htmlFor="message">Message</label>
+              <label className="admin-notify-label" htmlFor="message">{t('admin.notify.messageLabel')}</label>
               <textarea
                 id="message"
                 className="admin-notify-input"
@@ -207,7 +210,7 @@ const AdminNotify = () => {
 
             <div className="admin-notify-actions">
               <Button type="submit" variant="primary" disabled={sending}>
-                {sending ? 'Sending...' : 'Send notification'}
+                {sending ? t('admin.notify.sending') : t('admin.notify.send')}
               </Button>
             </div>
           </form>

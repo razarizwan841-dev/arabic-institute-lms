@@ -32,13 +32,16 @@ const LockIcon = ({ locked }) => (
   </svg>
 );
 
-const statusLabel = (status) => {
-  if (!status) return 'Unknown';
-  return String(status).charAt(0).toUpperCase() + String(status).slice(1);
+// REVIEW: admin students portal strings use t() keys; verify Urdu/Arabic with a native speaker.
+const statusLabel = (status, t) => {
+  if (!status) return t('portal.common.unknown');
+  const key = `portal.common.${status}`;
+  const translated = t(key);
+  return translated === key ? String(status).charAt(0).toUpperCase() + String(status).slice(1) : translated;
 };
 
 const AdminStudents = () => {
-  const translate = useTranslate();
+  const t = useTranslate();
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -121,38 +124,38 @@ const AdminStudents = () => {
     <section className="admin-students">
       <div className="admin-students-container">
         <div className="glass-card admin-students-card">
-          <h1 className="admin-students-title">{translate('term.students')}</h1>
+          <h1 className="admin-students-title">{t('term.students')}</h1>
 
           {!loading && students.length > 0 ? (
             <ListSearch
               id="admin-students-search"
               value={query}
               onChange={setQuery}
-              placeholder="Search by name or email"
-              ariaLabel="Search students by name or email"
+              placeholder={t('admin.students.searchPlaceholder')}
+              ariaLabel={t('admin.students.searchAria')}
             />
           ) : null}
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load students. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.students.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && students.length === 0 ? (
-            <p className="admin-students-empty">No students found</p>
+            <p className="admin-students-empty">{t('admin.students.empty')}</p>
           ) : null}
 
           {!loading && !error && students.length > 0 && visibleStudents.length === 0 ? (
             <p className="admin-students-empty">
-              {`No students match "${query.trim()}"`}
+              {t('admin.students.noMatch', { query: query.trim() })}
             </p>
           ) : null}
 
           {!loading && !error && visibleStudents.length > 0 ? (
             <div className="admin-students-list">
               {visibleStudents.map((student) => {
-                const name = student?.name || '—';
+                const name = student?.name || '-';
                 const initial = (name.trim().charAt(0) || '?').toUpperCase();
                 const status = student?.accountStatus || 'unknown';
                 const levelValue = levelDrafts[student._id] ?? student.requestedLevel;
@@ -164,22 +167,22 @@ const AdminStudents = () => {
                         <p className="admin-student-card-name" title={name}>{name}</p>
                       </div>
                       <span className={`admin-student-card-pill is-${status}`}>
-                        {statusLabel(status)}
+                        {statusLabel(status, t)}
                       </span>
                     </div>
 
                     <div className="admin-student-card-chips">
                       <span className="admin-student-card-chip" title={student?.email || ''}>
                         <span className="admin-student-card-chip-icon"><MailIcon /></span>
-                        <span className="admin-student-card-chip-text">{student?.email || '—'}</span>
+                        <span className="admin-student-card-chip-text">{student?.email || '-'}</span>
                       </span>
                       <span className="admin-student-card-chip">
                         <span className="admin-student-card-chip-icon"><BookIcon /></span>
-                        <span className="admin-student-card-chip-text">Requested Level: {student?.requestedLevel ?? '—'}</span>
+                        <span className="admin-student-card-chip-text">{t('admin.students.requestedLevel', { level: student?.requestedLevel ?? '-' })}</span>
                       </span>
                       <span className="admin-student-card-chip">
                         <span className="admin-student-card-chip-icon"><LockIcon locked={Boolean(student?.isLocked)} /></span>
-                        <span className="admin-student-card-chip-text">Locked: {student?.isLocked ? 'Yes' : 'No'}</span>
+                        <span className="admin-student-card-chip-text">{t('admin.students.locked', { value: student?.isLocked ? t('portal.common.yes') : t('portal.common.no') })}</span>
                       </span>
                     </div>
 
@@ -187,7 +190,7 @@ const AdminStudents = () => {
 
                     <div className="admin-student-card-level-row">
                       <label className="admin-student-card-level-label" htmlFor={`admin-student-level-${student._id}`}>
-                        Confirm Level
+                        {t('admin.students.confirmLevel')}
                       </label>
                       <select
                         id={`admin-student-level-${student._id}`}
@@ -212,7 +215,7 @@ const AdminStudents = () => {
                         disabled={lockLoadingId === student._id}
                         onClick={() => handleToggleLock(student)}
                       >
-                        {lockLoadingId === student._id ? 'Updating...' : student.isLocked ? 'Unlock' : 'Lock'}
+                        {lockLoadingId === student._id ? t('portal.common.updating') : student.isLocked ? t('admin.students.unlock') : t('admin.students.lock')}
                       </Button>
                       <Button
                         variant="primary"
@@ -220,7 +223,7 @@ const AdminStudents = () => {
                         disabled={levelSavingId === student._id}
                         onClick={() => handleConfirmLevel(student)}
                       >
-                        {levelSavingId === student._id ? 'Saving...' : 'Save'}
+                        {levelSavingId === student._id ? t('portal.common.saving') : t('portal.common.save')}
                       </Button>
                     </div>
                   </article>

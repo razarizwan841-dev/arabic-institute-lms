@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -10,13 +11,14 @@ import '../../components/common/Button.css';
 import './AdminLeaves.css';
 
 const STATUS_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'pending', label: 'Pending' },
-  { value: 'approved', label: 'Approved' },
-  { value: 'rejected', label: 'Rejected' }
+  { value: 'all', labelKey: 'admin.leaves.filterAll' },
+  { value: 'pending', labelKey: 'status.pending' },
+  { value: 'approved', labelKey: 'status.approved' },
+  { value: 'rejected', labelKey: 'status.rejected' }
 ];
 
 const AdminLeaves = () => {
+  const t = useTranslate();
   const [leaves, setLeaves] = useState([]);
   const [statusFilter, setStatusFilter] = useState('pending');
   const [loading, setLoading] = useState(true);
@@ -60,7 +62,7 @@ const AdminLeaves = () => {
     requestReauthOtp().catch((err) => {
       if (cancelled) return;
       if (err?.code === 'OTP_COOLDOWN') {
-        setError({ message: 'Naya code 20-60 second baad mangein' });
+        setError({ message: t('admin.common.reauthResendWait') });
       } else {
         setError(err);
       }
@@ -88,12 +90,12 @@ const AdminLeaves = () => {
     event.preventDefault();
 
     if (pendingAction?.type === 'reject' && !(pendingAction.reason || '').trim()) {
-      setError({ message: 'Reason is required for rejection' });
+      setError({ message: t('admin.leaves.reasonRequired') });
       return;
     }
 
     if (reauthEmailCode.trim().length !== 6 || reauthTotpCode.trim().length !== 6) {
-      setError({ message: 'Both codes must be exactly 6 digits' });
+      setError({ message: t('admin.common.codesMustBe6Digits') });
       return;
     }
 
@@ -103,7 +105,7 @@ const AdminLeaves = () => {
       const response = await verifyReauthOtp({ code: reauthEmailCode.trim(), totpCode: reauthTotpCode.trim() });
       const token = response?.data?.reauthToken;
       if (!token) {
-        setError({ message: 'Reauth token nahi mila' });
+        setError({ message: t('admin.common.reauthTokenMissing') });
         return;
       }
       const action = pendingAction;
@@ -113,7 +115,7 @@ const AdminLeaves = () => {
       if (action?.id) {
         const body = action.type === 'approve'
           ? { decision: 'Approved' }
-          : { decision: 'Rejected', reason: (action.reason || '').trim() || 'Rejected by admin' };
+          : { decision: 'Rejected', reason: (action.reason || '').trim() || t('admin.leaves.rejectedByAdmin') };
         await updateLeaveDecision(action.id, body, token);
         await loadLeaves();
       }
@@ -135,10 +137,10 @@ const AdminLeaves = () => {
     <section className="admin-leaves">
       <div className="admin-leaves-container">
         <div className="glass-card admin-leaves-card">
-          <h1 className="admin-leaves-title">Leave Requests</h1>
+          <h1 className="admin-leaves-title">{t('admin.leaves.title')}</h1>
 
           <div className="admin-leaves-filter">
-            <label className="admin-leaves-label" htmlFor="admin-leaves-status">Status</label>
+            <label className="admin-leaves-label" htmlFor="admin-leaves-status">{t('admin.leaves.status')}</label>
             <select
               id="admin-leaves-status"
               className="admin-leaves-input"
@@ -146,7 +148,7 @@ const AdminLeaves = () => {
               onChange={(event) => setStatusFilter(event.target.value)}
             >
               {STATUS_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
+                <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
               ))}
             </select>
           </div>
@@ -154,16 +156,16 @@ const AdminLeaves = () => {
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load leave requests. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('admin.leaves.loadError')}</Banner>
           ) : null}
 
           {reauthRequired ? (
             <div className="admin-leaves-reauth">
-              <h3 className="admin-leaves-reauth-title">Re-authentication required</h3>
-              <p className="admin-leaves-reauth-text">Enter the verification code sent to your email.</p>
+              <h3 className="admin-leaves-reauth-title">{t('admin.common.reauthRequired')}</h3>
+              <p className="admin-leaves-reauth-text">{t('admin.common.reauthEnterCode')}</p>
               <form className="admin-leaves-reauth-form" onSubmit={handleVerifyReauth}>
                 <div className="admin-leaves-reauth-field">
-                  <label className="admin-leaves-reauth-label" htmlFor="admin-reauth-email-code">Email code</label>
+                  <label className="admin-leaves-reauth-label" htmlFor="admin-reauth-email-code">{t('admin.common.emailCode')}</label>
                   <input
                     id="admin-reauth-email-code"
                     className="admin-leaves-reauth-input"
@@ -175,7 +177,7 @@ const AdminLeaves = () => {
                   />
                 </div>
                 <div className="admin-leaves-reauth-field">
-                  <label className="admin-leaves-reauth-label" htmlFor="admin-reauth-totp-code">Authenticator code</label>
+                  <label className="admin-leaves-reauth-label" htmlFor="admin-reauth-totp-code">{t('admin.common.authenticatorCode')}</label>
                   <input
                     id="admin-reauth-totp-code"
                     className="admin-leaves-reauth-input"
@@ -188,10 +190,10 @@ const AdminLeaves = () => {
                 </div>
                 <div className="admin-leaves-reauth-actions">
                   <Button type="submit" variant="primary" disabled={reauthLoading}>
-                    {reauthLoading ? 'Verifying...' : 'Verify'}
+                    {reauthLoading ? t('admin.common.verifying') : t('admin.common.verify')}
                   </Button>
                   <Button type="button" variant="ghost" onClick={handleCancelReauth}>
-                    Cancel
+                    {t('action.cancel')}
                   </Button>
                 </div>
               </form>
@@ -199,35 +201,41 @@ const AdminLeaves = () => {
           ) : null}
 
           {!loading && !error && leaves.length === 0 ? (
-            <p className="admin-leaves-empty">No leave requests</p>
+            <p className="admin-leaves-empty">{t('admin.leaves.noRequests')}</p>
           ) : null}
 
           {!loading && !error && leaves.length > 0 ? (
             <div className="admin-leaves-list">
               {leaves.map((leave) => {
                 const id = leave._id || leave.id;
-                const isPending = !leave.leaveStatus || leave.leaveStatus === 'pending';
+                const rawStatus = (leave.leaveStatus || 'pending').toLowerCase();
+                const isPending = !leave.leaveStatus || rawStatus === 'pending';
+                const statusKey = rawStatus === 'approved' ? 'status.approved'
+                  : rawStatus === 'rejected' ? 'status.rejected'
+                    : rawStatus === 'pending' ? 'status.pending'
+                      : 'status.unknown';
+                const statusText = t(statusKey);
                 return (
                   <div key={id} className="admin-leaves-item">
-                    <p className="admin-leaves-item-text">Student: {leave.name || leave.studentId}</p>
-                    <p className="admin-leaves-item-text">Status: {leave.leaveStatus || 'pending'}</p>
+                    <p className="admin-leaves-item-text">{t('admin.leaves.studentLine', { name: leave.name || leave.studentId || '-' })}</p>
+                    <p className="admin-leaves-item-text">{t('admin.leaves.statusLine', { status: statusText })}</p>
                     {isPending ? (
                       <>
                         <div className="admin-leaves-reason-field">
                           <input
                             className="admin-leaves-reauth-input"
                             type="text"
-                            placeholder="Reason (for reject)"
+                            placeholder={t('admin.leaves.reasonPlaceholder')}
                             value={rejectionReasons[id] || ''}
                             onChange={(event) => setRejectionReasons((prev) => ({ ...prev, [id]: event.target.value }))}
                           />
                         </div>
                         <div className="admin-leaves-actions">
                           <Button variant="primary" disabled={reauthRequired} onClick={() => startDecision(leave, 'approved')}>
-                            Approve
+                            {t('admin.common.approve')}
                           </Button>
                           <Button variant="ghost" disabled={reauthRequired} onClick={() => startDecision(leave, 'rejected')}>
-                            Reject
+                            {t('admin.common.reject')}
                           </Button>
                         </div>
                       </>
