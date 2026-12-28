@@ -497,7 +497,7 @@ const Navbar = () => {
                 className="navbar-theme-toggle navbar-theme-toggle--icon"
                 type="button"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={translate('public.nav.toggleTheme')}
               >
                 <svg
                   className="navbar-theme-ico"
@@ -538,7 +538,7 @@ const Navbar = () => {
           </div>
         </header>
 
-        <nav className="portal-bottom" aria-label="Portal navigation">
+        <nav className="portal-bottom" aria-label={translate('public.nav.portalNavigation')}>
           {portalNav.main.map((item) => {
             const label = translate(item.labelKey);
             return (
@@ -609,7 +609,7 @@ const Navbar = () => {
           </div>
         ) : null}
 
-        <aside className={`portal-side${sideCollapsed ? ' is-collapsed' : ''}`} aria-label="Portal sidebar">
+        <aside className={`portal-side${sideCollapsed ? ' is-collapsed' : ''}`} aria-label={translate('public.nav.portalSidebar')}>
           <div className="portal-side-brand">
             <img className="navbar-logo" src="/logo.png" alt="" />
             {!sideCollapsed ? <span className="portal-side-name">{PUBLIC_BRAND.short[lang] || PUBLIC_BRAND.short.en}</span> : null}
@@ -650,7 +650,7 @@ const Navbar = () => {
             className="portal-side-toggle"
             type="button"
             onClick={toggleSidebar}
-            aria-label={sideCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={sideCollapsed ? translate('public.nav.expandSidebar') : translate('public.nav.collapseSidebar')}
           >
             <Icon name={sideCollapsed ? 'chevronRight' : 'chevronLeft'} />
           </button>
@@ -670,7 +670,7 @@ const Navbar = () => {
           </a>
 
           <div className="navbar-right">
-            <div className="navbar-desktop-links" aria-label="Primary navigation">
+            <div className="navbar-desktop-links" aria-label={translate('public.nav.primaryNavigation')}>
               {NAV_LINKS.map((link) => {
                 const content = translate(link.key);
                 const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);
@@ -717,7 +717,7 @@ const Navbar = () => {
               ref={toggleRef}
               className="navbar-hamburger"
               type="button"
-              aria-label="Open menu"
+              aria-label={translate('public.nav.openMenu')}
               aria-expanded={menuOpen}
               aria-controls="public-nav-drawer"
               onClick={toggleMenu}
@@ -734,7 +734,7 @@ const Navbar = () => {
         <button
           className="navbar-drawer-backdrop"
           type="button"
-          aria-label="Close menu"
+          aria-label={translate('public.nav.closeMenu')}
           tabIndex={menuOpen ? 0 : -1}
           onClick={handleDrawerClose}
         />
@@ -744,7 +744,7 @@ const Navbar = () => {
           className="navbar-drawer-panel"
           role="dialog"
           aria-modal="true"
-          aria-label="Site menu"
+          aria-label={translate('public.nav.siteMenu')}
         >
           <div className="navbar-drawer-top">
             <a className="navbar-brand navbar-brand--drawer" href="/" onClick={handleDrawerClose}>
@@ -753,14 +753,14 @@ const Navbar = () => {
                 <span className="navbar-brand-en">{publicBrandFull}</span>
               </span>
             </a>
-            <button className="navbar-drawer-close" type="button" aria-label="Close menu" onClick={handleDrawerClose}>
+            <button className="navbar-drawer-close" type="button" aria-label={translate('public.nav.closeMenu')} onClick={handleDrawerClose}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
           </div>
 
-          <nav className="navbar-drawer-nav" aria-label="Primary navigation">
+          <nav className="navbar-drawer-nav" aria-label={translate('public.nav.primaryNavigation')}>
             {NAV_LINKS.map((link) => {
               const content = translate(link.key);
               const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);

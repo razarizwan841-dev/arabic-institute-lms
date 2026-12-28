@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
+import { useTranslate } from '../../hooks/useTranslate';
 import { getReviews } from '../../services/publicService';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
@@ -12,10 +13,10 @@ const getInitials = (name) => {
   return parts.slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 };
 
-const Stars = ({ rating }) => {
+const Stars = ({ rating, label }) => {
   const value = Math.max(0, Math.min(5, Number(rating) || 0));
   return (
-    <div className="student-success-stars" aria-label={`Rating ${value} out of 5`}>
+    <div className="student-success-stars" aria-label={label}>
       {[1, 2, 3, 4, 5].map((n) => (
         <svg key={n} viewBox="0 0 24 24" className={`student-success-star${n <= value ? ' is-filled' : ''}`} fill={n <= value ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
@@ -26,6 +27,8 @@ const Stars = ({ rating }) => {
 };
 
 const StudentSuccess = () => {
+  const t = useTranslate();
+  const lang = t.lang;
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -52,20 +55,20 @@ const StudentSuccess = () => {
     <section className="student-success">
       <div className="student-success-container">
         <div className="student-success-head">
-          <p className="student-success-eyebrow">Student success</p>
-          <h1 className="student-success-title">What our students say</h1>
-          <p className="student-success-sub">Real feedback from students learning with us.</p>
+          <p className="student-success-eyebrow">{t('public.success.eyebrow')}</p>
+          <h1 className="student-success-title">{t('public.success.title')}</h1>
+          <p className="student-success-sub">{t('public.success.subtitle')}</p>
         </div>
 
         {loading ? <Loader /> : null}
 
         {!loading && error ? (
-          <Banner type="error">{error?.message || 'We could not load reviews. Please try again.'}</Banner>
+          <Banner type="error">{t('public.success.loadError')}</Banner>
         ) : null}
 
         {!loading && !error && reviews.length === 0 ? (
           <div className="student-success-empty">
-            <p>No reviews yet</p>
+            <p>{t('public.success.empty')}</p>
           </div>
         ) : null}
 
@@ -73,8 +76,9 @@ const StudentSuccess = () => {
           <div className="student-success-grid">
             {reviews.map((review) => {
               const id = review._id || review.id;
-              const name = review.studentName || 'Student';
+              const name = review.studentName || t('public.success.studentFallback');
               const level = review.level || review.courseLevel || review.courseName || '';
+              const ratingValue = Math.max(0, Math.min(5, Number(review.rating) || 0));
               return (
                 <article key={id} className="student-success-card">
                   <div className="student-success-card-top">
@@ -86,7 +90,7 @@ const StudentSuccess = () => {
                       {level ? <p className="student-success-level">{level}</p> : null}
                     </div>
                   </div>
-                  <Stars rating={review.rating} />
+                  <Stars rating={review.rating} label={t('public.success.ratingLabel', { value: new Intl.NumberFormat(lang || 'en').format(ratingValue) })} />
                   <p className="student-success-comment">{review.comment}</p>
                 </article>
               );

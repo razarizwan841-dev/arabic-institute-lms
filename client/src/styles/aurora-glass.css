@@ -6,40 +6,13 @@
    ============================================================ */
 
 :root {
-  --base: #050a14;
-  --bg: #050a14;
-  --emerald: #10b981;
-  --cyan: #22d3ee;
-  --gold: #f59e0b;
-
-  --surface: #0f1a2b;
-  --surface-strong: #14233a;
-  --border: #1e2d44;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --nav-bg: rgba(5, 10, 20, 0.92);
-
-  /* Helper tokens (dark default) */
-  --card-bg: #0f1a2b;
-  --card-border: #1e2d44;
-  --card-title: #f1f5f9;
-  --card-body: #cbd5e1;
-  --card-label: #8fa3bd;
-
-  /* Status tints (15%) */
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --success: #10b981;
-  --warning-tint: rgba(245, 158, 11, 0.15);
-  --danger-tint: rgba(239, 68, 68, 0.15);
-  --success-tint: rgba(16, 185, 129, 0.15);
-
+  /* Shared non-theme tokens */
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-btn: 12px;
 
   /* Public typography / spacing tokens */
-  --text-body: 16px;
+  --text-body-size: 16px;
   --text-body-lh: 1.6;
   --space-1: 4px;
   --space-2: 8px;
@@ -53,59 +26,109 @@
   --font-heading: 'Montserrat', 'Inter', system-ui, sans-serif;
   --font-arabic: 'Noto Naskh Arabic', 'Segoe UI', sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', sans-serif;
+
+  /* Dark defaults (fallback when data-theme is not set) */
+  --base: #050a14;
+  --bg: #050a14;
+  --surface: #0f1a2b;
+  --surface-strong: #14233a;
+  --border: #1e2d44;
+  --text: #f1f5f9;
+  --text-body: #cbd5e1;
+  --muted: #94a3b8;
+  --label: #8fa3bd;
+  --emerald: #10b981;
+  --cyan: #22d3ee;
+  --gold: #f59e0b;
+  --nav-bg: rgba(5, 10, 20, 0.92);
+
+  /* Helper/compat tokens */
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-title: var(--text);
+  --card-body: var(--text-body);
+  --card-label: var(--label);
+
+  /* Status tints (15% bg) + text shades */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --success-tint: rgba(16, 185, 129, 0.15);
+  --warning-tint: rgba(245, 158, 11, 0.15);
+  --danger-tint: rgba(239, 68, 68, 0.15);
+  --success-text: #34d399;
+  --warning-text: #fbbf24;
+  --danger-text: #f87171;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --base: #050a14;
+  --bg: #050a14;
+  --surface: #0f1a2b;
+  --surface-strong: #14233a;
+  --border: #1e2d44;
+  --text: #f1f5f9;
+  --text-body: #cbd5e1;
+  --muted: #94a3b8;
+  --label: #8fa3bd;
+  --emerald: #10b981;
+  --cyan: #22d3ee;
+  --gold: #f59e0b;
+  --nav-bg: rgba(5, 10, 20, 0.92);
+
+  /* Helper/compat tokens */
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-title: var(--text);
+  --card-body: var(--text-body);
+  --card-label: var(--label);
+
+  /* Status: green #10b981, amber #f59e0b, red #ef4444 (15% tint bg, light text shade) */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --success-tint: rgba(16, 185, 129, 0.15);
+  --warning-tint: rgba(245, 158, 11, 0.15);
+  --danger-tint: rgba(239, 68, 68, 0.15);
+  --success-text: #34d399;
+  --warning-text: #fbbf24;
+  --danger-text: #f87171;
 }
 
 [data-theme='light'] {
+  color-scheme: light;
   --base: #f6f8f7;
   --bg: #f6f8f7;
   --surface: #ffffff;
   --surface-strong: #f8fafc;
   --border: #e2e8f0;
   --text: #0f172a;
-  --muted: #1e293b;
-  --nav-bg: rgba(255, 255, 255, 0.95);
-
-  /* Helper tokens (light / public) */
-  --card-bg: #ffffff;
-  --card-border: #e2e8f0;
-  --card-title: #0f172a;
-  --card-body: #1e293b;
-  --card-label: #334155;
-
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --success: #10b981;
-  --warning-tint: rgba(245, 158, 11, 0.15);
-  --danger-tint: rgba(239, 68, 68, 0.15);
-  --success-tint: rgba(16, 185, 129, 0.15);
-}
-
-[data-theme='dark'] {
-  --base: #050a14;
-  --bg: #050a14;
+  --text-body: #1e293b;
+  --muted: #475569;
+  --label: #334155;
   --emerald: #10b981;
   --cyan: #22d3ee;
   --gold: #f59e0b;
+  --nav-bg: rgba(255, 255, 255, 0.95);
 
-  --surface: #0f1a2b;
-  --surface-strong: #14233a;
-  --border: #1e2d44;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --nav-bg: rgba(5, 10, 20, 0.92);
+  /* Helper/compat tokens */
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-title: var(--text);
+  --card-body: var(--text-body);
+  --card-label: var(--label);
 
-  --card-bg: #0f1a2b;
-  --card-border: #1e2d44;
-  --card-title: #f1f5f9;
-  --card-body: #cbd5e1;
-  --card-label: #8fa3bd;
-
+  /* Status: green #10b981, amber #f59e0b, red #ef4444 (15% tint bg, light text shade) */
+  --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
-  --success: #10b981;
+  --success-tint: rgba(16, 185, 129, 0.15);
   --warning-tint: rgba(245, 158, 11, 0.15);
   --danger-tint: rgba(239, 68, 68, 0.15);
-  --success-tint: rgba(16, 185, 129, 0.15);
+  --success-text: #059669;
+  --warning-text: #b45309;
+  --danger-text: #dc2626;
 }
 
 * { box-sizing: border-box; }
@@ -116,7 +139,7 @@ body {
   background: var(--base);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: var(--text-body-size);
   line-height: var(--text-body-lh);
   min-height: 100vh;
 }
@@ -181,6 +204,20 @@ h4, h5, h6 { font-weight: 600; }
   border-color: var(--border);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background: var(--surface-strong);
+  color: var(--text);
+  border-color: var(--border);
+  color-scheme: dark;
+}
+
+[data-theme='dark'] input::placeholder,
+[data-theme='dark'] textarea::placeholder {
+  color: var(--muted);
 }
 
 @media (min-width: 1024px) {

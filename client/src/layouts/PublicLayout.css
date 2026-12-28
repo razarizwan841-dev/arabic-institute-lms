@@ -157,15 +157,15 @@
 }
 
 .public-side-action--call {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  color: #0f172a;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 .public-side-action--call:hover,
 .public-side-action--call:focus-visible {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--surface-strong);
+  color: var(--text);
 }
 
 .public-side-action--wa {
@@ -182,9 +182,9 @@
 [data-theme='dark'] .public-side-action--call {
   background: #0f1a2b;
   border-color: #1e2d44;
-  color: #f1f5f9;
+  color: var(--text);
 }
 [data-theme='dark'] .public-side-action-label {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--surface-strong);
+  color: var(--text);
 }

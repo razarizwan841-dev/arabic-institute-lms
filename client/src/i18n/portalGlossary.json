@@ -5224,5 +5224,765 @@
     "en": "Sending...",
     "ur": "بھیجا جا رہا ہے...",
     "ar": "جارٍ الإرسال..."
+  },
+  "common.submit": {
+    "en": "Submit",
+    "ur": "جمع کرائیں",
+    "ar": "إرسال"
+  },
+  "common.opening": {
+    "en": "Opening...",
+    "ur": "کھل رہا ہے...",
+    "ar": "جارٍ الفتح..."
+  },
+  "common.generating": {
+    "en": "Generating...",
+    "ur": "بن رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "common.watch": {
+    "en": "Watch",
+    "ur": "دیکھیں",
+    "ar": "مشاهدة"
+  },
+  "common.open": {
+    "en": "Open",
+    "ur": "کھولیں",
+    "ar": "فتح"
+  },
+  "common.history": {
+    "en": "History",
+    "ur": "تاریخچہ",
+    "ar": "السجل"
+  },
+  "common.optional": {
+    "en": "(optional)",
+    "ur": "(اختیاری)",
+    "ar": "(اختياري)"
+  },
+  "common.comment": {
+    "en": "Comment",
+    "ur": "تبصرہ",
+    "ar": "تعليق"
+  },
+  "common.rating": {
+    "en": "Rating",
+    "ur": "درجہ بندی",
+    "ar": "التقييم"
+  },
+  "common.amount": {
+    "en": "Amount",
+    "ur": "رقم",
+    "ar": "المبلغ"
+  },
+  "common.paymentDate": {
+    "en": "Payment date",
+    "ur": "ادائیگی کی تاریخ",
+    "ar": "تاريخ الدفع"
+  },
+  "common.fileJpgPngPdf": {
+    "en": "File (JPG/PNG/PDF)",
+    "ur": "فائل (JPG/PNG/PDF)",
+    "ar": "ملف (JPG/PNG/PDF)"
+  },
+  "common.receiptFile": {
+    "en": "Receipt (JPG/PNG/PDF)",
+    "ur": "رسید (JPG/PNG/PDF)",
+    "ar": "إيصال (JPG/PNG/PDF)"
+  },
+  "status.due": {
+    "en": "Due",
+    "ur": "واجب الادا",
+    "ar": "مستحق"
+  },
+  "status.locked": {
+    "en": "Locked",
+    "ur": "مقفل",
+    "ar": "مقفل"
+  },
+  "status.paid": {
+    "en": "Paid",
+    "ur": "ادا شدہ",
+    "ar": "مدفوع"
+  },
+  "status.cancelled": {
+    "en": "Cancelled",
+    "ur": "منسوخ",
+    "ar": "ملغاة"
+  },
+  "status.submitted": {
+    "en": "Submitted",
+    "ur": "جمع شدہ",
+    "ar": "مُقدَّم"
+  },
+  "student.dashboard.greeting": {
+    "en": "Assalam o alaikum, {name}",
+    "ur": "السلام علیکم، {name}",
+    "ar": "السلام عليكم، {name}"
+  },
+  "student.dashboard.modeOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک سے ایک",
+    "ar": "فردي"
+  },
+  "student.dashboard.modeGroup": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "student.dashboard.modeMixed": {
+    "en": "1-to-1 + Group",
+    "ur": "ایک سے ایک + گروپ",
+    "ar": "فردي + مجموعة"
+  },
+  "student.dashboard.level": {
+    "en": "Level",
+    "ur": "سطح",
+    "ar": "المستوى"
+  },
+  "student.dashboard.nextClass": {
+    "en": "Next class",
+    "ur": "اگلی کلاس",
+    "ar": "الحصة القادمة"
+  },
+  "student.dashboard.attendance": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "student.dashboard.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "student.dashboard.assignments": {
+    "en": "Assignments",
+    "ur": "اسائنمنٹس",
+    "ar": "الواجبات"
+  },
+  "student.dashboard.pending": {
+    "en": "Pending",
+    "ur": "زیر التوا",
+    "ar": "قيد الانتظار"
+  },
+  "student.dashboard.mySchedule": {
+    "en": "My Schedule",
+    "ur": "میرا شیڈول",
+    "ar": "جدولي"
+  },
+  "student.dashboard.noClassesWeek": {
+    "en": "No classes this week",
+    "ur": "اس ہفتے کوئی کلاس نہیں",
+    "ar": "لا توجد حصص هذا الأسبوع"
+  },
+  "student.dashboard.today": {
+    "en": "Today",
+    "ur": "آج",
+    "ar": "اليوم"
+  },
+  "student.dashboard.cancelled": {
+    "en": "Cancelled",
+    "ur": "منسوخ",
+    "ar": "ملغاة"
+  },
+  "student.dashboard.fee": {
+    "en": "Fee",
+    "ur": "فیس",
+    "ar": "الرسوم"
+  },
+  "student.dashboard.monthlyFee": {
+    "en": "Monthly fee",
+    "ur": "ماہانہ فیس",
+    "ar": "الرسوم الشهرية"
+  },
+  "student.dashboard.dueDate": {
+    "en": "Due date",
+    "ur": "آخری تاریخ",
+    "ar": "تاريخ الاستحقاق"
+  },
+  "student.dashboard.generateVoucher": {
+    "en": "Generate voucher",
+    "ur": "واؤچر بنائیں",
+    "ar": "إنشاء قسيمة"
+  },
+  "student.dashboard.uploadReceipt": {
+    "en": "Upload receipt",
+    "ur": "رسید اپ لوڈ کریں",
+    "ar": "رفع الإيصال"
+  },
+  "student.dashboard.history": {
+    "en": "History",
+    "ur": "تاریخچہ",
+    "ar": "السجل"
+  },
+  "student.dashboard.historyCount": {
+    "en": "History ({count})",
+    "ur": "تاریخچہ ({count})",
+    "ar": "السجل ({count})"
+  },
+  "student.dashboard.giveFeedback": {
+    "en": "Give feedback",
+    "ur": "رائے دیں",
+    "ar": "أرسل ملاحظاتك"
+  },
+  "student.dashboard.rating": {
+    "en": "Rating",
+    "ur": "درجہ بندی",
+    "ar": "التقييم"
+  },
+  "student.dashboard.comment": {
+    "en": "Comment",
+    "ur": "تبصرہ",
+    "ar": "تعليق"
+  },
+  "student.dashboard.commentRequired": {
+    "en": "Comment is required",
+    "ur": "تبصرہ ضروری ہے",
+    "ar": "التعليق مطلوب"
+  },
+  "student.dashboard.paymentDateRequired": {
+    "en": "Payment date is required",
+    "ur": "ادائیگی کی تاریخ ضروری ہے",
+    "ar": "تاريخ الدفع مطلوب"
+  },
+  "student.dashboard.voucherGenerated": {
+    "en": "Voucher generated.",
+    "ur": "واؤچر بن گیا۔",
+    "ar": "تم إنشاء القسيمة."
+  },
+  "student.dashboard.receiptSubmitted": {
+    "en": "Receipt submitted.",
+    "ur": "رسید جمع ہو گئی۔",
+    "ar": "تم إرسال الإيصال."
+  },
+  "student.dashboard.feedbackSubmitted": {
+    "en": "Feedback submitted",
+    "ur": "رائے جمع ہو گئی",
+    "ar": "تم إرسال الملاحظات"
+  },
+  "student.dashboard.loadError": {
+    "en": "We could not load your information. Please try again.",
+    "ur": "ہم آپ کی معلومات لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل معلوماتك. يرجى المحاولة مرة أخرى."
+  },
+  "student.dashboard.lockedMessage": {
+    "en": "Your account is locked until your level is confirmed and fee is paid.",
+    "ur": "جب تک آپ کی سطح کی تصدیق اور فیس ادا نہیں ہوتی آپ کا اکاؤنٹ مقفل ہے۔",
+    "ar": "حسابك مقفل حتى يتم تأكيد مستواك ودفع الرسوم."
+  },
+  "student.dashboard.openAttendance": {
+    "en": "Open attendance",
+    "ur": "حاضری کھولیں",
+    "ar": "فتح الحضور"
+  },
+  "student.dashboard.openAssignments": {
+    "en": "Open assignments",
+    "ur": "اسائنمنٹس کھولیں",
+    "ar": "فتح الواجبات"
+  },
+  "student.dashboard.thisWeekClassDays": {
+    "en": "This week class days",
+    "ur": "اس ہفتے کے کلاس دن",
+    "ar": "أيام حصص هذا الأسبوع"
+  },
+  "student.dashboard.viewPaymentHistory": {
+    "en": "View payment history ({count})",
+    "ur": "ادائیگی کی تاریخ دیکھیں ({count})",
+    "ar": "عرض سجل المدفوعات ({count})"
+  },
+  "student.dashboard.selectMonthVoucher": {
+    "en": "Select month for the voucher.",
+    "ur": "واؤچر کے لیے مہینہ منتخب کریں۔",
+    "ar": "اختر شهر القسيمة."
+  },
+  "student.dashboard.attachReceiptDetails": {
+    "en": "Attach receipt and payment details.",
+    "ur": "رسید اور ادائیگی کی تفصیلات منسلک کریں۔",
+    "ar": "أرفق الإيصال وتفاصيل الدفع."
+  },
+  "student.dashboard.monthPlaceholder": {
+    "en": "Month (YYYY-MM)",
+    "ur": "مہینہ (YYYY-MM)",
+    "ar": "الشهر (YYYY-MM)"
+  },
+  "student.dashboard.amountOptional": {
+    "en": "Amount (optional)",
+    "ur": "رقم (اختیاری)",
+    "ar": "المبلغ (اختياري)"
+  },
+  "student.dashboard.monthlySalaryPlaceholder": {
+    "en": "Monthly salary",
+    "ur": "ماہانہ تنخواہ",
+    "ar": "الراتب الشهري"
+  },
+  "student.dashboard.submitPayment": {
+    "en": "Submit Payment",
+    "ur": "ادائیگی جمع کریں",
+    "ar": "إرسال الدفع"
+  },
+  "student.fees.title": {
+    "en": "Fees",
+    "ur": "فیس",
+    "ar": "الرسوم"
+  },
+  "student.fees.tabFees": {
+    "en": "Fees",
+    "ur": "فیس",
+    "ar": "الرسوم"
+  },
+  "student.fees.tabHistory": {
+    "en": "History ({count})",
+    "ur": "تاریخچہ ({count})",
+    "ar": "السجل ({count})"
+  },
+  "student.fees.sectionsAria": {
+    "en": "Fees sections",
+    "ur": "فیس کے حصے",
+    "ar": "أقسام الرسوم"
+  },
+  "student.fees.loadError": {
+    "en": "We could not load your fee information. Please try again.",
+    "ur": "ہم آپ کی فیس کی معلومات لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل معلومات الرسوم. يرجى المحاولة مرة أخرى."
+  },
+  "student.fees.summary": {
+    "en": "Fee summary",
+    "ur": "فیس کا خلاصہ",
+    "ar": "ملخص الرسوم"
+  },
+  "student.fees.monthlyFee": {
+    "en": "Monthly fee",
+    "ur": "ماہانہ فیس",
+    "ar": "الرسوم الشهرية"
+  },
+  "student.fees.dueDate": {
+    "en": "Due date",
+    "ur": "آخری تاریخ",
+    "ar": "تاريخ الاستحقاق"
+  },
+  "student.fees.lockReason": {
+    "en": "Lock reason: {reason}",
+    "ur": "مقفل ہونے کی وجہ: {reason}",
+    "ar": "سبب القفل: {reason}"
+  },
+  "student.fees.lockDefault": {
+    "en": "Fee not paid",
+    "ur": "فیس ادا نہیں ہوئی",
+    "ar": "الرسوم غير مدفوعة"
+  },
+  "student.fees.generateVoucher": {
+    "en": "Generate voucher",
+    "ur": "واؤچر بنائیں",
+    "ar": "إنشاء قسيمة"
+  },
+  "student.fees.monthLabel": {
+    "en": "Month (YYYY-MM)",
+    "ur": "مہینہ (YYYY-MM)",
+    "ar": "الشهر (YYYY-MM)"
+  },
+  "student.fees.uploadReceipt": {
+    "en": "Upload receipt",
+    "ur": "رسید اپ لوڈ کریں",
+    "ar": "رفع الإيصال"
+  },
+  "student.fees.receiptFile": {
+    "en": "Receipt (JPG/PNG/PDF)",
+    "ur": "رسید (JPG/PNG/PDF)",
+    "ar": "إيصال (JPG/PNG/PDF)"
+  },
+  "student.fees.amountOptional": {
+    "en": "Amount (optional)",
+    "ur": "رقم (اختیاری)",
+    "ar": "المبلغ (اختياري)"
+  },
+  "student.fees.monthlySalaryPlaceholder": {
+    "en": "Monthly salary",
+    "ur": "ماہانہ تنخواہ",
+    "ar": "الراتب الشهري"
+  },
+  "student.fees.paymentDate": {
+    "en": "Payment date",
+    "ur": "ادائیگی کی تاریخ",
+    "ar": "تاريخ الدفع"
+  },
+  "student.fees.paymentDateRequired": {
+    "en": "Payment date is required",
+    "ur": "ادائیگی کی تاریخ ضروری ہے",
+    "ar": "تاريخ الدفع مطلوب"
+  },
+  "student.fees.submitPayment": {
+    "en": "Submit Payment",
+    "ur": "ادائیگی جمع کریں",
+    "ar": "إرسال الدفع"
+  },
+  "student.fees.voucherGenerated": {
+    "en": "Voucher generated.",
+    "ur": "واؤچر بن گیا۔",
+    "ar": "تم إنشاء القسيمة."
+  },
+  "student.fees.receiptSubmitted": {
+    "en": "Receipt submitted.",
+    "ur": "رسید جمع ہو گئی۔",
+    "ar": "تم إرسال الإيصال."
+  },
+  "student.fees.paymentsHistory": {
+    "en": "Payments history",
+    "ur": "ادائیگیوں کی تاریخ",
+    "ar": "سجل المدفوعات"
+  },
+  "student.fees.noHistory": {
+    "en": "No payment history yet",
+    "ur": "ابھی کوئی ادائیگی کی تاریخ نہیں",
+    "ar": "لا يوجد سجل مدفوعات بعد"
+  },
+  "student.fees.viewReceipt": {
+    "en": "View receipt",
+    "ur": "رسید دیکھیں",
+    "ar": "عرض الإيصال"
+  },
+  "student.fees.paidOn": {
+    "en": "Paid {date}",
+    "ur": "ادا کیا {date}",
+    "ar": "دُفع {date}"
+  },
+  "student.fees.submittedOn": {
+    "en": "Submitted {date}",
+    "ur": "جمع کیا {date}",
+    "ar": "أُرسل {date}"
+  },
+  "student.fees.reviewedOn": {
+    "en": "Reviewed {date}",
+    "ur": "جائزہ لیا {date}",
+    "ar": "تمت المراجعة {date}"
+  },
+  "student.attendance.title": {
+    "en": "Attendance",
+    "ur": "حاضری",
+    "ar": "الحضور"
+  },
+  "student.attendance.loadError": {
+    "en": "We could not load your attendance. Please try again.",
+    "ur": "ہم آپ کی حاضری لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل سجل حضورك. يرجى المحاولة مرة أخرى."
+  },
+  "student.attendance.present": {
+    "en": "Present",
+    "ur": "حاضر",
+    "ar": "حاضر"
+  },
+  "student.attendance.absent": {
+    "en": "Absent",
+    "ur": "غائب",
+    "ar": "غائب"
+  },
+  "student.attendance.leave": {
+    "en": "Leave",
+    "ur": "رخصت",
+    "ar": "إجازة"
+  },
+  "student.attendance.empty": {
+    "en": "No attendance records yet",
+    "ur": "ابھی حاضری کا کوئی ریکارڈ نہیں",
+    "ar": "لا توجد سجلات حضور بعد"
+  },
+  "student.attendance.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "student.attendance.batch": {
+    "en": "Batch",
+    "ur": "بیچ",
+    "ar": "الدفعة"
+  },
+  "student.attendance.status": {
+    "en": "Status",
+    "ur": "حالت",
+    "ar": "الحالة"
+  },
+  "student.assignments.title": {
+    "en": "Assignments",
+    "ur": "اسائنمنٹس",
+    "ar": "الواجبات"
+  },
+  "student.assignments.loadError": {
+    "en": "We could not load assignments. Please try again.",
+    "ur": "ہم اسائنمنٹس لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الواجبات. يرجى المحاولة مرة أخرى."
+  },
+  "student.assignments.empty": {
+    "en": "No assignments found",
+    "ur": "کوئی اسائنمنٹ نہیں ملی",
+    "ar": "لم يتم العثور على واجبات"
+  },
+  "student.assignments.due": {
+    "en": "Due",
+    "ur": "آخری تاریخ",
+    "ar": "تاريخ التسليم"
+  },
+  "student.assignments.status": {
+    "en": "Status",
+    "ur": "حالت",
+    "ar": "الحالة"
+  },
+  "student.assignments.feedback": {
+    "en": "Feedback",
+    "ur": "رائے",
+    "ar": "ملاحظات"
+  },
+  "student.assignments.textOptional": {
+    "en": "Text (optional)",
+    "ur": "متن (اختیاری)",
+    "ar": "نص (اختياري)"
+  },
+  "student.assignments.fileLabel": {
+    "en": "File (JPG/PNG/PDF)",
+    "ur": "فائل (JPG/PNG/PDF)",
+    "ar": "ملف (JPG/PNG/PDF)"
+  },
+  "student.assignments.submit": {
+    "en": "Submit assignment",
+    "ur": "اسائنمنٹ جمع کریں",
+    "ar": "إرسال الواجب"
+  },
+  "student.assignments.filter.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "student.assignments.filter.pending": {
+    "en": "Pending",
+    "ur": "زیر التوا",
+    "ar": "قيد الانتظار"
+  },
+  "student.assignments.filter.submitted": {
+    "en": "Submitted",
+    "ur": "جمع شدہ",
+    "ar": "مُقدَّم"
+  },
+  "student.assignments.filter.approved": {
+    "en": "Approved",
+    "ur": "منظور شدہ",
+    "ar": "مقبول"
+  },
+  "student.assignments.filter.rejected": {
+    "en": "Rejected",
+    "ur": "مسترد",
+    "ar": "مرفوض"
+  },
+  "student.lectures.title": {
+    "en": "Lectures",
+    "ur": "لیکچرز",
+    "ar": "المحاضرات"
+  },
+  "student.lectures.loadError": {
+    "en": "We could not load your lectures. Please try again.",
+    "ur": "ہم آپ کے لیکچرز لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل محاضراتك. يرجى المحاولة مرة أخرى."
+  },
+  "student.lectures.empty": {
+    "en": "No lectures yet",
+    "ur": "ابھی کوئی لیکچر نہیں",
+    "ar": "لا توجد محاضرات بعد"
+  },
+  "student.lectures.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "student.lectures.duration": {
+    "en": "Duration",
+    "ur": "دورانیہ",
+    "ar": "المدة"
+  },
+  "student.lectures.watch": {
+    "en": "Watch",
+    "ur": "دیکھیں",
+    "ar": "مشاهدة"
+  },
+  "student.lectures.min": {
+    "en": "{count} min",
+    "ur": "{count} منٹ",
+    "ar": "{count} دقيقة"
+  },
+  "student.books.title": {
+    "en": "Books",
+    "ur": "کتابیں",
+    "ar": "الكتب"
+  },
+  "student.books.loadError": {
+    "en": "We could not load your books. Please try again.",
+    "ur": "ہم آپ کی کتابیں لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل كتبك. يرجى المحاولة مرة أخرى."
+  },
+  "student.books.empty": {
+    "en": "No books available right now",
+    "ur": "ابھی کوئی کتاب دستیاب نہیں ہے",
+    "ar": "لا توجد كتب متاحة الآن"
+  },
+  "student.books.open": {
+    "en": "Open",
+    "ur": "کھولیں",
+    "ar": "فتح"
+  },
+  "student.books.opening": {
+    "en": "Opening...",
+    "ur": "کھل رہا ہے...",
+    "ar": "جارٍ الفتح..."
+  },
+  "student.books.downloadLinkMissing": {
+    "en": "Download link not found. Please try again.",
+    "ur": "ڈاؤن لوڈ لنک نہیں ملا۔ دوبارہ کوشش کریں۔",
+    "ar": "لم يتم العثور على رابط التنزيل. يرجى المحاولة مرة أخرى."
+  },
+  "student.books.unavailableTryLater": {
+    "en": "This book is not available right now. Please try again later.",
+    "ur": "یہ کتاب ابھی دستیاب نہیں ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    "ar": "هذا الكتاب غير متاح الآن. يرجى المحاولة لاحقًا."
+  },
+  "student.books.notForLevel": {
+    "en": "This book is not available for your level.",
+    "ur": "یہ کتاب آپ کی سطح کے لیے دستیاب نہیں ہے۔",
+    "ar": "هذا الكتاب غير متاح لمستواك."
+  },
+  "student.books.notAvailable": {
+    "en": "This book is not available right now.",
+    "ur": "یہ کتاب ابھی دستیاب نہیں ہے۔",
+    "ar": "هذا الكتاب غير متاح الآن."
+  },
+  "student.books.downloadFailed": {
+    "en": "Could not start download.",
+    "ur": "ڈاؤن لوڈ شروع نہیں ہو سکا۔",
+    "ar": "تعذر بدء التنزيل."
+  },
+  "student.books.public": {
+    "en": "Public",
+    "ur": "عوامی",
+    "ar": "عام"
+  },
+  "student.leaves.title": {
+    "en": "Leave requests",
+    "ur": "رخصت کی درخواستیں",
+    "ar": "طلبات الإجازة"
+  },
+  "student.leaves.loadError": {
+    "en": "We could not load your leave requests. Please try again.",
+    "ur": "ہم آپ کی رخصت کی درخواستیں لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل طلبات الإجازة. يرجى المحاولة مرة أخرى."
+  },
+  "student.leaves.submitSuccess": {
+    "en": "Leave request submitted.",
+    "ur": "رخصت کی درخواست جمع ہو گئی۔",
+    "ar": "تم إرسال طلب الإجازة."
+  },
+  "student.leaves.date": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "student.leaves.reason": {
+    "en": "Reason",
+    "ur": "وجہ",
+    "ar": "السبب"
+  },
+  "student.leaves.reasonPlaceholder": {
+    "en": "Reason for leave",
+    "ur": "رخصت کی وجہ",
+    "ar": "سبب الإجازة"
+  },
+  "student.leaves.submit": {
+    "en": "Request leave",
+    "ur": "رخصت کی درخواست کریں",
+    "ar": "طلب إجازة"
+  },
+  "student.leaves.empty": {
+    "en": "No leave requests yet",
+    "ur": "ابھی کوئی رخصت کی درخواست نہیں",
+    "ar": "لا توجد طلبات إجازة بعد"
+  },
+  "student.leaves.itemDate": {
+    "en": "Date",
+    "ur": "تاریخ",
+    "ar": "التاريخ"
+  },
+  "student.leaves.itemReason": {
+    "en": "Reason",
+    "ur": "وجہ",
+    "ar": "السبب"
+  },
+  "student.dashboard.fallbackName": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "public.nav.toggleTheme": {
+    "en": "Toggle theme",
+    "ur": "تھیم تبدیل کریں",
+    "ar": "تبديل السمة"
+  },
+  "public.nav.openMenu": {
+    "en": "Open menu",
+    "ur": "مینو کھولیں",
+    "ar": "فتح القائمة"
+  },
+  "public.nav.closeMenu": {
+    "en": "Close menu",
+    "ur": "مینو بند کریں",
+    "ar": "إغلاق القائمة"
+  },
+  "public.nav.siteMenu": {
+    "en": "Site menu",
+    "ur": "سائٹ مینو",
+    "ar": "قائمة الموقع"
+  },
+  "public.nav.primaryNavigation": {
+    "en": "Primary navigation",
+    "ur": "بنیادی نیویگیشن",
+    "ar": "التنقل الرئيسي"
+  },
+  "public.nav.portalNavigation": {
+    "en": "Portal navigation",
+    "ur": "پورٹل نیویگیشن",
+    "ar": "تنقل البوابة"
+  },
+  "public.nav.portalSidebar": {
+    "en": "Portal sidebar",
+    "ur": "پورٹل سائیڈ بار",
+    "ar": "الشريط الجانبي للبوابة"
+  },
+  "public.nav.expandSidebar": {
+    "en": "Expand sidebar",
+    "ur": "سائیڈ بار کھولیں",
+    "ar": "توسيع الشريط الجانبي"
+  },
+  "public.nav.collapseSidebar": {
+    "en": "Collapse sidebar",
+    "ur": "سائیڈ بار سکیڑیں",
+    "ar": "طي الشريط الجانبي"
+  },
+  "public.layout.quickActions": {
+    "en": "Quick actions",
+    "ur": "فوری اقدامات",
+    "ar": "إجراءات سريعة"
+  },
+  "public.layout.admission": {
+    "en": "Admission",
+    "ur": "داخلہ",
+    "ar": "القبول"
+  },
+  "public.layout.call": {
+    "en": "Call",
+    "ur": "کال کریں",
+    "ar": "اتصال"
+  },
+  "public.layout.whatsapp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ",
+    "ar": "واتساب"
+  },
+  "public.layout.whatsappMessage": {
+    "en": "Assalam-o-Alaikum! I would like to know more about admissions at the Arabic Language Institute.",
+    "ur": "السلام علیکم! میں عربی لینگویج انسٹی ٹیوٹ میں داخلے کے بارے میں مزید جاننا چاہتا/چاہتی ہوں۔",
+    "ar": "السلام عليكم! أود معرفة المزيد عن القبول في معهد اللغة العربية."
   }
 }

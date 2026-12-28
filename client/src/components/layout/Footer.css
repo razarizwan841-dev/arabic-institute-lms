@@ -18,7 +18,7 @@
 }
 
 .footer-col {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
 }
 
 .footer-col:last-child {
@@ -43,13 +43,13 @@
 .footer-heading {
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .footer-accordion-icon {
   width: 20px;
   height: 20px;
-  color: #475569;
+  color: var(--muted);
   transition: transform 0.2s ease;
   flex: 0 0 auto;
 }
@@ -77,18 +77,18 @@
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .footer-text {
-  color: #1e293b;
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.6;
   margin: 0;
 }
 
 .footer-link {
-  color: #1e293b;
+  color: var(--text-body);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
@@ -96,7 +96,7 @@
 }
 
 .footer-link:hover {
-  color: #0f172a;
+  color: var(--text);
 }
 
 .footer-social {
@@ -124,13 +124,13 @@
 }
 
 .footer-facebook {
-  border: 1px solid #cbd5e1;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  color: var(--text);
   background: transparent;
 }
 
 .footer-bottom {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   padding-block: 16px;
   padding-inline: 16px;
 }
@@ -177,10 +177,10 @@
 
 [data-theme='dark'] .footer-col { border-bottom-color: #1e2d44; }
 [data-theme='dark'] .footer-heading,
-[data-theme='dark'] .footer-brand-name { color: #f1f5f9; }
+[data-theme='dark'] .footer-brand-name { color: var(--text); }
 [data-theme='dark'] .footer-text,
-[data-theme='dark'] .footer-link { color: #cbd5e1; }
-[data-theme='dark'] .footer-link:hover { color: #f1f5f9; }
-[data-theme='dark'] .footer-facebook { border-color: #334155; color: #f1f5f9; }
+[data-theme='dark'] .footer-link { color: var(--text-body); }
+[data-theme='dark'] .footer-link:hover { color: var(--text); }
+[data-theme='dark'] .footer-facebook { border-color: var(--label); color: var(--text); }
 [data-theme='dark'] .footer-bottom { border-top-color: #1e2d44; }
-[data-theme='dark'] .footer-accordion-icon { color: #94a3b8; }
+[data-theme='dark'] .footer-accordion-icon { color: var(--muted); }

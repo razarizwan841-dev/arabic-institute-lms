@@ -29,7 +29,7 @@
   font-size: 26px;
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   text-align: left;
 }
 
@@ -46,8 +46,8 @@
 }
 
 .teacher-assignments-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 12px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -67,7 +67,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   line-height: 1.4;
 }
 
@@ -81,9 +81,9 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  border: 1px solid #e2e8f0;
-  background: #f1f5f9;
-  color: #475569;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--muted);
   flex: none;
 }
 
@@ -110,21 +110,21 @@
 
 .teacher-assignments-due {
   font-size: 13px;
-  color: #475569;
+  color: var(--muted);
   line-height: 1.4;
 }
 
 .teacher-assignments-item-text {
   margin: 0;
   font-size: 13px;
-  color: #1e293b;
+  color: var(--text-body);
   line-height: 1.5;
 }
 
 .teacher-assignments-empty {
   margin: 0;
   font-size: 13px;
-  color: #475569;
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -137,14 +137,14 @@
   height: 40px;
   padding-inline: 14px;
   font-size: 13px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .teacher-assignments-view:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: var(--surface-strong);
+  border-color: var(--muted);
 }
 
 /* Bottom sheet */
@@ -177,8 +177,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
 }
@@ -189,7 +189,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 12px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   flex: none;
 }
 
@@ -197,14 +197,14 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   line-height: 1.3;
 }
 
 .teacher-assignments-sheet-sub {
   margin: 4px 0 0;
   font-size: 13px;
-  color: #475569;
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -215,16 +215,16 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
 }
 
 .teacher-assignments-sheet-close:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: var(--surface-strong);
+  border-color: var(--muted);
 }
 
 .teacher-assignments-sheet-close svg {
@@ -255,7 +255,7 @@
 }
 
 .teacher-assignments-label {
-  color: #475569;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -267,9 +267,9 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font-size: 13px;
   line-height: 1.4;
   font-family: inherit;
@@ -294,8 +294,8 @@
 
 .teacher-assignments-form-actions {
   padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #e2e8f0;
-  background: #ffffff;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
   flex: none;
 }
 
@@ -329,24 +329,24 @@
 [data-theme='dark'] .teacher-assignments-card,
 [data-theme='dark'] .teacher-assignments-sheet {
   background: var(--surface);
-  border-color: #334155;
+  border-color: var(--label);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme='dark'] .teacher-assignments-item-text,
 [data-theme='dark'] .teacher-assignments-sheet-sub {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-assignments-label,
 [data-theme='dark'] .teacher-assignments-empty {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-assignments-count {
-  background: #0f172a;
-  border-color: #334155;
-  color: #cbd5e1;
+  background: var(--surface);
+  border-color: var(--label);
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-assignments-target {
@@ -356,30 +356,30 @@
 }
 
 [data-theme='dark'] .teacher-assignments-due {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-assignments-view {
-  background: #0f172a;
+  background: var(--surface);
   color: var(--text);
-  border-color: #475569;
+  border-color: var(--muted);
 }
 
 [data-theme='dark'] .teacher-assignments-view:hover {
-  background: #1e293b;
+  background: var(--surface-strong);
   border-color: #64748b;
 }
 
 [data-theme='dark'] .teacher-assignments-input,
 [data-theme='dark'] .teacher-assignments-sheet-close {
-  background: #0f172a;
+  background: var(--surface);
   color: var(--text);
-  border-color: #475569;
+  border-color: var(--muted);
 }
 
 [data-theme='dark'] .teacher-assignments-sheet-head,
 [data-theme='dark'] .teacher-assignments-form-actions {
-  border-color: #334155;
+  border-color: var(--label);
   background: var(--surface);
 }
 

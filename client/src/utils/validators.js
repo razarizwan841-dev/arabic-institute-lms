@@ -112,11 +112,15 @@ const emailTypoSuggestion = (value) => {
 };
 
 // Forms ke liye: error message return karo (suggestion ke sath) ya null agar valid ho
-const emailValidationError = (value) => {
-  if (typeof value !== 'string' || !value.trim()) return 'Email is required';
+const emailValidationError = (value, t) => {
+  const tr = typeof t === 'function' ? t : null;
+  if (typeof value !== 'string' || !value.trim()) return tr ? tr('public.form.emailRequired') : 'Email is required';
   if (isValidEmail(value)) return null;
   const suggestion = emailTypoSuggestion(value);
-  return suggestion ? `Email is not valid. Did you mean ${suggestion}?` : 'Email is not valid';
+  if (suggestion) {
+    return tr ? tr('public.form.emailInvalidSuggestion', { suggestion }) : `Email is not valid. Did you mean ${suggestion}?`;
+  }
+  return tr ? tr('public.form.emailInvalid') : 'Email is not valid';
 };
 
 export { isValidEmail, emailTypoSuggestion, emailValidationError, TYPO_DOMAINS };

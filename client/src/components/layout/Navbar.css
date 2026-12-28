@@ -145,7 +145,7 @@
 }
 
 .navbar-desktop-link {
-  color: #1e293b;
+  color: var(--text-body);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -155,7 +155,7 @@
 
 .navbar-desktop-link:hover,
 .navbar-desktop-link.is-active {
-  color: #0f172a;
+  color: var(--text);
 }
 
 .navbar-auth {
@@ -198,8 +198,8 @@
   width: min(86vw, 360px);
   max-width: 360px;
   height: 100dvh;
-  background: #ffffff;
-  border-left: 1px solid #e2e8f0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
   box-shadow: -8px 0 24px rgba(15, 23, 42, 0.12);
   z-index: 121;
   display: flex;
@@ -223,7 +223,7 @@
   gap: 12px;
   min-height: 60px;
   padding: 10px 16px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   flex: 0 0 auto;
 }
 
@@ -244,9 +244,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
   padding: 0;
 }
@@ -272,14 +272,14 @@
   padding: 10px 16px;
   font-size: 16px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-body);
   text-decoration: none;
   border-left: 4px solid transparent;
 }
 
 .navbar-drawer-link:hover {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--surface-strong);
+  color: var(--text);
 }
 
 .navbar-drawer-link.is-active {
@@ -292,12 +292,12 @@
   margin-top: auto;
   padding: 16px;
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 16px;
   flex: 0 0 auto;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .navbar-drawer-auth {
@@ -321,7 +321,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: var(--muted);
 }
 
 .navbar-drawer-lang-row {
@@ -336,10 +336,10 @@
   min-height: 44px;
   height: 44px;
   padding-inline: 6px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: transparent;
-  color: #1e293b;
+  color: var(--text-body);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -383,19 +383,19 @@
 }
 
 /* Dark theme support for public header/drawer */
-[data-theme='dark'] .navbar-desktop-link { color: #cbd5e1; }
+[data-theme='dark'] .navbar-desktop-link { color: var(--text-body); }
 [data-theme='dark'] .navbar-desktop-link:hover,
-[data-theme='dark'] .navbar-desktop-link.is-active { color: #f1f5f9; }
-[data-theme='dark'] .navbar-drawer-panel { background: var(--surface); border-left-color: #1e2d44; }
+[data-theme='dark'] .navbar-desktop-link.is-active { color: var(--text); }
+[data-theme='dark'] .navbar-drawer-panel { background: var(--surface); border-left-color: var(--border); }
 [data-theme='dark'] .navbar-drawer-bottom { background: var(--surface); }
 [data-theme='dark'] .navbar-drawer-top,
-[data-theme='dark'] .navbar-drawer-bottom { border-color: #1e2d44; }
-[data-theme='dark'] .navbar-drawer-close { background: #0f1a2b; border-color: #1e2d44; color: #f1f5f9; }
-[data-theme='dark'] .navbar-drawer-link { color: #cbd5e1; }
-[data-theme='dark'] .navbar-drawer-link:hover { background: #14233a; color: #f1f5f9; }
-[data-theme='dark'] .navbar-drawer-link.is-active { color: #6ee7b7; background: rgba(16,185,129,0.12); border-left-color: #10b981; }
-[data-theme='dark'] .navbar-drawer-lang-label { color: #94a3b8; }
-[data-theme='dark'] .navbar-drawer-lang-btn { background: #0f1a2b; border-color: #334155; color: #e2e8f0; }
+[data-theme='dark'] .navbar-drawer-bottom { border-color: var(--border); }
+[data-theme='dark'] .navbar-drawer-close { background: var(--surface); border-color: var(--border); color: var(--text); }
+[data-theme='dark'] .navbar-drawer-link { color: var(--text-body); }
+[data-theme='dark'] .navbar-drawer-link:hover { background: var(--surface-strong); color: var(--text); }
+[data-theme='dark'] .navbar-drawer-link.is-active { color: var(--success-text); background: var(--success-tint); border-left-color: var(--emerald); }
+[data-theme='dark'] .navbar-drawer-lang-label { color: var(--muted); }
+[data-theme='dark'] .navbar-drawer-lang-btn { background: var(--surface); border-color: var(--border); color: var(--text-body); }
 [data-theme='dark'] .navbar-drawer-lang-btn.is-active { background: #34d399; border-color: #34d399; color: #022c22; }
 
 /* ============================================================

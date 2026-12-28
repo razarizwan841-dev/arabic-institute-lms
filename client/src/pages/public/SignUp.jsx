@@ -15,7 +15,8 @@ const HOME = { student: '/student', teacher: '/teacher', admin: '/admin', founde
 
 const SignUp = () => {
   const navigate = useNavigate();
-  const translate = useTranslate();
+  const t = useTranslate();
+  const translate = t;
   const { user, loading, refreshUser } = useAuth();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
@@ -59,7 +60,7 @@ const SignUp = () => {
   const handleSendCode = async (event) => {
     event.preventDefault();
     const trimmedEmail = email.trim();
-    const invalidEmail = emailValidationError(trimmedEmail);
+    const invalidEmail = emailValidationError(trimmedEmail, t);
     if (invalidEmail) {
       setEmailError(invalidEmail);
       setEmailSuggestion(emailTypoSuggestion(trimmedEmail) || '');
@@ -74,7 +75,7 @@ const SignUp = () => {
       setError(err);
       if (err?.message === 'Failed to send verification email') {
         setStep(2);
-        setWarning('Email delivery failed. Code terminal mein dekhein (development)');
+        setWarning(t('public.signup.emailDeliveryFailed'));
       }
     } finally {
       setSubmitLoading(false);
@@ -90,7 +91,7 @@ const SignUp = () => {
   const handleVerify = async (event) => {
     event.preventDefault();
     if (code.trim().length !== 6) {
-      setCodeError('Code must be exactly 6 digits');
+      setCodeError(t('public.signup.codeLengthError'));
       return;
     }
     setSubmitLoading(true);
@@ -99,7 +100,7 @@ const SignUp = () => {
       const response = await verifySignupOtp(email.trim(), code.trim());
       const token = response?.data?.signupToken;
       if (!token) {
-        throw new Error('Signup verification failed');
+        throw new Error(t('public.signup.verifyFailed'));
       }
       setSignupToken(token);
       setStep(3);
@@ -129,23 +130,23 @@ const SignUp = () => {
   const handleCreateAccount = async (event) => {
     event.preventDefault();
     if (name.trim().length < 2) {
-      setNameError('Name must be at least 2 characters');
+      setNameError(t('public.signup.nameError'));
       return;
     }
     if (phone.trim().replace(/\D/g, '').length < 7) {
-      setPhoneError('Phone number must be at least 7 characters');
+      setPhoneError(t('public.signup.phoneError'));
       return;
     }
     if (!requestedLevel || Number(requestedLevel) < 1 || Number(requestedLevel) > 8) {
-      setLevelError('Level must be between 1 and 8');
+      setLevelError(t('public.signup.levelError'));
       return;
     }
     if (!classMode) {
-      setClassModeError('Class mode is required');
+      setClassModeError(t('public.signup.classModeError'));
       return;
     }
     if (!gender) {
-      setGenderError('Gender is required');
+      setGenderError(t('public.signup.genderError'));
       return;
     }
     setSubmitLoading(true);
@@ -173,37 +174,37 @@ const SignUp = () => {
       <div className="signup-container">
         <div className="signup-card">
           <div className="signup-brand">
-            <img className="signup-logo" src="/logo.png" alt="Arabic Language Institute" />
+            <img className="signup-logo" src="/logo.png" alt={t('public.signup.brandAlt')} />
           </div>
           <h1 className="signup-title">{translate('action.signUp')}</h1>
-          <p className="signup-sub">Create your student account.</p>
+          <p className="signup-sub">{t('public.signup.subtitle')}</p>
 
-          <div className="signup-steps" aria-label="Sign up steps">
+          <div className="signup-steps" aria-label={t('public.signup.stepsAria')}>
             <div className={`signup-step${step === 1 ? ' is-active' : step > 1 ? ' is-done' : ''}`}>
               <span className="signup-step-dot">1</span>
-              <span className="signup-step-text">Email</span>
+              <span className="signup-step-text">{t('public.signup.stepEmail')}</span>
             </div>
             <span className="signup-step-line" aria-hidden="true" />
             <div className={`signup-step${step === 2 ? ' is-active' : step > 2 ? ' is-done' : ''}`}>
               <span className="signup-step-dot">2</span>
-              <span className="signup-step-text">Code</span>
+              <span className="signup-step-text">{t('public.signup.stepCode')}</span>
             </div>
             <span className="signup-step-line" aria-hidden="true" />
             <div className={`signup-step${step === 3 ? ' is-active' : ''}`}>
               <span className="signup-step-dot">3</span>
-              <span className="signup-step-text">Details</span>
+              <span className="signup-step-text">{t('public.signup.stepDetails')}</span>
             </div>
           </div>
 
-          {error ? <Banner type="error">{error?.message || 'We could not process the request. Please try again.'}</Banner> : null}
+          {error ? <Banner type="error">{t('public.signup.genericError')}</Banner> : null}
           {warning ? <Banner type="warning">{warning}</Banner> : null}
 
           {step === 1 ? (
             <form className="signup-form" onSubmit={handleSendCode}>
               <div className="signup-group">
-                <p className="signup-group-title">Email</p>
+                <p className="signup-group-title">{t('public.signup.emailGroup')}</p>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-email">Email</label>
+                  <label className="signup-label" htmlFor="signup-email">{t('public.signup.emailLabel')}</label>
                   <input
                     id="signup-email"
                     className="signup-input"
@@ -228,7 +229,7 @@ const SignUp = () => {
                 </div>
               </div>
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
-                {submitLoading ? 'Sending...' : 'Send code'}
+                {submitLoading ? t('public.form.sending') : t('public.signup.sendCode')}
               </Button>
             </form>
           ) : null}
@@ -236,9 +237,9 @@ const SignUp = () => {
           {step === 2 ? (
             <form className="signup-form" onSubmit={handleVerify}>
               <div className="signup-group">
-                <p className="signup-group-title">Verify code</p>
+                <p className="signup-group-title">{t('public.signup.verifyCodeGroup')}</p>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-code">Code</label>
+                  <label className="signup-label" htmlFor="signup-code">{t('public.signup.codeLabel')}</label>
                   <input
                     id="signup-code"
                     className="signup-input signup-input--otp"
@@ -256,16 +257,16 @@ const SignUp = () => {
                   />
                   {codeError ? <p className="signup-error">{codeError}</p> : null}
                 </div>
-                <p className="signup-timer-text">{resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'You can resend the code if needed.'}</p>
+                <p className="signup-timer-text">{resendCooldown > 0 ? t('public.signup.resendIn', { seconds: resendCooldown }) : t('public.signup.canResend')}</p>
               </div>
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
-                {submitLoading ? 'Verifying...' : 'Verify'}
+                {submitLoading ? t('public.form.verifying') : t('public.signup.verify')}
               </Button>
               <button type="button" className="signup-resend" onClick={handleResend} disabled={resendLoading || resendCooldown > 0}>
-                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend code'}
+                {resendCooldown > 0 ? t('public.signup.resendIn', { seconds: resendCooldown }) : t('public.login.resendCode')}
               </button>
               <button type="button" className="signup-change-email" onClick={() => setStep(1)}>
-                Change email
+                {t('public.login.changeEmail')}
               </button>
             </form>
           ) : null}
@@ -273,9 +274,9 @@ const SignUp = () => {
           {step === 3 ? (
             <form className="signup-form" onSubmit={handleCreateAccount}>
               <div className="signup-group">
-                <p className="signup-group-title">Account</p>
+                <p className="signup-group-title">{t('public.signup.createAccount')}</p>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-name">Full name</label>
+                  <label className="signup-label" htmlFor="signup-name">{t('public.signup.nameLabel')}</label>
                   <input
                     id="signup-name"
                     className="signup-input"
@@ -286,12 +287,12 @@ const SignUp = () => {
                       setName(event.target.value);
                       setNameError('');
                     }}
-                    placeholder="Your full name"
+                    placeholder={t('public.signup.nameLabel')}
                   />
                   {nameError ? <p className="signup-error">{nameError}</p> : null}
                 </div>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-phone">Phone</label>
+                  <label className="signup-label" htmlFor="signup-phone">{t('public.signup.phoneLabel')}</label>
                   <input
                     id="signup-phone"
                     className="signup-input"
@@ -309,9 +310,9 @@ const SignUp = () => {
               </div>
 
               <div className="signup-group">
-                <p className="signup-group-title">Level & mode</p>
+                <p className="signup-group-title">{t('public.signup.levelLabel')} & {t('public.signup.classModeLabel')}</p>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-level">Level</label>
+                  <label className="signup-label" htmlFor="signup-level">{t('public.signup.levelLabel')}</label>
                   <select
                     id="signup-level"
                     className="signup-select"
@@ -321,7 +322,7 @@ const SignUp = () => {
                       setLevelError('');
                     }}
                   >
-                    <option value="">Select level</option>
+                    <option value="">{t('public.signup.selectLevel')}</option>
                     {[...Array(8)].map((_, index) => (
                       <option key={index + 1} value={index + 1}>
                         {index + 1}
@@ -331,7 +332,7 @@ const SignUp = () => {
                   {levelError ? <p className="signup-error">{levelError}</p> : null}
                 </div>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-class-mode">Class mode</label>
+                  <label className="signup-label" htmlFor="signup-class-mode">{t('public.signup.classModeLabel')}</label>
                   <select
                     id="signup-class-mode"
                     className="signup-select"
@@ -341,14 +342,14 @@ const SignUp = () => {
                       setClassModeError('');
                     }}
                   >
-                    <option value="">Select class mode</option>
-                    <option value="group">Group</option>
-                    <option value="one_to_one">One to One</option>
+                    <option value="">{t('public.signup.selectMode')}</option>
+                    <option value="group">{t('public.signup.modeGroup')}</option>
+                    <option value="one_to_one">{t('public.signup.modeOneToOne')}</option>
                   </select>
                   {classModeError ? <p className="signup-error">{classModeError}</p> : null}
                 </div>
                 <div className="signup-field">
-                  <label className="signup-label" htmlFor="signup-gender">Gender</label>
+                  <label className="signup-label" htmlFor="signup-gender">{t('public.signup.genderLabel')}</label>
                   <select
                     id="signup-gender"
                     className="signup-select"
@@ -358,16 +359,16 @@ const SignUp = () => {
                       setGenderError('');
                     }}
                   >
-                    <option value="">Select gender</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
+                    <option value="">{t('public.signup.selectGender')}</option>
+                    <option value="male">{t('public.signup.genderMale')}</option>
+                    <option value="female">{t('public.signup.genderFemale')}</option>
                   </select>
                   {genderError ? <p className="signup-error">{genderError}</p> : null}
                 </div>
               </div>
 
               <Button type="submit" variant="primary" className="signup-submit" disabled={submitLoading}>
-                {submitLoading ? 'Creating...' : 'Create account'}
+                {submitLoading ? t('public.signup.creating') : t('public.signup.createAccount')}
               </Button>
             </form>
           ) : null}

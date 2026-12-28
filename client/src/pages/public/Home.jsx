@@ -4,7 +4,6 @@ import { Button } from '../../components/common/Button';
 import { useTranslate } from '../../hooks/useTranslate';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { getUpcomingBatches } from '../../services/publicService';
-import { formatDate } from '../../utils/formatDate';
 import './Home.css';
 
 const pickLang = (v, lang) => {
@@ -32,17 +31,34 @@ const REVIEWS = [
   { name: 'Fatima', textKey: 'home.review3', levelKey: 'home.level.advanced' },
 ];
 
+const LOCALE_MAP = { en: 'en-US', ur: 'ur-PK', ar: 'ar-SA' };
+
 const formatStartDate = (value, lang) => {
   try {
     if (!value) return '';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return '';
-    return new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar' : 'en-US', {
-      day: 'numeric', month: 'short', year: 'numeric',
-    }).format(d);
+    const locale = LOCALE_MAP[lang] || 'en-US';
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(d);
   } catch {
-    return formatDate(value);
+    return '';
   }
+};
+
+const formatSeats = (value, lang, translate) => {
+  if (value === null || value === undefined || value === '') return translate('public.seats.limited');
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return new Intl.NumberFormat(LOCALE_MAP[lang] || 'en-US').format(value);
+  }
+  const str = String(value).trim();
+  if (!str) return translate('public.seats.limited');
+  if (/^-?\d+(\.\d+)?$/.test(str)) {
+    const n = Number(str);
+    if (Number.isFinite(n)) return new Intl.NumberFormat(LOCALE_MAP[lang] || 'en-US').format(n);
+  }
+  const lower = str.toLowerCase();
+  if (lower === 'limited' || lower === 'unlimited' || lower === 'full') return translate('public.seats.limited');
+  return str;
 };
 
 const Home = () => {
@@ -86,7 +102,7 @@ const Home = () => {
               <Button variant="primary" className="home-btn" onClick={() => navigate('/admission')}>{translate('action.admissionNow')}</Button>
               <Button variant="ghost" className="home-btn home-btn--ghost-hero" onClick={() => navigate('/courses')}>{translate('menu.courses')}</Button>
             </div>
-            <div className="home-trust-chips" aria-label="Highlights">
+            <div className="home-trust-chips" aria-label={translate('public.home.highlightsAria')}>
               <span className="home-chip">{translate('home.chipYears')}</span>
               <span className="home-chip">{translate('home.chipLive')}</span>
               <span className="home-chip">{translate('home.chipLevels')}</span>
@@ -108,13 +124,13 @@ const Home = () => {
                 const title = pickLang(batch?.title, activeLang) || pickLang(batch?.name, activeLang) || translate('home.upcomingTitle');
                 const date = formatStartDate(batch?.startDate, activeLang);
                 const seatsRaw = batch?.seats ?? batch?.availableSeats ?? batch?.capacity;
-                const seats = (typeof seatsRaw === 'string' || typeof seatsRaw === 'number') ? seatsRaw : '';
+                const seats = formatSeats(seatsRaw, activeLang, translate);
                 return (
                   <article key={batch._id || title} className="home-upcoming-card">
-                    <p className="home-upcoming-name">{title}</p>
-                    <div className="home-upcoming-meta">
-                      {date ? <span className="home-upcoming-pill">{translate('home.starts')}: {date}</span> : null}
-                      <span className="home-upcoming-pill">{translate('home.seats')}: {seats || translate('home.limited')}</span>
+                    <p className="home-upcoming-name" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{title}</p>
+                    <div className="home-upcoming-meta" dir="auto" style={{ unicodeBidi: 'plaintext' }}>
+                      {date ? <span className="home-upcoming-pill">{translate('public.upcoming.starts', { date })}</span> : null}
+                      <span className="home-upcoming-pill">{translate('public.upcoming.seats', { seats })}</span>
                     </div>
                     <button type="button" className="home-upcoming-apply" onClick={() => navigate('/admission')}>{translate('home.apply')}</button>
                   </article>
@@ -132,7 +148,7 @@ const Home = () => {
             <h2 className="home-section-title">{translate('home.coursesTitle')}</h2>
             <Link className="home-view-all" to="/courses">{translate('home.viewAll')}</Link>
           </div>
-          <div className="home-course-scroll" aria-label="Course levels">
+          <div className="home-course-scroll" aria-label={translate('public.home.courseLevelsAria')}>
             {COURSE_LEVELS.map((course) => (
               <article key={course.key} className="home-course-card">
                 <p className="home-course-level">{translate(course.titleKey)}</p>

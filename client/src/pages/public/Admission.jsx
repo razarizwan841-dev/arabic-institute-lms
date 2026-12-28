@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
@@ -11,6 +12,7 @@ import '../../components/common/Button.css';
 import './Admission.css';
 
 const Admission = () => {
+  const t = useTranslate();
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -59,7 +61,7 @@ const Admission = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const invalidEmail = emailValidationError(form.email);
+    const invalidEmail = emailValidationError(form.email, t);
     if (invalidEmail) {
       setEmailError(invalidEmail);
       setEmailSuggestion(emailTypoSuggestion(form.email) || '');
@@ -97,7 +99,7 @@ const Admission = () => {
       });
       setEmailError('');
       setEmailSuggestion('');
-      setSuccess('Aap ki admission inquiry mil gayi, hum jaldi rabta karenge');
+      setSuccess(t('public.admission.success'));
     } catch (err) {
       setError(err);
     } finally {
@@ -109,15 +111,15 @@ const Admission = () => {
     <section className="admission">
       <div className="admission-container">
         <div className="admission-head">
-          <p className="admission-eyebrow">Admission</p>
-          <h1 className="admission-title">Start your admission</h1>
-          <p className="admission-sub">Fill the form and our team will contact you.</p>
+          <p className="admission-eyebrow">{t('public.admission.eyebrow')}</p>
+          <h1 className="admission-title">{t('public.admission.title')}</h1>
+          <p className="admission-sub">{t('public.admission.subtitle')}</p>
         </div>
 
         {submitting ? <Loader /> : null}
 
         {!submitting && error ? (
-          <Banner type="error">{error?.message || 'We could not submit your admission inquiry. Please try again.'}</Banner>
+          <Banner type="error">{t('public.admission.error')}</Banner>
         ) : null}
 
         {!submitting && success ? (
@@ -128,8 +130,8 @@ const Admission = () => {
                 <path d="m8 12 3 3 5-6" />
               </svg>
             </div>
-            <h2 className="admission-success-title">Inquiry received</h2>
-            <p className="admission-success-text">Hum jald rabta karenge</p>
+            <h2 className="admission-success-title">{t('public.admission.successTitle')}</h2>
+            <p className="admission-success-text">{t('public.admission.successText')}</p>
           </div>
         ) : null}
 
@@ -137,26 +139,26 @@ const Admission = () => {
           <form className="admission-form" onSubmit={handleSubmit} noValidate>
             <div className="admission-form-body">
               <div className="admission-step">
-                <p className="admission-step-label">Step 1</p>
-                <h2 className="admission-step-title">Personal details</h2>
+                <p className="admission-step-label">{t('public.admission.step1')}</p>
+                <h2 className="admission-step-title">{t('public.admission.personalDetails')}</h2>
               </div>
 
               <div className="admission-row">
                 <div className="admission-field">
-                  <label className="admission-label" htmlFor="admission-name">Name</label>
+                  <label className="admission-label" htmlFor="admission-name">{t('public.admission.name')}</label>
                   <input
                     id="admission-name"
                     className="admission-input"
                     type="text"
                     value={form.name}
                     onChange={handleChange('name')}
-                    placeholder="Your full name"
+                    placeholder={t('public.admission.namePlaceholder')}
                     required
                   />
                 </div>
 
                 <div className="admission-field">
-                  <label className="admission-label" htmlFor="admission-phone">Phone</label>
+                  <label className="admission-label" htmlFor="admission-phone">{t('public.admission.phone')}</label>
                   <input
                     id="admission-phone"
                     className="admission-input"
@@ -170,7 +172,7 @@ const Admission = () => {
               </div>
 
               <div className="admission-field">
-                <label className="admission-label" htmlFor="admission-email">Email</label>
+                <label className="admission-label" htmlFor="admission-email">{t('public.admission.email')}</label>
                 <input
                   id="admission-email"
                   className="admission-input"
@@ -191,13 +193,13 @@ const Admission = () => {
               </div>
 
               <div className="admission-step admission-step--next">
-                <p className="admission-step-label">Step 2</p>
-                <h2 className="admission-step-title">Course selection</h2>
+                <p className="admission-step-label">{t('public.admission.step2')}</p>
+                <h2 className="admission-step-title">{t('public.admission.courseSelection')}</h2>
               </div>
 
               <div className="admission-row">
                 <div className="admission-field">
-                  <label className="admission-label" htmlFor="admission-level">Selected level</label>
+                  <label className="admission-label" htmlFor="admission-level">{t('public.admission.level')}</label>
                   <select
                     id="admission-level"
                     className="admission-input"
@@ -206,13 +208,13 @@ const Admission = () => {
                     required
                   >
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
-                      <option key={level} value={level}>Level {level}</option>
+                      <option key={level} value={level}>{t('public.admission.levelOption', { level: new Intl.NumberFormat(t.lang || 'en').format(level) })}</option>
                     ))}
                   </select>
                 </div>
 
                 <div className="admission-field">
-                  <label className="admission-label" htmlFor="admission-batch">Batch (optional)</label>
+                  <label className="admission-label" htmlFor="admission-batch">{t('public.admission.batch')}</label>
                   {batchesLoading ? <Loader /> : null}
                   <select
                     id="admission-batch"
@@ -220,9 +222,9 @@ const Admission = () => {
                     value={form.batchId}
                     onChange={handleChange('batchId')}
                   >
-                    <option value="">Batch chunein (optional)</option>
+                    <option value="">{t('public.admission.batchPlaceholder')}</option>
                     {batches.length === 0 && !batchesLoading ? (
-                      <option value="" disabled>Abhi koi batch nahi, admin se rabta karein</option>
+                      <option value="" disabled>{t('public.admission.noBatch')}</option>
                     ) : null}
                     {batches.map((batch) => {
                       const id = batch.id || batch._id;
@@ -237,7 +239,7 @@ const Admission = () => {
 
             <div className="admission-submit-bar">
               <Button type="submit" variant="primary" className="admission-submit" disabled={submitting}>
-                {submitting ? 'Submitting...' : 'Submit Admission Inquiry'}
+                {submitting ? t('public.admission.submitting') : t('public.admission.submit')}
               </Button>
             </div>
           </form>

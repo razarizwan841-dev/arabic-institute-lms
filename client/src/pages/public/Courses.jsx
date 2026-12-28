@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
@@ -13,9 +13,9 @@ import '../../components/common/Button.css';
 import './Courses.css';
 
 const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'group', label: 'Group' },
-  { key: 'one-to-one', label: '1-to-1' },
+  { key: 'all', labelKey: 'public.courses.filter.all' },
+  { key: 'group', labelKey: 'public.courses.filter.group' },
+  { key: 'one-to-one', labelKey: 'public.courses.filter.oneToOne' },
 ];
 
 const normalizeMode = (course) => {
@@ -26,10 +26,19 @@ const normalizeMode = (course) => {
 };
 
 const pickLang = (v, lang) => {
-  const out = (v && typeof v === 'object')
-    ? (v[lang] ?? v.en ?? v.ur ?? v.ar ?? '')
-    : (v ?? '');
-  return (typeof out === 'string' || typeof out === 'number') ? out : '';
+  if (v && typeof v === 'object') {
+    const pick = (x) => (typeof x === 'string' ? x.trim() : (typeof x === 'number' ? x : ''));
+    const primary = pick(v[lang]);
+    if (primary !== '') return primary;
+    const en = pick(v.en);
+    if (en !== '') return en;
+    const ur = pick(v.ur);
+    if (ur !== '') return ur;
+    const ar = pick(v.ar);
+    if (ar !== '') return ar;
+    return '';
+  }
+  return (typeof v === 'string' || typeof v === 'number') ? v : '';
 };
 
 const getCourseName = (course, lang) => pickLang(course?.title, lang) || pickLang(course?.name, lang) || 'Course';
@@ -40,21 +49,38 @@ const getLevelNumber = (course) => {
   return (typeof v === 'string' || typeof v === 'number') ? v : null;
 };
 
+const LOCALE_MAP = { en: 'en-US', ur: 'ur-PK', ar: 'ar-SA' };
+
 const formatStartDate = (value, lang) => {
   try {
     if (!value) return '';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return '';
-    return new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar' : 'en-US', {
-      day: 'numeric', month: 'short', year: 'numeric',
-    }).format(d);
+    return new Intl.DateTimeFormat(LOCALE_MAP[lang] || 'en-US', { dateStyle: 'medium' }).format(d);
   } catch {
     return '';
   }
 };
 
+const formatSeats = (value, lang, t) => {
+  if (value === null || value === undefined || value === '') return t('public.seats.limited');
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return new Intl.NumberFormat(LOCALE_MAP[lang] || 'en-US').format(value);
+  }
+  const str = String(value).trim();
+  if (!str) return t('public.seats.limited');
+  if (/^-?\d+(\.\d+)?$/.test(str)) {
+    const n = Number(str);
+    if (Number.isFinite(n)) return new Intl.NumberFormat(LOCALE_MAP[lang] || 'en-US').format(n);
+  }
+  const lower = str.toLowerCase();
+  if (lower === 'limited' || lower === 'unlimited' || lower === 'full') return t('public.seats.limited');
+  return str;
+};
+
 const Courses = () => {
   const translate = useTranslate();
+  const t = translate;
   const { lang } = useLanguageContext() || {};
   const activeLang = lang || 'en';
   const navigate = useNavigate();
@@ -116,12 +142,12 @@ const Courses = () => {
     <section className="courses">
       <div className="courses-container">
         <div className="courses-hero">
-          <p className="courses-eyebrow">Our programs</p>
+          <p className="courses-eyebrow">{t('public.courses.eyebrow')}</p>
           <h1 className="courses-title">{translate('menu.courses')}</h1>
-          <p className="courses-sub">Choose a level that fits you and start learning with guided classes.</p>
+          <p className="courses-sub">{t('public.courses.subtitle')}</p>
         </div>
 
-        <div className="courses-filters" aria-label="Course filters">
+        <div className="courses-filters" aria-label={t('menu.courses')}>
           {FILTERS.map((item) => (
             <button
               key={item.key}
@@ -130,7 +156,7 @@ const Courses = () => {
               aria-pressed={filter === item.key}
               onClick={() => setFilter(item.key)}
             >
-              {item.label}
+              {t(item.labelKey)}
             </button>
           ))}
         </div>
@@ -138,18 +164,18 @@ const Courses = () => {
         {loading ? <Loader /> : null}
 
         {!loading && error ? (
-          <Banner type="error">{error?.message || 'We could not load courses. Please try again.'}</Banner>
+          <Banner type="error">{t('public.courses.loadError')}</Banner>
         ) : null}
 
         {!loading && !error && courses.length === 0 ? (
           <div className="courses-empty">
-            <p>No courses available yet</p>
+            <p>{t('public.courses.noCourses')}</p>
           </div>
         ) : null}
 
         {!loading && !error && courses.length > 0 && filteredCourses.length === 0 ? (
           <div className="courses-empty">
-            <p>No courses found for this filter.</p>
+            <p>{t('public.courses.noFilter')}</p>
           </div>
         ) : null}
 
@@ -174,7 +200,7 @@ const Courses = () => {
                 <article key={course._id || name} className="courses-card">
                   <div className="courses-card-top">
                     <div className="courses-card-badges">
-                      {levelNumber ? <span className="courses-badge">Level {levelNumber}</span> : null}
+                      {levelNumber ? <span className="courses-badge">{t('public.courses.level', { level: new Intl.NumberFormat(activeLang || 'en').format(levelNumber) })}</span> : null}
                       {categoryLabel ? <span className="courses-badge courses-badge--muted">{categoryLabel}</span> : null}
                     </div>
                     {course.fee ? <p className="courses-price">{formatMoney(course.fee, activeLang)}</p> : null}
@@ -184,15 +210,13 @@ const Courses = () => {
                   {desc ? <p className="courses-card-description">{desc}</p> : null}
 
                   <div className="courses-meta-row">
-                    {duration ? <span className="courses-meta-pill">Duration: {duration}</span> : null}
-                    <span className={`courses-mode-chip${mode === 'one-to-one' ? ' is-active' : ''}`}>1-to-1</span>
-                    <span className={`courses-mode-chip${mode === 'group' ? ' is-active' : ''}`}>Group</span>
+                    {duration ? <span className="courses-meta-pill">{t('public.courses.duration', { duration })}</span> : null}
+                    <span className={`courses-mode-chip${mode === 'one-to-one' ? ' is-active' : ''}`}>{t('public.courses.filter.oneToOne')}</span>
+                    <span className={`courses-mode-chip${mode === 'group' ? ' is-active' : ''}`}>{t('public.courses.filter.group')}</span>
                   </div>
 
                   <div className="courses-card-actions">
-                    <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>
-                      Apply
-                    </Button>
+                    <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>{t('public.courses.apply')}</Button>
                   </div>
                 </article>
               );
@@ -203,24 +227,22 @@ const Courses = () => {
         {upcomingBatches.length > 0 ? (
           <div className="courses-batches">
             <div className="courses-section-head">
-              <h2 className="courses-section-title">Upcoming batches</h2>
-              <p className="courses-section-sub">New batches you can join.</p>
+              <h2 className="courses-section-title">{t('public.courses.upcomingTitle')}</h2>
+              <p className="courses-section-sub" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{t('public.courses.upcomingSubtitle')}</p>
             </div>
             <div className="courses-batch-list courses-batch-list--scroll">
               {upcomingBatches.map((batch) => {
-                const title = pickLang(batch.title, activeLang) || pickLang(batch.name, activeLang) || 'Upcoming batch';
+                const title = pickLang(batch.title, activeLang) || pickLang(batch.name, activeLang) || t('public.courses.upcomingBatch');
                 const date = formatStartDate(batch.startDate, activeLang);
                 const seatsRaw = batch.seats ?? batch.availableSeats ?? batch.capacity;
-                const seats = (typeof seatsRaw === 'string' || typeof seatsRaw === 'number') ? seatsRaw : '';
+                const seats = formatSeats(seatsRaw, activeLang, t);
                 return (
                   <article key={batch._id || title} className="courses-batch-card">
-                    <h3 className="courses-batch-name">{title}</h3>
-                    {date ? <p className="courses-batch-meta">Starts: {date}</p> : null}
-                    <p className="courses-batch-meta">Seats: {seats || 'Limited'}</p>
+                    <h3 className="courses-batch-name" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{title}</h3>
+                    {date ? <p className="courses-batch-meta" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{t('public.upcoming.starts', { date })}</p> : null}
+                    <p className="courses-batch-meta" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{t('public.upcoming.seats', { seats })}</p>
                     <div className="courses-card-actions">
-                      <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>
-                        Apply
-                      </Button>
+                      <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>{t('public.courses.apply')}</Button>
                     </div>
                   </article>
                 );

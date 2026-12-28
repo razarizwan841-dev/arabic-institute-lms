@@ -2,6 +2,7 @@
 import { Button } from '../../components/common/Button';
 import { Banner } from '../../components/common/Banner';
 import { createContactMessage } from '../../services/publicService';
+import { useTranslate } from '../../hooks/useTranslate';
 import { emailValidationError, emailTypoSuggestion } from '../../utils/validators';
 import { EmailFieldError } from '../../components/common/EmailFieldError';
 import '../../components/common/Banner.css';
@@ -19,33 +20,6 @@ const INITIAL_FORM = {
   message: '',
 };
 
-const validateForm = (form) => {
-  const errors = {};
-
-  if (!form.name.trim()) {
-    errors.name = 'Full name is required';
-  }
-
-  const emailError = emailValidationError(form.email);
-  if (emailError) {
-    errors.email = emailError;
-  }
-
-  if (!form.phone.trim()) {
-    errors.phone = 'Phone is required';
-  }
-
-  if (!form.subject.trim()) {
-    errors.subject = 'Category is required';
-  }
-
-  if (!form.message.trim()) {
-    errors.message = 'Message is required';
-  }
-
-  return errors;
-};
-
 const Icon = ({ children }) => (
   <span className="contact-info-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -55,12 +29,24 @@ const Icon = ({ children }) => (
 );
 
 const Contact = () => {
+  const t = useTranslate();
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [emailSuggestion, setEmailSuggestion] = useState('');
   const [submitError, setSubmitError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  const validateForm = (current) => {
+    const errors = {};
+    if (!current.name.trim()) errors.name = t('public.contact.nameRequired');
+    const emailError = emailValidationError(current.email, t);
+    if (emailError) errors.email = emailError;
+    if (!current.phone.trim()) errors.phone = t('public.contact.phoneRequired');
+    if (!current.subject.trim()) errors.subject = t('public.contact.categoryRequired');
+    if (!current.message.trim()) errors.message = t('public.contact.messageRequired');
+    return errors;
+  };
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -109,7 +95,7 @@ const Contact = () => {
         turnstileToken: TEST_TURNSTILE_TOKEN,
       });
 
-      setSuccessMessage('Thank you! Your message has been sent. We will get back to you soon.');
+      setSuccessMessage(t('public.contact.success'));
       setForm(INITIAL_FORM);
       setFieldErrors({});
       setEmailSuggestion('');
@@ -124,9 +110,9 @@ const Contact = () => {
     <section className="contact">
       <div className="contact-container">
         <div className="contact-head">
-          <p className="contact-eyebrow">Contact</p>
-          <h1 className="contact-title">Get in touch</h1>
-          <p className="contact-sub">Have a question? Reach out and we’ll help you.</p>
+          <p className="contact-eyebrow">{t('public.contact.eyebrow')}</p>
+          <h1 className="contact-title">{t('public.contact.title')}</h1>
+          <p className="contact-sub">{t('public.contact.subtitle')}</p>
         </div>
 
         <div className="contact-grid">
@@ -134,16 +120,16 @@ const Contact = () => {
             <div className="contact-info-card">
               <Icon><path d="M12 21s-7-4.4-7-10a7 7 0 1 1 14 0c0 5.6-7 10-7 10z" /><circle cx="12" cy="11" r="2.5" /></Icon>
               <div className="contact-info-body">
-                <h2 className="contact-info-title">Address</h2>
-                <p className="contact-info-value">Zeenat Square, Liaquatabad, F.C. Area, Karachi, Pakistan</p>
-                <a className="contact-info-link" href={MAP_LINK} target="_blank" rel="noopener noreferrer">Open map</a>
+                <h2 className="contact-info-title">{t('public.contact.addressTitle')}</h2>
+                <p className="contact-info-value">{t('public.contact.addressValue')}</p>
+                <a className="contact-info-link" href={MAP_LINK} target="_blank" rel="noopener noreferrer">{t('public.contact.openMap')}</a>
               </div>
             </div>
 
             <div className="contact-info-card">
               <Icon><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9z" /></Icon>
               <div className="contact-info-body">
-                <h2 className="contact-info-title">Phone</h2>
+                <h2 className="contact-info-title">{t('public.contact.phoneTitle')}</h2>
                 <a className="contact-info-link" href="tel:03702062229">03702062229</a>
               </div>
             </div>
@@ -151,7 +137,7 @@ const Contact = () => {
             <div className="contact-info-card">
               <Icon><path d="M4 6h16v12H4z" /><path d="m22 6-10 7L2 6" /></Icon>
               <div className="contact-info-body">
-                <h2 className="contact-info-title">Email</h2>
+                <h2 className="contact-info-title">{t('public.contact.emailTitle')}</h2>
                 <a className="contact-info-link" href="mailto:institutearabicshariah@gmail.com">institutearabicshariah@gmail.com</a>
               </div>
             </div>
@@ -159,31 +145,31 @@ const Contact = () => {
             <div className="contact-info-card">
               <Icon><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" /></Icon>
               <div className="contact-info-body">
-                <h2 className="contact-info-title">WhatsApp</h2>
-                <a className="contact-info-link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                <h2 className="contact-info-title">{t('public.contact.whatsappTitle')}</h2>
+                <a className="contact-info-link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{t('public.contact.whatsappCta')}</a>
               </div>
             </div>
 
             <div className="contact-info-card">
               <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></Icon>
               <div className="contact-info-body">
-                <h2 className="contact-info-title">Office hours</h2>
-                <p className="contact-info-value">Mon-Sat 11 AM - 9 PM, Sunday closed</p>
+                <h2 className="contact-info-title">{t('public.contact.hoursTitle')}</h2>
+                <p className="contact-info-value">{t('public.contact.hoursValue')}</p>
               </div>
             </div>
           </div>
 
           <div className="contact-form-card">
-            <h2 className="contact-form-title">Send us a message</h2>
+            <h2 className="contact-form-title">{t('public.contact.formTitle')}</h2>
 
             {successMessage ? <Banner type="success">{successMessage}</Banner> : null}
             {submitError ? (
-              <Banner type="error">{submitError?.message || 'We could not send your message. Please try again.'}</Banner>
+              <Banner type="error">{t('public.contact.error')}</Banner>
             ) : null}
 
             <form className="contact-form-fields" onSubmit={handleSubmit} noValidate>
               <div className="contact-field">
-                <label className="contact-label" htmlFor="contact-name">Full name</label>
+                <label className="contact-label" htmlFor="contact-name">{t('public.contact.fullName')}</label>
                 <input
                   id="contact-name"
                   className="contact-input"
@@ -191,7 +177,7 @@ const Contact = () => {
                   name="name"
                   value={form.name}
                   onChange={updateField}
-                  placeholder="Your full name"
+                  placeholder={t('public.contact.fullNamePlaceholder')}
                   autoComplete="name"
                   aria-invalid={Boolean(fieldErrors.name)}
                 />
@@ -199,7 +185,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-field">
-                <label className="contact-label" htmlFor="contact-email">Email</label>
+                <label className="contact-label" htmlFor="contact-email">{t('public.contact.emailLabel')}</label>
                 <input
                   id="contact-email"
                   className="contact-input"
@@ -220,7 +206,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-field">
-                <label className="contact-label" htmlFor="contact-phone">Phone</label>
+                <label className="contact-label" htmlFor="contact-phone">{t('public.contact.phoneLabel')}</label>
                 <input
                   id="contact-phone"
                   className="contact-input"
@@ -236,7 +222,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-field">
-                <label className="contact-label" htmlFor="contact-subject">Category</label>
+                <label className="contact-label" htmlFor="contact-subject">{t('public.contact.categoryLabel')}</label>
                 <input
                   id="contact-subject"
                   className="contact-input"
@@ -244,28 +230,28 @@ const Contact = () => {
                   name="subject"
                   value={form.subject}
                   onChange={updateField}
-                  placeholder="e.g. Admission, Fees, Course"
+                  placeholder={t('public.contact.categoryPlaceholder')}
                   aria-invalid={Boolean(fieldErrors.subject)}
                 />
                 {fieldErrors.subject ? <p className="contact-error">{fieldErrors.subject}</p> : null}
               </div>
 
               <div className="contact-field">
-                <label className="contact-label" htmlFor="contact-message">Message</label>
+                <label className="contact-label" htmlFor="contact-message">{t('public.contact.messageLabel')}</label>
                 <textarea
                   id="contact-message"
                   className="contact-textarea"
                   name="message"
                   value={form.message}
                   onChange={updateField}
-                  placeholder="How can we help?"
+                  placeholder={t('public.contact.messagePlaceholder')}
                   aria-invalid={Boolean(fieldErrors.message)}
                 />
                 {fieldErrors.message ? <p className="contact-error">{fieldErrors.message}</p> : null}
               </div>
 
               <Button type="submit" variant="primary" className="contact-submit" disabled={loading}>
-                {loading ? 'Sending...' : 'Send message'}
+                {loading ? t('public.contact.sending') : t('public.contact.send')}
               </Button>
             </form>
           </div>

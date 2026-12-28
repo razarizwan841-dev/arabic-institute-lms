@@ -4,6 +4,7 @@ import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { useLanguageContext } from '../context/LanguageContext';
 import { PortalLanguageContextProvider, usePortalLanguageContext } from '../context/PortalLanguageContext';
+import { useTranslate } from '../hooks/useTranslate';
 import '../styles/aurora-glass.css';
 import './PublicLayout.css';
 
@@ -14,8 +15,6 @@ const isPortalPath = (pathname) =>
   PORTAL_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
 const WHATSAPP_NUMBER = '923702062229';
-const WHATSAPP_MESSAGE =
-  'Assalam-o-Alaikum! I would like to know more about admissions at the Arabic Language Institute.';
 
 const DirectionManager = ({ isPortal }) => {
   const publicLang = useLanguageContext()?.lang || 'en';
@@ -32,6 +31,7 @@ const DirectionManager = ({ isPortal }) => {
 };
 
 const LayoutContent = ({ isPortal }) => {
+  const t = useTranslate();
   const [showAdmissionHint, setShowAdmissionHint] = useState(() => {
     try {
       if (window.localStorage.getItem('lms.admissionHintSeen') === '1') return false;
@@ -44,13 +44,14 @@ const LayoutContent = ({ isPortal }) => {
 
   useEffect(() => {
     if (!showAdmissionHint) return undefined;
-    const t = setTimeout(() => setShowAdmissionHint(false), 3500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShowAdmissionHint(false), 3500);
+    return () => clearTimeout(timer);
   }, [showAdmissionHint]);
 
   // STEP NAV-DASH ? footer sirf public pages par; portal pages par nahi
   const showFooter = !isPortal;
   const showSideActions = !isPortal;
+  const whatsappMessage = t('public.layout.whatsappMessage');
 
   return (
     <div className={`public-shell${isPortal ? ' is-portal' : ''}`}>
@@ -61,17 +62,17 @@ const LayoutContent = ({ isPortal }) => {
       </main>
       {showFooter ? <Footer /> : null}
       {showSideActions ? (
-        <div className="public-side-actions" aria-label="Quick actions">
-          <Link className={`public-side-action public-side-action--admission${showAdmissionHint ? ' is-hint' : ''}`} to="/admission" aria-label="Admission">
+        <div className="public-side-actions" aria-label={t('public.layout.quickActions')}>
+          <Link className={`public-side-action public-side-action--admission${showAdmissionHint ? ' is-hint' : ''}`} to="/admission" aria-label={t('public.layout.admission')}>
             <span className="public-side-action-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 20h9" />
                 <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
               </svg>
             </span>
-            <span className="public-side-action-label">Admission</span>
+            <span className="public-side-action-label">{t('public.layout.admission')}</span>
           </Link>
-          <a className="public-side-action public-side-action--call" href="tel:03702062229" aria-label="Call">
+          <a className="public-side-action public-side-action--call" href="tel:03702062229" aria-label={t('public.layout.call')}>
             <span className="public-side-action-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z" />
@@ -80,10 +81,10 @@ const LayoutContent = ({ isPortal }) => {
           </a>
           <a
             className="public-side-action public-side-action--wa"
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`}
             target="_blank"
             rel="noreferrer"
-            aria-label="WhatsApp"
+            aria-label={t('public.layout.whatsapp')}
           >
             <span className="public-side-action-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor">

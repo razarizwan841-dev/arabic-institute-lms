@@ -395,507 +395,1452 @@
   },
   "about.eyebrow": {
     "en": "About us",
-    "ur": "????? ???? ???",
-    "ar": "?? ???"
+    "ur": "ہمارے بارے میں",
+    "ar": "من نحن"
   },
   "about.instituteName": {
     "en": "Arabic Language & Islamic Shariah Institute",
-    "ur": "???? ??? ?????? ??????? ????? ????",
-    "ar": "???? ????? ??????? ???????? ?????????"
+    "ur": "عربی زبان و اسلامی شریعہ انسٹی ٹیوٹ",
+    "ar": "معهد اللغة العربية والشريعة الإسلامية"
   },
   "about.tagline": {
     "en": "Making Arabic accessible and bringing Islamic understanding closer to everyone.",
-    "ur": "???? ???? ?? ??? ??? ?????? ????? ?? ?? ??? ?? ???? ??????",
-    "ar": "????? ????? ??????? ?????? ????? ???????? ?? ??????."
+    "ur": "عربی زبان کو سب کے لیے قابلِ رسائی بنانا اور اسلامی فہم کو ہر ایک کے قریب لانا۔",
+    "ar": "جعل اللغة العربية في متناول الجميع وتقريب الفهم الإسلامي من كل شخص."
   },
   "about.founderTitle": {
     "en": "Founder",
-    "ur": "????",
-    "ar": "??????"
+    "ur": "بانی",
+    "ar": "المؤسس"
   },
   "about.founderName": {
     "en": "Muhammad Irfan Shami",
-    "ur": "???? ????? ????",
-    "ar": "???? ????? ??????"
+    "ur": "محمد عرفان شامی",
+    "ar": "محمد عرفان شامي"
   },
   "about.founderBio1": {
     "en": "Engaged in learning and teaching Islamic sciences since a young age, with Dars-e-Nizami and specialization in Fiqh (Takhassus fil Fiqh).",
-    "ur": "?? ???? ?? ????? ??????? ?? ????? ?????? ??? ?????? ???? ????? ??? ???? ?? ????? ???? ????",
-    "ar": "????? ?????? ?????? ????????? ???????? ??? ?????? ?? ????? ??? ????? ???????? ?? ?????."
+    "ur": "وہ کراچی کے ممتاز اسلامی ادارے جامعہ دارالعلوم سے فارغ التحصیل عالمِ دین ہیں۔",
+    "ar": "هو عالم دين تخرّج من جامعة دار العلوم، المؤسسة الإسلامية المرموقة في كراتشي."
   },
   "about.founderBio2": {
     "en": "Spent about 5 years in Syria (Damascus) studying at Al-Fatah Islamic Institute (now Jamia Biladush Sham), completing a specialization course in Arabic and Islamic Shariah.",
-    "ur": "??? (????) ??? ??????? 5 ??? ????? ???? ??? ????? ?????? ????? ???? (?????? ??? ????? ???? ?????) ???? ???? ???? ??? ?????? ????? ?? ???? ???? ????",
-    "ar": "???? ?? ????? (????) ????? 5 ????? ??????? ?? ???? ????? ???????? (????? ??????: ????? ???? ?????)? ????? ???? ???? ??????? ?? ????? ??????? ???????? ?????????."
+    "ur": "انہوں نے دینی (عالمی) اور عصری تعلیم 5 سالہ بیچلر آف آرٹس بھی مکمل کی ہے، اس کے علاوہ انفارمیشن ٹیکنالوجی (سافٹ ویئر اور ہارڈ ویئر ڈیولپمنٹ) کی مہارت بھی رکھتے ہیں۔",
+    "ar": "أكمل التعليم الديني (عالمي) إضافة إلى التعليم العصري وحصل على بكالوريوس الآداب لمدة 5 سنوات، كما يمتلك مهارة في تكنولوجيا المعلومات (تطوير البرمجيات والعتاد)."
   },
   "about.founderBio3": {
     "en": "Teaching Arabic and Islamic sciences since before going to Syria.",
-    "ur": "??? ???? ?? ???? ?? ?? ???? ??? ????? ??????? ?? ????? ?? ??? ????",
-    "ar": "????? ????? ??????? ??????? ????????? ??? ?? ??? ????? ??? ?????."
+    "ur": "انہوں نے لاہور کی مشہور درسگاہ عیدگاہ میں علامہ خالد محمود صاحب کے زیرِ سایہ بھی تعلیم حاصل کی۔",
+    "ar": "تلقّى التعليم أيضًا في مدرسة عيدكاه الشهيرة في لاهور تحت إشراف العلامة خالد محمود."
   },
   "about.founderBio4": {
     "en": "Teaching Arabic for more than 25 years.",
-    "ur": "25 ?? ???? ??? ?? ???? ???? ??? ????",
-    "ar": "????? ????? ??????? ??? ???? ?? 25 ?????."
+    "ur": "25 سال سے زیادہ کا تدریسی تجربہ رکھتے ہیں۔",
+    "ar": "يمتلك خبرة تدريسية تزيد على 25 عامًا."
   },
   "about.missionTitle": {
     "en": "Our mission",
-    "ur": "????? ???",
-    "ar": "???????"
+    "ur": "ہمارا مشن",
+    "ar": "رسالتنا"
   },
   "about.missionText": {
     "en": "To make the Arabic language common, especially in non-Arab countries, and to promote Islamic thought and understanding.",
-    "ur": "???? ???? ?? ??? ????? ??? ??? ?? ??? ??? (????) ????? ???? ??? ?????? ????? ?? ???? ?????",
-    "ar": "????? ????? ???????? ??? ???? ?? ?????? ??? ???????? ?????? ????? ???????? ?????."
+    "ur": "عربی زبان کی اہمیت اس کی خوبصورتی میں ہے، نہ کہ مشکل ہونے میں، اور ہم ہر ایک کو (خاص طور پر غیر عرب طلبہ کو) یہ خوبصورتی سکھانے کے لیے پرعزم ہیں۔",
+    "ar": "تكمن أهمية اللغة العربية في جمالها لا في صعوبتها، ونحن ملتزمون بتعليم هذا الجمال للجميع، ولا سيما الطلاب غير الناطقين بالعربية."
   },
   "about.methodTitle": {
     "en": "Teaching method",
-    "ur": "?????? ?????",
-    "ar": "???? ???????"
+    "ur": "ہمارا طریقۂ تدریس",
+    "ar": "منهجنا التعليمي"
   },
   "about.methodBooks": {
     "en": "Books",
-    "ur": "??????",
-    "ar": "?????"
+    "ur": "کتابیں",
+    "ar": "الكتب"
   },
   "about.methodBooksDesc": {
     "en": "Structured learning through authentic books and curriculum.",
-    "ur": "????? ?????? ??? ???? ???? ?? ????? ???????",
-    "ar": "????? ????? ?? ???? ??? ?????? ????? ????."
+    "ur": "قدیم کلاسیکی اور جدید دونوں طرح کی کتابیں پڑھائی جاتی ہیں۔",
+    "ar": "نُدرّس الكتب الكلاسيكية القديمة والحديثة على حد سواء."
   },
   "about.methodMultimedia": {
     "en": "Multimedia screens",
-    "ur": "???? ????? ???????",
-    "ar": "????? ??????? ????????"
+    "ur": "جدید ملٹی میڈیا طریقہ",
+    "ar": "أسلوب الوسائط المتعددة الحديث"
   },
   "about.methodMultimediaDesc": {
     "en": "Visual lessons using screens and multimedia in class.",
-    "ur": "???? ??? ??????? ??? ???? ????? ?? ????? ???? ??????",
-    "ar": "???? ????? ???????? ??????? ???????? ???????? ???? ????."
+    "ur": "تصاویر اور سلائیڈز کے ذریعے سبق کو مؤثر بنایا جاتا ہے۔",
+    "ar": "نجعل الدرس أكثر فاعلية من خلال الصور والشرائح."
   },
   "about.methodVideos": {
     "en": "Arabic videos",
-    "ur": "????? ???? ??????",
-    "ar": "????? ????? ?????"
+    "ur": "مختلف لہجوں کی ویڈیوز",
+    "ar": "مقاطع بلهجات مختلفة"
   },
   "about.methodVideosDesc": {
     "en": "A variety of Arabic videos to build listening and understanding.",
-    "ur": "???? ??? ?????? ?? ?????? ?????? ?? ??? ????? ???? ???????",
-    "ar": "????? ????? ?????? ?????? ????? ???????? ??????."
+    "ur": "ہر سبق کو مختلف ممالک کے مقامی لہجوں کی ویڈیوز سے سمجھایا جاتا ہے۔",
+    "ar": "نشرح كل درس بمقاطع فيديو بلهجات محلية من بلدان مختلفة."
   },
   "about.methodAccents": {
     "en": "Different Arabic accents",
-    "ur": "????? ???? ????",
-    "ar": "????? ????? ??????"
+    "ur": "مختلف عربی لہجے",
+    "ar": "لهجات عربية متنوعة"
   },
   "about.methodAccentsDesc": {
     "en": "Exposure to different Arabic dialects and accents to make conversation easier.",
-    "ur": "????? ???? ????? ??? ???? ?? ????? ???? ????? ???? ???",
-    "ar": "??????? ??? ????? ????? ?????? ?????? ????????."
+    "ur": "مصری، شامی، حجازي اور جدید عرب لہجے بھی سکھائے جاتے ہیں۔",
+    "ar": "نُدرّس أيضًا اللهجة المصرية والشامية والحجازية والعربية الحديثة."
   },
   "about.methodResources": {
     "en": "Modern resources",
-    "ur": "???? ?????",
-    "ar": "????? ?????"
+    "ur": "آن لائن وسائل",
+    "ar": "موارد عبر الإنترنت"
   },
   "about.methodResourcesDesc": {
     "en": "Up-to-date resources such as newspapers and current materials.",
-    "ur": "???? ????? ???? ??????? ??? ?????? ?????",
-    "ar": "????? ?????? ??? ????? ??????? ???????."
+    "ur": "مفید ویب سائٹس اور موبائل ایپس کا تعارف۔",
+    "ar": "التعريف بالمواقع الإلكترونية والتطبيقات المفيدة."
   },
   "about.methodScholars": {
     "en": "Arab scholars' classes",
-    "ur": "??? ????? ?? ?????",
-    "ar": "???? ?????? ???"
+    "ur": "بڑے علما کی تقریریں",
+    "ar": "خطب كبار العلماء"
   },
   "about.methodScholarsDesc": {
     "en": "At advanced levels, classes and lessons from Arab scholars.",
-    "ur": "????? ????? ??? ??? ????? ?? ????? ??? ??????",
-    "ar": "?? ????????? ????????? ???? ???????? ?????? ???."
+    "ur": "عربی خطباء اور بڑے علما کی تقریریں بھی سنائی جاتی ہیں۔",
+    "ar": "نستمع أيضًا إلى خطب الخطباء والعلماء الكبار بالعربية."
   },
   "about.methodFocus": {
     "en": "Conversation first",
-    "ur": "??? ???? ??????",
-    "ar": "??????? ??? ????????"
+    "ur": "اصل مقصدِ تعلیم",
+    "ar": "التركيز الحقيقي للتعليم"
   },
   "about.methodFocusDesc": {
     "en": "The main focus is conversation, with grammar taught as needed.",
-    "ur": "??? ???? ?????? ?? ??? ????? ????? ?? ????? ?????? ???? ???",
-    "ar": "??????? ??????? ??? ????????? ?? ????? ??????? ??? ??????."
+    "ur": "صرف قواعد نہیں بلکہ طلبہ کی زبان اور اظہار کو بہتر بنانا اصل ہدف ہے۔",
+    "ar": "الهدف الحقيقي ليس القواعد فحسب، بل تحسين لغة الطلاب وقدرتهم على التعبير."
   },
   "about.messageTitle": {
     "en": "Founder's message",
-    "ur": "???? ?? ?????",
-    "ar": "????? ??????"
+    "ur": "ہمارا پیغام",
+    "ar": "رسالتنا إليكم"
   },
   "about.messageText": {
     "en": "Come towards Arabic and learn it well, so you may understand the Quran and Hadith, and spread this understanding across the world.",
-    "ur": "??? ???? ?? ??? ????? ???? ????? ??? ?????? ???? ???? ??? ???? ?? ??? ???? ??? ??? ?? ??? ?? ???? ??? ??? ??? ?????",
-    "ar": "?????? ??? ????? ??????? ????????? ??????? ?????? ??? ?????? ???????? ??????? ??? ????? ?? ????? ??????."
+    "ur": "آئیے عربی کو صرف موضوع نہیں بلکہ اپنی زندگی کا حصہ بنائیں۔ قرآن، حدیث اور دنیا کی اسلامی و علمی وراثت کو براہِ راست سمجھیں۔",
+    "ar": "لنجعل العربية جزءًا من حياتنا لا مجرد مادة دراسية. لنفهم القرآن والحديث والتراث الإسلامي والعلمي للعالم فهمًا مباشرًا."
   },
   "about.whyTitle": {
     "en": "Why choose us",
-    "ur": "???? ???? ????",
-    "ar": "????? ???????"
+    "ur": "ہمیں کیوں چنیں؟",
+    "ar": "لماذا تختارنا؟"
   },
   "about.why1": {
     "en": "Over 20 years dedicated to teaching Arabic and Islamic studies.",
-    "ur": "20 ?? ???? ??? ?? ?? ??? ?? ??? ????",
-    "ar": "???? ?? 20 ????? ?? ??????? ?? ??? ??????."
+    "ur": "20 سال سے زیادہ کا عملی تدریسی تجربہ۔",
+    "ar": "خبرة تدريسية عملية تزيد على 20 عامًا."
   },
   "about.why2": {
     "en": "Lived and studied in Syria and traveled across Arab countries, gaining real experience of spoken Arabic from different regions.",
-    "ur": "??? ??? ????? ????? ??? ????? ??? ????? ?? ???? ?? ?? ????? ?????? ?? ??? ??? ?? ???? ?? ???? ????? ???? ????",
-    "ar": "??????? ???????? ?? ????? ?????? ??? ???? ????? ??????? ??? ???? ???? ????? ?? ??????? ??????? ?????? ??????."
+    "ur": "دینی اور عصری تعلیم کا امتزاج، جو طلبہ کو دونوں میدانوں میں مضبوط بناتا ہے۔",
+    "ar": "مزيج من التعليم الديني والعصري يُقوي الطلاب في كلا المجالين."
   },
   "about.why3": {
     "en": "Not just grammar ? we teach Arabic in the dialect you need, with grammar when it serves your goal.",
-    "ur": "??? ????? ????? ???? ???? ??? ?? ????? ?? ????? ???? ???? ??? ?????? ???? ????? ??? ????? ???",
-    "ar": "??? ??????? ???? ?? ????? ??????? ??????? ???? ??????? ??????? ?? ??????? ??? ??????."
+    "ur": "ہر طالب علم کی سطح اور ضرورت کے مطابق رہنمائی، چاہے وہ مبتدی ہو یا اعلیٰ سطح کا۔",
+    "ar": "إرشاد يناسب مستوى كل طالب واحتياجاته، سواء كان مبتدئًا أو متقدمًا."
   },
   "about.studentsTitle": {
     "en": "Our students",
-    "ur": "????? ????",
-    "ar": "??????"
+    "ur": "ہمارے طلبہ",
+    "ar": "طلابنا"
   },
   "about.studentsIntro": {
     "en": "Students from every background and age learn with us.",
-    "ur": "?? ???? ??? ??? ?? ??? ?? ?? ?????? ????",
-    "ar": "????? ???? ???? ?? ????? ???????? ????????."
+    "ur": "ہر عمر اور طبقے کے طلبہ یہاں پڑھتے ہیں۔",
+    "ar": "يدرس لدينا طلاب من مختلف الأعمار والخلفيات."
   },
   "about.studentBeginners": {
     "en": "Complete beginners",
-    "ur": "????? ??????? ????",
-    "ar": "??????? ??????"
+    "ur": "ابتدائی طلبہ",
+    "ar": "المبتدئون"
   },
   "about.studentMasters": {
     "en": "University Master's students",
-    "ur": "????????? ?? ?????? ????",
-    "ar": "???? ?????????"
+    "ur": "ماسٹرز کے طلبہ",
+    "ar": "طلاب الماجستير"
   },
   "about.studentPhd": {
     "en": "PhD scholars",
-    "ur": "?? ??? ?? ???????",
-    "ar": "????? ?????????"
+    "ur": "پی ایچ ڈی اسکالرز",
+    "ar": "باحثو الدكتوراه"
   },
   "about.studentBusiness": {
     "en": "Businessmen",
-    "ur": "???????? ?????",
-    "ar": "???? ???????"
+    "ur": "کاروباری لوگ",
+    "ar": "رجال الأعمال"
   },
   "about.studentChildren": {
     "en": "Children",
-    "ur": "???",
-    "ar": "???????"
+    "ur": "بچے",
+    "ar": "الأطفال"
   },
   "about.studentYouthElders": {
     "en": "Youth and elders",
-    "ur": "???? ??? ????",
-    "ar": "?????? ????? ????"
+    "ur": "نوجوان اور بزرگ",
+    "ar": "الشباب وكبار السن"
   },
   "about.studentAll": {
     "en": "People from every walk of life",
-    "ur": "?? ???? ?? ???",
-    "ar": "?? ????? ???? ???????"
+    "ur": "ہر وہ شخص جو سیکھنا چاہے",
+    "ar": "كل من يريد أن يتعلم"
   },
   "about.experienceTitle": {
     "en": "Founder's teaching experience",
-    "ur": "???? ?? ?????? ?????",
-    "ar": "?????? ????????? ??????"
+    "ur": "ہمارا تدریسی تجربہ",
+    "ar": "خبرتنا التدريسية"
   },
   "about.expKarachi": {
     "en": "Teaching responsibilities in the Department of Islamic Learning, University of Karachi.",
-    "ur": "????? ????? ?? ???? ?????? ????? ??? ?????? ??????",
-    "ar": "???? ??????? ?? ??? ?????? ???????? ?????? ??????."
+    "ur": "کراچی بورڈ کے ممتاز تعلیمی ادارے (الشفاء کیمپس)۔",
+    "ar": "مؤسسة تعليمية متميزة تابعة لمجلس كراتشي (حرم الشفاء)."
   },
   "about.expBahria": {
     "en": "Bahria University.",
-    "ur": "????? ??????????",
-    "ar": "????? ?????."
+    "ur": "بحریہ یونیورسٹی۔",
+    "ar": "جامعة بحرية."
   },
   "about.expSindh": {
     "en": "Sindh Madressatul Islam University.",
-    "ur": "???? ????? ??????? ??????????",
-    "ar": "????? ??? ????? ???????."
+    "ur": "سندھ مسلم لا کالج۔",
+    "ar": "كلية سند مسلم للحقوق."
   },
   "about.expCollege": {
     "en": "Arabic/Islamic courses at [COLLEGE NAME CONFIRM: \"Hackeys college\"] and other colleges.",
-    "ur": "[COLLEGE NAME CONFIRM: \"Hackeys college\"] ??? ???? ?????? ??? ????/?????? ??????",
-    "ar": "????? ?? ??????? ??????? ????????? ?? [COLLEGE NAME CONFIRM: \"Hackeys college\"] ?????? ????."
+    "ur": "[COLLEGE NAME CONFIRM: \"Hackeys college\"] اور دیگر کالجوں میں عربی/اسلامی کورسز۔",
+    "ar": "دورات في العربية والعلوم الإسلامية في [COLLEGE NAME CONFIRM: \"Hackeys college\"] وكليات أخرى."
   },
   "home.heroTitle": {
     "en": "Learn Arabic. Understand the Quran & Hadith.",
-    "ur": "???? ??????? ???? ? ???? ???????",
-    "ar": "????? ???????. ????? ?????? ???????."
+    "ur": "عربی آسان بنائیں۔ اپنا علمی سفر شروع کریں۔",
+    "ar": "اجعل العربية سهلة. ابدأ رحلتك العلمية."
   },
   "home.heroSub": {
     "en": "Structured live classes with expert teachers, from beginner to advanced.",
-    "ur": "???? ?????? ?? ???? ???? ????? ?????? ??????? ?? ????? ??? ???",
-    "ar": "???? ?????? ?????? ?? ?????? ?????? ?? ??????? ??????? ??? ???????."
+    "ur": "ماہر اساتذہ کے ساتھ آن لائن عربی، شریعہ اور اسلامی علوم سیکھیں۔",
+    "ar": "تعلّم العربية والشريعة والعلوم الإسلامية عبر الإنترنت مع معلمين خبراء."
   },
   "home.chipYears": {
     "en": "20+ years",
-    "ur": "20+ ???",
-    "ar": "+20 ?????"
+    "ur": "20+ سال",
+    "ar": "+20 سنة"
   },
   "home.chipLive": {
     "en": "Online live classes",
-    "ur": "?? ???? ????? ?????",
-    "ar": "???? ?????? ??? ????????"
+    "ur": "آن لائن لائیو کلاسز",
+    "ar": "دروس مباشرة عبر الإنترنت"
   },
   "home.chipLevels": {
     "en": "Level-wise",
-    "ur": "??? ?? ?????",
-    "ar": "??? ???????"
+    "ur": "سطح بہ سطح",
+    "ar": "مستوى بمستوى"
   },
   "home.whyTitle": {
     "en": "Why students choose us",
-    "ur": "???? ???? ???? ???? ???",
-    "ar": "????? ??????? ??????"
+    "ur": "طالب علم ہمیں کیوں چنتے ہیں",
+    "ar": "لماذا يختارنا الطلاب"
   },
   "home.whyTeachersTitle": {
     "en": "Expert teachers",
-    "ur": "???? ??????",
-    "ar": "?????? ?????"
+    "ur": "ماہر اساتذہ",
+    "ar": "معلمون خبراء"
   },
   "home.whyTeachersDesc": {
     "en": "Qualified teachers with clear guidance and regular feedback.",
-    "ur": "???? ??????? ???? ??????? ??? ??????? ?????? ?? ?????",
-    "ar": "?????? ?????? ?? ????? ???? ??????? ??????."
+    "ur": "قابلِ اعتماد اور تجربہ کار اساتذہ سے سیکھیں۔",
+    "ar": "تعلّم على أيدي معلمين موثوقين وذوي خبرة."
   },
   "home.whyOnlineTitle": {
     "en": "Online live classes",
-    "ur": "?? ???? ????? ?????",
-    "ar": "???? ?????? ??? ????????"
+    "ur": "آن لائن لائیو کلاسز",
+    "ar": "دروس مباشرة عبر الإنترنت"
   },
   "home.whyOnlineDesc": {
     "en": "Join classes from home with a simple, stable learning routine.",
-    "ur": "??? ?? ???? ??? ????? routine ?? ???? ????? ??? ???? ????",
-    "ar": "???? ??? ?????? ?? ?????? ?????? ????? ???? ??????."
+    "ur": "کہیں سے بھی گھر بیٹھے سبق میں شامل ہوں۔",
+    "ar": "انضم إلى الدرس من أي مكان وأنت في بيتك."
   },
   "home.whyLevelTitle": {
     "en": "Level-wise courses",
-    "ur": "??? ?? ????? ?????",
-    "ar": "????? ??? ???????"
+    "ur": "سطح کے مطابق تعلیم",
+    "ar": "تعليم حسب المستوى"
   },
   "home.whyLevelDesc": {
     "en": "Step-by-step levels so every student learns at the right pace.",
-    "ur": "????? ??? ????? ???? ?? ???? ??? ???? ????? ?? ??????",
-    "ar": "??????? ?????? ?????? ?? ???? ???????? ???????? ??."
+    "ur": "ابتدائی سے اعلیٰ سطح تک صاف اور منظم راستہ۔",
+    "ar": "مسار واضح ومنظم من المستوى المبتدئ إلى المتقدم."
   },
   "home.whySupportTitle": {
     "en": "Personal support",
-    "ur": "???? ????",
-    "ar": "??? ????"
+    "ur": "ذاتی رہنمائی",
+    "ar": "إرشاد شخصي"
   },
   "home.whySupportDesc": {
     "en": "Batches, progress tracking, and support for students and parents.",
-    "ur": "????? ??? ??? ?? ??????? ??? ???? ? ?????? ?? ??? ???????",
-    "ar": "?????? ??????? ??????? ???? ?????? ??????? ??????."
+    "ur": "چھوٹے گروپس اور سوالات کے لیے واضح رہنمائی۔",
+    "ar": "مجموعات صغيرة وإرشاد واضح للأسئلة."
   },
   "home.coursesTitle": {
     "en": "Courses for every level",
-    "ur": "?? ??? ?? ??? ?????",
-    "ar": "????? ??? ?????"
+    "ur": "اپنی سطح کا کورس منتخب کریں",
+    "ar": "اختر دورة مستواك"
   },
   "home.viewAll": {
     "en": "View all",
-    "ur": "?? ??????",
-    "ar": "??? ????"
+    "ur": "سب دیکھیں",
+    "ar": "عرض الكل"
   },
   "home.level.beginner": {
     "en": "Beginner",
-    "ur": "???????",
-    "ar": "?????"
+    "ur": "ابتدائی",
+    "ar": "مبتدئ"
   },
   "home.level.intermediate": {
     "en": "Intermediate",
-    "ur": "???????",
-    "ar": "?????"
+    "ur": "درمیانہ",
+    "ar": "متوسط"
   },
   "home.level.advanced": {
     "en": "Advanced",
-    "ur": "?????",
-    "ar": "?????"
+    "ur": "اعلیٰ",
+    "ar": "متقدم"
   },
   "home.level.special": {
     "en": "Special Program",
-    "ur": "????? ???????",
-    "ar": "?????? ???"
+    "ur": "خصوصی کورسز",
+    "ar": "دورات خاصة"
   },
   "home.levelLabel": {
     "en": "level",
-    "ur": "???",
-    "ar": "?????"
+    "ur": "سطح",
+    "ar": "المستوى"
   },
   "home.beginnerDesc": {
     "en": "Quran reading basics, Arabic letters, and daily practice.",
-    "ur": "???? ????? ?? ????????? ???? ????? ??? ?????? ????",
-    "ar": "??????? ????? ??????? ?????? ???????? ????????? ???????."
+    "ur": "عربی زبان کی بنیادیں، بنیادی قواعد اور روزمرہ الفاظ۔",
+    "ar": "أساسيات اللغة العربية والقواعد الأساسية والمفردات اليومية."
   },
   "home.intermediateDesc": {
     "en": "Grammar, vocabulary, and guided Quran understanding.",
-    "ur": "?????? ????? ?????? ??? ???? ???? ?? ????????",
-    "ar": "???????? ?????????? ???? ?????? ??????."
+    "ur": "گرامر، جملہ سازی اور روانی سے اظہار۔",
+    "ar": "القواعد وبناء الجمل والتعبير بطلاقة."
   },
   "home.advancedDesc": {
     "en": "Deeper Arabic study with structured lessons and revision.",
-    "ur": "???? ????? ??? ?????? ?? ???? ???? ?? ???? ??????",
-    "ar": "????? ???? ??????? ?? ???? ?????? ???????."
+    "ur": "گہری سمجھ، تفصیلی مطالعہ اور اعلیٰ مہارت۔",
+    "ar": "فهم عميق ودراسة تفصيلية ومهارة متقدمة."
   },
   "home.specialDesc": {
     "en": "Focused track for selected students and goals.",
-    "ur": "????? ???? ??? ????? ?? ??? ????? ??????",
-    "ar": "???? ????? ????? ?????? ?????."
+    "ur": "منتخب موضوعات اور مہارت پر مبنی کورسز۔",
+    "ar": "دورات مختارة قائمة على الموضوعات والمهارات."
   },
   "home.founderTitle": {
     "en": "Learn from the founder",
-    "ur": "???? ?? ??????",
-    "ar": "????? ??? ?? ??????"
+    "ur": "بانی کا تعارف",
+    "ar": "تعرّف على المؤسس"
   },
   "home.founderLine": {
     "en": "25+ years teaching Arabic & Islamic sciences.",
-    "ur": "25+ ??? ?? ???? ??? ????? ??????? ?? ??????",
-    "ar": "???? ?? 25 ????? ?? ????? ??????? ??????? ?????????."
+    "ur": "25+ سال کا تدریسی تجربہ رکھنے والے ماہر عربی استاد۔",
+    "ar": "أستاذ عربي خبير يمتلك أكثر من 25 عامًا من الخبرة التدريسية."
   },
   "home.readMore": {
     "en": "Read more",
-    "ur": "???? ?????",
-    "ar": "???? ??????"
+    "ur": "مزید پڑھیں",
+    "ar": "اقرأ المزيد"
   },
   "home.reviewsTitle": {
     "en": "What students say",
-    "ur": "???? ??? ???? ???",
-    "ar": "???? ???? ??????"
+    "ur": "طلبہ کیا کہتے ہیں",
+    "ar": "ماذا يقول طلابنا"
   },
   "home.review1": {
     "en": "Classes are clear and the teachers are very supportive.",
-    "ur": "????? ???? ??? ??? ?????? ??? ????? ????",
-    "ar": "?????? ????? ????????? ?????? ????."
+    "ur": "کلاسز واضح اور منظم ہیں، بہت فائدہ ہوا۔",
+    "ar": "الدروس واضحة ومنظمة، وقد استفدت كثيرًا."
   },
   "home.review2": {
     "en": "I improved my Quran reading with regular practice and feedback.",
-    "ur": "??????? ??? ??? ?????? ?? ???? ???? ????? ???? ?????",
-    "ar": "?????? ?????? ?????? ????????? ???????? ?????????."
+    "ur": "اساتذہ بہت صابر ہیں اور سبق آسان بنا دیتے ہیں۔",
+    "ar": "المعلمون صبورون جدًا ويجعلون الدرس سهلًا."
   },
   "home.review3": {
     "en": "The schedule is easy to follow and the lessons are well organized.",
-    "ur": "????? ?? ??? ???? ?? ??? ????? ???? ??? ???? ????",
-    "ar": "?????? ??? ???????? ??????? ????? ?????."
+    "ur": "آن لائن ہونے کے باوجود سبق سمجھ آتے ہیں۔",
+    "ar": "رغم أنها عبر الإنترنت، الدروس مفهومة جيدًا."
   },
   "home.ctaTitle": {
     "en": "Start your Arabic journey today",
-    "ur": "?? ?? ???? ???? ??? ???? ????",
-    "ar": "???? ????? ?? ??????? ?????"
+    "ur": "آج ہی اپنا سفر شروع کریں",
+    "ar": "ابدأ رحلتك اليوم"
   },
   "home.ctaText": {
     "en": "Take the first step and join a level that fits you.",
-    "ur": "???? ??? ??????? ??? ???? ????? ??? ??? ???? ????",
-    "ar": "???? ?????? ?????? ????? ??? ??????? ??????? ??."
+    "ur": "داخلہ لیں اور عربی و اسلامی علوم سیکھنا شروع کریں۔",
+    "ar": "سجّل وابدأ تعلم العربية والعلوم الإسلامية."
   },
   "home.call": {
     "en": "Call",
-    "ur": "???",
-    "ar": "?????"
+    "ur": "کال کریں",
+    "ar": "اتصل"
   },
   "home.upcomingTitle": {
     "en": "Upcoming batches",
-    "ur": "??? ???? ????",
-    "ar": "??????? ???????"
+    "ur": "آنے والے بیچز",
+    "ar": "الدفعات القادمة"
   },
   "home.starts": {
     "en": "Starts",
-    "ur": "????",
-    "ar": "????"
+    "ur": "شروع",
+    "ar": "يبدأ"
   },
   "home.seats": {
     "en": "Seats",
-    "ur": "??????",
-    "ar": "???????"
+    "ur": "نشستیں",
+    "ar": "المقاعد"
   },
   "home.apply": {
     "en": "Apply",
-    "ur": "??????? ???",
-    "ar": "????"
+    "ur": "درخواست دیں",
+    "ar": "قدّم"
   },
   "home.limited": {
     "en": "Limited",
-    "ur": "?????",
-    "ar": "??????"
+    "ur": "محدود",
+    "ar": "محدودة"
   },
   "about.method1Title": {
     "en": "Books & screens",
-    "ur": "?????? ??? ???????",
-    "ar": "??? ??????"
+    "ur": "کتابیں اور ملٹی میڈیا",
+    "ar": "الكتب والوسائط المتعددة"
   },
   "about.method1Line": {
     "en": "Books and multimedia in class.",
-    "ur": "???? ??? ?????? ??? ???? ??????",
-    "ar": "??? ?????? ?????? ?? ????."
+    "ur": "کتب اور جدید طریقے سے تدریس۔",
+    "ar": "تدريس بالكتب والأساليب الحديثة."
   },
   "about.method2Title": {
     "en": "Videos & accents",
-    "ur": "?????? ??? ????",
-    "ar": "????? ??????"
+    "ur": "مقامی اور حقیقی",
+    "ar": "محلي وواقعي"
   },
   "about.method2Line": {
     "en": "Real Arabic videos and dialects.",
-    "ur": "????? ???? ?????? ??? ?????",
-    "ar": "???????? ????? ?????? ??????."
+    "ur": "مختلف لہجوں کی ویڈیوز اور گفتگو۔",
+    "ar": "مقاطع محادثة بلهجات مختلفة."
   },
   "about.method3Title": {
     "en": "Modern & scholarly",
-    "ur": "???? ??? ????",
-    "ar": "???? ?????"
+    "ur": "وسائل اور علماء",
+    "ar": "الموارد والعلماء"
   },
   "about.method3Line": {
     "en": "Newspapers, resources, scholar classes.",
-    "ur": "???????? ?????? ????? ?? ??????",
-    "ar": "??? ?????? ????? ???????."
+    "ur": "آن لائن ذرائع اور خطبائے کرام۔",
+    "ar": "مصادر عبر الإنترنت وخطب العلماء."
   },
   "about.method4Title": {
     "en": "Conversation first",
-    "ur": "???? ??????",
-    "ar": "???????? ?????"
+    "ur": "مکالمے پر توجہ",
+    "ar": "التركيز على المحادثة"
   },
   "about.method4Line": {
     "en": "Speaking focus, grammar as needed.",
-    "ur": "?????? ?? ????? ????? ????? ???",
-    "ar": "????? ??? ??????? ???????? ??? ??????."
+    "ur": "روزمرہ گفتگو اور عملی اظہار پر زور۔",
+    "ar": "التركيز على المحادثة اليومية والتعبير العملي."
   },
   "about.showMore": {
     "en": "Show more",
-    "ur": "???? ???????",
-    "ar": "??? ??????"
+    "ur": "مزید دکھائیں",
+    "ar": "عرض المزيد"
   },
   "about.showLess": {
     "en": "Show less",
-    "ur": "?? ???????",
-    "ar": "??? ???"
+    "ur": "کم دکھائیں",
+    "ar": "عرض أقل"
   },
   "about.altFounder": {
     "en": "Muhammad Irfan Shami, founder",
-    "ur": "???? ????? ????? ????",
-    "ar": "???? ????? ??????? ??????"
+    "ur": "محمد عرفان شامی، بانی",
+    "ar": "محمد عرفان شامي، المؤسس"
   },
   "about.altMission": {
     "en": "Mosque interior",
-    "ur": "???? ?? ??????? ????",
-    "ar": "???? ??????"
+    "ur": "مسجد کا اندرونی منظر",
+    "ar": "منظر داخلي للمسجد"
   },
   "about.altMethod": {
     "en": "Holy Quran",
-    "ur": "????? ???",
-    "ar": "?????? ??????"
+    "ur": "قرآن مجید",
+    "ar": "المصحف الشريف"
   },
   "home.altHero": {
     "en": "Mosque",
-    "ur": "????",
-    "ar": "????"
+    "ur": "مسجد",
+    "ar": "مسجد"
   },
   "home.altCta": {
     "en": "Holy Quran",
-    "ur": "????? ????",
-    "ar": "?????? ??????"
+    "ur": "قرآن کریم",
+    "ar": "القرآن الكريم"
+  },
+  "public.form.emailRequired": {
+    "en": "Email is required",
+    "ur": "ای میل ضروری ہے",
+    "ar": "البريد الإلكتروني مطلوب"
+  },
+  "public.form.emailInvalid": {
+    "en": "Email is not valid",
+    "ur": "ای میل درست نہیں ہے",
+    "ar": "البريد الإلكتروني غير صالح"
+  },
+  "public.form.emailInvalidSuggestion": {
+    "en": "Email is not valid. Did you mean {suggestion}?",
+    "ur": "ای میل درست نہیں ہے۔ کیا آپ کا مطلب {suggestion} ہے؟",
+    "ar": "البريد الإلكتروني غير صالح. هل تقصد {suggestion}؟"
+  },
+  "public.form.sending": {
+    "en": "Sending...",
+    "ur": "بھیجا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "public.form.verifying": {
+    "en": "Verifying...",
+    "ur": "تصدیق ہو رہی ہے...",
+    "ar": "جارٍ التحقق..."
+  },
+  "public.form.submit": {
+    "en": "Submit",
+    "ur": "جمع کرائیں",
+    "ar": "إرسال"
+  },
+  "public.form.submitting": {
+    "en": "Submitting...",
+    "ur": "جمع ہو رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "public.login.subtitle": {
+    "en": "Sign in with your email code.",
+    "ur": "اپنے ای میل کوڈ سے سائن ان کریں۔",
+    "ar": "سجّل الدخول باستخدام رمز البريد الإلكتروني."
+  },
+  "public.login.stepsAria": {
+    "en": "Login steps",
+    "ur": "لاگ ان کے مراحل",
+    "ar": "خطوات تسجيل الدخول"
+  },
+  "public.login.stepEmail": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.login.stepCode": {
+    "en": "Code",
+    "ur": "کوڈ",
+    "ar": "الرمز"
+  },
+  "public.login.emailLabel": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.login.codeLabel": {
+    "en": "Code",
+    "ur": "کوڈ",
+    "ar": "الرمز"
+  },
+  "public.login.sendCode": {
+    "en": "Send code",
+    "ur": "کوڈ بھیجیں",
+    "ar": "إرسال الرمز"
+  },
+  "public.login.resendCode": {
+    "en": "Resend code",
+    "ur": "کوڈ دوبارہ بھیجیں",
+    "ar": "إعادة إرسال الرمز"
+  },
+  "public.login.resendIn": {
+    "en": "Resend code in {seconds}s",
+    "ur": "{seconds} سیکنڈ میں دوبارہ بھیجیں",
+    "ar": "إعادة الإرسال خلال {seconds} ث"
+  },
+  "public.login.verify": {
+    "en": "Verify",
+    "ur": "تصدیق کریں",
+    "ar": "تحقق"
+  },
+  "public.login.changeEmail": {
+    "en": "Change email",
+    "ur": "ای میل تبدیل کریں",
+    "ar": "تغيير البريد الإلكتروني"
+  },
+  "public.login.authenticatorCode": {
+    "en": "Authenticator code",
+    "ur": "تصدیقی ایپ کا کوڈ",
+    "ar": "رمز المصادقة"
+  },
+  "public.login.canResend": {
+    "en": "You can resend the code if needed.",
+    "ur": "ضرورت ہو تو آپ کوڈ دوبارہ بھیج سکتے ہیں۔",
+    "ar": "يمكنك إعادة إرسال الرمز إذا لزم الأمر."
+  },
+  "public.login.emailDeliveryFailed": {
+    "en": "Email delivery failed. Please check the code in the terminal (development).",
+    "ur": "ای میل موصول نہیں ہو سکی۔ براہ کرم ٹرمینل میں کوڈ دیکھیں (ڈیولپمنٹ)۔",
+    "ar": "فشل تسليم البريد الإلكتروني. يرجى التحقق من الرمز في الطرفية (التطوير)."
+  },
+  "public.login.sendCodeError": {
+    "en": "We could not send the code. Please try again.",
+    "ur": "ہم کوڈ نہیں بھیج سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر إرسال الرمز. يرجى المحاولة مرة أخرى."
+  },
+  "public.login.codeLengthError": {
+    "en": "Code must be exactly 6 digits",
+    "ur": "کوڈ بالکل 6 ہندسوں کا ہونا چاہیے",
+    "ar": "يجب أن يتكون الرمز من 6 أرقام بالضبط"
+  },
+  "public.login.brandAlt": {
+    "en": "Arabic Language Institute",
+    "ur": "عربی لینگویج انسٹی ٹیوٹ",
+    "ar": "معهد اللغة العربية"
+  },
+  "public.signup.subtitle": {
+    "en": "Create your student account.",
+    "ur": "اپنا طالب علم اکاؤنٹ بنائیں۔",
+    "ar": "أنشئ حساب الطالب الخاص بك."
+  },
+  "public.signup.stepsAria": {
+    "en": "Sign up steps",
+    "ur": "سائن اپ کے مراحل",
+    "ar": "خطوات إنشاء الحساب"
+  },
+  "public.signup.stepEmail": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.signup.stepCode": {
+    "en": "Code",
+    "ur": "کوڈ",
+    "ar": "الرمز"
+  },
+  "public.signup.stepDetails": {
+    "en": "Details",
+    "ur": "تفصیلات",
+    "ar": "التفاصيل"
+  },
+  "public.signup.emailGroup": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.signup.emailLabel": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.signup.sendCode": {
+    "en": "Send code",
+    "ur": "کوڈ بھیجیں",
+    "ar": "إرسال الرمز"
+  },
+  "public.signup.verifyCodeGroup": {
+    "en": "Verify code",
+    "ur": "کوڈ کی تصدیق کریں",
+    "ar": "تحقق من الرمز"
+  },
+  "public.signup.codeLabel": {
+    "en": "Code",
+    "ur": "کوڈ",
+    "ar": "الرمز"
+  },
+  "public.signup.resendIn": {
+    "en": "Resend code in {seconds}s",
+    "ur": "{seconds} سیکنڈ میں دوبارہ بھیجیں",
+    "ar": "إعادة الإرسال خلال {seconds} ث"
+  },
+  "public.signup.canResend": {
+    "en": "You can resend the code if needed.",
+    "ur": "ضرورت ہو تو آپ کوڈ دوبارہ بھیج سکتے ہیں۔",
+    "ar": "يمكنك إعادة إرسال الرمز إذا لزم الأمر."
+  },
+  "public.signup.verify": {
+    "en": "Verify",
+    "ur": "تصدیق کریں",
+    "ar": "تحقق"
+  },
+  "public.signup.createAccount": {
+    "en": "Create account",
+    "ur": "اکاؤنٹ بنائیں",
+    "ar": "إنشاء حساب"
+  },
+  "public.signup.nameLabel": {
+    "en": "Full name",
+    "ur": "پورا نام",
+    "ar": "الاسم الكامل"
+  },
+  "public.signup.phoneLabel": {
+    "en": "Phone",
+    "ur": "فون نمبر",
+    "ar": "رقم الهاتف"
+  },
+  "public.signup.levelLabel": {
+    "en": "Level",
+    "ur": "سطح",
+    "ar": "المستوى"
+  },
+  "public.signup.classModeLabel": {
+    "en": "Class mode",
+    "ur": "کلاس کا طریقہ",
+    "ar": "نمط الدراسة"
+  },
+  "public.signup.genderLabel": {
+    "en": "Gender",
+    "ur": "جنس",
+    "ar": "الجنس"
+  },
+  "public.signup.genderMale": {
+    "en": "Male",
+    "ur": "مرد",
+    "ar": "ذكر"
+  },
+  "public.signup.genderFemale": {
+    "en": "Female",
+    "ur": "خاتون",
+    "ar": "أنثى"
+  },
+  "public.signup.modeOneToOne": {
+    "en": "1-to-1",
+    "ur": "ایک سے ایک",
+    "ar": "فردي"
+  },
+  "public.signup.modeGroup": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "مجموعة"
+  },
+  "public.signup.selectLevel": {
+    "en": "Select level",
+    "ur": "سطح منتخب کریں",
+    "ar": "اختر المستوى"
+  },
+  "public.signup.selectMode": {
+    "en": "Select mode",
+    "ur": "طریقہ منتخب کریں",
+    "ar": "اختر النمط"
+  },
+  "public.signup.selectGender": {
+    "en": "Select gender",
+    "ur": "جنس منتخب کریں",
+    "ar": "اختر الجنس"
+  },
+  "public.signup.nameError": {
+    "en": "Name must be at least 2 characters",
+    "ur": "نام کم از کم 2 حروف کا ہونا چاہیے",
+    "ar": "يجب ألا يقل الاسم عن حرفين"
+  },
+  "public.signup.phoneError": {
+    "en": "Phone number must be at least 7 characters",
+    "ur": "فون نمبر کم از کم 7 حروف کا ہونا چاہیے",
+    "ar": "يجب ألا يقل رقم الهاتف عن 7 أحرف"
+  },
+  "public.signup.levelError": {
+    "en": "Level must be between 1 and 8",
+    "ur": "سطح 1 سے 8 کے درمیان ہونی چاہیے",
+    "ar": "يجب أن يكون المستوى بين 1 و8"
+  },
+  "public.signup.classModeError": {
+    "en": "Class mode is required",
+    "ur": "کلاس کا طریقہ ضروری ہے",
+    "ar": "نمط الدراسة مطلوب"
+  },
+  "public.signup.genderError": {
+    "en": "Gender is required",
+    "ur": "جنس ضروری ہے",
+    "ar": "الجنس مطلوب"
+  },
+  "public.signup.genericError": {
+    "en": "We could not process the request. Please try again.",
+    "ur": "ہم درخواست مکمل نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر معالجة الطلب. يرجى المحاولة مرة أخرى."
+  },
+  "public.signup.emailDeliveryFailed": {
+    "en": "Email delivery failed. Please check the code in the terminal (development).",
+    "ur": "ای میل موصول نہیں ہو سکی۔ براہ کرم ٹرمینل میں کوڈ دیکھیں (ڈیولپمنٹ)۔",
+    "ar": "فشل تسليم البريد الإلكتروني. يرجى التحقق من الرمز في الطرفية (التطوير)."
+  },
+  "public.signup.codeLengthError": {
+    "en": "Code must be exactly 6 digits",
+    "ur": "کوڈ بالکل 6 ہندسوں کا ہونا چاہیے",
+    "ar": "يجب أن يتكون الرمز من 6 أرقام بالضبط"
+  },
+  "public.signup.verifyFailed": {
+    "en": "Signup verification failed",
+    "ur": "سائن اپ کی تصدیق ناکام ہو گئی",
+    "ar": "فشل التحقق من إنشاء الحساب"
+  },
+  "public.signup.brandAlt": {
+    "en": "Arabic Language Institute",
+    "ur": "عربی لینگویج انسٹی ٹیوٹ",
+    "ar": "معهد اللغة العربية"
+  },
+  "public.signup.creating": {
+    "en": "Creating...",
+    "ur": "بنایا جا رہا ہے...",
+    "ar": "جارٍ الإنشاء..."
+  },
+  "public.footer.institute": {
+    "en": "Institute",
+    "ur": "ادارہ",
+    "ar": "المعهد"
+  },
+  "public.footer.brandName": {
+    "en": "Arabic Language Institute",
+    "ur": "عربی لینگویج انسٹی ٹیوٹ",
+    "ar": "معهد اللغة العربية"
+  },
+  "public.footer.tagline": {
+    "en": "Quran language, Sharia and Islamic studies with expert teachers.",
+    "ur": "ماہر اساتذہ کے ساتھ قرآنی زبان، شریعہ اور اسلامی علوم۔",
+    "ar": "لغة القرآن والشريعة والعلوم الإسلامية مع معلمين خبراء."
+  },
+  "public.footer.quickLinks": {
+    "en": "Quick links",
+    "ur": "فوری روابط",
+    "ar": "روابط سريعة"
+  },
+  "public.footer.home": {
+    "en": "Home",
+    "ur": "ہوم",
+    "ar": "الرئيسية"
+  },
+  "public.footer.about": {
+    "en": "About Us",
+    "ur": "ہمارے بارے میں",
+    "ar": "من نحن"
+  },
+  "public.footer.courses": {
+    "en": "Courses",
+    "ur": "کورسز",
+    "ar": "الدورات"
+  },
+  "public.footer.sampleLectures": {
+    "en": "Sample Lectures",
+    "ur": "نمونہ لیکچرز",
+    "ar": "محاضرات نموذجية"
+  },
+  "public.footer.contactUs": {
+    "en": "Contact Us",
+    "ur": "رابطہ کریں",
+    "ar": "اتصل بنا"
+  },
+  "public.footer.admission": {
+    "en": "Admission",
+    "ur": "داخلہ",
+    "ar": "القبول"
+  },
+  "public.footer.contact": {
+    "en": "Contact",
+    "ur": "رابطہ",
+    "ar": "التواصل"
+  },
+  "public.footer.address": {
+    "en": "Zeenat Square, Liaquatabad, F.C. Area, Karachi, Pakistan",
+    "ur": "زینت اسکوائر، لیاقت آباد، ایف سی ایریا، کراچی، پاکستان",
+    "ar": "زينة سكوير، لياقت آباد، منطقة إف سي، كراتشي، باكستان"
+  },
+  "public.footer.phone": {
+    "en": "Phone: 03702062229",
+    "ur": "فون: 03702062229",
+    "ar": "الهاتف: 03702062229"
+  },
+  "public.footer.officeHours": {
+    "en": "Office hours: Mon-Sat 11 AM - 9 PM, Sunday closed",
+    "ur": "دفتری اوقات: پیر تا ہفتہ صبح 11 بجے سے رات 9 بجے، اتوار بند",
+    "ar": "ساعات العمل: من الاثنين إلى السبت 11 صباحًا - 9 مساءً، الأحد مغلق"
+  },
+  "public.footer.followUs": {
+    "en": "Follow us",
+    "ur": "ہمیں فالو کریں",
+    "ar": "تابعنا"
+  },
+  "public.footer.whatsapp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ",
+    "ar": "واتساب"
+  },
+  "public.footer.facebook": {
+    "en": "Facebook",
+    "ur": "فیس بک",
+    "ar": "فيسبوك"
+  },
+  "public.footer.copyright": {
+    "en": "© {year} Arabic Language Institute. All rights reserved.",
+    "ur": "© {year} عربی لینگویج انسٹی ٹیوٹ۔ جملہ حقوق محفوظ ہیں۔",
+    "ar": "© {year} معهد اللغة العربية. جميع الحقوق محفوظة."
+  },
+  "public.contact.eyebrow": {
+    "en": "Contact",
+    "ur": "رابطہ",
+    "ar": "التواصل"
+  },
+  "public.contact.title": {
+    "en": "Get in touch",
+    "ur": "ہم سے رابطہ کریں",
+    "ar": "تواصل معنا"
+  },
+  "public.contact.subtitle": {
+    "en": "Have a question? Reach out and we will help you.",
+    "ur": "کوئی سوال ہے؟ رابطہ کریں، ہم مدد کریں گے۔",
+    "ar": "لديك سؤال؟ تواصل معنا وسنساعدك."
+  },
+  "public.contact.addressTitle": {
+    "en": "Address",
+    "ur": "پتہ",
+    "ar": "العنوان"
+  },
+  "public.contact.addressValue": {
+    "en": "Zeenat Square, Liaquatabad, F.C. Area, Karachi, Pakistan",
+    "ur": "زینت اسکوائر، لیاقت آباد، ایف سی ایریا، کراچی، پاکستان",
+    "ar": "زينة سكوير، لياقت آباد، منطقة إف سي، كراتشي، باكستان"
+  },
+  "public.contact.openMap": {
+    "en": "Open map",
+    "ur": "نقشہ کھولیں",
+    "ar": "افتح الخريطة"
+  },
+  "public.contact.phoneTitle": {
+    "en": "Phone",
+    "ur": "فون",
+    "ar": "الهاتف"
+  },
+  "public.contact.emailTitle": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.contact.whatsappTitle": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ",
+    "ar": "واتساب"
+  },
+  "public.contact.whatsappCta": {
+    "en": "Chat on WhatsApp",
+    "ur": "واٹس ایپ پر بات کریں",
+    "ar": "تحدث عبر واتساب"
+  },
+  "public.contact.hoursTitle": {
+    "en": "Office hours",
+    "ur": "دفتری اوقات",
+    "ar": "ساعات العمل"
+  },
+  "public.contact.hoursValue": {
+    "en": "Mon-Sat 11 AM - 9 PM, Sunday closed",
+    "ur": "پیر تا ہفتہ صبح 11 بجے سے رات 9 بجے، اتوار بند",
+    "ar": "من الاثنين إلى السبت 11 صباحًا - 9 مساءً، الأحد مغلق"
+  },
+  "public.contact.formTitle": {
+    "en": "Send us a message",
+    "ur": "ہمیں پیغام بھیجیں",
+    "ar": "أرسل لنا رسالة"
+  },
+  "public.contact.fullName": {
+    "en": "Full name",
+    "ur": "پورا نام",
+    "ar": "الاسم الكامل"
+  },
+  "public.contact.fullNamePlaceholder": {
+    "en": "Your full name",
+    "ur": "آپ کا پورا نام",
+    "ar": "اسمك الكامل"
+  },
+  "public.contact.emailLabel": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.contact.phoneLabel": {
+    "en": "Phone",
+    "ur": "فون نمبر",
+    "ar": "رقم الهاتف"
+  },
+  "public.contact.categoryLabel": {
+    "en": "Category",
+    "ur": "زمرہ",
+    "ar": "الفئة"
+  },
+  "public.contact.categoryPlaceholder": {
+    "en": "e.g. Admission, Fees, Course",
+    "ur": "مثلاً داخلہ، فیس، کورس",
+    "ar": "مثال: القبول، الرسوم، الدورة"
+  },
+  "public.contact.messageLabel": {
+    "en": "Message",
+    "ur": "پیغام",
+    "ar": "الرسالة"
+  },
+  "public.contact.messagePlaceholder": {
+    "en": "How can we help?",
+    "ur": "ہم کیسے مدد کر سکتے ہیں؟",
+    "ar": "كيف يمكننا المساعدة؟"
+  },
+  "public.contact.send": {
+    "en": "Send message",
+    "ur": "پیغام بھیجیں",
+    "ar": "إرسال الرسالة"
+  },
+  "public.contact.sending": {
+    "en": "Sending...",
+    "ur": "بھیجا جا رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "public.contact.success": {
+    "en": "Thank you! Your message has been sent. We will get back to you soon.",
+    "ur": "شکریہ! آپ کا پیغام بھیج دیا گیا ہے۔ ہم جلد آپ سے رابطہ کریں گے۔",
+    "ar": "شكرًا لك! تم إرسال رسالتك. سنتواصل معك قريبًا."
+  },
+  "public.contact.error": {
+    "en": "We could not send your message. Please try again.",
+    "ur": "ہم آپ کا پیغام نہیں بھیج سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر إرسال رسالتك. يرجى المحاولة مرة أخرى."
+  },
+  "public.contact.nameRequired": {
+    "en": "Full name is required",
+    "ur": "پورا نام ضروری ہے",
+    "ar": "الاسم الكامل مطلوب"
+  },
+  "public.contact.phoneRequired": {
+    "en": "Phone is required",
+    "ur": "فون نمبر ضروری ہے",
+    "ar": "رقم الهاتف مطلوب"
+  },
+  "public.contact.categoryRequired": {
+    "en": "Category is required",
+    "ur": "زمرہ ضروری ہے",
+    "ar": "الفئة مطلوبة"
+  },
+  "public.contact.messageRequired": {
+    "en": "Message is required",
+    "ur": "پیغام ضروری ہے",
+    "ar": "الرسالة مطلوبة"
+  },
+  "public.admission.eyebrow": {
+    "en": "Admission",
+    "ur": "داخلہ",
+    "ar": "القبول"
+  },
+  "public.admission.title": {
+    "en": "Start your admission",
+    "ur": "اپنا داخلہ شروع کریں",
+    "ar": "ابدأ طلب القبول"
+  },
+  "public.admission.subtitle": {
+    "en": "Fill the form and our team will contact you.",
+    "ur": "فارم بھریں، ہماری ٹیم آپ سے رابطہ کرے گی۔",
+    "ar": "املأ النموذج وسيتواصل معك فريقنا."
+  },
+  "public.admission.step1": {
+    "en": "Step 1",
+    "ur": "مرحلہ 1",
+    "ar": "الخطوة 1"
+  },
+  "public.admission.step2": {
+    "en": "Step 2",
+    "ur": "مرحلہ 2",
+    "ar": "الخطوة 2"
+  },
+  "public.admission.personalDetails": {
+    "en": "Personal details",
+    "ur": "ذاتی تفصیلات",
+    "ar": "البيانات الشخصية"
+  },
+  "public.admission.courseSelection": {
+    "en": "Course selection",
+    "ur": "کورس کا انتخاب",
+    "ar": "اختيار الدورة"
+  },
+  "public.admission.name": {
+    "en": "Name",
+    "ur": "نام",
+    "ar": "الاسم"
+  },
+  "public.admission.namePlaceholder": {
+    "en": "Your full name",
+    "ur": "آپ کا پورا نام",
+    "ar": "اسمك الكامل"
+  },
+  "public.admission.phone": {
+    "en": "Phone",
+    "ur": "فون نمبر",
+    "ar": "رقم الهاتف"
+  },
+  "public.admission.email": {
+    "en": "Email",
+    "ur": "ای میل",
+    "ar": "البريد الإلكتروني"
+  },
+  "public.admission.level": {
+    "en": "Selected level",
+    "ur": "منتخب سطح",
+    "ar": "المستوى المختار"
+  },
+  "public.admission.levelOption": {
+    "en": "Level {level}",
+    "ur": "سطح {level}",
+    "ar": "المستوى {level}"
+  },
+  "public.admission.batch": {
+    "en": "Batch (optional)",
+    "ur": "بیچ (اختیاری)",
+    "ar": "الدفعة (اختياري)"
+  },
+  "public.admission.batchPlaceholder": {
+    "en": "Choose a batch (optional)",
+    "ur": "بیچ منتخب کریں (اختیاری)",
+    "ar": "اختر دفعة (اختياري)"
+  },
+  "public.admission.noBatch": {
+    "en": "No batch available right now, please contact admin",
+    "ur": "ابھی کوئی بیچ دستیاب نہیں، براہ کرم ایڈمن سے رابطہ کریں",
+    "ar": "لا توجد دفعة متاحة الآن، يرجى التواصل مع الإدارة"
+  },
+  "public.admission.submit": {
+    "en": "Submit admission inquiry",
+    "ur": "داخلے کی درخواست جمع کریں",
+    "ar": "إرسال طلب القبول"
+  },
+  "public.admission.submitting": {
+    "en": "Submitting...",
+    "ur": "جمع ہو رہا ہے...",
+    "ar": "جارٍ الإرسال..."
+  },
+  "public.admission.success": {
+    "en": "Your admission inquiry has been received. We will contact you soon.",
+    "ur": "آپ کی داخلے کی درخواست موصول ہو گئی ہے۔ ہم جلد آپ سے رابطہ کریں گے۔",
+    "ar": "تم استلام طلب القبول الخاص بك. سنتواصل معك قريبًا."
+  },
+  "public.admission.successTitle": {
+    "en": "Inquiry received",
+    "ur": "درخواست موصول ہو گئی",
+    "ar": "تم استلام الطلب"
+  },
+  "public.admission.successText": {
+    "en": "We will contact you soon",
+    "ur": "ہم جلد آپ سے رابطہ کریں گے",
+    "ar": "سنتواصل معك قريبًا"
+  },
+  "public.admission.error": {
+    "en": "We could not submit your admission inquiry. Please try again.",
+    "ur": "ہم آپ کی داخلے کی درخواست جمع نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر إرسال طلب القبول. يرجى المحاولة مرة أخرى."
+  },
+  "public.courses.subtitle": {
+    "en": "Choose a level that fits you and start learning with guided classes.",
+    "ur": "اپنے مطابق سطح منتخب کریں اور رہنمائی والی کلاسز کے ساتھ سیکھنا شروع کریں۔",
+    "ar": "اختر المستوى المناسب لك وابدأ التعلم مع دروس موجهة."
+  },
+  "public.courses.noCourses": {
+    "en": "No courses available yet",
+    "ur": "ابھی کوئی کورس دستیاب نہیں",
+    "ar": "لا توجد دورات متاحة بعد"
+  },
+  "public.courses.noFilter": {
+    "en": "No courses found for this filter.",
+    "ur": "اس فلٹر کے لیے کوئی کورس نہیں ملا۔",
+    "ar": "لم يتم العثور على دورات لهذا الفلتر."
+  },
+  "public.courses.level": {
+    "en": "Level {level}",
+    "ur": "سطح {level}",
+    "ar": "المستوى {level}"
+  },
+  "public.courses.apply": {
+    "en": "Apply",
+    "ur": "درخواست دیں",
+    "ar": "قدّم"
+  },
+  "public.courses.upcomingTitle": {
+    "en": "Upcoming batches",
+    "ur": "آنے والے بیچز",
+    "ar": "الدفعات القادمة"
+  },
+  "public.courses.upcomingBatch": {
+    "en": "Upcoming batch",
+    "ur": "آنے والا بیچ",
+    "ar": "دفعة قادمة"
+  },
+  "public.courses.starts": {
+    "en": "Starts: {date}",
+    "ur": "شروع: {date}",
+    "ar": "يبدأ: {date}"
+  },
+  "public.courses.seats": {
+    "en": "Seats: {seats}",
+    "ur": "نشستیں: {seats}",
+    "ar": "المقاعد: {seats}"
+  },
+  "public.courses.limited": {
+    "en": "Limited",
+    "ur": "محدود",
+    "ar": "محدودة"
+  },
+  "public.notFound.title": {
+    "en": "Page not found",
+    "ur": "صفحہ نہیں ملا",
+    "ar": "الصفحة غير موجودة"
+  },
+  "public.notFound.message": {
+    "en": "The page you are looking for does not exist.",
+    "ur": "جو صفحہ آپ تلاش کر رہے ہیں وہ موجود نہیں ہے۔",
+    "ar": "الصفحة التي تبحث عنها غير موجودة."
+  },
+  "public.notFound.home": {
+    "en": "Home",
+    "ur": "ہوم",
+    "ar": "الرئيسية"
+  },
+  "public.courses.loadError": {
+    "en": "We could not load courses. Please try again.",
+    "ur": "ہم کورسز لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الدورات. يرجى المحاولة مرة أخرى."
+  },
+  "public.sample.eyebrow": {
+    "en": "Sample lectures",
+    "ur": "نمونہ لیکچرز",
+    "ar": "محاضرات نموذجية"
+  },
+  "public.sample.title": {
+    "en": "Watch sample lectures",
+    "ur": "نمونہ لیکچرز دیکھیں",
+    "ar": "شاهد محاضرات نموذجية"
+  },
+  "public.sample.subtitle": {
+    "en": "Get a feel for our teaching style before you join.",
+    "ur": "شامل ہونے سے پہلے ہمارے پڑھانے کے انداز کا اندازہ لگائیں۔",
+    "ar": "تعرّف على أسلوبنا التعليمي قبل الانضمام."
+  },
+  "public.sample.filterAria": {
+    "en": "Level filters",
+    "ur": "سطح کے فلٹر",
+    "ar": "مرشحات المستوى"
+  },
+  "public.sample.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "public.sample.loadError": {
+    "en": "We could not load sample lectures. Please try again.",
+    "ur": "ہم نمونہ لیکچرز لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل المحاضرات النموذجية. يرجى المحاولة مرة أخرى."
+  },
+  "public.sample.empty": {
+    "en": "No sample lectures available yet",
+    "ur": "ابھی کوئی نمونہ لیکچر دستیاب نہیں",
+    "ar": "لا توجد محاضرات نموذجية متاحة بعد"
+  },
+  "public.sample.play": {
+    "en": "Play {title}",
+    "ur": "چلائیں {title}",
+    "ar": "تشغيل {title}"
+  },
+  "public.sample.playerAria": {
+    "en": "Lecture player",
+    "ur": "لیکچر پلیئر",
+    "ar": "مشغل المحاضرة"
+  },
+  "public.sample.nowPlaying": {
+    "en": "Now playing",
+    "ur": "اب چل رہا ہے",
+    "ar": "قيد التشغيل الآن"
+  },
+  "public.sample.closePlayer": {
+    "en": "Close player",
+    "ur": "پلیئر بند کریں",
+    "ar": "إغلاق المشغل"
+  },
+  "public.sample.videoUnavailable": {
+    "en": "Video link not available.",
+    "ur": "ویڈیو لنک دستیاب نہیں ہے۔",
+    "ar": "رابط الفيديو غير متاح."
+  },
+  "public.sample.fallbackTitle": {
+    "en": "Sample lecture",
+    "ur": "نمونہ لیکچر",
+    "ar": "محاضرة نموذجية"
+  },
+  "public.success.eyebrow": {
+    "en": "Student success",
+    "ur": "طلبہ کی کامیابی",
+    "ar": "نجاح الطلاب"
+  },
+  "public.success.title": {
+    "en": "What our students say",
+    "ur": "ہمارے طلبہ کیا کہتے ہیں",
+    "ar": "ماذا يقول طلابنا"
+  },
+  "public.success.subtitle": {
+    "en": "Real feedback from students learning with us.",
+    "ur": "ہمارے ساتھ پڑھنے والے طلبہ کی حقیقی آراء۔",
+    "ar": "آراء حقيقية من طلاب يتعلمون معنا."
+  },
+  "public.success.loadError": {
+    "en": "We could not load reviews. Please try again.",
+    "ur": "ہم آراء لوڈ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+    "ar": "تعذر تحميل الآراء. يرجى المحاولة مرة أخرى."
+  },
+  "public.success.empty": {
+    "en": "No reviews yet",
+    "ur": "ابھی کوئی رائے نہیں",
+    "ar": "لا توجد آراء بعد"
+  },
+  "public.success.ratingLabel": {
+    "en": "Rating {value} out of 5",
+    "ur": "5 میں سے {value} درجہ بندی",
+    "ar": "التقييم {value} من 5"
+  },
+  "public.success.studentFallback": {
+    "en": "Student",
+    "ur": "طالب علم",
+    "ar": "طالب"
+  },
+  "public.home.highlightsAria": {
+    "en": "Highlights",
+    "ur": "اہم خصوصیات",
+    "ar": "أبرز النقاط"
+  },
+  "public.home.courseLevelsAria": {
+    "en": "Course levels",
+    "ur": "کورس کی سطحیں",
+    "ar": "مستويات الدورة"
+  },
+  "public.nav.toggleTheme": {
+    "en": "Toggle theme",
+    "ur": "تھیم تبدیل کریں",
+    "ar": "تبديل السمة"
+  },
+  "public.nav.openMenu": {
+    "en": "Open menu",
+    "ur": "مینو کھولیں",
+    "ar": "فتح القائمة"
+  },
+  "public.nav.closeMenu": {
+    "en": "Close menu",
+    "ur": "مینو بند کریں",
+    "ar": "إغلاق القائمة"
+  },
+  "public.nav.siteMenu": {
+    "en": "Site menu",
+    "ur": "سائٹ مینو",
+    "ar": "قائمة الموقع"
+  },
+  "public.nav.primaryNavigation": {
+    "en": "Primary navigation",
+    "ur": "بنیادی نیویگیشن",
+    "ar": "التنقل الرئيسي"
+  },
+  "public.nav.portalNavigation": {
+    "en": "Portal navigation",
+    "ur": "پورٹل نیویگیشن",
+    "ar": "تنقل البوابة"
+  },
+  "public.nav.portalSidebar": {
+    "en": "Portal sidebar",
+    "ur": "پورٹل سائیڈ بار",
+    "ar": "الشريط الجانبي للبوابة"
+  },
+  "public.nav.expandSidebar": {
+    "en": "Expand sidebar",
+    "ur": "سائیڈ بار کھولیں",
+    "ar": "توسيع الشريط الجانبي"
+  },
+  "public.nav.collapseSidebar": {
+    "en": "Collapse sidebar",
+    "ur": "سائیڈ بار سکیڑیں",
+    "ar": "طي الشريط الجانبي"
+  },
+  "public.layout.quickActions": {
+    "en": "Quick actions",
+    "ur": "فوری اقدامات",
+    "ar": "إجراءات سريعة"
+  },
+  "public.layout.admission": {
+    "en": "Admission",
+    "ur": "داخلہ",
+    "ar": "القبول"
+  },
+  "public.layout.call": {
+    "en": "Call",
+    "ur": "کال کریں",
+    "ar": "اتصال"
+  },
+  "public.layout.whatsapp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ",
+    "ar": "واتساب"
+  },
+  "public.layout.whatsappMessage": {
+    "en": "Assalam-o-Alaikum! I would like to know more about admissions at the Arabic Language Institute.",
+    "ur": "السلام علیکم! میں عربی لینگویج انسٹی ٹیوٹ میں داخلے کے بارے میں مزید جاننا چاہتا/چاہتی ہوں۔",
+    "ar": "السلام عليكم! أود معرفة المزيد عن القبول في معهد اللغة العربية."
+  },
+  "public.courses.upcomingSubtitle": {
+    "en": "New batches you can join",
+    "ur": "نئے بیچز جن میں آپ شامل ہو سکتے ہیں",
+    "ar": "دفعات جديدة يمكنك الانضمام إليها"
+  },
+  "public.seats.limited": {
+    "en": "Limited",
+    "ur": "محدود",
+    "ar": "محدودة"
+  },
+  "public.upcoming.starts": {
+    "en": "Starts: {date}",
+    "ur": "شروع: {date}",
+    "ar": "يبدأ: {date}"
+  },
+  "public.upcoming.seats": {
+    "en": "Seats: {seats}",
+    "ur": "نشستیں: {seats}",
+    "ar": "المقاعد: {seats}"
+  },
+  "public.courses.eyebrow": {
+    "en": "Our programs",
+    "ur": "ہمارے پروگرام",
+    "ar": "برامجنا"
+  },
+  "public.courses.filter.all": {
+    "en": "All",
+    "ur": "سب",
+    "ar": "الكل"
+  },
+  "public.courses.filter.group": {
+    "en": "Group",
+    "ur": "گروپ",
+    "ar": "جماعي"
+  },
+  "public.courses.filter.oneToOne": {
+    "en": "1-to-1",
+    "ur": "ون ٹو ون",
+    "ar": "فردي"
+  },
+  "public.courses.duration": {
+    "en": "Duration: {duration}",
+    "ur": "دورانیہ: {duration}",
+    "ar": "المدة: {duration}"
   }
 }

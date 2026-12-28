@@ -2,7 +2,7 @@
 
 .contact {
   padding-block: 32px 48px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .contact-container {
@@ -30,14 +30,14 @@
   font-size: 28px;
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .contact-sub {
   margin: 10px 0 0;
   font-size: 16px;
   line-height: 1.6;
-  color: #1e293b;
+  color: var(--text-body);
 }
 
 .contact-grid {
@@ -56,9 +56,9 @@
   gap: 12px;
   align-items: flex-start;
   padding: 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: #f8fafc;
+  background: var(--surface-strong);
 }
 
 .contact-info-icon {
@@ -86,14 +86,14 @@
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .contact-info-value {
   margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #1e293b;
+  color: var(--text-body);
 }
 
 .contact-info-link {
@@ -113,16 +113,16 @@
 
 .contact-form-card {
   padding: 20px 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .contact-form-title {
   margin: 0 0 16px;
   font-size: 22px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .contact-form-fields {
@@ -140,7 +140,7 @@
 .contact-label {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .contact-input,
@@ -149,9 +149,9 @@
   min-height: 48px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
 }
@@ -209,13 +209,13 @@
 [data-theme='dark'] .contact-title,
 [data-theme='dark'] .contact-info-title,
 [data-theme='dark'] .contact-form-title,
-[data-theme='dark'] .contact-label { color: #f1f5f9; }
+[data-theme='dark'] .contact-label { color: var(--text); }
 [data-theme='dark'] .contact-sub,
-[data-theme='dark'] .contact-info-value { color: #cbd5e1; }
+[data-theme='dark'] .contact-info-value { color: var(--text-body); }
 [data-theme='dark'] .contact-info-card,
 [data-theme='dark'] .contact-form-card { background: #0f1a2b; border-color: #1e2d44; }
 [data-theme='dark'] .contact-input,
-[data-theme='dark'] .contact-textarea { background: #111827; border-color: #334155; color: #f1f5f9; }
+[data-theme='dark'] .contact-textarea { background: var(--surface-strong); border-color: var(--label); color: var(--text); }
 [data-theme='dark'] .contact-info-link,
 [data-theme='dark'] .contact-eyebrow { color: #6ee7b7; }
 [data-theme='dark'] .contact-info-icon { background: rgba(16,185,129,0.12); color: #6ee7b7; }

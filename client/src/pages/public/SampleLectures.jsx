@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
+import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { useLanguageContext } from '../../context/LanguageContext';
@@ -11,7 +12,7 @@ const pickLang = (v, lang) => (v && typeof v === 'object')
   ? (v[lang] ?? v.en ?? v.ur ?? v.ar ?? '')
   : (v ?? '');
 
-const getTitle = (lecture, lang) => pickLang(lecture?.title, lang) || (typeof lecture?.title === 'string' ? lecture.title : '') || 'Sample lecture';
+const getTitle = (lecture, lang, t) => pickLang(lecture?.title, lang) || (typeof lecture?.title === 'string' ? lecture.title : '') || (t ? t('public.sample.fallbackTitle') : 'Sample lecture');
 const getLevel = (lecture) => lecture?.level || lecture?.levelNumber || lecture?.category || '';
 const getVideoUrl = (lecture) => lecture?.videoUrl || lecture?.url || lecture?.link || '';
 
@@ -35,6 +36,7 @@ const toEmbedUrl = (url) => {
 };
 
 const SampleLectures = () => {
+  const t = useTranslate();
   const { lang } = useLanguageContext() || {};
   const activeLang = lang || 'en';
   const [lectures, setLectures] = useState([]);
@@ -90,14 +92,14 @@ const SampleLectures = () => {
     <section className="sample-lectures">
       <div className="sample-lectures-container">
         <div className="sample-lectures-head">
-          <p className="sample-lectures-eyebrow">Sample lectures</p>
-          <h1 className="sample-lectures-title">Watch sample lectures</h1>
-          <p className="sample-lectures-sub">Get a feel for our teaching style before you join.</p>
+          <p className="sample-lectures-eyebrow">{t('public.sample.eyebrow')}</p>
+          <h1 className="sample-lectures-title">{t('public.sample.title')}</h1>
+          <p className="sample-lectures-sub">{t('public.sample.subtitle')}</p>
         </div>
 
         {levels.length > 0 ? (
-          <div className="sample-lectures-filters" aria-label="Level filters">
-            <button type="button" className={`sample-lectures-chip${filter === 'all' ? ' is-active' : ''}`} onClick={() => setFilter('all')}>All</button>
+          <div className="sample-lectures-filters" aria-label={t('public.sample.filterAria')}>
+            <button type="button" className={`sample-lectures-chip${filter === 'all' ? ' is-active' : ''}`} onClick={() => setFilter('all')} >{t('public.sample.all')}</button>
             {levels.map((level) => (
               <button key={level} type="button" className={`sample-lectures-chip${filter === level ? ' is-active' : ''}`} onClick={() => setFilter(level)}>
                 {level}
@@ -109,25 +111,25 @@ const SampleLectures = () => {
         {loading ? <Loader /> : null}
 
         {!loading && error ? (
-          <Banner type="error">{error?.message || 'We could not load sample lectures. Please try again.'}</Banner>
+          <Banner type="error">{t('public.sample.loadError')}</Banner>
         ) : null}
 
         {!loading && !error && lectures.length === 0 ? (
           <div className="sample-lectures-empty">
-            <p>No sample lectures available yet</p>
+            <p>{t('public.sample.empty')}</p>
           </div>
         ) : null}
 
         {!loading && !error && filtered.length > 0 ? (
           <div className="sample-lectures-grid">
             {filtered.map((lecture) => {
-              const title = getTitle(lecture, activeLang);
+              const title = getTitle(lecture, activeLang, t);
               const level = getLevel(lecture);
               const thumb = lecture?.thumbnail || lecture?.thumbnailUrl || lecture?.image || '';
               const isActive = activeLecture?._id === lecture._id || (activeLecture && activeLecture === lecture);
               return (
                 <article key={lecture._id || title} className={`sample-lectures-card${isActive ? ' is-active' : ''}`}>
-                  <button type="button" className="sample-lectures-media" onClick={() => setActiveLecture(lecture)} aria-label={`Play ${title}`}>
+                  <button type="button" className="sample-lectures-media" onClick={() => setActiveLecture(lecture)} aria-label={t('public.sample.play', { title })}>
                     {thumb ? (
                       <img className="sample-lectures-thumb" src={thumb} alt="" loading="lazy" />
                     ) : (
@@ -151,13 +153,13 @@ const SampleLectures = () => {
         ) : null}
 
         {activeLecture ? (
-          <div className="sample-lectures-player" role="dialog" aria-modal="true" aria-label="Lecture player">
+          <div className="sample-lectures-player" role="dialog" aria-modal="true" aria-label={t('public.sample.playerAria')}>
             <div className="sample-lectures-player-head">
               <div>
-                <p className="sample-lectures-player-label">Now playing</p>
-                <h2 className="sample-lectures-player-title">{getTitle(activeLecture, activeLang)}</h2>
+                <p className="sample-lectures-player-label">{t('public.sample.nowPlaying')}</p>
+                <h2 className="sample-lectures-player-title">{getTitle(activeLecture, activeLang, t)}</h2>
               </div>
-              <button type="button" className="sample-lectures-close" onClick={() => setActiveLecture(null)} aria-label="Close player">
+              <button type="button" className="sample-lectures-close" onClick={() => setActiveLecture(null)} aria-label={t('public.sample.closePlayer')}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
               </button>
             </div>
@@ -166,13 +168,13 @@ const SampleLectures = () => {
                 <iframe
                   className="sample-lectures-iframe"
                   src={toEmbedUrl(getVideoUrl(activeLecture))}
-                  title={getTitle(activeLecture, activeLang)}
+                  title={getTitle(activeLecture, activeLang, t)}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               ) : (
-                <div className="sample-lectures-player-empty">Video link not available.</div>
+                <div className="sample-lectures-player-empty">{t('public.sample.videoUnavailable')}</div>
               )}
             </div>
           </div>

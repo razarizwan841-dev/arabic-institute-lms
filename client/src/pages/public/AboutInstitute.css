@@ -239,7 +239,7 @@
 }
 
 .about-method-tile:hover {
-  border-color: #94a3b8;
+  border-color: var(--muted);
 }
 
 .about-method-tile.is-open {

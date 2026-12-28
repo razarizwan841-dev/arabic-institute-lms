@@ -105,7 +105,7 @@
 .admin-contact-messages-item {
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
   padding: 14px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }

@@ -29,7 +29,7 @@
   font-size: 26px;
   line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   text-align: left;
 }
 
@@ -40,8 +40,8 @@
 }
 
 .teacher-notify-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 12px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -65,10 +65,10 @@
 .teacher-notify-chip {
   min-height: 40px;
   padding: 8px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #ffffff;
-  color: #475569;
+  background: var(--surface);
+  color: var(--muted);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -76,8 +76,8 @@
 }
 
 .teacher-notify-chip:hover {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--surface-strong);
+  color: var(--text);
 }
 
 .teacher-notify-chip.is-active {
@@ -102,7 +102,7 @@
 .teacher-notify-message {
   margin: 4px 0 0;
   font-size: 13px;
-  color: #1e293b;
+  color: var(--text-body);
   line-height: 1.5;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -114,7 +114,7 @@
 .teacher-notify-empty {
   margin: 8px 0;
   font-size: 13px;
-  color: #475569;
+  color: var(--muted);
   line-height: 1.5;
   text-align: center;
 }
@@ -149,8 +149,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
 }
@@ -161,7 +161,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 12px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   flex: none;
 }
 
@@ -169,14 +169,14 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   line-height: 1.3;
 }
 
 .teacher-notify-sheet-sub {
   margin: 4px 0 0;
   font-size: 13px;
-  color: #475569;
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -187,16 +187,16 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
 }
 
 .teacher-notify-sheet-close:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: var(--surface-strong);
+  border-color: var(--muted);
 }
 
 .teacher-notify-sheet-close svg {
@@ -227,7 +227,7 @@
 }
 
 .teacher-notify-label {
-  color: #475569;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -239,9 +239,9 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font-size: 13px;
   line-height: 1.4;
   font-family: inherit;
@@ -264,8 +264,8 @@
 
 .teacher-notify-form-actions {
   padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #e2e8f0;
-  background: #ffffff;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
   flex: none;
 }
 
@@ -308,24 +308,24 @@
 [data-theme='dark'] .teacher-notify-card,
 [data-theme='dark'] .teacher-notify-sheet {
   background: var(--surface);
-  border-color: #334155;
+  border-color: var(--label);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme='dark'] .teacher-notify-label,
 [data-theme='dark'] .teacher-notify-empty,
 [data-theme='dark'] .teacher-notify-sheet-sub {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-notify-message {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-notify-chip {
-  background: #0f172a;
-  border-color: #475569;
-  color: #cbd5e1;
+  background: var(--surface);
+  border-color: var(--muted);
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .teacher-notify-chip:hover {
@@ -341,14 +341,14 @@
 
 [data-theme='dark'] .teacher-notify-input,
 [data-theme='dark'] .teacher-notify-sheet-close {
-  background: #0f172a;
+  background: var(--surface);
   color: var(--text);
-  border-color: #475569;
+  border-color: var(--muted);
 }
 
 [data-theme='dark'] .teacher-notify-sheet-head,
 [data-theme='dark'] .teacher-notify-form-actions {
-  border-color: #334155;
+  border-color: var(--label);
   background: var(--surface);
 }
 

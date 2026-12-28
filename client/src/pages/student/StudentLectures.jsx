@@ -2,30 +2,29 @@ import { useEffect, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { useTranslate } from '../../hooks/useTranslate';
 import { listMyLectures, streamLectureUrl } from '../../services/studentService';
+import { formatDate } from '../../utils/formatDate';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
 import './StudentLectures.css';
 
-const formatDate = (value) => {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString();
-};
-
-const formatDuration = (value) => {
-  if (!value) return '—';
-  const minutes = Math.round(value);
-  return `${minutes} min`;
-};
-
 const StudentLectures = () => {
+  const t = useTranslate();
+  const lang = t.lang;
   const [lectures, setLectures] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeId, setActiveId] = useState(null);
+
+  const formatDuration = (value) => {
+    if (value === null || value === undefined || value === '') return '-';
+    const minutes = Math.round(Number(value));
+    if (!Number.isFinite(minutes)) return '-';
+    const formatted = new Intl.NumberFormat(lang || 'en').format(minutes);
+    return t('student.lectures.min', { count: formatted });
+  };
 
   const load = async () => {
     setLoading(true);
@@ -50,16 +49,16 @@ const StudentLectures = () => {
     <section className="student-lectures">
       <div className="student-lectures-container">
         <div className="glass-card student-lectures-card">
-          <h1 className="student-lectures-title">Lectures</h1>
+          <h1 className="student-lectures-title">{t('student.lectures.title')}</h1>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load your lectures. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('student.lectures.loadError')}</Banner>
           ) : null}
 
           {!loading && !error && lectures.length === 0 ? (
-            <p className="student-lectures-empty">No lectures yet</p>
+            <p className="student-lectures-empty">{t('student.lectures.empty')}</p>
           ) : null}
 
           {!loading && !error && lectures.length > 0 ? (
@@ -71,11 +70,11 @@ const StudentLectures = () => {
                     <div key={id} className="student-lectures-item">
                       <div className="student-lectures-item-info">
                         <p className="student-lectures-item-title">{lecture.title}</p>
-                        <p className="student-lectures-item-text">Date: {formatDate(lecture.classDate)}</p>
-                        <p className="student-lectures-item-text">Duration: {formatDuration(lecture.durationMinutes)}</p>
+                        <p className="student-lectures-item-text">{t('student.lectures.date')}: {formatDate(lecture.classDate, lang) || '-'}</p>
+                        <p className="student-lectures-item-text">{t('student.lectures.duration')}: {formatDuration(lecture.durationMinutes)}</p>
                       </div>
                       <Button variant="primary" onClick={() => setActiveId(id)}>
-                        Watch
+                        {t('student.lectures.watch')}
                       </Button>
                     </div>
                   );

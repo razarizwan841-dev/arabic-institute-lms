@@ -7,14 +7,14 @@
 .admin-admission-inquiries-search { margin-block: 0 14px; }
 .admin-admission-inquiries-filters { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-block: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .admin-admission-inquiries-filters::-webkit-scrollbar { display: none; }
-.admin-admission-inquiries-filter-chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #ffffff; color: #1e293b; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: none; white-space: nowrap; }
-.admin-admission-inquiries-filter-chip:hover { background: #f1f5f9; color: #0f172a; }
+.admin-admission-inquiries-filter-chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-body); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: none; white-space: nowrap; }
+.admin-admission-inquiries-filter-chip:hover { background: var(--surface-strong); color: var(--text); }
 .admin-admission-inquiries-filter-chip.is-active { background: var(--emerald); border-color: var(--emerald); color: #111827; font-weight: 600; }
 .admin-admission-inquiries-filter-count { min-width: 20px; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 500; }
 .admin-admission-inquiries-filter-chip.is-active .admin-admission-inquiries-filter-count { color: inherit; }
 
 .admin-admission-inquiries-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-block: 16px 0; }
-.admin-admission-inquiries-item { border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; padding: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+.admin-admission-inquiries-item { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
 [data-theme='dark'] .admin-admission-inquiries-item { background: var(--surface); border-color: var(--border); }
 
 .admin-inquiry-card { display: flex; flex-direction: column; gap: 8px; text-align: left; }
@@ -24,58 +24,58 @@
 [data-theme='dark'] .admin-inquiry-card-avatar { background: rgba(20, 184, 166, 0.16); color: #5eead4; border-color: rgba(94, 234, 212, 0.25); }
 
 .admin-inquiry-card-name-line { margin: 0; min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.admin-inquiry-card-name { margin: 0; color: #0f172a; font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.admin-inquiry-card-name { margin: 0; color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 [data-theme='dark'] .admin-inquiry-card-name { color: var(--text); }
-.admin-inquiry-card-date { color: #475569; font-size: 12px; font-weight: 400; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
-[data-theme='dark'] .admin-inquiry-card-date { color: #cbd5e1; }
+.admin-inquiry-card-date { color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+[data-theme='dark'] .admin-inquiry-card-date { color: var(--text-body); }
 
-.admin-inquiry-card-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid #cbd5e1; color: #334155; background: #f1f5f9; white-space: nowrap; flex: none; }
+.admin-inquiry-card-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); color: var(--label); background: var(--surface-strong); white-space: nowrap; flex: none; }
 .admin-inquiry-card-pill-dot { width: 7px; height: 7px; border-radius: 999px; background: currentColor; flex: none; }
 .admin-inquiry-card-pill.is-new { color: #047857; background: rgba(4, 120, 87, 0.1); border-color: rgba(4, 120, 87, 0.35); }
-.admin-inquiry-card-pill.is-contacted { color: #334155; background: #f1f5f9; border-color: #cbd5e1; }
+.admin-inquiry-card-pill.is-contacted { color: var(--label); background: var(--surface-strong); border-color: var(--text-body); }
 .admin-inquiry-card-pill.is-enrolled { color: #047857; background: rgba(4, 120, 87, 0.16); border-color: rgba(4, 120, 87, 0.4); }
 .admin-inquiry-card-pill.is-dropped { color: #b91c1c; background: rgba(185, 28, 28, 0.1); border-color: rgba(185, 28, 28, 0.3); }
-[data-theme='dark'] .admin-inquiry-card-pill { background: var(--surface-strong); border-color: rgba(255, 255, 255, 0.16); color: #cbd5e1; }
+[data-theme='dark'] .admin-inquiry-card-pill { background: var(--surface-strong); border-color: var(--border); color: var(--text-body); }
 [data-theme='dark'] .admin-inquiry-card-pill.is-new,
 [data-theme='dark'] .admin-inquiry-card-pill.is-enrolled { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(110, 231, 183, 0.35); }
 [data-theme='dark'] .admin-inquiry-card-pill.is-dropped { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(252, 165, 165, 0.35); }
 
 /* Email/phone: plain text links */
 .admin-inquiry-card-contact { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; align-items: center; }
-.admin-inquiry-card-contact-row { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; color: #1e293b; text-decoration: none; font-size: 13px; line-height: 1.4; }
+.admin-inquiry-card-contact-row { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; color: var(--text-body); text-decoration: none; font-size: 13px; line-height: 1.4; }
 .admin-inquiry-card-contact-row:hover { color: #0f766e; text-decoration: underline; }
-[data-theme='dark'] .admin-inquiry-card-contact-row { color: #cbd5e1; }
+[data-theme='dark'] .admin-inquiry-card-contact-row { color: var(--text-body); }
 [data-theme='dark'] .admin-inquiry-card-contact-row:hover { color: #5eead4; }
 .admin-inquiry-card-contact-icon { width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; flex: none; color: #0f766e; }
 .admin-inquiry-card-contact-icon svg { width: 14px; height: 14px; }
 [data-theme='dark'] .admin-inquiry-card-contact-icon { color: #5eead4; }
-.admin-inquiry-card-contact-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 1.4; color: #1e293b; }
+.admin-inquiry-card-contact-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--text-body); }
 .admin-inquiry-card-contact-text.is-email,
-.admin-inquiry-card-contact-text.is-phone { color: #1e293b; }
+.admin-inquiry-card-contact-text.is-phone { color: var(--text-body); }
 [data-theme='dark'] .admin-inquiry-card-contact-text,
 [data-theme='dark'] .admin-inquiry-card-contact-text.is-email,
-[data-theme='dark'] .admin-inquiry-card-contact-text.is-phone { color: #cbd5e1; }
+[data-theme='dark'] .admin-inquiry-card-contact-text.is-phone { color: var(--text-body); }
 
-.admin-inquiry-card-meta-line { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; color: #1e293b; font-size: 13px; line-height: 1.5; }
-[data-theme='dark'] .admin-inquiry-card-meta-line { color: #cbd5e1; }
-.admin-inquiry-card-meta-level { font-weight: 400; color: #0f172a; }
+.admin-inquiry-card-meta-line { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; color: var(--text-body); font-size: 13px; line-height: 1.5; }
+[data-theme='dark'] .admin-inquiry-card-meta-line { color: var(--text-body); }
+.admin-inquiry-card-meta-level { font-weight: 400; color: var(--text); }
 [data-theme='dark'] .admin-inquiry-card-meta-level { color: var(--text); }
 .admin-inquiry-card-meta-sep { color: #64748b; }
-.admin-inquiry-card-meta-batch { color: #1e293b; font-weight: 400; }
-[data-theme='dark'] .admin-inquiry-card-meta-batch { color: #cbd5e1; }
+.admin-inquiry-card-meta-batch { color: var(--text-body); font-weight: 400; }
+[data-theme='dark'] .admin-inquiry-card-meta-batch { color: var(--text-body); }
 .admin-inquiry-card-meta-batch.is-empty { color: #64748b; font-style: italic; font-weight: 400; }
-[data-theme='dark'] .admin-inquiry-card-meta-batch.is-empty { color: #94a3b8; }
+[data-theme='dark'] .admin-inquiry-card-meta-batch.is-empty { color: var(--muted); }
 
 .admin-inquiry-card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
 .admin-inquiry-card-select { flex: 1 1 auto; min-width: 0; }
-.admin-admission-inquiries-input { min-height: 40px; height: 40px; padding: 8px 10px; border-radius: 10px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; font-size: 13px; width: 100%; }
-[data-theme='dark'] .admin-admission-inquiries-input { background: var(--surface-strong); border-color: rgba(255, 255, 255, 0.16); color: var(--text); }
+.admin-admission-inquiries-input { min-height: 40px; height: 40px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; width: 100%; }
+[data-theme='dark'] .admin-admission-inquiries-input { background: var(--surface-strong); border-color: var(--border); color: var(--text); }
 .admin-inquiry-card-actions .btn,
 .admin-inquiry-card-save-btn { min-height: 40px; height: 40px; flex: 0 0 auto; font-size: 13px; font-weight: 600; padding-inline: 14px; }
 
 .admin-admission-inquiries-load-more { display: flex; justify-content: center; margin-top: 16px; }
-.admin-admission-inquiries-empty { color: #1e293b; font-size: 14px; text-align: left; margin-block: 8px 0; }
-[data-theme='dark'] .admin-admission-inquiries-empty { color: #cbd5e1; }
+.admin-admission-inquiries-empty { color: var(--text-body); font-size: 14px; text-align: left; margin-block: 8px 0; }
+[data-theme='dark'] .admin-admission-inquiries-empty { color: var(--text-body); }
 
 @media (min-width: 768px) { .admin-admission-inquiries-container { padding-inline: 24px; } }
 @media (min-width: 1024px) { .admin-admission-inquiries-container { max-width: 1240px; } .admin-admission-inquiries-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

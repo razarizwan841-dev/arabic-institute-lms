@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
-import { useLanguageContext } from '../../context/LanguageContext';
+import { useTranslate } from '../../hooks/useTranslate';
 import {
   getFeeStatus,
   generateVoucher,
@@ -23,16 +23,26 @@ const getTabFromHash = () => {
 };
 
 const getFeePill = (feeStatus) => {
-  if (!feeStatus) return { label: 'Unknown', tone: 'muted' };
-  if (feeStatus.isLocked) return { label: 'Locked', tone: 'danger' };
+  if (!feeStatus) return { key: 'status.unknown', tone: 'muted' };
+  if (feeStatus.isLocked) return { key: 'status.locked', tone: 'danger' };
   const latest = feeStatus.payments?.[0];
-  if (latest?.status === 'pending') return { label: 'Pending', tone: 'warn' };
-  if (latest?.status === 'approved' || latest?.status === 'paid') return { label: 'Paid', tone: 'ok' };
-  return { label: 'Due', tone: 'warn' };
+  if (latest?.status === 'pending') return { key: 'status.pending', tone: 'warn' };
+  if (latest?.status === 'approved' || latest?.status === 'paid') return { key: 'status.paid', tone: 'ok' };
+  return { key: 'status.due', tone: 'warn' };
 };
 
+const PAYMENT_STATUS_KEY = {
+  pending: 'status.pending',
+  approved: 'status.approved',
+  paid: 'status.paid',
+  rejected: 'status.rejected',
+};
+
+const getPaymentStatusKey = (status) => PAYMENT_STATUS_KEY[String(status || '').toLowerCase()] || 'status.unknown';
+
 const StudentFees = () => {
-  const { lang } = useLanguageContext() || {};
+  const t = useTranslate();
+  const lang = t.lang;
   const [feeStatus, setFeeStatus] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -101,7 +111,7 @@ const StudentFees = () => {
     setSuccess(null);
     try {
       await generateVoucher({ forMonth: voucherMonth });
-      setSuccess('Voucher generated.');
+      setSuccess(t('student.fees.voucherGenerated'));
       await loadFeeStatus({ silent: true });
     } catch (err) {
       setError(err);
@@ -113,7 +123,7 @@ const StudentFees = () => {
   const handleReceiptSubmit = async (event) => {
     event.preventDefault();
     if (!receiptPaidAt) {
-      setError({ message: 'Payment date zaroori hai' });
+      setError({ message: t('student.fees.paymentDateRequired') });
       return;
     }
     const formData = new FormData();
@@ -132,7 +142,7 @@ const StudentFees = () => {
       setReceiptPaidAt('');
       setReceiptAmount('');
       setReceiptFile(null);
-      setSuccess('Receipt submitted.');
+      setSuccess(t('student.fees.receiptSubmitted'));
       await loadFeeStatus({ silent: true });
     } catch (err) {
       setError(err);
@@ -157,14 +167,15 @@ const StudentFees = () => {
 
   const payments = feeStatus?.payments || [];
   const feePill = getFeePill(feeStatus);
+  const formatCount = (value) => new Intl.NumberFormat(lang || 'en').format(Number(value || 0));
 
   return (
     <section className="student-fees">
       <div className="student-fees-container">
         <div className="student-fees-shell">
-          <h1 className="student-fees-title">Fees</h1>
+          <h1 className="student-fees-title">{t('student.fees.title')}</h1>
 
-          <div className="student-fees-tabs" role="tablist" aria-label="Fees sections">
+          <div className="student-fees-tabs" role="tablist" aria-label={t('student.fees.sectionsAria')}>
             <button
               type="button"
               role="tab"
@@ -172,7 +183,7 @@ const StudentFees = () => {
               className={`student-fees-tab${activeTab === 'fees' ? ' is-active' : ''}`}
               onClick={() => handleTabChange('fees')}
             >
-              Fees
+              {t('student.fees.tabFees')}
             </button>
             <button
               type="button"
@@ -181,14 +192,14 @@ const StudentFees = () => {
               className={`student-fees-tab${activeTab === 'history' ? ' is-active' : ''}`}
               onClick={() => handleTabChange('history')}
             >
-              History ({payments.length})
+              {t('student.fees.tabHistory', { count: formatCount(payments.length) })}
             </button>
           </div>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load your fee information. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('student.fees.loadError')}</Banner>
           ) : null}
 
           {!loading && success ? <Banner type="success">{success}</Banner> : null}
@@ -199,33 +210,33 @@ const StudentFees = () => {
                 <>
                   <div className="student-fees-card">
                     <div className="student-fees-card-head">
-                      <h2 className="student-fees-card-title">Fee summary</h2>
-                      <span className={`student-fees-pill student-fees-pill--${feePill.tone}`}>{feePill.label}</span>
+                      <h2 className="student-fees-card-title">{t('student.fees.summary')}</h2>
+                      <span className={`student-fees-pill student-fees-pill--${feePill.tone}`}>{t(feePill.key)}</span>
                     </div>
 
                     <div className="student-fees-meta">
                       <div className="student-fees-meta-item">
-                        <p className="student-fees-label">Monthly fee</p>
-                        <p className="student-fees-value">{formatMoney(feeStatus.monthlyFee)}</p>
+                        <p className="student-fees-label">{t('student.fees.monthlyFee')}</p>
+                        <p className="student-fees-value">{formatMoney(feeStatus.monthlyFee, lang)}</p>
                       </div>
                       <div className="student-fees-meta-item">
-                        <p className="student-fees-label">Due date</p>
+                        <p className="student-fees-label">{t('student.fees.dueDate')}</p>
                         <p className="student-fees-value">{formatDate(feeStatus.nextFeeDueDate, lang) || '-'}</p>
                       </div>
                     </div>
 
                     {feeStatus.isLocked ? (
-                      <p className="student-fees-lock">Lock reason: {feeStatus.lockReason || 'Fee not paid'}</p>
+                      <p className="student-fees-lock">{t('student.fees.lockReason', { reason: feeStatus.lockReason || t('student.fees.lockDefault') })}</p>
                     ) : null}
                   </div>
 
                   <div className="student-fees-card">
                     <div className="student-fees-card-head">
-                      <h2 className="student-fees-card-title">Generate voucher</h2>
+                      <h2 className="student-fees-card-title">{t('student.fees.generateVoucher')}</h2>
                     </div>
                     <form className="student-fees-form" onSubmit={handleGenerateVoucher}>
                       <div className="student-fees-field">
-                        <label className="student-fees-label" htmlFor="student-fees-voucher-month">Month (YYYY-MM)</label>
+                        <label className="student-fees-label" htmlFor="student-fees-voucher-month">{t('student.fees.monthLabel')}</label>
                         <input
                           id="student-fees-voucher-month"
                           className="student-fees-input"
@@ -235,18 +246,18 @@ const StudentFees = () => {
                         />
                       </div>
                       <button type="submit" className="student-fees-btn student-fees-btn--primary" disabled={voucherLoading}>
-                        {voucherLoading ? 'Generating...' : 'Generate Voucher'}
+                        {voucherLoading ? t('common.generating') : t('student.fees.generateVoucher')}
                       </button>
                     </form>
                   </div>
 
                   <div className="student-fees-card">
                     <div className="student-fees-card-head">
-                      <h2 className="student-fees-card-title">Upload receipt</h2>
+                      <h2 className="student-fees-card-title">{t('student.fees.uploadReceipt')}</h2>
                     </div>
                     <form className="student-fees-form" onSubmit={handleReceiptSubmit}>
                       <div className="student-fees-field">
-                        <label className="student-fees-label" htmlFor="student-fees-receipt-file">Receipt (JPG/PNG/PDF)</label>
+                        <label className="student-fees-label" htmlFor="student-fees-receipt-file">{t('student.fees.receiptFile')}</label>
                         <input
                           id="student-fees-receipt-file"
                           className="student-fees-input"
@@ -256,7 +267,7 @@ const StudentFees = () => {
                         />
                       </div>
                       <div className="student-fees-field">
-                        <label className="student-fees-label" htmlFor="student-fees-amount">Amount (optional)</label>
+                        <label className="student-fees-label" htmlFor="student-fees-amount">{t('student.fees.amountOptional')}</label>
                         <input
                           id="student-fees-amount"
                           className="student-fees-input"
@@ -264,11 +275,11 @@ const StudentFees = () => {
                           min="0"
                           value={receiptAmount}
                           onChange={(event) => setReceiptAmount(event.target.value)}
-                          placeholder="Monthly salary"
+                          placeholder={t('student.fees.monthlySalaryPlaceholder')}
                         />
                       </div>
                       <div className="student-fees-field">
-                        <label className="student-fees-label" htmlFor="student-fees-paid-at">Payment Date</label>
+                        <label className="student-fees-label" htmlFor="student-fees-paid-at">{t('student.fees.paymentDate')}</label>
                         <input
                           id="student-fees-paid-at"
                           className="student-fees-input"
@@ -279,7 +290,7 @@ const StudentFees = () => {
                         />
                       </div>
                       <button type="submit" className="student-fees-btn student-fees-btn--primary" disabled={submitting || !receiptFile}>
-                        {submitting ? 'Submitting...' : 'Submit Payment'}
+                        {submitting ? t('common.submitting') : t('student.fees.submitPayment')}
                       </button>
                     </form>
                   </div>
@@ -289,8 +300,8 @@ const StudentFees = () => {
               {activeTab === 'history' ? (
                 <div className="student-fees-card" id="history">
                   <div className="student-fees-card-head">
-                    <h2 className="student-fees-card-title">Payments history</h2>
-                    <span className="student-fees-count">{payments.length}</span>
+                    <h2 className="student-fees-card-title">{t('student.fees.paymentsHistory')}</h2>
+                    <span className="student-fees-count">{formatCount(payments.length)}</span>
                   </div>
 
                   {payments.length ? (
@@ -300,20 +311,20 @@ const StudentFees = () => {
                           <div className="student-fees-payment-row">
                             <p className="student-fees-payment-month">{payment.forMonth}</p>
                             <span className={`student-fees-pill student-fees-pill--small student-fees-pill--${payment.status === 'approved' || payment.status === 'paid' ? 'ok' : payment.status === 'pending' ? 'warn' : 'muted'}`}>
-                              {payment.status}
+                              {t(getPaymentStatusKey(payment.status))}
                             </span>
                           </div>
                           <p className="student-fees-payment-meta">
-                            {formatMoney(payment.amount)}
+                            {formatMoney(payment.amount, lang)}
                             <span className="student-fees-dot" aria-hidden="true">•</span>
-                            Paid {formatDate(payment.paidAt, lang) || '-'}
+                            {t('student.fees.paidOn', { date: formatDate(payment.paidAt, lang) || '-' })}
                           </p>
                           <p className="student-fees-payment-meta">
-                            Submitted {formatDate(payment.createdAt, lang) || '-'}
+                            {t('student.fees.submittedOn', { date: formatDate(payment.createdAt, lang) || '-' })}
                             {payment.reviewedAt ? (
                               <>
                                 <span className="student-fees-dot" aria-hidden="true">•</span>
-                                Reviewed {formatDate(payment.reviewedAt, lang) || '-'}
+                                {t('student.fees.reviewedOn', { date: formatDate(payment.reviewedAt, lang) || '-' })}
                               </>
                             ) : null}
                           </p>
@@ -324,14 +335,14 @@ const StudentFees = () => {
                               disabled={receiptLoadingId === payment._id}
                               onClick={() => handleViewReceipt(payment._id)}
                             >
-                              {receiptLoadingId === payment._id ? 'Opening...' : 'View receipt'}
+                              {receiptLoadingId === payment._id ? t('common.opening') : t('student.fees.viewReceipt')}
                             </button>
                           ) : null}
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="student-fees-empty">No payment history yet</p>
+                    <p className="student-fees-empty">{t('student.fees.noHistory')}</p>
                   )}
                 </div>
               ) : null}

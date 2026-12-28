@@ -15,7 +15,8 @@ const HOME = { student: '/student', teacher: '/teacher', admin: '/admin', founde
 
 const Login = () => {
   const navigate = useNavigate();
-  const translate = useTranslate();
+  const t = useTranslate();
+  const translate = t;
   const { user, loading, refreshUser } = useAuth();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
@@ -64,7 +65,7 @@ const Login = () => {
       setStep(2);
     } catch (err) {
       if (err?.message === 'Failed to send verification email') {
-        setEmailWarning('Email delivery failed. Code terminal mein dekhein (development)');
+        setEmailWarning(t('public.login.emailDeliveryFailed'));
         setStep(2);
       } else {
         setError(err);
@@ -83,7 +84,7 @@ const Login = () => {
   const handleVerifyTotp = async (event) => {
     event.preventDefault();
     if (totpCode.trim().length !== 6) {
-      setCodeError('Code must be exactly 6 digits');
+      setCodeError(t('public.login.codeLengthError'));
       return;
     }
     setSubmitLoading(true);
@@ -107,7 +108,7 @@ const Login = () => {
     }
 
     if (code.trim().length !== 6) {
-      setCodeError('Code must be exactly 6 digits');
+      setCodeError(t('public.login.codeLengthError'));
       return;
     }
     setSubmitLoading(true);
@@ -149,12 +150,12 @@ const Login = () => {
       <div className="login-container">
         <div className="login-card">
           <div className="login-brand">
-            <img className="login-logo" src="/logo.png" alt="Arabic Language Institute" />
+            <img className="login-logo" src="/logo.png" alt={t('public.login.brandAlt')} />
           </div>
           <h1 className="login-title">{translate('action.login')}</h1>
-          <p className="login-sub">Sign in with your email code.</p>
+          <p className="login-sub">{t('public.login.subtitle')}</p>
 
-          <div className="login-steps" aria-label="Login steps">
+          <div className="login-steps" aria-label={t('public.login.stepsAria')}>
             <div className={`login-step${step === 1 ? ' is-active' : step > 1 ? ' is-done' : ''}`}>
               <span className="login-step-dot">1</span>
               <span className="login-step-text">Email</span>
@@ -167,7 +168,7 @@ const Login = () => {
           </div>
 
           {emailWarning ? <Banner type="warning">{emailWarning}</Banner> : null}
-          {error ? <Banner type="error">{error?.message || 'We could not send the code. Please try again.'}</Banner> : null}
+          {error ? <Banner type="error">{t('public.login.sendCodeError')}</Banner> : null}
 
           {step === 1 ? (
             <form className="login-form" onSubmit={handleSendCode}>
@@ -196,7 +197,7 @@ const Login = () => {
                 />
               </div>
               <Button type="submit" variant="primary" className="login-submit" disabled={submitLoading}>
-                {submitLoading ? 'Sending...' : 'Send code'}
+                {submitLoading ? t('public.form.sending') : t('public.login.sendCode')}
               </Button>
               <button
                 type="button"
@@ -204,7 +205,7 @@ const Login = () => {
                 onClick={handleResend}
                 disabled={resendLoading || resendCooldown > 0}
               >
-                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend code'}
+                {resendCooldown > 0 ? t('public.login.resendIn', { seconds: resendCooldown }) : t('public.login.resendCode')}
               </button>
             </form>
           ) : step === 2 ? (
@@ -229,17 +230,17 @@ const Login = () => {
                 {codeError ? <p className="login-error">{codeError}</p> : null}
               </div>
               <Button type="submit" variant="primary" className="login-submit" disabled={submitLoading}>
-                {submitLoading ? 'Verifying...' : 'Verify'}
+                {submitLoading ? t('public.form.verifying') : t('public.login.verify')}
               </Button>
-              <p className="login-timer-text">{resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'You can resend the code if needed.'}</p>
+              <p className="login-timer-text">{resendCooldown > 0 ? t('public.login.resendIn', { seconds: resendCooldown }) : t('public.login.canResend')}</p>
               <button type="button" className="login-change-email" onClick={() => setStep(1)}>
-                Change email
+                {t('public.login.changeEmail')}
               </button>
             </form>
           ) : (
             <form className="login-form" onSubmit={handleVerifyTotp}>
               <div className="login-field">
-                <label className="login-label" htmlFor="login-totp">Authenticator code</label>
+                <label className="login-label" htmlFor="login-totp">{t('public.login.authenticatorCode')}</label>
                 <input
                   id="login-totp"
                   className="login-input login-input--otp"
@@ -258,7 +259,7 @@ const Login = () => {
                 {codeError ? <p className="login-error">{codeError}</p> : null}
               </div>
               <Button type="submit" variant="primary" className="login-submit" disabled={submitLoading}>
-                {submitLoading ? 'Verifying...' : 'Verify'}
+                {submitLoading ? t('public.form.verifying') : t('public.login.verify')}
               </Button>
             </form>
           )}

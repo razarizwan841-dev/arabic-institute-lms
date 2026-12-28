@@ -50,7 +50,7 @@
 }
 
 .admin-dashboard-stat-label {
-  color: #475569;
+  color: var(--muted);
   font-size: 13px;
   margin: 4px 0 0;
 }
@@ -79,7 +79,7 @@
 }
 
 .admin-dashboard-stat-hint {
-  color: #475569;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   margin-block-start: 8px;
@@ -364,12 +364,12 @@
 
 
 [data-theme='dark'] .admin-dashboard-stat-hint {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 /* card-text-dark */
 [data-theme='dark'] .admin-dashboard-stat-label {
-  color: #cbd5e1;
+  color: var(--text-body);
 }
 
 [data-theme='dark'] .admin-dashboard-empty,

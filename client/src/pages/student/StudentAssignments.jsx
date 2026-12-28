@@ -4,6 +4,7 @@ import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
 import { useTranslate } from '../../hooks/useTranslate';
 import { listAssignments, submitAssignment } from '../../services/studentService';
+import { formatDate } from '../../utils/formatDate';
 import '../../components/common/Banner.css';
 import '../../components/common/Loader.css';
 import '../../components/common/Button.css';
@@ -11,8 +12,18 @@ import './StudentAssignments.css';
 
 const STATUS_OPTIONS = ['all', 'pending', 'submitted', 'approved', 'rejected'];
 
+const STATUS_KEY = {
+  pending: 'status.pending',
+  submitted: 'status.submitted',
+  approved: 'status.approved',
+  rejected: 'status.rejected',
+};
+
+const getStatusKey = (status) => STATUS_KEY[String(status || '').toLowerCase()] || 'status.unknown';
+
 const StudentAssignments = () => {
-  const translate = useTranslate();
+  const t = useTranslate();
+  const lang = t.lang;
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -86,16 +97,21 @@ const StudentAssignments = () => {
     }
   };
 
+  const filterLabel = (status) => {
+    if (status === 'all') return t('student.assignments.filter.all');
+    return t(`student.assignments.filter.${status}`);
+  };
+
   return (
     <section className="student-assignments">
       <div className="student-assignments-container">
         <div className="glass-card student-assignments-card">
-          <h1 className="student-assignments-title">{translate('term.assignment')}</h1>
+          <h1 className="student-assignments-title">{t('student.assignments.title')}</h1>
 
           {loading ? <Loader /> : null}
 
           {!loading && error ? (
-            <Banner type="error">{error?.message || 'We could not load assignments. Please try again.'}</Banner>
+            <Banner type="error">{error?.message || t('student.assignments.loadError')}</Banner>
           ) : null}
 
           {!loading && !error ? (
@@ -108,29 +124,30 @@ const StudentAssignments = () => {
                     className={`student-assignments-filter-btn${statusFilter === status ? ' student-assignments-filter-btn-active' : ''}`}
                     onClick={() => setStatusFilter(status)}
                   >
-                    {status}
+                    {filterLabel(status)}
                   </button>
                 ))}
               </div>
 
               <div className="student-assignments-list">
                 {assignments.length === 0 ? (
-                  <p className="student-assignments-empty">No assignments found</p>
+                  <p className="student-assignments-empty">{t('student.assignments.empty')}</p>
                 ) : (
                   assignments.map((assignment) => {
+                    const submissionStatus = assignment.submission?.status || 'pending';
                     const canSubmit = !assignment.submission || assignment.submission.status === 'rejected';
                     return (
                       <div key={assignment.id} className="student-assignments-item">
                         <p className="student-assignments-item-title">{assignment.title}</p>
                         <p className="student-assignments-item-text">{assignment.details}</p>
-                        <p className="student-assignments-item-text">Due: {new Date(assignment.dueDate).toISOString()}</p>
-                        <p className="student-assignments-item-text">Status: {assignment.submission ? assignment.submission.status : 'pending'}</p>
-                        {assignment.submission?.feedback ? <p className="student-assignments-item-text">Feedback: {assignment.submission.feedback}</p> : null}
+                        <p className="student-assignments-item-text">{t('student.assignments.due')}: {formatDate(assignment.dueDate, lang) || '-'}</p>
+                        <p className="student-assignments-item-text">{t('student.assignments.status')}: {t(getStatusKey(submissionStatus))}</p>
+                        {assignment.submission?.feedback ? <p className="student-assignments-item-text">{t('student.assignments.feedback')}: {assignment.submission.feedback}</p> : null}
 
                         {canSubmit ? (
                           <form className="student-assignments-submit" onSubmit={(event) => handleSubmit(event, assignment.id)}>
                             <div className="student-assignments-submit-field">
-                              <label className="student-assignments-label" htmlFor={`student-assignment-text-${assignment.id}`}>Text (optional)</label>
+                              <label className="student-assignments-label" htmlFor={`student-assignment-text-${assignment.id}`}>{t('student.assignments.textOptional')}</label>
                               <textarea
                                 id={`student-assignment-text-${assignment.id}`}
                                 className="student-assignments-input"
@@ -140,7 +157,7 @@ const StudentAssignments = () => {
                               />
                             </div>
                             <div className="student-assignments-submit-field">
-                              <label className="student-assignments-label" htmlFor={`student-assignment-file-${assignment.id}`}>File (JPG/PNG/PDF)</label>
+                              <label className="student-assignments-label" htmlFor={`student-assignment-file-${assignment.id}`}>{t('student.assignments.fileLabel')}</label>
                               <input
                                 id={`student-assignment-file-${assignment.id}`}
                                 className="student-assignments-input"
@@ -150,7 +167,7 @@ const StudentAssignments = () => {
                               />
                             </div>
                             <Button type="submit" variant="primary" className="student-assignments-submit-btn" disabled={submitting || (!text.trim() && !file)}>
-                              {submitting ? 'Submitting...' : 'Submit Assignment'}
+                              {submitting ? t('common.submitting') : t('student.assignments.submit')}
                             </Button>
                           </form>
                         ) : null}
