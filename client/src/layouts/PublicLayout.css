@@ -1,4 +1,4 @@
-/* PublicLayout.css - public site shell (mobile-first) */
+﻿/* PublicLayout.css - public site shell (mobile-first) */
 
 .public-shell {
   display: flex;
@@ -20,7 +20,7 @@
 
 .public-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: 16px;
 }
@@ -79,112 +79,7 @@
 
 @media (min-width: 1024px) {
   .public-container {
-    max-width: 1120px;
+    max-width: 1200px;
   }
 }
 
-/* Public side actions (replaces mobile bottom bar) */
-.public-side-actions {
-  position: fixed;
-  right: max(12px, env(safe-area-inset-right, 0px));
-  bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  z-index: 90;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.public-side-action {
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  text-decoration: none;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-  position: relative;
-}
-
-.public-side-action-icon {
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.public-side-action-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.public-side-action--admission {
-  background: #059669;
-  color: #ffffff;
-}
-
-.public-side-action--admission:hover,
-.public-side-action--admission:focus-visible {
-  background: #047857;
-  color: #ffffff;
-}
-
-.public-side-action-label {
-  position: absolute;
-  right: 58px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 7px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-}
-
-.public-side-action--admission:hover .public-side-action-label,
-.public-side-action--admission:focus-visible .public-side-action-label,
-.public-side-action--admission.is-hint .public-side-action-label {
-  opacity: 1;
-}
-
-.public-side-action--call {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.public-side-action--call:hover,
-.public-side-action--call:focus-visible {
-  background: var(--surface-strong);
-  color: var(--text);
-}
-
-.public-side-action--wa {
-  background: #25d366;
-  color: #ffffff;
-}
-
-.public-side-action--wa:hover,
-.public-side-action--wa:focus-visible {
-  background: #1fb457;
-  color: #ffffff;
-}
-
-[data-theme='dark'] .public-side-action--call {
-  background: #0f1a2b;
-  border-color: #1e2d44;
-  color: var(--text);
-}
-[data-theme='dark'] .public-side-action-label {
-  background: var(--surface-strong);
-  color: var(--text);
-}

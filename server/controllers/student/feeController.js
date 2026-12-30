@@ -37,6 +37,19 @@ async function getFeeStatus(req, res) {
 }
 
 async function generateVoucher(req, res) {
+  const { Payment } = await import('../../models/index.js');
+  const { PAYMENT_STATUS } = await import('../../config/constants.js');
+  const targetMonth = req.body.forMonth || (await import('../../utils/dates.js')).getMonthString();
+  const existing = await Payment.findOne({
+    studentId: req.user._id,
+    forMonth: targetMonth,
+    status: { $in: [PAYMENT_STATUS.PENDING, PAYMENT_STATUS.APPROVED] }
+  }).lean();
+  if (existing) {
+    return res.status(200).json({
+      data: { ...existing, alreadySubmitted: true, message: 'already submitted' }
+    });
+  }
   const voucher = await voucherService.generateVoucher(req.user, req.body.forMonth);
   res.status(200).json({
     data: voucher
@@ -56,7 +69,8 @@ async function submitReceipt(req, res) {
     file: req.file
   });
 
-  res.status(201).json({
+  const status = payment && payment.alreadySubmitted ? 200 : 201;
+  res.status(status).json({
     data: payment
   });
 }

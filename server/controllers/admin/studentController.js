@@ -1,5 +1,6 @@
 // Admin Student Controller (API_CONTRACT.md section 6 & WORKFLOW.md section 5)
 import { User, Level } from '../../models/index.js';
+import { escapeRegex } from '../../utils/escapeRegex.js';
 import { ROLES, ACCOUNT_STATUS } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
 import AppError from '../../utils/AppError.js';
@@ -9,7 +10,7 @@ async function getStudents(req, res) {
   const filter = { role: ROLES.STUDENT };
 
   if (req.query.search) {
-    const regex = new RegExp(req.query.search.trim(), 'i');
+    const regex = new RegExp(escapeRegex(req.query.search.trim()), 'i');
     filter.$or = [{ name: regex }, { email: regex }, { phone: regex }];
   }
 
@@ -123,8 +124,16 @@ async function toggleLock(req, res) {
     throw new AppError('NOT_FOUND', 'Student not found', 404);
   }
 
-  student.isLocked = Boolean(isLocked);
+  const nextLocked = Boolean(isLocked);
+  const changed = student.isLocked !== nextLocked;
+  student.isLocked = nextLocked;
   await student.save();
+
+  if (changed) {
+    // Revoke sessions on lock/unlock so access reflects immediately.
+    const sessionService = (await import('../../services/sessionService.js'));
+    await sessionService.revokeAllUserSessions(student._id, nextLocked ? 'account_locked' : 'account_unlocked');
+  }
 
   res.status(200).json({
     data: {

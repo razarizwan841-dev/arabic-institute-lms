@@ -3,6 +3,7 @@ import { Batch, Attendance } from '../../models/index.js';
 import AppError from '../../utils/AppError.js';
 import { ATTENDANCE_STATUS, LEAVE_STATUS, BATCH_STATUS } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import * as notificationService from '../../services/notificationService.js';
 
 function normalizeDate(value) {
   const date = value ? new Date(value) : new Date();
@@ -42,6 +43,17 @@ async function createMyLeave(req, res) {
     leaveStatus: LEAVE_STATUS.PENDING,
     leaveReason: req.body.reason
   });
+
+  try {
+    await notificationService.notifyAdmins({
+      title: 'New leave request',
+      message: `${req.user.name || 'A student'} requested leave for ${date.toISOString().slice(0,10)}.`,
+      type: 'leave_status',
+      link: '/admin/leaves'
+    });
+  } catch (err) {
+    console.error('[LEAVE NOTIFY ERROR]', err);
+  }
 
   res.status(201).json({ data: leave });
 }

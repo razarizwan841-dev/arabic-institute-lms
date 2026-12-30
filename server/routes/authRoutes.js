@@ -4,7 +4,7 @@ import * as authController from '../controllers/authController.js';
 import validate from '../middleware/validate.js';
 import requireAuth from '../middleware/requireAuth.js';
 import requireRole from '../middleware/requireRole.js';
-import { otpIpLimiter, authLimiter } from '../middleware/rateLimiter.js';
+import { otpIpLimiter, otpEmailLimiter, authLimiter, loginVerifyLimiter, sensitiveOtpRequestLimiter } from '../middleware/rateLimiter.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { ROLES } from '../config/constants.js';
 import {
@@ -24,6 +24,7 @@ const router = express.Router();
 router.post(
   '/signup/request-otp',
   otpIpLimiter,
+  otpEmailLimiter,
   validate(requestOtpSchema),
   asyncHandler(authController.requestSignupOtp)
 );
@@ -46,13 +47,14 @@ router.post(
 router.post(
   '/login/request-otp',
   otpIpLimiter,
+  otpEmailLimiter,
   validate(requestOtpSchema),
   asyncHandler(authController.requestLoginOtp)
 );
 
 router.post(
   '/login/verify-otp',
-  authLimiter,
+  loginVerifyLimiter,
   validate(verifyOtpSchema),
   asyncHandler(authController.verifyLoginOtp)
 );
@@ -67,11 +69,13 @@ router.post(
 
 // 4. Session & profile management
 router.post('/logout', requireAuth, asyncHandler(authController.logout));
+router.post('/logout-all', requireAuth, asyncHandler(authController.logoutAll));
 router.get('/me', requireAuth, asyncHandler(authController.getMe));
 
 // 5. Change email flow (Student)
 router.post(
   '/change-email/request-otp',
+  sensitiveOtpRequestLimiter,
   requireAuth,
   requireRole(ROLES.STUDENT),
   validate(changeEmailRequestSchema),
@@ -89,6 +93,7 @@ router.post(
 // 6. Sensitive actions re-authentication
 router.post(
   '/reauth/request-otp',
+  sensitiveOtpRequestLimiter,
   requireAuth,
   asyncHandler(authController.requestReauthOtp)
 );

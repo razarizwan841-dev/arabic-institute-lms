@@ -1,6 +1,8 @@
 // Founder Routes (M5a) – API_CONTRACT.md section 7 & WORKFLOW.md section 6
 import express from 'express';
+import validateObjectId from '../middleware/validateObjectId.js';
 const router = express.Router();
+router.param('id', validateObjectId('id'));
 import requireAuth from '../middleware/requireAuth.js';
 import requireRole from '../middleware/requireRole.js';
 import requireReauth from '../middleware/requireReauth.js';

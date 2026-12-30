@@ -24,7 +24,7 @@ async function submitReceipt({
 }) {
   const targetMonth = forMonth || getMonthString();
 
-  // 1. Prevent duplicate pending or approved receipt for the same month (API_CONTRACT.md & WORKFLOW.md)
+  // 1. Idempotency: if pending/approved exists for this month, return it (no duplicate create)
   const existingPayment = await Payment.findOne({
     studentId: student._id,
     forMonth: targetMonth,
@@ -32,11 +32,8 @@ async function submitReceipt({
   });
 
   if (existingPayment) {
-    throw new AppError(
-      'CONFLICT',
-      `A fee payment for ${targetMonth} is already ${existingPayment.status}`,
-      409
-    );
+    const obj = existingPayment.toObject ? existingPayment.toObject() : existingPayment;
+    return { ...obj, alreadySubmitted: true, message: 'already submitted' };
   }
 
   // 2. Determine payment amount

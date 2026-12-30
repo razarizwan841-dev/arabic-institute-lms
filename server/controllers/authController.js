@@ -12,11 +12,8 @@ import { ROLES, ACCOUNT_STATUS, OTP_PURPOSES, DEFAULTS } from '../config/constan
 
 // POST /api/auth/signup/request-otp
 async function requestSignupOtp(req, res) {
-  const { email, turnstileToken } = req.body;
+  const { email } = req.body;
   const ip = req.ip;
-
-  // 1. Verify captcha
-  await turnstileService.verifyTurnstileToken(turnstileToken, ip);
 
   // 2. Block if email already belongs to ANY existing user (any role).
   // Public signup must never create or mutate a non-student account.
@@ -189,11 +186,8 @@ async function completeSignup(req, res) {
 
 // POST /api/auth/login/request-otp
 async function requestLoginOtp(req, res) {
-  const { email, turnstileToken } = req.body;
+  const { email } = req.body;
   const ip = req.ip;
-
-  // 1. Verify captcha
-  await turnstileService.verifyTurnstileToken(turnstileToken, ip);
 
   const normalizedEmail = email.toLowerCase().trim();
 
@@ -396,11 +390,11 @@ async function adminVerifyTotp(req, res) {
 // POST /api/auth/logout
 async function logout(req, res) {
   if (req.sessionId) {
-    await sessionService.revokeSession(req.sessionId, req.user._id, 'logout');
+    // Hard-delete session row so stolen token cannot be reused after logout.
+    await sessionService.deleteSession(req.sessionId, req.user && req.user._id);
   }
 
   // Cookie clear: login ke options match karo (domain/path/secure/sameSite/httpOnly).
-  // maxAge clear ke liye nahi chahiye – Express clearCookie me future maxAge cookie delete nahi karata.
   const clearOptions = sessionService.getCookieOptions(req.user && req.user.role);
   delete clearOptions.maxAge;
   res.clearCookie('token', clearOptions);
@@ -409,6 +403,22 @@ async function logout(req, res) {
   res.status(200).json({
     data: {
       message: 'Logged out successfully'
+    }
+  });
+}
+
+// POST /api/auth/logout-all
+async function logoutAll(req, res) {
+  await sessionService.revokeAllUserSessions(req.user._id, 'logout_all');
+
+  const clearOptions = sessionService.getCookieOptions(req.user && req.user.role);
+  delete clearOptions.maxAge;
+  res.clearCookie('token', clearOptions);
+  res.clearCookie('jwt', { path: '/' });
+
+  res.status(200).json({
+    data: {
+      message: 'Logged out from all devices'
     }
   });
 }
@@ -746,6 +756,7 @@ export {
   verifyLoginOtp,
   adminVerifyTotp,
   logout,
+  logoutAll,
   getMe,
   requestChangeEmailOtp,
   verifyChangeEmailOtp,

@@ -19,6 +19,15 @@ const NAV_LINKS = [
   { key: 'action.admissionNow', to: '/admission' },
 ];
 
+const ABOUT_SECTION_LINKS = [
+  { id: 'founder', key: 'about.nav.founder' },
+  { id: 'why', key: 'about.nav.why' },
+  { id: 'method', key: 'about.nav.method' },
+  { id: 'mission', key: 'about.nav.mission' },
+  { id: 'students', key: 'about.nav.students' },
+  { id: 'team', key: 'about.nav.team' },
+];
+
 // REVIEW: public brand names (short = header, full = drawer)
 const PUBLIC_BRAND = {
   short: { en: 'Arabic Institute', ur: 'عربی انسٹی ٹیوٹ', ar: 'المعهد' },
@@ -279,6 +288,9 @@ const Navbar = () => {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [aboutHash, setAboutHash] = useState(() => (typeof window !== 'undefined' ? window.location.hash.replace('#', '') : ''));
+  const aboutRef = useRef(null);
   const [sideCollapsed, setSideCollapsed] = useState(() => {
     try {
       return window.localStorage.getItem('lms.portalSidebar') === 'collapsed';
@@ -390,12 +402,16 @@ const Navbar = () => {
     };
   }, [menuOpen, isPortal]);
 
-  // Close drawer when route changes (render-time adjustment, no effect setState)
+  // Close drawer / about menu when route changes (render-time adjustment, no effect setState)
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     if (menuOpen) setMenuOpen(false);
+    if (aboutOpen) setAboutOpen(false);
+    const nextHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+    if (nextHash !== aboutHash) setAboutHash(nextHash);
   }
+
 
   // Close drawer if viewport becomes desktop
   useEffect(() => {
@@ -408,50 +424,66 @@ const Navbar = () => {
     return () => mq.removeEventListener('change', handleChange);
   }, [menuOpen]);
 
+  useEffect(() => {
+    const syncHash = () => setAboutHash(window.location.hash.replace('#', ''));
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('about:section', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('about:section', syncHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!aboutOpen) return undefined;
+    const onDocMouseDown = (e) => {
+      if (aboutRef.current && !aboutRef.current.contains(e.target)) setAboutOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setAboutOpen(false);
+        const btn = aboutRef.current?.querySelector('.navbar-about-trigger');
+        if (btn) btn.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDocMouseDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocMouseDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [aboutOpen]);
+
+  // Hide public side icons while drawer is open
+  useEffect(() => {
+    if (isPortal) return undefined;
+    document.body.classList.toggle('public-drawer-open', menuOpen);
+    return () => document.body.classList.remove('public-drawer-open');
+  }, [menuOpen, isPortal]);
+
+
+
   const handleDrawerClose = () => {
     setMenuOpen(false);
     if (toggleRef.current) toggleRef.current.focus();
   };
 
-  const authContent = loading ? (
-    <div className="navbar-auth" aria-hidden="true" />
-  ) : user ? (
-    <div className="navbar-auth">
-      <Button variant="ghost" onClick={handleProfile}>
-        {translate('term.profile')}
-      </Button>
-      <Button onClick={handleLogout}>{translate('action.logout')}</Button>
-    </div>
-  ) : (
-    <div className="navbar-auth">
-      <Button variant="ghost" onClick={() => navigate('/login')}>
-        {translate('action.login')}
-      </Button>
-      <Button onClick={() => navigate('/signup')}>{translate('action.signUp')}</Button>
-    </div>
-  );
+  const scrollToAboutSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    try {
+      window.history.replaceState(null, '', `#${id}`);
+      window.dispatchEvent(new Event('about:section'));
+    } catch {
+      // ignore
+    }
+    setAboutHash(id);
+  };
 
-  const drawerAuth = loading ? (
-    <div className="navbar-drawer-auth" aria-hidden="true" />
-  ) : user ? (
-    <div className="navbar-drawer-auth">
-      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { handleProfile(); handleDrawerClose(); }}>
-        {translate('term.profile')}
-      </Button>
-      <Button className="navbar-drawer-auth-btn" onClick={async () => { await handleLogout(); handleDrawerClose(); }}>
-        {translate('action.logout')}
-      </Button>
-    </div>
-  ) : (
-    <div className="navbar-drawer-auth">
-      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { navigate('/login'); handleDrawerClose(); }}>
-        {translate('action.login')}
-      </Button>
-      <Button className="navbar-drawer-auth-btn" onClick={() => { navigate('/signup'); handleDrawerClose(); }}>
-        {translate('action.signUp')}
-      </Button>
-    </div>
-  );
+
 
   // ---------- Portal mode (student / teacher / admin / founder) ----------
   if (isPortal) {
@@ -660,57 +692,112 @@ const Navbar = () => {
   }
 
   // ---------- Public website ----------
+  const desktopAuth = loading ? (
+    <div className="navbar-auth" aria-hidden="true" />
+  ) : user ? (
+    <div className="navbar-auth">
+      <Button variant="ghost" onClick={handleProfile}>
+        {translate('term.profile')}
+      </Button>
+      <Button onClick={handleLogout}>{translate('action.logout')}</Button>
+    </div>
+  ) : (
+    <div className="navbar-auth">
+      <Button variant="ghost" onClick={() => navigate('/login')}>
+        {translate('action.login')}
+      </Button>
+      <Button onClick={() => navigate('/signup')}>{translate('action.signUp')}</Button>
+    </div>
+  );
+
+  const drawerAuth = loading ? (
+    <div className="navbar-drawer-auth" aria-hidden="true" />
+  ) : user ? (
+    <div className="navbar-drawer-auth">
+      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { handleProfile(); handleDrawerClose(); }}>
+        {translate('term.profile')}
+      </Button>
+      <Button className="navbar-drawer-auth-btn" onClick={async () => { await handleLogout(); handleDrawerClose(); }}>
+        {translate('action.logout')}
+      </Button>
+    </div>
+  ) : (
+    <div className="navbar-drawer-auth">
+      <Button variant="ghost" className="navbar-drawer-auth-btn" onClick={() => { navigate('/login'); handleDrawerClose(); }}>
+        {translate('action.login')}
+      </Button>
+      <Button className="navbar-drawer-auth-btn" onClick={() => { navigate('/signup'); handleDrawerClose(); }}>
+        {translate('action.signUp')}
+      </Button>
+    </div>
+  );
+
   return (
     <>
       <header className="nav-glass navbar-header">
-        <div className="navbar-inner">
+        <div className="navbar-inner navbar-inner--top">
           <a className="navbar-brand" href="/">
             <img className="navbar-logo" src="/logo.png" alt={publicBrandShort} />
             <span className="navbar-brand-name">{publicBrandShort}</span>
           </a>
 
           <div className="navbar-right">
-            <div className="navbar-desktop-links" aria-label={translate('public.nav.primaryNavigation')}>
-              {NAV_LINKS.map((link) => {
-                const content = translate(link.key);
-                const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);
-                return (
-                  <Link
-                    key={link.key}
-                    className={`navbar-desktop-link${active ? ' is-active' : ''}`}
-                    to={link.to}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    {content}
-                  </Link>
-                );
-              })}
-            </div>
-
-
-            <button
-              className="navbar-theme-toggle navbar-theme-toggle--icon"
-              type="button"
-              onClick={toggleTheme}
-              aria-label={translate('term.darkMode')}
-              title={theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
-            >
-              <svg
-                className="navbar-theme-ico"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+            <label className="navbar-lang-wrap navbar-lang-wrap--mobile">
+              <span className="navbar-sr-only">{translate('term.language')}</span>
+              <select
+                className="navbar-language navbar-language--header"
+                value={lang}
+                onChange={(e) => {
+                  setLang(e.target.value);
+                  setMenuOpen(false);
+                }}
+                aria-label={translate('term.language')}
               >
-                {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
-              </svg>
-            </button>
+                {LANG_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </label>
 
-            <div className="navbar-desktop-auth">
-              {authContent}
+            <div className="navbar-desktop-controls">
+              <label className="navbar-lang-wrap">
+                <span className="navbar-sr-only">{translate('term.language')}</span>
+                <select
+                  className="navbar-language navbar-language--header"
+                  value={lang}
+                  onChange={(e) => setLang(e.target.value)}
+                  aria-label={translate('term.language')}
+                >
+                  {LANG_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
+                </select>
+              </label>
+
+              <button
+                className="navbar-theme-toggle navbar-theme-toggle--icon"
+                type="button"
+                onClick={toggleTheme}
+                aria-label={translate('public.nav.toggleTheme')}
+                title={theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
+              >
+                <svg
+                  className="navbar-theme-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
+                </svg>
+              </button>
+
+              <div className="navbar-desktop-auth">
+                {desktopAuth}
+              </div>
             </div>
 
             <button
@@ -727,6 +814,83 @@ const Navbar = () => {
               </svg>
             </button>
           </div>
+        </div>
+
+        <div className="navbar-inner navbar-inner--nav">
+          <nav className="navbar-desktop-links" aria-label={translate('public.nav.primaryNavigation')}>
+            {NAV_LINKS.map((link) => {
+              const content = translate(link.key);
+              const active = link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`);
+              if (link.to === '/about') {
+                const onAbout = pathname === '/about' || pathname.startsWith('/about/');
+                return (
+                  <div
+                    key={link.key}
+                    className={`navbar-about${aboutOpen ? ' is-open' : ''}`}
+                    ref={aboutRef}
+                    onMouseEnter={() => setAboutOpen(true)}
+                    onMouseLeave={() => setAboutOpen(false)}
+                  >
+                    <Link
+                      to="/about"
+                      className={`navbar-desktop-link navbar-about-trigger${active ? ' is-active' : ''}`}
+                      aria-haspopup="menu"
+                      aria-expanded={aboutOpen}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setAboutOpen(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setAboutOpen(true);
+                          requestAnimationFrame(() => {
+                            const first = aboutRef.current?.querySelector('[role="menuitem"]');
+                            if (first) first.focus();
+                          });
+                        }
+                        if (e.key === 'Escape') {
+                          setAboutOpen(false);
+                        }
+                      }}
+                    >
+                      <span>{content}</span>
+                      <svg className="navbar-about-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </Link>
+
+                    <div className="navbar-about-menu" role="menu" aria-label={content}>
+                      {ABOUT_SECTION_LINKS.map((s) => (
+                        <Link
+                          key={s.id}
+                          role="menuitem"
+                          className={`navbar-about-item${onAbout && (aboutHash === s.id || (!aboutHash && s.id === 'founder')) ? ' is-active' : ''}`}
+                          to={`/about#${s.id}`}
+                          onClick={(e) => { setAboutOpen(false); if (pathname === '/about') { e.preventDefault(); scrollToAboutSection(s.id); } }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') { setAboutOpen(false); aboutRef.current?.querySelector('.navbar-about-trigger')?.focus(); }
+                            if (e.key === 'ArrowDown') { e.preventDefault(); e.currentTarget.nextElementSibling?.focus?.(); }
+                            if (e.key === 'ArrowUp') { e.preventDefault(); const prev = e.currentTarget.previousElementSibling; if (prev) prev.focus(); else aboutRef.current?.querySelector('.navbar-about-trigger')?.focus(); }
+                          }}
+                        >
+                          {translate(s.key)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={link.key}
+                  className={`navbar-desktop-link${active ? ' is-active' : ''}`}
+                  to={link.to}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {content}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
@@ -749,14 +913,38 @@ const Navbar = () => {
           <div className="navbar-drawer-top">
             <a className="navbar-brand navbar-brand--drawer" href="/" onClick={handleDrawerClose}>
               <img className="navbar-logo" src="/logo.png" alt={publicBrandFull} />
-              <span className="navbar-brand-text navbar-brand-text--drawer">
-                <span className="navbar-brand-en">{publicBrandFull}</span>
-              </span>
+              <span className="navbar-brand-name navbar-brand-name--drawer">{publicBrandFull}</span>
             </a>
             <button className="navbar-drawer-close" type="button" aria-label={translate('public.nav.closeMenu')} onClick={handleDrawerClose}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
+            </button>
+          </div>
+
+          <div className="navbar-drawer-controls">
+            <button
+              className="navbar-drawer-theme-row"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={translate('public.nav.toggleTheme')}
+            >
+              <span className="navbar-drawer-theme-label">
+                {theme === 'dark' ? translate('term.lightMode') : translate('term.darkMode')}
+              </span>
+              <span className="navbar-drawer-theme-icon" aria-hidden="true">
+                <svg
+                  className="navbar-theme-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {theme === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon}
+                </svg>
+              </span>
             </button>
           </div>
 
@@ -780,22 +968,6 @@ const Navbar = () => {
 
           <div className="navbar-drawer-bottom">
             {drawerAuth}
-            <div className="navbar-drawer-lang" aria-label={translate('term.language')}>
-              <p className="navbar-drawer-lang-label">{translate('term.language')}</p>
-              <div className="navbar-drawer-lang-row">
-                {LANG_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    className={`navbar-drawer-lang-btn${lang === opt.value ? ' is-active' : ''}`}
-                    aria-pressed={lang === opt.value}
-                    onClick={() => setLang(opt.value)}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </aside>
       </div>

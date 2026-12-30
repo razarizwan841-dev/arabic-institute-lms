@@ -12,6 +12,7 @@ import ContactMessage from '../models/ContactMessage.js';
 import { ADMISSION_INQUIRY_STATUS } from '../config/constants.js';
 import { verifyTurnstileToken } from '../services/turnstileService.js';
 import AppError from '../utils/AppError.js';
+import * as notificationService from '../services/notificationService.js';
 
 function toPublicLevel(level) {
   const data = level.toObject ? level.toObject() : { ...level };
@@ -201,6 +202,17 @@ async function createPreRegister(req, res) {
     status: ADMISSION_INQUIRY_STATUS.NEW
   });
 
+  try {
+    await notificationService.notifyAdmins({
+      title: 'New admission inquiry',
+      message: `${name || 'A visitor'} submitted an admission inquiry (Level ${selectedLevel}).`,
+      type: 'account',
+      link: '/admin/admission-inquiries'
+    });
+  } catch (err) {
+    console.error('[ADMISSION INQUIRY NOTIFY ERROR]', err);
+  }
+
   const data = inquiry.toObject ? inquiry.toObject() : { ...inquiry };
   delete data.phone;
   res.status(201).json({ data });
@@ -212,6 +224,17 @@ async function createContact(req, res) {
   const { name, email, phone, subject, message } = req.body || {};
 
   const contact = await ContactMessage.create({ name, email, phone, subject, message });
+
+  try {
+    await notificationService.notifyAdmins({
+      title: 'New contact message',
+      message: `${name || 'A visitor'} sent a contact message${subject ? ': ' + subject : ''}.`,
+      type: 'account',
+      link: '/admin/contact-messages'
+    });
+  } catch (err) {
+    console.error('[CONTACT NOTIFY ERROR]', err);
+  }
 
   const data = contact.toObject ? contact.toObject() : { ...contact };
   delete data.phone;

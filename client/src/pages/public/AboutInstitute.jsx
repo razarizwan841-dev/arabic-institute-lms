@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/common/Button";
 import { useTranslate } from "../../hooks/useTranslate";
+import { useLanguageContext } from "../../context/LanguageContext";
+import { getTeam } from "../../services/publicService";
 import "./AboutInstitute.css";
 
 /* REVIEW: Urdu/Arabic translations in glossary (about.* keys) need native review. */
@@ -24,6 +26,13 @@ const AboutInstitute = () => {
   const translate = useTranslate();
   const navigate = useNavigate();
   const [founderImgOk, setFounderImgOk] = useState(true);
+  const [teamMembers, setTeamMembers] = useState([]);
+  const { lang } = useLanguageContext() || {};
+  const activeLang = lang || 'en';
+  const pickLang = (v) => {
+    const out = (v && typeof v === 'object') ? (v[activeLang] ?? v.en ?? v.ur ?? v.ar ?? '') : (v ?? '');
+    return (typeof out === 'string' || typeof out === 'number') ? out : '';
+  };
   const [about1Ok, setAbout1Ok] = useState(true);
   const [about2Ok, setAbout2Ok] = useState(true);
   const [openMethod, setOpenMethod] = useState(null);
@@ -48,9 +57,132 @@ const AboutInstitute = () => {
   const visibleExp = showAllExp ? experience : experience.slice(0, 4);
   const visibleBio = showAllBio ? bio : bio.slice(0, 2);
 
+  const aboutSections = useMemo(() => {
+    const base = [
+      { id: 'founder', key: 'about.nav.founder' },
+      { id: 'why', key: 'about.nav.why' },
+      { id: 'method', key: 'about.nav.method' },
+      { id: 'mission', key: 'about.nav.mission' },
+      { id: 'students', key: 'about.nav.students' },
+    ];
+    if (teamMembers.length > 0) base.push({ id: 'team', key: 'about.nav.team' });
+    return base;
+  }, [teamMembers.length]);
+
+  const [activeSection, setActiveSection] = useState(() => {
+    if (typeof window === 'undefined') return 'founder';
+    const hash = window.location.hash.replace('#', '');
+    return hash || 'founder';
+  });
+  const chipsRef = useRef(null);
+  const chipRefs = useRef({});
+
+  const scrollToSection = (id, behavior) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : (behavior || 'smooth'), block: 'start' });
+  };
+
+  const handleChipClick = (id) => {
+    setActiveSection(id);
+    scrollToSection(id, 'smooth');
+    try {
+      window.history.replaceState(null, '', `#${id}`);
+      window.dispatchEvent(new Event('about:section'));
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const hash = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!hash) return;
+    const exists = aboutSections.some((s) => s.id === hash);
+    if (!exists) return;
+    const t = window.setTimeout(() => scrollToSection(hash, 'auto'), 60);
+    return () => window.clearTimeout(t);
+  }, [aboutSections]);
+
+  useEffect(() => {
+    const ids = aboutSections.map((s) => s.id);
+    const getOffset = () => {
+      const isDesktop = window.innerWidth >= 1024;
+      const headerH = isDesktop ? 124 : 60;
+      const chipsH = isDesktop ? 0 : 56;
+      return headerH + chipsH + 8;
+    };
+    const pick = () => {
+      const offset = getOffset();
+      let current = ids[0] || 'founder';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) current = id;
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+      try {
+        window.history.replaceState(null, '', `#${current}`);
+        window.dispatchEvent(new Event('about:section'));
+      } catch {
+        // ignore
+      }
+    };
+    pick();
+    window.addEventListener('scroll', pick, { passive: true });
+    window.addEventListener('resize', pick);
+    return () => {
+      window.removeEventListener('scroll', pick);
+      window.removeEventListener('resize', pick);
+    };
+  }, [aboutSections]);
+
+  useEffect(() => {
+    const chip = chipRefs.current[activeSection];
+    const bar = chipsRef.current;
+    if (!chip || !bar) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    } catch {
+      // ignore
+    }
+  }, [activeSection]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await getTeam();
+        if (!cancelled) setTeamMembers(Array.isArray(res?.data) ? res.data : []);
+      } catch {
+        if (!cancelled) setTeamMembers([]);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     <div className="about-institute">
-      {/* 1) Hero */}
+      <div className="about-chips-bar" ref={chipsRef} aria-label={translate('menu.aboutUs')}>
+        <div className="about-chips-inner">
+          {aboutSections.map((s) => (
+            <button
+              key={s.id}
+              ref={(el) => { chipRefs.current[s.id] = el; }}
+              type="button"
+              className={`about-chip${activeSection === s.id ? ' is-active' : ''}`}
+              onClick={() => handleChipClick(s.id)}
+              aria-current={activeSection === s.id ? 'true' : undefined}
+            >
+              {translate(s.key)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Hero intro */}
       <section className="about-hero">
         <div className="about-container">
           <p className="about-eyebrow">{translate("about.eyebrow")}</p>
@@ -59,22 +191,13 @@ const AboutInstitute = () => {
         </div>
       </section>
 
-      {/* 2) Founder */}
-      <section className="about-section about-section--surface">
+      {/* Founder */}
+      <section className="about-section about-section--surface about-anchor-section" id="founder">
         <div className="about-container">
           <div className="about-section-head">
             <h2 className="about-section-title">{translate("about.founderTitle")}</h2>
           </div>
           <article className="about-founder-card">
-            <div className="about-founder-media">
-              {founderImgOk ? (
-                <img className="about-founder-photo" src="/founder.jpg" alt={translate('about.altFounder')} width="864" height="1152" loading="lazy" onError={() => setFounderImgOk(false)} />
-              ) : (
-                <div className="about-founder-fallback" aria-hidden="true">
-                  <span className="about-founder-initials">{getInitials(founderName)}</span>
-                </div>
-              )}
-            </div>
             <div className="about-founder-body">
               <p className="about-founder-label">{translate("about.founderTitle")}</p>
               <h3 className="about-founder-name">{founderName}</h3>
@@ -86,45 +209,62 @@ const AboutInstitute = () => {
                   {translate(showAllBio ? "about.showLess" : "about.showMore")}
                 </button>
               ) : null}
+
+              <div className="about-founder-experience">
+                <h4 className="about-subsection-title">{translate("about.experienceTitle")}</h4>
+                <ul className="about-exp-list">
+                  {visibleExp.map((key) => (
+                    <li key={key} className="about-exp-item">
+                      <span className="about-exp-marker" aria-hidden="true" />
+                      <span className="about-exp-text">{translate(key)}</span>
+                    </li>
+                  ))}
+                </ul>
+                {experience.length > 4 ? (
+                  <button type="button" className="about-toggle" onClick={() => setShowAllExp((v) => !v)}>
+                    {translate(showAllExp ? "about.showLess" : "about.showMore")}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="about-founder-media">
+              {founderImgOk ? (
+                <img className="about-founder-photo" src="/founder.jpg" alt={translate('about.altFounder')} width="864" height="1152" loading="lazy" onError={() => setFounderImgOk(false)} />
+              ) : (
+                <div className="about-founder-fallback" aria-hidden="true">
+                  <span className="about-founder-initials">{getInitials(founderName)}</span>
+                </div>
+              )}
             </div>
           </article>
         </div>
       </section>
 
-      {/* 3) Mission */}
-      <section className="about-section">
+      {/* Why Choose Us */}
+      <section className="about-section about-anchor-section" id="why">
         <div className="about-container">
           <div className="about-section-head">
-            <h2 className="about-section-title">{translate("about.missionTitle")}</h2>
+            <h2 className="about-section-title">{translate("about.whyTitle")}</h2>
           </div>
-          <div className={`about-split${about1Ok ? '' : ' about-split--single'}`}>
-            <div className="about-mission-card">
-              <p className="about-mission-text">{translate("about.missionText")}</p>
-            </div>
-            {about1Ok ? (
-              <div className="about-split-media">
-                <img className="about-split-image" src="/masjid.jpg" alt={translate('about.altMission')} width="3492" height="5206" loading="lazy" onError={() => setAbout1Ok(false)} />
-              </div>
-            ) : null}
-          </div>
+          <ul className="about-why-list">
+            {visibleWhy.map((key) => (
+              <li key={key} className="about-why-item">
+                <span className="about-why-bullet" aria-hidden="true" />
+                <span className="about-why-text">{translate(key)}</span>
+              </li>
+            ))}
+          </ul>
+          {whyPoints.length > 4 ? (
+            <button type="button" className="about-toggle" onClick={() => setShowAllWhy((v) => !v)}>
+              {translate(showAllWhy ? "about.showLess" : "about.showMore")}
+            </button>
+          ) : null}
         </div>
       </section>
 
-      {/* 4) Hamare talaba */}
-      <section className="about-section about-section--surface">
-        <div className="about-container">
-          <div className="about-section-head">
-            <h2 className="about-section-title">{translate("about.studentsTitle")}</h2>
-            <p className="about-section-sub">{translate("about.studentsIntro")}</p>
-          </div>
-          <div className="about-student-chips">
-            {studentTypes.map((key) => <span key={key} className="about-student-chip">{translate(key)}</span>)}
-          </div>
-        </div>
-      </section>
-
-      {/* 5) Teaching method */}
-      <section className="about-section">
+      {/* Teaching Method */}
+      <section className="about-section about-section--surface about-anchor-section" id="method">
         <div className="about-container">
           <div className="about-section-head">
             <h2 className="about-section-title">{translate("about.methodTitle")}</h2>
@@ -162,58 +302,79 @@ const AboutInstitute = () => {
         </div>
       </section>
 
-      {/* 6) Hamen kyun chunen */}
-      <section className="about-section about-section--surface">
+      {/* Our Mission */}
+      <section className="about-section about-anchor-section" id="mission">
         <div className="about-container">
           <div className="about-section-head">
-            <h2 className="about-section-title">{translate("about.whyTitle")}</h2>
+            <h2 className="about-section-title">{translate("about.missionTitle")}</h2>
           </div>
-          <ul className="about-why-list">
-            {visibleWhy.map((key) => (
-              <li key={key} className="about-why-item">
-                <span className="about-why-bullet" aria-hidden="true" />
-                <span className="about-why-text">{translate(key)}</span>
-              </li>
-            ))}
-          </ul>
-          {whyPoints.length > 4 ? (
-            <button type="button" className="about-toggle" onClick={() => setShowAllWhy((v) => !v)}>
-              {translate(showAllWhy ? "about.showLess" : "about.showMore")}
-            </button>
-          ) : null}
+          <div className={`about-split${about1Ok ? '' : ' about-split--single'}`}>
+            <div className="about-mission-card">
+              <p className="about-mission-text">{translate("about.missionText")}</p>
+            </div>
+            {about1Ok ? (
+              <div className="about-split-media">
+                <img className="about-split-image" src="/masjid.jpg" alt={translate('about.altMission')} width="3492" height="5206" loading="lazy" onError={() => setAbout1Ok(false)} />
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
-      {/* 7) Tadrisi tajurba */}
-      <section className="about-section">
+      {/* Our Students */}
+      <section className="about-section about-section--surface about-anchor-section" id="students">
         <div className="about-container">
           <div className="about-section-head">
-            <h2 className="about-section-title">{translate("about.experienceTitle")}</h2>
+            <h2 className="about-section-title">{translate("about.studentsTitle")}</h2>
+            <p className="about-section-sub">{translate("about.studentsIntro")}</p>
           </div>
-          <ul className="about-exp-list">
-            {visibleExp.map((key) => (
-              <li key={key} className="about-exp-item">
-                <span className="about-exp-marker" aria-hidden="true" />
-                <span className="about-exp-text">{translate(key)}</span>
-              </li>
-            ))}
-          </ul>
-          {experience.length > 4 ? (
-            <button type="button" className="about-toggle" onClick={() => setShowAllExp((v) => !v)}>
-              {translate(showAllExp ? "about.showLess" : "about.showMore")}
-            </button>
-          ) : null}
+          <div className="about-student-chips">
+            {studentTypes.map((key) => <span key={key} className="about-student-chip">{translate(key)}</span>)}
+          </div>
         </div>
       </section>
 
-      {/* 8) CTA */}
-      <section className="about-cta">
+      {/* Our Team */}
+      {teamMembers.length > 0 ? (
+        <section className="about-section about-anchor-section" id="team">
+          <div className="about-container">
+            <div className="about-section-head">
+              <h2 className="about-section-title">{translate("public.about.teamTitle")}</h2>
+            </div>
+            <div className="about-team-grid">
+              {teamMembers.map((m) => {
+                const name = pickLang(m.name) || '';
+                const role = pickLang(m.roleTitle) || '';
+                const initials = getInitials(name || role || 'A');
+                return (
+                  <article key={m._id || name + role} className="about-team-card">
+                    <div className="about-team-avatar">
+                      {m.photoUrl ? (
+                        <img className="about-team-photo" src={m.photoUrl} alt={name} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                      ) : (
+                        <span className="about-team-initials">{initials}</span>
+                      )}
+                    </div>
+                    <p className="about-team-name" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{name}</p>
+                    {role ? <p className="about-team-role" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{role}</p> : null}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* CTA */}
+      <section className="about-section about-section--surface about-cta">
         <div className="about-container about-cta-inner">
-          <div>
-            <h2 className="about-cta-title">{translate("home.ctaTitle")}</h2>
-            <p className="about-cta-text">{translate("home.ctaText")}</p>
+          <div className="about-cta-copy">
+            <h2 className="about-section-title">{translate("about.ctaTitle")}</h2>
+            <p className="about-section-sub">{translate("about.ctaText")}</p>
           </div>
-          <Button variant="primary" className="about-cta-btn" onClick={() => navigate('/admission')}>{translate('action.admissionNow')}</Button>
+          <Button variant="primary" className="about-cta-btn" onClick={() => navigate('/admission')}>
+            {translate("action.admissionNow")}
+          </Button>
         </div>
       </section>
     </div>

@@ -259,7 +259,7 @@ h4, h5, h6 { font-weight: 600; }
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary {
@@ -381,9 +381,48 @@ h4, h5, h6 { font-weight: 600; }
   .portal-bottom-bar { display: none; }
 }
 
+/* ---------- Focus-visible ---------- */
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+/* ---------- Hover (pointer devices only) ---------- */
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  }
+
+  .btn-primary:hover {
+    background: #34d399;
+    color: #022c22;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--emerald);
+    color: var(--text);
+    background: rgba(16, 185, 129, 0.06);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.4);
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .reveal,
   .reveal-up,
   .reveal-left,

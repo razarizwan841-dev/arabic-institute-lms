@@ -23,6 +23,12 @@ import * as levelController from '../controllers/admin/levelController.js';
 import validate from '../middleware/validate.js';
 import requireReauth from '../middleware/requireReauth.js';
 import { uploadLimiter } from '../middleware/rateLimiter.js';
+import {
+  emptyBodySchema, contactMessageReadSchema, admissionInquiryStatusSchema,
+  upcomingBatchCreateSchema, upcomingBatchUpdateSchema, upcomingBatchHiddenSchema,
+  teamMemberCreateSchema, teamMemberUpdateSchema,
+  bookPresignSchema, bookConfirmSchema, bookHiddenSchema
+} from '../validators/mutatingValidator.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import {
   updateStudentSchema,
@@ -129,17 +135,17 @@ router.get('/recordings', asyncHandler(recordingController.listRecordings));
 
 // 9. Books (R2-S1 – direct R2 upload: presign -> browser PUT -> confirm; PDF, max 100 MB)
 router.get('/books', asyncHandler(bookController.listBooks));
-router.post('/books/presign', uploadLimiter, asyncHandler(bookController.presignBook));
-router.post('/books/confirm', asyncHandler(bookController.confirmBook));
-router.patch('/books/:id/hidden', asyncHandler(bookController.setHidden));
+router.post('/books/presign', uploadLimiter, validate(bookPresignSchema), asyncHandler(bookController.presignBook));
+router.post('/books/confirm', validate(bookConfirmSchema), asyncHandler(bookController.confirmBook));
+router.patch('/books/:id/hidden', validate(bookHiddenSchema), asyncHandler(bookController.setHidden));
 router.delete('/books/:id', asyncHandler(bookController.deleteBook));
 
 // 8. Public-site content admin (M5b Public-site backend)
 router.get('/upcoming-batches', asyncHandler(upcomingBatchController.listUpcomingBatches));
 router.get('/upcoming-batches/:id', asyncHandler(upcomingBatchController.getUpcomingBatch));
-router.post('/upcoming-batches', asyncHandler(upcomingBatchController.createUpcomingBatch));
-router.patch('/upcoming-batches/:id/hidden', asyncHandler(upcomingBatchController.setUpcomingBatchHidden));
-router.patch('/upcoming-batches/:id', asyncHandler(upcomingBatchController.updateUpcomingBatch));
+router.post('/upcoming-batches', validate(upcomingBatchCreateSchema), asyncHandler(upcomingBatchController.createUpcomingBatch));
+router.patch('/upcoming-batches/:id/hidden', validate(upcomingBatchHiddenSchema), asyncHandler(upcomingBatchController.setUpcomingBatchHidden));
+router.patch('/upcoming-batches/:id', validate(upcomingBatchUpdateSchema), asyncHandler(upcomingBatchController.updateUpcomingBatch));
 router.delete('/upcoming-batches/:id', asyncHandler(upcomingBatchController.deleteUpcomingBatch));
 
 router.get(
@@ -147,20 +153,20 @@ router.get(
   validate(listAdmissionInquiriesSchema, 'query'),
   asyncHandler(admissionInquiryController.listAdmissionInquiries)
 );
-router.patch('/admission-inquiries/:id/status', asyncHandler(admissionInquiryController.updateAdmissionInquiryStatus));
+router.patch('/admission-inquiries/:id/status', validate(admissionInquiryStatusSchema), asyncHandler(admissionInquiryController.updateAdmissionInquiryStatus));
 
 router.get('/team-members', asyncHandler(teamController.listTeamMembers));
 router.get('/team-members/:id', asyncHandler(teamController.getTeamMember));
-router.post('/team-members', asyncHandler(teamController.createTeamMember));
-router.patch('/team-members/:id', asyncHandler(teamController.updateTeamMember));
+router.post('/team-members', validate(teamMemberCreateSchema), asyncHandler(teamController.createTeamMember));
+router.patch('/team-members/:id', validate(teamMemberUpdateSchema), asyncHandler(teamController.updateTeamMember));
 router.delete('/team-members/:id', asyncHandler(teamController.deleteTeamMember));
 
 router.get('/reviews', asyncHandler(reviewController.listReviews));
-router.post('/reviews/:id/approve', asyncHandler(reviewController.approveReview));
-router.post('/reviews/:id/hide', asyncHandler(reviewController.hideReview));
+router.post('/reviews/:id/approve', validate(emptyBodySchema), asyncHandler(reviewController.approveReview));
+router.post('/reviews/:id/hide', validate(emptyBodySchema), asyncHandler(reviewController.hideReview));
 
 router.get('/contact-messages', asyncHandler(contactMessageController.listContactMessages));
-router.patch('/contact-messages/:id', asyncHandler(contactMessageController.setContactMessageRead));
+router.patch('/contact-messages/:id', validate(contactMessageReadSchema), asyncHandler(contactMessageController.setContactMessageRead));
 
 router.post('/notifications', validate(sendNotificationSchema), asyncHandler(notificationController.sendNotification));
 

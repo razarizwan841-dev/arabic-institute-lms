@@ -10,16 +10,19 @@ import * as attendanceController from '../controllers/student/attendanceControll
 import * as leaveController from '../controllers/student/leaveController.js';
 import * as reviewController from '../controllers/student/reviewController.js';
 import { uploadFile } from '../middleware/uploadFile.js';
-import { uploadLimiter } from '../middleware/rateLimiter.js';
+import { uploadLimiter, voucherRequestLimiter, receiptUploadUserLimiter } from '../middleware/rateLimiter.js';
 import validate from '../middleware/validate.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import { studentLeaveCreateSchema } from '../validators/mutatingValidator.js';
 import {
   voucherRequestSchema,
   receiptUploadSchema,
   submitReviewSchema
 } from '../validators/studentValidator.js';
+import validateObjectId from '../middleware/validateObjectId.js';
 
 const router = express.Router();
+router.param('id', validateObjectId('id'));
 
 // Dashboard
 router.get('/dashboard', asyncHandler(studentDashboardController.getDashboard));
@@ -29,6 +32,7 @@ router.get('/fees', asyncHandler(feeController.getFeeStatus));
 
 router.post(
   '/fees/voucher',
+  voucherRequestLimiter,
   validate(voucherRequestSchema),
   asyncHandler(feeController.generateVoucher)
 );
@@ -64,7 +68,7 @@ router.get('/books/:id/download', asyncHandler(bookController.downloadBook));
 router.get('/attendance', asyncHandler(attendanceController.getMyAttendance));
 
 // Leaves – student request + own list
-router.post('/leaves', asyncHandler(leaveController.createMyLeave));
+router.post('/leaves', validate(studentLeaveCreateSchema), asyncHandler(leaveController.createMyLeave));
 router.get('/leaves', asyncHandler(leaveController.listMyLeaves));
 
 // Reviews – student submit

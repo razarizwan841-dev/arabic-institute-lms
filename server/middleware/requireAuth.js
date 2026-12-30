@@ -2,7 +2,8 @@
 import jwt from 'jsonwebtoken';
 import { Session, User } from '../models/index.js';
 import AppError from '../utils/AppError.js';
-import { ACCOUNT_STATUS } from '../config/constants.js';
+import { ACCOUNT_STATUS, DEFAULTS } from '../config/constants.js';
+import { getSessionPolicy } from '../services/sessionService.js';
 
 async function requireAuth(req, res, next) {
   try {
@@ -58,7 +59,8 @@ async function requireAuth(req, res, next) {
       return next(new AppError('UNAUTHENTICATED', 'Session has been revoked', 401));
     }
 
-    if (new Date() > new Date(session.expiresAt)) {
+    const now = Date.now();
+    if (now > new Date(session.expiresAt).getTime()) {
       return next(new AppError('UNAUTHENTICATED', 'Session has expired', 401));
     }
 
@@ -76,9 +78,23 @@ async function requireAuth(req, res, next) {
       return next(new AppError('ACCOUNT_DEACTIVATED', 'Your account has been deactivated', 403));
     }
 
-    // 7. Update rolling session lastUsedAt
-    session.lastUsedAt = new Date();
-    await session.save();
+    // 6b. Idle timeout (sliding) + absolute timeout (expiresAt)
+    const { idleMs } = getSessionPolicy(user.role);
+    const lastUsedMs = session.lastUsedAt ? new Date(session.lastUsedAt).getTime() : 0;
+    if (lastUsedMs && (now - lastUsedMs) > idleMs) {
+      // expire session (do not block response on cleanup)
+      try {
+        await Session.updateOne({ _id: session._id, revokedAt: null }, { $set: { revokedAt: new Date(now), revocationReason: 'idle_timeout' } });
+      } catch (_) {}
+      return next(new AppError('UNAUTHENTICATED', 'Session has expired', 401));
+    }
+
+    // 7. Update rolling session lastUsedAt (throttled)
+    const throttleMs = DEFAULTS.SESSION_LAST_USED_THROTTLE_MS || 60000;
+    if (!lastUsedMs || (now - lastUsedMs) >= throttleMs) {
+      session.lastUsedAt = new Date(now);
+      await session.save();
+    }
 
     // Attach to request
     req.user = user;

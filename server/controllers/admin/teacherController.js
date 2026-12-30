@@ -1,5 +1,6 @@
 // Admin Teacher Controller (M5a) – API_CONTRACT.md section 6 & WORKFLOW.md section 5
 import jwt from 'jsonwebtoken';
+import { escapeRegex } from '../../utils/escapeRegex.js';
 import { User, Batch } from '../../models/index.js';
 import { ROLES, ACCOUNT_STATUS, BATCH_STATUS, CLASS_MODES } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
@@ -31,7 +32,7 @@ async function getTeachers(req, res) {
   const filter = { role: ROLES.TEACHER };
 
   if (req.query.search) {
-    const regex = new RegExp(req.query.search.trim(), 'i');
+    const regex = new RegExp(escapeRegex(req.query.search.trim()), 'i');
     filter.$or = [{ name: regex }, { email: regex }, { phone: regex }];
   }
 
@@ -223,9 +224,8 @@ async function setTeacherStatus(req, res) {
   teacher.accountStatus = nextStatus;
   await teacher.save();
 
-  if (nextStatus === ACCOUNT_STATUS.SUSPENDED) {
-    await sessionService.revokeAllUserSessions(teacher._id, 'account_suspended');
-  }
+  // Revoke sessions on any status change (suspend/activate) so access reflects immediately.
+  await sessionService.revokeAllUserSessions(teacher._id, nextStatus === ACCOUNT_STATUS.ACTIVE ? 'account_status_changed' : 'account_suspended');
 
   res.status(200).json({
     data: { id: teacher._id, accountStatus: teacher.accountStatus }

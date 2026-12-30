@@ -5,11 +5,31 @@ import { Session } from '../models/index.js';
 import { ROLES, DEFAULTS } from '../config/constants.js';
 import AppError from '../utils/AppError.js';
 
-function getSessionDurationDays(role) {
-  if (role === ROLES.ADMIN || role === ROLES.FOUNDER) {
-    return parseInt(process.env.SESSION_DAYS_STAFF, 10) || DEFAULTS.SESSION_DAYS_STAFF;
+function getSessionPolicy(role) {
+  const r = String(role || '').toLowerCase();
+  if (r === ROLES.ADMIN) {
+    return {
+      absoluteMs: (DEFAULTS.SESSION_ABSOLUTE_HOURS_ADMIN || 8) * 60 * 60 * 1000,
+      idleMs: (DEFAULTS.SESSION_IDLE_MINUTES_ADMIN || 240) * 60 * 1000,
+    };
   }
-  return parseInt(process.env.SESSION_DAYS_STUDENT, 10) || DEFAULTS.SESSION_DAYS_STUDENT;
+  if (r === ROLES.FOUNDER) {
+    return {
+      absoluteMs: (DEFAULTS.SESSION_ABSOLUTE_HOURS_FOUNDER || 8) * 60 * 60 * 1000,
+      idleMs: (DEFAULTS.SESSION_IDLE_MINUTES_FOUNDER || 240) * 60 * 1000,
+    };
+  }
+  if (r === ROLES.TEACHER) {
+    return {
+      absoluteMs: (DEFAULTS.SESSION_ABSOLUTE_HOURS_TEACHER || 8) * 60 * 60 * 1000,
+      idleMs: (DEFAULTS.SESSION_IDLE_MINUTES_TEACHER || 240) * 60 * 1000,
+    };
+  }
+  // student (default)
+  return {
+    absoluteMs: (DEFAULTS.SESSION_ABSOLUTE_HOURS_STUDENT || 24) * 60 * 60 * 1000,
+    idleMs: (DEFAULTS.SESSION_IDLE_MINUTES_STUDENT || 1440) * 60 * 1000,
+  };
 }
 
 function generateSessionId() {
@@ -18,9 +38,9 @@ function generateSessionId() {
 
 async function createSession({ userId, role, userAgent, ip }) {
   const sessionId = generateSessionId();
-  const durationDays = getSessionDurationDays(role);
+  const { absoluteMs } = getSessionPolicy(role);
   const now = new Date();
-  const expiresAt = new Date(now.getTime() + durationDays * 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(now.getTime() + absoluteMs);
 
   const session = await Session.create({
     sessionId,
@@ -31,7 +51,7 @@ async function createSession({ userId, role, userAgent, ip }) {
     expiresAt
   });
 
-  // Sign JWT with userId, role, and sessionId
+  // JWT expiry must never exceed absolute session expiry.
   const token = jwt.sign(
     {
       userId: userId.toString(),
@@ -40,14 +60,14 @@ async function createSession({ userId, role, userAgent, ip }) {
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: `${durationDays}d`
+      expiresIn: Math.max(1, Math.floor(absoluteMs / 1000))
     }
   );
 
   return { session, token, expiresAt };
 }
 
-// Revoke all active sessions for a user (e.g. on student new login, or account suspension)
+// Revoke all active sessions for a user (e.g. on login, role/status/email change)
 async function revokeAllUserSessions(userId, reason = 'session_replaced') {
   const now = new Date();
   await Session.updateMany(
@@ -77,6 +97,14 @@ async function revokeSession(sessionId, userId, reason = 'logout') {
   return session;
 }
 
+// Delete a single session row (hard logout). Missing row is treated as already logged out.
+async function deleteSession(sessionId, userId) {
+  const query = { sessionId };
+  if (userId) query.userId = userId;
+  const res = await Session.deleteOne(query);
+  return res.deletedCount > 0;
+}
+
 // List active sessions for a user
 async function getUserActiveSessions(userId, currentSessionId) {
   const sessions = await Session.find({
@@ -98,7 +126,7 @@ async function getUserActiveSessions(userId, currentSessionId) {
 }
 
 function getCookieOptions(role) {
-  const durationDays = getSessionDurationDays(role);
+  const { absoluteMs } = getSessionPolicy(role);
   const isProduction = process.env.NODE_ENV === 'production';
 
   return {
@@ -106,15 +134,17 @@ function getCookieOptions(role) {
     secure: isProduction,
     sameSite: 'lax',
     domain: process.env.COOKIE_DOMAIN || undefined,
-    maxAge: durationDays * 24 * 60 * 60 * 1000,
+    maxAge: absoluteMs,
     path: '/'
   };
 }
 
 export {
+  getSessionPolicy,
   createSession,
   revokeAllUserSessions,
   revokeSession,
+  deleteSession,
   getUserActiveSessions,
   getCookieOptions
 };

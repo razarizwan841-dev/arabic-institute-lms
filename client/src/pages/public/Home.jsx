@@ -86,6 +86,26 @@ const Home = () => {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const els = Array.from(document.querySelectorAll('.home-page .reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return undefined;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [upcomingBatches.length]);
+
   return (
     <div className="home-page">
       {/* 1) Hero */}
@@ -113,20 +133,20 @@ const Home = () => {
 
       {/* 2) Upcoming Batches */}
       {upcomingBatches.length > 0 ? (
-        <section className="home-section home-upcoming">
+        <section className="home-section home-upcoming reveal">
           <div className="home-container">
             <div className="home-section-head home-section-head--row">
               <h2 className="home-section-title">{translate('home.upcomingTitle')}</h2>
               <Link className="home-view-all" to="/admission">{translate('home.apply')}</Link>
             </div>
             <div className="home-upcoming-scroll">
-              {upcomingBatches.map((batch) => {
+              {upcomingBatches.map((batch, i) => {
                 const title = pickLang(batch?.title, activeLang) || pickLang(batch?.name, activeLang) || translate('home.upcomingTitle');
                 const date = formatStartDate(batch?.startDate, activeLang);
                 const seatsRaw = batch?.seats ?? batch?.availableSeats ?? batch?.capacity;
                 const seats = formatSeats(seatsRaw, activeLang, translate);
                 return (
-                  <article key={batch._id || title} className="home-upcoming-card">
+                  <article key={batch._id || title} className="home-upcoming-card reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                     <p className="home-upcoming-name" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{title}</p>
                     <div className="home-upcoming-meta" dir="auto" style={{ unicodeBidi: 'plaintext' }}>
                       {date ? <span className="home-upcoming-pill">{translate('public.upcoming.starts', { date })}</span> : null}
@@ -142,15 +162,15 @@ const Home = () => {
       ) : null}
 
       {/* 3) Courses */}
-      <section className="home-section home-section--soft">
+      <section className="home-section home-section--soft reveal">
         <div className="home-container">
           <div className="home-section-head home-section-head--row">
             <h2 className="home-section-title">{translate('home.coursesTitle')}</h2>
             <Link className="home-view-all" to="/courses">{translate('home.viewAll')}</Link>
           </div>
           <div className="home-course-scroll" aria-label={translate('public.home.courseLevelsAria')}>
-            {COURSE_LEVELS.map((course) => (
-              <article key={course.key} className="home-course-card">
+            {COURSE_LEVELS.map((course, i) => (
+              <article key={course.key} className="home-course-card reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                 <p className="home-course-level">{translate(course.titleKey)}</p>
                 <h3 className="home-course-title">{translate(course.titleKey)}</h3>
                 <p className="home-course-desc">{translate(course.descKey)}</p>
@@ -161,15 +181,15 @@ const Home = () => {
       </section>
 
       {/* 4) Why us */}
-      <section className="home-section">
+      <section className="home-section reveal">
         <div className="home-container">
           <div className="home-section-head">
             <h2 className="home-section-title">{translate('home.whyTitle')}</h2>
           </div>
           <div className={`home-why-layout${whyImgOk ? '' : ' home-why-layout--single'}`}>
             <div className="home-why-list">
-              {WHY_ITEMS.map((item) => (
-                <article key={item.titleKey} className="home-why-row">
+              {WHY_ITEMS.map((item, i) => (
+                <article key={item.titleKey} className="home-why-row reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                   <span className="home-why-icon">{item.icon}</span>
                   <div className="home-why-row-body">
                     <h3 className="home-why-card-title">{translate(item.titleKey)}</h3>
@@ -179,7 +199,7 @@ const Home = () => {
               ))}
             </div>
             {whyImgOk ? (
-              <div className="home-why-media">
+              <div className="home-why-media reveal">
                 <img className="home-why-image" src="/images/why-1.jpg" alt="" width="1200" height="800" loading="lazy" onError={() => setWhyImgOk(false)} />
               </div>
             ) : null}
@@ -188,13 +208,13 @@ const Home = () => {
       </section>
 
       {/* 5) Founder */}
-      <section className="home-section home-section--soft">
+      <section className="home-section home-section--soft reveal">
         <div className="home-container">
           <div className="home-section-head">
             <h2 className="home-section-title">{translate('home.founderTitle')}</h2>
           </div>
           <article className="home-founder-strip">
-            <div className="home-founder-media">
+            <div className="home-founder-media reveal">
               {founderImgOk ? (
                 <img className="home-founder-img" src="/founder.jpg" alt={translate('about.altFounder')} width="864" height="1152" loading="lazy" onError={() => setFounderImgOk(false)} />
               ) : (
@@ -206,22 +226,22 @@ const Home = () => {
             <div className="home-founder-body">
               <p className="home-founder-name">{translate('about.founderName')}</p>
               <p className="home-founder-line">{translate('home.founderLine')}</p>
-              <Link className="home-founder-link" to="/about">{translate('home.readMore')}</Link>
+              <Link className="home-founder-link" to="/about#founder">{translate('home.readMore')}</Link>
             </div>
           </article>
         </div>
       </section>
 
       {/* 6) Reviews */}
-      <section className="home-section">
+      <section className="home-section reveal">
         <div className="home-container">
           <div className="home-section-head home-section-head--row">
             <h2 className="home-section-title">{translate('home.reviewsTitle')}</h2>
             <Link className="home-view-all" to="/student-success">{translate('home.viewAll')}</Link>
           </div>
           <div className="home-reviews-scroll" aria-label="Student reviews">
-            {REVIEWS.map((review) => (
-              <article key={review.name} className="home-review-card">
+            {REVIEWS.map((review, i) => (
+              <article key={review.name} className="home-review-card reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                 <p className="home-review-text">&ldquo;{translate(review.textKey)}&rdquo;</p>
                 <div className="home-review-meta">
                   <span className="home-review-name">{review.name}</span>
@@ -234,7 +254,7 @@ const Home = () => {
       </section>
 
       {/* 7) Final CTA */}
-      <section className={`home-cta${ctaImgOk ? ' home-cta--photo' : ' home-cta--plain'}`}>
+      <section className={`home-cta${ctaImgOk ? ' home-cta--photo' : ' home-cta--plain'} reveal`}>
         {ctaImgOk ? (
           <img className="home-cta-bg" src="/quran-karem.jpg" alt={translate('home.altCta')} width="6000" height="4000" loading="lazy" onError={() => setCtaImgOk(false)} />
         ) : null}

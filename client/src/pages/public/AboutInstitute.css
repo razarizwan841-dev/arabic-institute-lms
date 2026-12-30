@@ -79,14 +79,18 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
 }
 
 .about-founder-media {
   width: 100%;
   aspect-ratio: 4 / 5;
-  max-height: 340px;
+  max-height: 420px;
   background: var(--surface);
   overflow: hidden;
+  order: -1;
+  border-radius: 16px;
 }
 
 .about-founder-photo {
@@ -100,7 +104,7 @@
 .about-founder-fallback {
   width: 100%;
   height: 100%;
-  min-height: 220px;
+  min-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,6 +118,19 @@
 
 .about-founder-body {
   padding: 20px 16px;
+}
+
+.about-founder-experience {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.about-subsection-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .about-founder-label {
@@ -134,16 +151,17 @@
 }
 
 .about-founder-bio {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-width: 62ch;
 }
 
 .about-founder-bio p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -408,6 +426,26 @@
 }
 
 @media (min-width: 768px) {
+  .about-founder-card {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+  }
+
+  .about-founder-media {
+    order: 0;
+    max-height: 560px;
+    border-radius: 16px;
+  }
+
+  .about-founder-photo,
+  .about-founder-fallback {
+    min-height: 100%;
+  }
+
+  .about-founder-body {
+    padding: 28px;
+  }
+
   .about-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -454,10 +492,129 @@
   }
 
   .about-founder-body {
-    padding: 24px;
+    padding: 32px;
   }
 
   .about-method-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Our team */
+.about-team-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.about-team-grid::-webkit-scrollbar {
+  display: none;
+}
+.about-team-card {
+  flex: 0 0 min(78vw, 320px);
+  min-width: min(78vw, 320px);
+  scroll-snap-align: start;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.about-team-avatar { width:72px; height:72px; border-radius:999px; overflow:hidden; background: var(--surface-strong, #f8fafc); border:1px solid var(--border, #e2e8f0); display:flex; align-items:center; justify-content:center; }
+.about-team-photo { width:100%; height:100%; object-fit:cover; display:block; }
+.about-team-initials { font-weight:700; color: var(--muted, #475569); font-size:18px; }
+.about-team-name { margin:0; font-size:16px; font-weight:600; color: var(--text, #0f172a); }
+.about-team-role { margin:0; font-size:13px; color: var(--text-body, #1e293b); }
+
+@media (min-width: 768px) {
+  .about-team-grid {
+    gap: 16px;
+  }
+  .about-team-card {
+    flex-basis: 240px;
+    min-width: 240px;
+    max-width: 240px;
+  }
+}
+
+/* About section anchor offset + chips bar */
+.about-anchor-section {
+  scroll-margin-top: 124px;
+}
+
+.about-chips-bar {
+  position: sticky;
+  top: 60px;
+  z-index: 80;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-chips-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  padding-block: 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.about-chips-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.about-chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding-block: 8px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.about-chip.is-active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #047857;
+}
+
+[data-theme='dark'] .about-chip.is-active {
+  color: #34d399;
+}
+
+@media (min-width: 1024px) {
+  .about-anchor-section {
+    scroll-margin-top: 140px;
+  }
+
+  .about-chips-bar {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .about-chip:hover {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--text);
   }
 }

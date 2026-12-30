@@ -2,7 +2,9 @@
 // Classes are Batches (Naming Overrides); attendance/leave use the Attendance model.
 
 import express from 'express';
+import validateObjectId from '../middleware/validateObjectId.js';
 const router = express.Router();
+router.param('id', validateObjectId('id'));
 
 import * as classController from '../controllers/teacher/classController.js';
 import requireAuth from '../middleware/requireAuth.js';

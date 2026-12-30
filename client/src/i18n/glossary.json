@@ -1842,5 +1842,90 @@
     "en": "Duration: {duration}",
     "ur": "دورانیہ: {duration}",
     "ar": "المدة: {duration}"
+  },
+  "public.about.teamTitle": {
+    "en": "Our team",
+    "ur": "ہماری ٹیم",
+    "ar": "فريقنا"
+  },
+  "about.nav.overview": {
+    "en": "Overview",
+    "ur": "جائزہ",
+    "ar": "نظرة عامة"
+  },
+  "about.nav.founder": {
+    "en": "Our Founder",
+    "ur": "ہمارے بانی",
+    "ar": "مؤسسنا"
+  },
+  "about.nav.mission": {
+    "en": "Our Mission",
+    "ur": "ہمارا مشن",
+    "ar": "مهمتنا"
+  },
+  "about.nav.method": {
+    "en": "Teaching Method",
+    "ur": "طریقہ تدریس",
+    "ar": "طريقة التدريس"
+  },
+  "about.nav.why": {
+    "en": "Why Choose Us",
+    "ur": "ہمیں کیوں چنیں",
+    "ar": "لماذا تختارنا"
+  },
+  "about.nav.team": {
+    "en": "Our Team",
+    "ur": "ہماری ٹیم",
+    "ar": "فريقنا"
+  },
+  "about.nav.experience": {
+    "en": "Experience",
+    "ur": "تجربہ",
+    "ar": "الخبرة"
+  },
+  "about.nav.students": {
+    "en": "Our Students",
+    "ur": "ہمارے طلبہ",
+    "ar": "طلابنا"
+  },
+  "about.ctaTitle": {
+    "en": "Start your Arabic journey today",
+    "ur": "آج ہی اپنا عربی سفر شروع کریں",
+    "ar": "ابدأ رحلتك العربية اليوم"
+  },
+  "about.ctaText": {
+    "en": "Take the first step and join a level that fits you.",
+    "ur": "پہلا قدم اٹھائیں اور اپنے مطابق سطح میں شامل ہوں۔",
+    "ar": "اتخذ الخطوة الأولى وانضم إلى المستوى المناسب لك."
+  },
+  "public.layout.facebook": {
+    "en": "Facebook",
+    "ur": "فیس بک",
+    "ar": "فيسبوك"
+  },
+  "public.fab.open": {
+    "en": "Open quick actions",
+    "ur": "فوری کارروائیاں کھولیں",
+    "ar": "فتح الإجراءات السريعة"
+  },
+  "public.fab.close": {
+    "en": "Close quick actions",
+    "ur": "فوری کارروائیاں بند کریں",
+    "ar": "إغلاق الإجراءات السريعة"
+  },
+  "public.courses.levelsAria": {
+    "en": "Course levels",
+    "ur": "کورس کی سطحیں",
+    "ar": "مستويات الدورات"
+  },
+  "public.courses.modeFilterAria": {
+    "en": "Course mode filter",
+    "ur": "کورس موڈ فلٹر",
+    "ar": "فلتر نمط الدورة"
+  },
+  "public.courses.levelOther": {
+    "en": "Other",
+    "ur": "دیگر",
+    "ar": "أخرى"
   }
 }

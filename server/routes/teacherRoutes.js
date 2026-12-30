@@ -10,6 +10,7 @@ import requireRole from '../middleware/requireRole.js';
 import validate from '../middleware/validate.js';
 import { ROLES } from '../config/constants.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import { teacherLeaveDecisionSchema, teacherLeaveCreateSchema, teacherAttendanceRecordSchema, assignmentCreateSchema, submissionReviewSchema, progressCompleteSchema, bookPresignSchema, bookConfirmSchema, bookHiddenSchema, emptyBodySchema } from '../validators/mutatingValidator.js';
 import { teacherListQuerySchema } from '../validators/teacherValidator.js';
 import { uploadLimiter } from '../middleware/rateLimiter.js';
 
@@ -50,26 +51,26 @@ router.get('/batches/:id/roster', asyncHandler(batchController.getRoster));
 
 // 4. Attendance sheet & record
 router.get('/batches/:id/attendance', asyncHandler(attendanceController.getAttendanceSheet)); // ?date=
-router.put('/batches/:id/attendance', asyncHandler(attendanceController.recordAttendance));
+router.put('/batches/:id/attendance', validate(teacherAttendanceRecordSchema), asyncHandler(attendanceController.recordAttendance));
 
 // 5. Leaves (students of teacherâ€™s batches)
 router.get('/leaves', asyncHandler(leaveController.listLeaves)); // ?status=
-router.patch('/leaves/:id', asyncHandler(leaveController.updateLeaveDecision));
-router.post('/my-leave', asyncHandler(leaveController.createMyLeave)); // leave request to admin
+router.patch('/leaves/:id', validate(teacherLeaveDecisionSchema), asyncHandler(leaveController.updateLeaveDecision));
+router.post('/my-leave', validate(teacherLeaveCreateSchema), asyncHandler(leaveController.createMyLeave)); // leave request to admin
 router.get('/my-leaves', asyncHandler(leaveController.listMyLeaves));
-router.post('/my-attendance/check-in', asyncHandler(attendanceController.checkInMyAttendance));
+router.post('/my-attendance/check-in', validate(emptyBodySchema), asyncHandler(attendanceController.checkInMyAttendance));
 router.get('/my-attendance', asyncHandler(attendanceController.getMyAttendance));
 router.get('/recordings', asyncHandler(recordingController.listRecordings));
 
 // 6. Progress â€“ complete lesson for a student or whole batch
-router.post('/progress/complete', asyncHandler(progressController.completeLesson));
+router.post('/progress/complete', validate(progressCompleteSchema), asyncHandler(progressController.completeLesson));
 router.get('/students/:id/progress', asyncHandler(studentProgressController.getStudentProgress));
 
 // 7. Assignments
-router.post('/assignments', asyncHandler(assignmentController.createAssignment));
+router.post('/assignments', validate(assignmentCreateSchema), asyncHandler(assignmentController.createAssignment));
 router.get('/assignments', asyncHandler(assignmentController.listAssignments));
 router.get('/assignments/:id/submissions', asyncHandler(assignmentController.getSubmissions));
-router.patch('/assignments/:id/submissions/:studentId', asyncHandler(assignmentController.updateSubmission));
+router.patch('/assignments/:id/submissions/:studentId', validate(submissionReviewSchema), asyncHandler(assignmentController.updateSubmission));
 
 // 8. Salary
 // 8. Salary
@@ -79,9 +80,9 @@ router.get('/profile/salary', asyncHandler(salaryController.getMySalaryProfile))
 
 // 9. Books (teacher-owned; same R2 direct upload flow as admin)
 router.get('/books', asyncHandler(bookController.listBooks));
-router.post('/books/presign', uploadLimiter, asyncHandler(bookController.presignBook));
-router.post('/books/confirm', asyncHandler(bookController.confirmBook));
-router.patch('/books/:id/hidden', asyncHandler(bookController.setHidden));
+router.post('/books/presign', uploadLimiter, validate(bookPresignSchema), asyncHandler(bookController.presignBook));
+router.post('/books/confirm', validate(bookConfirmSchema), asyncHandler(bookController.confirmBook));
+router.patch('/books/:id/hidden', validate(bookHiddenSchema), asyncHandler(bookController.setHidden));
 router.delete('/books/:id', asyncHandler(bookController.deleteBook));
 
 router.post('/notifications', validate(sendNotificationSchema), asyncHandler(notificationController.sendNotification));

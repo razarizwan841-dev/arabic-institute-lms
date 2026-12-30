@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
@@ -47,6 +47,38 @@ const getDuration = (course, lang) => pickLang(course?.duration, lang) || pickLa
 const getLevelNumber = (course) => {
   const v = course?.levelNumber ?? course?.level ?? course?.selectedLevel ?? null;
   return (typeof v === 'string' || typeof v === 'number') ? v : null;
+};
+
+const getLevelKey = (course) => {
+  const ln = course?.levelNumber ?? course?.level?.number ?? course?.level?.levelNumber ?? course?.selectedLevel;
+  if (typeof ln === 'number' || (typeof ln === 'string' && String(ln).trim() !== '')) {
+    return `n-${String(ln).trim()}`;
+  }
+  const name = pickLang(course?.levelName, 'en') || pickLang(course?.level?.name, 'en') || pickLang(course?.level?.title, 'en');
+  if (name && typeof name === 'string') return `name-${name.toLowerCase().trim()}`;
+  const lv = course?.level;
+  if (lv && typeof lv === 'object' && !Array.isArray(lv)) {
+    const picked = pickLang(lv, 'en');
+    if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) return `name-${picked.toLowerCase().trim()}`;
+  }
+  if (typeof lv === 'string' && lv.trim() && !/^-?\d+(\.\d+)?$/.test(lv.trim())) return `name-${lv.trim().toLowerCase()}`;
+  return 'other';
+};
+
+const getLevelLabel = (course, lang, t) => {
+  const name = pickLang(course?.levelName, lang) || pickLang(course?.level?.name, lang) || pickLang(course?.level?.title, lang);
+  if (name) return String(name);
+  const lv = course?.level;
+  if (lv && typeof lv === 'object' && !Array.isArray(lv)) {
+    const picked = pickLang(lv, lang);
+    if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) return picked;
+  }
+  if (typeof lv === 'string' && lv.trim() && !/^-?\d+(\.\d+)?$/.test(lv.trim())) return lv.trim();
+  const ln = getLevelNumber(course);
+  if (ln !== null && ln !== undefined && ln !== '') {
+    return t('public.courses.level', { level: new Intl.NumberFormat(lang || 'en').format(Number(ln)) });
+  }
+  return t('public.courses.levelOther');
 };
 
 const LOCALE_MAP = { en: 'en-US', ur: 'ur-PK', ar: 'ar-SA' };
@@ -138,6 +170,85 @@ const Courses = () => {
     return courses.filter((course) => normalizeMode(course) === filter);
   }, [courses, filter]);
 
+  const levelGroups = useMemo(() => {
+    const groups = [];
+    const seen = new Map();
+    filteredCourses.forEach((course) => {
+      const key = getLevelKey(course);
+      if (!seen.has(key)) {
+        const group = { key, label: getLevelLabel(course, activeLang, t), courses: [] };
+        seen.set(key, group);
+        groups.push(group);
+      }
+      seen.get(key).courses.push(course);
+    });
+    return groups;
+  }, [filteredCourses, activeLang, t]);
+
+  const showLevelChips = levelGroups.length > 1;
+  const [activeLevelKey, setActiveLevelKey] = useState('');
+  const levelChipRefs = useRef({});
+  const levelChipsBarRef = useRef(null);
+
+  const resolvedActiveLevelKey = (showLevelChips && levelGroups.some((g) => g.key === activeLevelKey))
+    ? activeLevelKey
+    : (showLevelChips ? (levelGroups[0]?.key || '') : '');
+
+  const getScrollOffset = () => {
+    const isDesktop = window.innerWidth >= 1024;
+    const headerH = isDesktop ? 112 : 60;
+    const chipsH = showLevelChips ? (levelChipsBarRef.current?.offsetHeight || 56) : 0;
+    return headerH + chipsH + 12;
+  };
+
+  const scrollToLevel = (key) => {
+    const el = document.getElementById(`course-level-${key}`);
+    if (!el) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = el.getBoundingClientRect().top + window.scrollY - getScrollOffset();
+    window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
+    setActiveLevelKey(key);
+  };
+
+  useEffect(() => {
+    if (!showLevelChips) return undefined;
+    const ids = levelGroups.map((g) => g.key);
+    const pick = () => {
+      const isDesktop = window.innerWidth >= 1024;
+      const headerH = isDesktop ? 112 : 60;
+      const chipsH = levelChipsBarRef.current?.offsetHeight || 56;
+      const offset = headerH + chipsH + 12;
+      let current = ids[0] || '';
+      for (const id of ids) {
+        const el = document.getElementById(`course-level-${id}`);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset + 4) current = id;
+      }
+      setActiveLevelKey((prev) => (prev === current ? prev : current));
+    };
+    const raf = window.requestAnimationFrame(pick);
+    window.addEventListener('scroll', pick, { passive: true });
+    window.addEventListener('resize', pick);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', pick);
+      window.removeEventListener('resize', pick);
+    };
+  }, [showLevelChips, levelGroups]);
+
+  useEffect(() => {
+    if (!showLevelChips || !resolvedActiveLevelKey) return;
+    const chip = levelChipRefs.current[resolvedActiveLevelKey];
+    if (!chip) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    } catch {
+      // ignore
+    }
+  }, [resolvedActiveLevelKey, showLevelChips]);
+
   return (
     <section className="courses">
       <div className="courses-container">
@@ -147,7 +258,7 @@ const Courses = () => {
           <p className="courses-sub">{t('public.courses.subtitle')}</p>
         </div>
 
-        <div className="courses-filters" aria-label={t('menu.courses')}>
+        <div className="courses-filters" aria-label={t('public.courses.modeFilterAria')}>
           {FILTERS.map((item) => (
             <button
               key={item.key}
@@ -160,6 +271,26 @@ const Courses = () => {
             </button>
           ))}
         </div>
+
+        {showLevelChips ? (
+          <div className="courses-level-chips-bar" ref={levelChipsBarRef}>
+            <div className="courses-level-chips-inner" aria-label={t('public.courses.levelsAria')} role="tablist">
+              {levelGroups.map((group) => (
+                <button
+                  key={group.key}
+                  ref={(el) => { levelChipRefs.current[group.key] = el; }}
+                  type="button"
+                  role="tab"
+                  aria-selected={resolvedActiveLevelKey === group.key}
+                  className={`courses-level-chip${resolvedActiveLevelKey === group.key ? ' is-active' : ''}`}
+                  onClick={() => scrollToLevel(group.key)}
+                >
+                  {group.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {loading ? <Loader /> : null}
 
@@ -180,47 +311,59 @@ const Courses = () => {
         ) : null}
 
         {!loading && !error && filteredCourses.length > 0 ? (
-          <div className="courses-grid">
-            {filteredCourses.map((course) => {
-              const categoryKey = `category.${course.category}`;
-              const translatedCategory = translate(categoryKey);
-              const categoryLabel =
-                translatedCategory && translatedCategory !== categoryKey
-                  ? translatedCategory
-                  : course.category
-                    ? String(course.category).charAt(0).toUpperCase() + String(course.category).slice(1)
-                    : '';
-              const mode = normalizeMode(course);
-              const levelNumber = getLevelNumber(course);
-              const duration = getDuration(course);
-              const name = getCourseName(course);
-              const desc = getCourseDesc(course);
+          <div className="courses-level-groups">
+            {levelGroups.map((group) => (
+              <section
+                key={group.key}
+                id={`course-level-${group.key}`}
+                className="courses-level-section"
+                aria-label={group.label}
+              >
+                {showLevelChips ? <h2 className="courses-level-heading">{group.label}</h2> : null}
+                <div className="courses-grid">
+                  {group.courses.map((course) => {
+                    const categoryKey = `category.${course.category}`;
+                    const translatedCategory = translate(categoryKey);
+                    const categoryLabel =
+                      translatedCategory && translatedCategory !== categoryKey
+                        ? translatedCategory
+                        : course.category
+                          ? String(course.category).charAt(0).toUpperCase() + String(course.category).slice(1)
+                          : '';
+                    const mode = normalizeMode(course);
+                    const levelNumber = getLevelNumber(course);
+                    const duration = getDuration(course, activeLang);
+                    const name = getCourseName(course, activeLang);
+                    const desc = getCourseDesc(course, activeLang);
 
-              return (
-                <article key={course._id || name} className="courses-card">
-                  <div className="courses-card-top">
-                    <div className="courses-card-badges">
-                      {levelNumber ? <span className="courses-badge">{t('public.courses.level', { level: new Intl.NumberFormat(activeLang || 'en').format(levelNumber) })}</span> : null}
-                      {categoryLabel ? <span className="courses-badge courses-badge--muted">{categoryLabel}</span> : null}
-                    </div>
-                    {course.fee ? <p className="courses-price">{formatMoney(course.fee, activeLang)}</p> : null}
-                  </div>
+                    return (
+                      <article key={course._id || name} className="courses-card">
+                        <div className="courses-card-top">
+                          <div className="courses-card-badges">
+                            {levelNumber ? <span className="courses-badge">{t('public.courses.level', { level: new Intl.NumberFormat(activeLang || 'en').format(levelNumber) })}</span> : null}
+                            {categoryLabel ? <span className="courses-badge courses-badge--muted">{categoryLabel}</span> : null}
+                          </div>
+                          {course.fee ? <p className="courses-price">{formatMoney(course.fee, activeLang)}</p> : null}
+                        </div>
 
-                  <h2 className="courses-card-title">{name}</h2>
-                  {desc ? <p className="courses-card-description">{desc}</p> : null}
+                        <h2 className="courses-card-title">{name}</h2>
+                        {desc ? <p className="courses-card-description">{desc}</p> : null}
 
-                  <div className="courses-meta-row">
-                    {duration ? <span className="courses-meta-pill">{t('public.courses.duration', { duration })}</span> : null}
-                    <span className={`courses-mode-chip${mode === 'one-to-one' ? ' is-active' : ''}`}>{t('public.courses.filter.oneToOne')}</span>
-                    <span className={`courses-mode-chip${mode === 'group' ? ' is-active' : ''}`}>{t('public.courses.filter.group')}</span>
-                  </div>
+                        <div className="courses-meta-row">
+                          {duration ? <span className="courses-meta-pill">{t('public.courses.duration', { duration })}</span> : null}
+                          <span className={`courses-mode-chip${mode === 'one-to-one' ? ' is-active' : ''}`}>{t('public.courses.filter.oneToOne')}</span>
+                          <span className={`courses-mode-chip${mode === 'group' ? ' is-active' : ''}`}>{t('public.courses.filter.group')}</span>
+                        </div>
 
-                  <div className="courses-card-actions">
-                    <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>{t('public.courses.apply')}</Button>
-                  </div>
-                </article>
-              );
-            })}
+                        <div className="courses-card-actions">
+                          <Button variant="primary" className="courses-apply-btn" onClick={() => navigate('/admission')}>{t('public.courses.apply')}</Button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
           </div>
         ) : null}
 

@@ -3,6 +3,7 @@ import { Batch, Attendance, User } from '../../models/index.js';
 import AppError from '../../utils/AppError.js';
 import { ATTENDANCE_STATUS, LEAVE_STATUS } from '../../config/constants.js';
 import { getPagination, formatPaginatedResponse } from '../../utils/pagination.js';
+import * as notificationService from '../../services/notificationService.js';
 
 function sameId(a, b) {
   return String(a) === String(b);
@@ -127,6 +128,17 @@ async function createMyLeave(req, res) {
     leaveStatus: LEAVE_STATUS.PENDING,
     leaveReason: req.body.reason
   });
+
+    try {
+    await notificationService.notifyAdmins({
+      title: 'New leave request',
+      message: `${req.user.name || 'A teacher'} requested leave for ${date.toISOString().slice(0,10)}.`,
+      type: 'leave_status',
+      link: '/admin/leaves'
+    });
+  } catch (err) {
+    console.error('[TEACHER LEAVE NOTIFY ERROR]', err);
+  }
 
   res.status(201).json({ data: leave });
 }
