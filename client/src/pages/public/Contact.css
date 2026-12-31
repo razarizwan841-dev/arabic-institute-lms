@@ -219,3 +219,23 @@
 [data-theme='dark'] .contact-info-link,
 [data-theme='dark'] .contact-eyebrow { color: #6ee7b7; }
 [data-theme='dark'] .contact-info-icon { background: rgba(16,185,129,0.12); color: #6ee7b7; }
+
+/* Section chips (mobile/tablet) */
+.contact-section-chips.section-chips-bar {
+  top: 60px;
+  z-index: 70;
+  margin-bottom: 20px;
+}
+
+.contact-anchor-section {
+  scroll-margin-top: 132px;
+}
+
+@media (min-width: 1024px) {
+  .contact-section-chips.section-chips-bar {
+    display: none;
+  }
+  .contact-anchor-section {
+    scroll-margin-top: 140px;
+  }
+}

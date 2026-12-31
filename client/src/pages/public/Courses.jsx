@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
 import { Button } from '../../components/common/Button';
+import { SectionChips } from '../../components/common/SectionChips';
 import { getPublicCourses, getUpcomingBatches } from '../../services/publicService';
 import { useTranslate } from '../../hooks/useTranslate';
 import { useLanguageContext } from '../../context/LanguageContext';
@@ -185,69 +186,19 @@ const Courses = () => {
     return groups;
   }, [filteredCourses, activeLang, t]);
 
-  const showLevelChips = levelGroups.length > 1;
-  const [activeLevelKey, setActiveLevelKey] = useState('');
-  const levelChipRefs = useRef({});
-  const levelChipsBarRef = useRef(null);
-
-  const resolvedActiveLevelKey = (showLevelChips && levelGroups.some((g) => g.key === activeLevelKey))
-    ? activeLevelKey
-    : (showLevelChips ? (levelGroups[0]?.key || '') : '');
-
-  const getScrollOffset = () => {
-    const isDesktop = window.innerWidth >= 1024;
-    const headerH = isDesktop ? 112 : 60;
-    const chipsH = showLevelChips ? (levelChipsBarRef.current?.offsetHeight || 56) : 0;
-    return headerH + chipsH + 12;
-  };
-
-  const scrollToLevel = (key) => {
-    const el = document.getElementById(`course-level-${key}`);
-    if (!el) return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const top = el.getBoundingClientRect().top + window.scrollY - getScrollOffset();
-    window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
-    setActiveLevelKey(key);
-  };
-
-  useEffect(() => {
-    if (!showLevelChips) return undefined;
-    const ids = levelGroups.map((g) => g.key);
-    const pick = () => {
-      const isDesktop = window.innerWidth >= 1024;
-      const headerH = isDesktop ? 112 : 60;
-      const chipsH = levelChipsBarRef.current?.offsetHeight || 56;
-      const offset = headerH + chipsH + 12;
-      let current = ids[0] || '';
-      for (const id of ids) {
-        const el = document.getElementById(`course-level-${id}`);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= offset + 4) current = id;
-      }
-      setActiveLevelKey((prev) => (prev === current ? prev : current));
-    };
-    const raf = window.requestAnimationFrame(pick);
-    window.addEventListener('scroll', pick, { passive: true });
-    window.addEventListener('resize', pick);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', pick);
-      window.removeEventListener('resize', pick);
-    };
-  }, [showLevelChips, levelGroups]);
-
-  useEffect(() => {
-    if (!showLevelChips || !resolvedActiveLevelKey) return;
-    const chip = levelChipRefs.current[resolvedActiveLevelKey];
-    if (!chip) return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try {
-      chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
-    } catch {
-      // ignore
+  const showLevelChips = levelGroups.length > 0;
+  const sectionChips = useMemo(() => {
+    const items = [];
+    if (showLevelChips) {
+      levelGroups.forEach((group) => {
+        items.push({ id: `course-level-${group.key}`, label: group.label });
+      });
     }
-  }, [resolvedActiveLevelKey, showLevelChips]);
+    if (upcomingBatches.length > 0) {
+      items.push({ id: 'upcoming-batches', label: t('public.courses.upcomingChip') });
+    }
+    return items;
+  }, [showLevelChips, levelGroups, upcomingBatches.length, t]);
 
   return (
     <section className="courses">
@@ -257,7 +208,21 @@ const Courses = () => {
           <h1 className="courses-title">{translate('menu.courses')}</h1>
           <p className="courses-sub">{t('public.courses.subtitle')}</p>
         </div>
+      </div>
 
+      <SectionChips
+        items={sectionChips}
+        ariaLabel={t('public.courses.levelsAria')}
+        className="courses-section-chips"
+        getOffset={() => {
+          const isDesktop = window.innerWidth >= 1024;
+          const headerH = isDesktop ? 112 : 60;
+          const chipsH = isDesktop ? 0 : 56;
+          return headerH + chipsH + 12;
+        }}
+      />
+
+      <div className="courses-container">
         <div className="courses-filters" aria-label={t('public.courses.modeFilterAria')}>
           {FILTERS.map((item) => (
             <button
@@ -271,26 +236,6 @@ const Courses = () => {
             </button>
           ))}
         </div>
-
-        {showLevelChips ? (
-          <div className="courses-level-chips-bar" ref={levelChipsBarRef}>
-            <div className="courses-level-chips-inner" aria-label={t('public.courses.levelsAria')} role="tablist">
-              {levelGroups.map((group) => (
-                <button
-                  key={group.key}
-                  ref={(el) => { levelChipRefs.current[group.key] = el; }}
-                  type="button"
-                  role="tab"
-                  aria-selected={resolvedActiveLevelKey === group.key}
-                  className={`courses-level-chip${resolvedActiveLevelKey === group.key ? ' is-active' : ''}`}
-                  onClick={() => scrollToLevel(group.key)}
-                >
-                  {group.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : null}
 
         {loading ? <Loader /> : null}
 
@@ -368,7 +313,7 @@ const Courses = () => {
         ) : null}
 
         {upcomingBatches.length > 0 ? (
-          <div className="courses-batches">
+          <div className="courses-batches" id="upcoming-batches">
             <div className="courses-section-head">
               <h2 className="courses-section-title">{t('public.courses.upcomingTitle')}</h2>
               <p className="courses-section-sub" dir="auto" style={{ unicodeBidi: 'plaintext' }}>{t('public.courses.upcomingSubtitle')}</p>

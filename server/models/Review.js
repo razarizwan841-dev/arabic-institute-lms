@@ -20,14 +20,67 @@ const reviewSchema = new mongoose.Schema(
     },
     comment: {
       type: String,
-      required: true,
-      trim: true
+      trim: true,
+      required: function requiredComment() {
+        return this.type !== 'video';
+      },
+      default: ''
+    },
+    caption: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    type: {
+      type: String,
+      enum: ['text', 'video'],
+      default: 'text'
+    },
+    videoKey: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    videoUrl: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    videoProvider: {
+      type: String,
+      enum: ['r2', 'youtube', 'drive', ''],
+      default: ''
+    },
+    thumbnailKey: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    durationSeconds: {
+      type: Number,
+      min: 0,
+      default: 0
+    },
+    sizeBytes: {
+      type: Number,
+      min: 0,
+      default: 0
+    },
+    mimeType: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    levelLabel: {
+      type: String,
+      trim: true,
+      default: ''
     },
     isApprovedForSite: {
       type: Boolean,
       default: false
     },
-    // STEP REVIEWS-STATUS – admin tabs ke liye saaf status.
+    // STEP REVIEWS-STATUS �?" admin tabs ke liye saaf status.
     // isApprovedForSite public site ke liye waisa hi rehta hai
     // (public list waise bhi sirf isApprovedForSite: true filter karti hai).
     status: {
@@ -43,6 +96,7 @@ const reviewSchema = new mongoose.Schema(
 
 // Indexes from TECHNICAL_STANDARDS.md section 4
 reviewSchema.index({ isApprovedForSite: 1, createdAt: -1 });
+reviewSchema.index({ type: 1, createdAt: -1 });
 
 const Review = mongoose.model('Review', reviewSchema);
 

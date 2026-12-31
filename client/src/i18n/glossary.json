@@ -1927,5 +1927,180 @@
     "en": "Other",
     "ur": "دیگر",
     "ar": "أخرى"
+  },
+  "public.courses.upcomingChip": {
+    "en": "Upcoming",
+    "ur": "آنے والے",
+    "ar": "القادمة"
+  },
+  "public.success.reviews": {
+    "en": "Reviews",
+    "ur": "آراء",
+    "ar": "الآراء"
+  },
+  "public.success.videos": {
+    "en": "Videos",
+    "ur": "ویڈیوز",
+    "ar": "الفيديوهات"
+  },
+  "public.success.videosTitle": {
+    "en": "Student videos",
+    "ur": "طلبہ کی ویڈیوز",
+    "ar": "فيديوهات الطلاب"
+  },
+  "public.success.videosSubtitle": {
+    "en": "Hear from our students.",
+    "ur": "ہمارے طلبہ سے سنیں۔",
+    "ar": "استمع إلى طلابنا."
+  },
+  "public.sample.levelsAria": {
+    "en": "Lecture levels",
+    "ur": "لیکچر کی سطحیں",
+    "ar": "مستويات المحاضرات"
+  },
+  "public.contact.detailsChip": {
+    "en": "Details",
+    "ur": "تفصیلات",
+    "ar": "التفاصيل"
+  },
+  "public.contact.formChip": {
+    "en": "Send message",
+    "ur": "پیغام بھیجیں",
+    "ar": "أرسل رسالة"
+  },
+  "public.contact.chipsAria": {
+    "en": "Contact sections",
+    "ur": "رابطہ سیکشنز",
+    "ar": "أقسام التواصل"
+  },
+  "admin.reviews.addVideo": {
+    "en": "+ Add video",
+    "ur": "+ ویڈیو شامل کریں",
+    "ar": "+ إضافة فيديو"
+  },
+  "admin.reviews.addVideoSub": {
+    "en": "Upload a student testimonial video.",
+    "ur": "طالب علم کی تعریف کی ویڈیو اپ لوڈ کریں۔",
+    "ar": "ارفع فيديو شهادة طالب."
+  },
+  "admin.reviews.videoStudentName": {
+    "en": "Student name",
+    "ur": "طالب علم کا نام",
+    "ar": "اسم الطالب"
+  },
+  "admin.reviews.videoLevel": {
+    "en": "Level (optional)",
+    "ur": "سطح (اختیاری)",
+    "ar": "المستوى (اختياري)"
+  },
+  "admin.reviews.videoCaption": {
+    "en": "Caption",
+    "ur": "کیپشن",
+    "ar": "الوصف"
+  },
+  "admin.reviews.videoFile": {
+    "en": "Video file (mp4/webm/mov, max 30MB)",
+    "ur": "ویڈیو فائل (mp4/webm/mov، زیادہ سے زیادہ 30MB)",
+    "ar": "ملف الفيديو (mp4/webm/mov، بحد أقصى 30MB)"
+  },
+  "admin.reviews.uploadVideo": {
+    "en": "Upload video",
+    "ur": "ویڈیو اپ لوڈ کریں",
+    "ar": "رفع الفيديو"
+  },
+  "admin.reviews.uploadingShort": {
+    "en": "Uploading...",
+    "ur": "اپ لوڈ ہو رہا ہے...",
+    "ar": "جارٍ الرفع..."
+  },
+  "admin.reviews.uploading": {
+    "en": "Uploading... {progress}%",
+    "ur": "اپ لوڈ ہو رہا ہے... {progress}%",
+    "ar": "جارٍ الرفع... {progress}%"
+  },
+  "admin.reviews.videoNameRequired": {
+    "en": "Student name is required.",
+    "ur": "طالب علم کا نام ضروری ہے۔",
+    "ar": "اسم الطالب مطلوب."
+  },
+  "admin.reviews.videoFileRequired": {
+    "en": "Please select a video file.",
+    "ur": "براہ کرم ویڈیو فائل منتخب کریں۔",
+    "ar": "يرجى اختيار ملف فيديو."
+  },
+  "admin.reviews.videoTypeError": {
+    "en": "Only mp4, webm, or mov videos are allowed.",
+    "ur": "صرف mp4، webm یا mov ویڈیوز اجازت ہیں۔",
+    "ar": "يُسمح فقط بفيديوهات mp4 أو webm أو mov."
+  },
+  "admin.reviews.videoTooLarge": {
+    "en": "Video is too large (max {max} MB).",
+    "ur": "ویڈیو بہت بڑی ہے (زیادہ سے زیادہ {max} MB)۔",
+    "ar": "الفيديو كبير جدًا (الحد الأقصى {max} MB)."
+  },
+  "admin.reviews.videoQuotaWarn": {
+    "en": "Storage is nearing the limit.",
+    "ur": "اسٹوریج حد کے قریب ہے۔",
+    "ar": "سعة التخزين تقترب من الحد."
+  },
+  "admin.reviews.videoQuotaBlocked": {
+    "en": "Video limit reached. Delete some videos to continue.",
+    "ur": "ویڈیو کی حد پوری ہو گئی ہے۔ جاری رکھنے کے لیے کچھ ویڈیوز حذف کریں۔",
+    "ar": "تم بلوغ حد الفيديوهات. احذف بعض الفيديوهات للمتابعة."
+  },
+  "admin.reviews.videoUploadError": {
+    "en": "Video upload failed.",
+    "ur": "ویڈیو اپ لوڈ ناکام ہو گیا۔",
+    "ar": "فشل رفع الفيديو."
+  },
+  "admin.reviews.videoAdded": {
+    "en": "Video testimonial added.",
+    "ur": "ویڈیو تعریف شامل کر دی گئی۔",
+    "ar": "تمت إضافة فيديو الشهادة."
+  },
+  "admin.reviews.usageVideos": {
+    "en": "{count}/{max} videos",
+    "ur": "{count}/{max} ویڈیوز",
+    "ar": "{count}/{max} فيديوهات"
+  },
+  "admin.reviews.usageBytes": {
+    "en": "{used} / {max}",
+    "ur": "{used} میں سے {max}",
+    "ar": "{used} من {max}"
+  },
+  "admin.reviews.delete": {
+    "en": "Delete",
+    "ur": "حذف کریں",
+    "ar": "حذف"
+  },
+  "admin.reviews.deleteConfirm": {
+    "en": "Delete this review? This cannot be undone.",
+    "ur": "اس رائے کو حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+    "ar": "حذف هذه المراجعة؟ لا يمكن التراجع عن ذلك."
+  },
+  "admin.reviews.deletedMsg": {
+    "en": "Review deleted.",
+    "ur": "رائے حذف ہو گئی۔",
+    "ar": "تم حذف المراجعة."
+  },
+  "admin.reviews.videoBadge": {
+    "en": "Video",
+    "ur": "ویڈیو",
+    "ar": "فيديو"
+  },
+  "admin.reviews.textBadge": {
+    "en": "Text",
+    "ur": "متن",
+    "ar": "نص"
+  },
+  "student.dashboard.videoTestimonialHint": {
+    "en": "Want to send a video testimonial? Send it on WhatsApp.",
+    "ur": "ویڈیو تعریف بھیجنا چاہتے ہیں؟ واٹس ایپ پر بھیجیں۔",
+    "ar": "هل تريد إرسال شهادة فيديو؟ أرسلها على واتساب."
+  },
+  "student.dashboard.videoTestimonialWhatsapp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ",
+    "ar": "واتساب"
   }
 }

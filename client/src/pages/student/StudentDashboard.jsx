@@ -447,6 +447,12 @@ const StudentDashboard = () => {
                 </button>
               </form>
             ) : null}
+            <p className="student-dashboard-feedback-video-hint">
+              {t('student.dashboard.videoTestimonialHint')}{' '}
+              <a className="student-dashboard-link" href="https://wa.me/923702062229" target="_blank" rel="noopener noreferrer">
+                {t('student.dashboard.videoTestimonialWhatsapp')}
+              </a>
+            </p>
           </div>
         </div>
 

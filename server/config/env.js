@@ -24,7 +24,11 @@ function parseR2Config(env = process.env) {
     R2_CLASS_B_FREE: parseInt(env.R2_CLASS_B_FREE, 10) || 10000000,
     R2_WARN_PERCENT: parseFloat(env.R2_WARN_PERCENT) || 80,
     R2_BLOCK_PERCENT: parseFloat(env.R2_BLOCK_PERCENT) || 90,
-    BOOK_MAX_MB: parseInt(env.BOOK_MAX_MB, 10) || 100
+    BOOK_MAX_MB: parseInt(env.BOOK_MAX_MB, 10) || 100,
+    // Testimonial video quota (admin-only uploads)
+    VIDEO_MAX_COUNT: parseInt(env.VIDEO_MAX_COUNT, 10) || 60,
+    VIDEO_MAX_BYTES: parseInt(env.VIDEO_MAX_BYTES, 10) || (4 * 1024 * 1024 * 1024),
+    VIDEO_MAX_FILE_MB: parseInt(env.VIDEO_MAX_FILE_MB, 10) || 30
   };
 }
 

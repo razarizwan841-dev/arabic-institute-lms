@@ -27,7 +27,8 @@ import {
   emptyBodySchema, contactMessageReadSchema, admissionInquiryStatusSchema,
   upcomingBatchCreateSchema, upcomingBatchUpdateSchema, upcomingBatchHiddenSchema,
   teamMemberCreateSchema, teamMemberUpdateSchema,
-  bookPresignSchema, bookConfirmSchema, bookHiddenSchema
+  bookPresignSchema, bookConfirmSchema, bookHiddenSchema,
+  reviewVideoPresignSchema, reviewVideoConfirmSchema
 } from '../validators/mutatingValidator.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import {
@@ -162,8 +163,12 @@ router.patch('/team-members/:id', validate(teamMemberUpdateSchema), asyncHandler
 router.delete('/team-members/:id', asyncHandler(teamController.deleteTeamMember));
 
 router.get('/reviews', asyncHandler(reviewController.listReviews));
+router.get('/reviews/video/usage', asyncHandler(reviewController.getVideoUsage));
+router.post('/reviews/video/presign', uploadLimiter, validate(reviewVideoPresignSchema), asyncHandler(reviewController.presignVideoReview));
+router.post('/reviews/video/confirm', validate(reviewVideoConfirmSchema), asyncHandler(reviewController.confirmVideoReview));
 router.post('/reviews/:id/approve', validate(emptyBodySchema), asyncHandler(reviewController.approveReview));
 router.post('/reviews/:id/hide', validate(emptyBodySchema), asyncHandler(reviewController.hideReview));
+router.delete('/reviews/:id', asyncHandler(reviewController.deleteReview));
 
 router.get('/contact-messages', asyncHandler(contactMessageController.listContactMessages));
 router.patch('/contact-messages/:id', validate(contactMessageReadSchema), asyncHandler(contactMessageController.setContactMessageRead));

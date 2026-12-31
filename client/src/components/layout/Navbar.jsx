@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+﻿import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../common/Button';
 import { NotificationBell } from '../notifications/NotificationBell';
@@ -7,7 +7,24 @@ import { useLanguageContext } from '../../context/LanguageContext';
 import { usePortalLanguageContext } from '../../context/PortalLanguageContext';
 import { useThemeContext } from '../../context/ThemeContext';
 import { useTranslate } from '../../hooks/useTranslate';
+import { getPublicCourses } from '../../services/publicService';
 import './Navbar.css';
+
+const pickLang = (v, lang) => {
+  if (v && typeof v === 'object') {
+    const pick = (x) => (typeof x === 'string' ? x.trim() : (typeof x === 'number' ? x : ''));
+    const primary = pick(v[lang]);
+    if (primary !== '') return primary;
+    const en = pick(v.en);
+    if (en !== '') return en;
+    const ur = pick(v.ur);
+    if (ur !== '') return ur;
+    const ar = pick(v.ar);
+    if (ar !== '') return ar;
+    return '';
+  }
+  return (typeof v === 'string' || typeof v === 'number') ? v : '';
+};
 
 const NAV_LINKS = [
   { key: 'menu.home', to: '/' },
@@ -291,6 +308,57 @@ const Navbar = () => {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [aboutHash, setAboutHash] = useState(() => (typeof window !== 'undefined' ? window.location.hash.replace('#', '') : ''));
   const aboutRef = useRef(null);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const [courseLevels, setCourseLevels] = useState([]);
+  const coursesRef = useRef(null);
+  const coursesCloseTimerRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await getPublicCourses();
+        const courses = Array.isArray(res?.data) ? res.data : [];
+        const seen = new Set();
+        const levels = [];
+        courses.forEach((course) => {
+          const ln = course?.levelNumber ?? course?.level?.number ?? course?.level?.levelNumber ?? course?.selectedLevel;
+          let key = 'other';
+          if (typeof ln === 'number' || (typeof ln === 'string' && String(ln).trim() !== '')) {
+            key = `n-${String(ln).trim()}`;
+          } else {
+            const name = pickLang(course?.levelName, 'en') || pickLang(course?.level?.name, 'en') || pickLang(course?.level?.title, 'en');
+            if (name && typeof name === 'string') {
+              key = `name-${String(name).toLowerCase().trim()}`;
+            } else if (course?.level && typeof course.level === 'object' && !Array.isArray(course.level)) {
+              const picked = pickLang(course.level, 'en');
+              if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) key = `name-${picked.toLowerCase().trim()}`;
+            } else if (typeof course?.level === 'string' && course.level.trim() && !/^-?\d+(\.\d+)?$/.test(course.level.trim())) {
+              key = `name-${course.level.trim().toLowerCase()}`;
+            }
+          }
+          if (seen.has(key)) return;
+          seen.add(key);
+          const nameObj = course?.levelName ?? course?.level?.name ?? course?.level?.title;
+          let labelObj = null;
+          if (nameObj && typeof nameObj === 'object') labelObj = nameObj;
+          else if (course?.level && typeof course.level === 'object' && !Array.isArray(course.level)) {
+            const picked = pickLang(course.level, 'en');
+            if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) labelObj = course.level;
+          }
+          const nameStr = (typeof nameObj === 'string' && nameObj.trim()) ? nameObj.trim()
+            : (typeof course?.level === 'string' && course.level.trim() && !/^-?\d+(\.\d+)?$/.test(course.level.trim()) ? course.level.trim() : '');
+          const num = (typeof ln === 'number' || (typeof ln === 'string' && String(ln).trim() !== '')) ? ln : null;
+          levels.push({ key, labelObj, labelStr: nameStr, num });
+        });
+        if (!cancelled) setCourseLevels(levels);
+      } catch {
+        if (!cancelled) setCourseLevels([]);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
+  }, []);
   const [sideCollapsed, setSideCollapsed] = useState(() => {
     try {
       return window.localStorage.getItem('lms.portalSidebar') === 'collapsed';
@@ -402,12 +470,13 @@ const Navbar = () => {
     };
   }, [menuOpen, isPortal]);
 
-  // Close drawer / about menu when route changes (render-time adjustment, no effect setState)
+  // Close drawer / menus when route changes (render-time adjustment, no effect setState)
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     if (menuOpen) setMenuOpen(false);
     if (aboutOpen) setAboutOpen(false);
+    if (coursesOpen) setCoursesOpen(false);
     const nextHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
     if (nextHash !== aboutHash) setAboutHash(nextHash);
   }
@@ -454,6 +523,30 @@ const Navbar = () => {
     };
   }, [aboutOpen]);
 
+  useEffect(() => {
+    if (!coursesOpen) return undefined;
+    const onDocMouseDown = (e) => {
+      if (coursesRef.current && !coursesRef.current.contains(e.target)) setCoursesOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setCoursesOpen(false);
+        const btn = coursesRef.current?.querySelector('.navbar-courses-trigger');
+        if (btn) btn.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDocMouseDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocMouseDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [coursesOpen]);
+
+  useEffect(() => () => {
+    if (coursesCloseTimerRef.current) window.clearTimeout(coursesCloseTimerRef.current);
+  }, []);
+
   // Hide public side icons while drawer is open
   useEffect(() => {
     if (isPortal) return undefined;
@@ -483,6 +576,21 @@ const Navbar = () => {
     setAboutHash(id);
   };
 
+  const openCoursesMenu = () => {
+    if (coursesCloseTimerRef.current) {
+      window.clearTimeout(coursesCloseTimerRef.current);
+      coursesCloseTimerRef.current = null;
+    }
+    setCoursesOpen(true);
+  };
+
+  const scheduleCloseCoursesMenu = () => {
+    if (coursesCloseTimerRef.current) window.clearTimeout(coursesCloseTimerRef.current);
+    coursesCloseTimerRef.current = window.setTimeout(() => {
+      setCoursesOpen(false);
+      coursesCloseTimerRef.current = null;
+    }, 180);
+  };
 
 
   // ---------- Portal mode (student / teacher / admin / founder) ----------
@@ -873,6 +981,106 @@ const Navbar = () => {
                           }}
                         >
                           {translate(s.key)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+              if (link.to === '/courses') {
+                const onCourses = pathname === '/courses' || pathname.startsWith('/courses/');
+                const courseMenuItems = courseLevels.map((lv) => {
+                  const label = lv.labelObj
+                    ? (pickLang(lv.labelObj, lang) || lv.labelStr)
+                    : (lv.labelStr || (lv.num !== null && lv.num !== undefined && lv.num !== ''
+                      ? translate('public.courses.level', { level: new Intl.NumberFormat(lang || 'en').format(Number(lv.num)) })
+                      : translate('public.courses.levelOther')));
+                  return { key: lv.key, label, hash: `course-level-${lv.key}`, kind: 'level' };
+                });
+                const showCoursesMenu = courseMenuItems.length > 1;
+                if (!showCoursesMenu) {
+                  return (
+                    <Link
+                      key={link.key}
+                      className={`navbar-desktop-link${active ? ' is-active' : ''}`}
+                      to={link.to}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {content}
+                    </Link>
+                  );
+                }
+                const scrollToCoursesHash = (hash) => {
+                  const el = document.getElementById(hash);
+                  if (!el) return;
+                  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  const isDesktop = window.innerWidth >= 1024;
+                  const headerH = isDesktop ? 112 : 60;
+                  const chipsH = 56;
+                  const top = el.getBoundingClientRect().top + window.scrollY - (headerH + chipsH + 12);
+                  window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
+                };
+                return (
+                  <div
+                    key={link.key}
+                    className={`navbar-courses${coursesOpen ? ' is-open' : ''}`}
+                    ref={coursesRef}
+                    onMouseEnter={openCoursesMenu}
+                    onMouseLeave={scheduleCloseCoursesMenu}
+                    onFocus={openCoursesMenu}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) scheduleCloseCoursesMenu();
+                    }}
+                  >
+                    <Link
+                      to="/courses"
+                      className={`navbar-desktop-link navbar-courses-trigger${active ? ' is-active' : ''}`}
+                      aria-haspopup="menu"
+                      aria-expanded={coursesOpen}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setCoursesOpen(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          openCoursesMenu();
+                          requestAnimationFrame(() => {
+                            const first = coursesRef.current?.querySelector('[role="menuitem"]');
+                            if (first) first.focus();
+                          });
+                        }
+                        if (e.key === 'Escape') {
+                          setCoursesOpen(false);
+                        }
+                      }}
+                    >
+                      <span>{content}</span>
+                      <svg className="navbar-about-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </Link>
+
+                    <div className="navbar-courses-menu" role="menu" aria-label={content}>
+                      {courseMenuItems.map((item) => (
+                        <Link
+                          key={item.key}
+                          role="menuitem"
+                          className="navbar-courses-item"
+                          to={`/courses#${item.hash}`}
+                          onClick={(e) => {
+                            setCoursesOpen(false);
+                            if (onCourses) {
+                              e.preventDefault();
+                              scrollToCoursesHash(item.hash);
+                              try { window.history.replaceState(null, '', `#${item.hash}`); } catch { /* ignore */ }
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') { setCoursesOpen(false); coursesRef.current?.querySelector('.navbar-courses-trigger')?.focus(); }
+                            if (e.key === 'ArrowDown') { e.preventDefault(); e.currentTarget.nextElementSibling?.focus?.(); }
+                            if (e.key === 'ArrowUp') { e.preventDefault(); const prev = e.currentTarget.previousElementSibling; if (prev) prev.focus(); else coursesRef.current?.querySelector('.navbar-courses-trigger')?.focus(); }
+                          }}
+                        >
+                          {item.label}
                         </Link>
                       ))}
                     </div>

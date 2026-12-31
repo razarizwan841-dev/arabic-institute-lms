@@ -1,4 +1,4 @@
-/* AboutInstitute.css - public about (mobile-first) */
+﻿/* AboutInstitute.css - public about (mobile-first) */
 
 .about-institute {
   width: 100%;
@@ -311,7 +311,7 @@
 
 .about-toggle {
   margin-top: 12px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -547,59 +547,13 @@
 
 /* About section anchor offset + chips bar */
 .about-anchor-section {
-  scroll-margin-top: 124px;
+  scroll-margin-top: 132px;
 }
 
-.about-chips-bar {
-  position: sticky;
+.about-section-chips.section-chips-bar {
   top: 60px;
-  z-index: 80;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.about-chips-inner {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 16px;
-  padding-block: 10px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.about-chips-inner::-webkit-scrollbar {
-  display: none;
-}
-
-.about-chip {
-  flex: 0 0 auto;
-  min-height: 36px;
-  padding-block: 8px;
-  padding-inline: 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-body);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.about-chip.is-active {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.45);
-  color: #047857;
-}
-
-[data-theme='dark'] .about-chip.is-active {
-  color: #34d399;
+  z-index: 70;
+  margin-bottom: 20px;
 }
 
 @media (min-width: 1024px) {
@@ -607,14 +561,7 @@
     scroll-margin-top: 140px;
   }
 
-  .about-chips-bar {
+  .about-section-chips.section-chips-bar {
     display: none;
-  }
-}
-
-@media (hover: hover) {
-  .about-chip:hover {
-    border-color: rgba(16, 185, 129, 0.35);
-    color: var(--text);
   }
 }

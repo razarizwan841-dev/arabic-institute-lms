@@ -3,6 +3,7 @@
 // Class A = har successful presign/confirm/delete par atomic $inc (mahina).
 // Class B = har signed GET URL issue par atomic $inc (roz).
 import Book from '../models/Book.js';
+import Review from '../models/Review.js';
 import Counter from '../models/Counter.js';
 import AppError from '../utils/AppError.js';
 import { envConfig } from '../config/env.js';
@@ -176,6 +177,52 @@ function incrementClassB() {
   return incrementCounter(classBKey());
 }
 
+
+
+async function getVideoUsage() {
+  const limits = getLimits();
+  const maxCount = numberOr(envConfig.VIDEO_MAX_COUNT, 60);
+  const maxBytes = numberOr(envConfig.VIDEO_MAX_BYTES, 4 * 1024 * 1024 * 1024);
+  const warnPercent = numberOr(envConfig.R2_WARN_PERCENT, 80);
+  const blockPercent = numberOr(envConfig.R2_BLOCK_PERCENT, 90);
+
+  const result = await Review.aggregate([
+    { $match: { type: 'video', videoProvider: 'r2', videoKey: { $exists: true, $nin: ['', null] } } },
+    { $group: { _id: null, count: { $sum: 1 }, bytes: { $sum: { $ifNull: ['$sizeBytes', 0] } } } }
+  ]);
+  const count = Number(result[0]?.count || 0);
+  const bytes = Number(result[0]?.bytes || 0);
+  const countPercent = toPercent(count, maxCount);
+  const bytesPercent = toPercent(bytes, maxBytes);
+  const percent = Math.max(countPercent, bytesPercent);
+  const warn = percent >= warnPercent;
+  const blocked = percent >= blockPercent;
+  return {
+    count,
+    maxCount: Math.round(maxCount),
+    bytes,
+    maxBytes: Math.round(maxBytes),
+    countPercent,
+    bytesPercent,
+    percent,
+    warn,
+    blocked,
+  };
+}
+
+async function assertVideoUploadAllowed() {
+  // Existing global gates
+  const usage = await assertUploadAllowed();
+  const video = await getVideoUsage();
+  if (video.blocked) {
+    throw new AppError(
+      'VIDEO_LIMIT_REACHED',
+      'Video testimonial limit aa gayi hai �?" pehle kuch videos delete karein',
+      403
+    );
+  }
+  return { ...usage, video };
+}
 export {
   classAKey,
   classBKey,
@@ -187,5 +234,7 @@ export {
   assertUploadAllowed,
   assertSignedUrlAllowed,
   incrementClassA,
-  incrementClassB
+  incrementClassB,
+  getVideoUsage,
+  assertVideoUploadAllowed
 };

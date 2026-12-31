@@ -117,7 +117,14 @@ async function headObject(key) {
   const bucket = process.env.R2_BUCKET_UPLOADS || 'arabic-institute-uploads';
 
   if (!client || process.env.NODE_ENV === 'test') {
-    return { key, exists: true, contentLength: 1024, contentType: 'application/pdf' };
+    const lower = String(key || '').toLowerCase();
+    let contentType = 'application/pdf';
+    if (lower.endsWith('.mp4')) contentType = 'video/mp4';
+    else if (lower.endsWith('.mov')) contentType = 'video/quicktime';
+    else if (lower.endsWith('.webm')) contentType = 'video/webm';
+    else if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) contentType = 'image/jpeg';
+    else if (lower.endsWith('.png')) contentType = 'image/png';
+    return { key, exists: true, contentLength: 1024, contentType };
   }
 
   try {
@@ -142,6 +149,19 @@ async function getObjectBytes(key, bytesToRead = 16) {
   const bucket = process.env.R2_BUCKET_UPLOADS || 'arabic-institute-uploads';
 
   if (!client || process.env.NODE_ENV === 'test') {
+    const lower = String(key || '').toLowerCase();
+    if (lower.endsWith('.webm')) {
+      // EBML header
+      return Buffer.from([0x1A, 0x45, 0xDF, 0xA3, 0x00, 0x00, 0x00, 0x00]).subarray(0, bytesToRead);
+    }
+    if (lower.endsWith('.mp4') || lower.endsWith('.mov') || lower.endsWith('.m4v')) {
+      // minimal ISO BMFF ftyp header
+      const buf = Buffer.alloc(Math.max(bytesToRead, 12), 0);
+      buf.writeUInt32BE(12, 0);
+      buf.write('ftyp', 4, 'ascii');
+      buf.write('isom', 8, 'ascii');
+      return buf.subarray(0, bytesToRead);
+    }
     return Buffer.from('%PDF-1.4\n', 'utf8').subarray(0, bytesToRead);
   }
 

@@ -259,13 +259,15 @@
 }
 
 /* About dropdown (desktop) */
-.navbar-about {
+.navbar-about,
+.navbar-courses {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-.navbar-about-trigger {
+.navbar-about-trigger,
+.navbar-courses-trigger {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -276,18 +278,22 @@
   font: inherit;
 }
 
-.navbar-about-caret {
+.navbar-about-caret,
+.navbar-courses-caret {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
   transition: transform 0.2s ease;
 }
 
-.navbar-about.is-open .navbar-about-caret {
+.navbar-about.is-open .navbar-about-caret,
+.navbar-courses.is-open .navbar-about-caret,
+.navbar-courses.is-open .navbar-courses-caret {
   transform: rotate(180deg);
 }
 
-.navbar-about-menu {
+.navbar-about-menu,
+.navbar-courses-menu {
   position: absolute;
   top: calc(100% + 10px);
   inset-inline-start: 0;
@@ -301,7 +307,8 @@
   z-index: 130;
 }
 
-.navbar-about-menu::before {
+.navbar-about-menu::before,
+.navbar-courses-menu::before {
   content: '';
   position: absolute;
   inset-inline: 0;
@@ -309,14 +316,16 @@
   height: 12px;
 }
 
-.navbar-about.is-open .navbar-about-menu {
+.navbar-about.is-open .navbar-about-menu,
+.navbar-courses.is-open .navbar-courses-menu {
   display: block;
 }
 
-.navbar-about-item {
+.navbar-about-item,
+.navbar-courses-item {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding-block: 8px;
   padding-inline: 10px;
   border-radius: 10px;
@@ -328,18 +337,22 @@
 }
 
 .navbar-about-item:hover,
-.navbar-about-item:focus-visible {
+.navbar-courses-item:hover,
+.navbar-about-item:focus-visible,
+.navbar-courses-item:focus-visible {
   background: var(--surface-strong);
   color: var(--text);
   outline: none;
 }
 
-.navbar-about-item.is-active {
+.navbar-about-item.is-active,
+.navbar-courses-item.is-active {
   color: #047857;
   background: rgba(16, 185, 129, 0.1);
 }
 
-[data-theme='dark'] .navbar-about-item.is-active {
+[data-theme='dark'] .navbar-about-item.is-active,
+[data-theme='dark'] .navbar-courses-item.is-active {
   color: #34d399;
 }
 

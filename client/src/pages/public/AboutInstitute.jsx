@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/common/Button";
+import { SectionChips } from "../../components/common/SectionChips";
 import { useTranslate } from "../../hooks/useTranslate";
 import { useLanguageContext } from "../../context/LanguageContext";
 import { getTeam } from "../../services/publicService";
@@ -9,7 +10,7 @@ import "./AboutInstitute.css";
 /* REVIEW: Urdu/Arabic translations in glossary (about.* keys) need native review. */
 
 const getInitials = (name) => {
-  const parts = String(name || "").trim().split(/s+/).filter(Boolean);
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "A";
   return parts.slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 };
@@ -69,86 +70,7 @@ const AboutInstitute = () => {
     return base;
   }, [teamMembers.length]);
 
-  const [activeSection, setActiveSection] = useState(() => {
-    if (typeof window === 'undefined') return 'founder';
-    const hash = window.location.hash.replace('#', '');
-    return hash || 'founder';
-  });
-  const chipsRef = useRef(null);
-  const chipRefs = useRef({});
-
-  const scrollToSection = (id, behavior) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : (behavior || 'smooth'), block: 'start' });
-  };
-
-  const handleChipClick = (id) => {
-    setActiveSection(id);
-    scrollToSection(id, 'smooth');
-    try {
-      window.history.replaceState(null, '', `#${id}`);
-      window.dispatchEvent(new Event('about:section'));
-    } catch {
-      // ignore
-    }
-  };
-
-  useEffect(() => {
-    const hash = window.location.hash ? window.location.hash.slice(1) : '';
-    if (!hash) return;
-    const exists = aboutSections.some((s) => s.id === hash);
-    if (!exists) return;
-    const t = window.setTimeout(() => scrollToSection(hash, 'auto'), 60);
-    return () => window.clearTimeout(t);
-  }, [aboutSections]);
-
-  useEffect(() => {
-    const ids = aboutSections.map((s) => s.id);
-    const getOffset = () => {
-      const isDesktop = window.innerWidth >= 1024;
-      const headerH = isDesktop ? 124 : 60;
-      const chipsH = isDesktop ? 0 : 56;
-      return headerH + chipsH + 8;
-    };
-    const pick = () => {
-      const offset = getOffset();
-      let current = ids[0] || 'founder';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= offset) current = id;
-      }
-      setActiveSection((prev) => (prev === current ? prev : current));
-      try {
-        window.history.replaceState(null, '', `#${current}`);
-        window.dispatchEvent(new Event('about:section'));
-      } catch {
-        // ignore
-      }
-    };
-    pick();
-    window.addEventListener('scroll', pick, { passive: true });
-    window.addEventListener('resize', pick);
-    return () => {
-      window.removeEventListener('scroll', pick);
-      window.removeEventListener('resize', pick);
-    };
-  }, [aboutSections]);
-
-  useEffect(() => {
-    const chip = chipRefs.current[activeSection];
-    const bar = chipsRef.current;
-    if (!chip || !bar) return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try {
-      chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
-    } catch {
-      // ignore
-    }
-  }, [activeSection]);
+  const chipItems = useMemo(() => aboutSections.map((s) => ({ id: s.id, label: translate(s.key) })), [aboutSections, translate]);
 
   useEffect(() => {
     let cancelled = false;
@@ -165,23 +87,6 @@ const AboutInstitute = () => {
 
   return (
     <div className="about-institute">
-      <div className="about-chips-bar" ref={chipsRef} aria-label={translate('menu.aboutUs')}>
-        <div className="about-chips-inner">
-          {aboutSections.map((s) => (
-            <button
-              key={s.id}
-              ref={(el) => { chipRefs.current[s.id] = el; }}
-              type="button"
-              className={`about-chip${activeSection === s.id ? ' is-active' : ''}`}
-              onClick={() => handleChipClick(s.id)}
-              aria-current={activeSection === s.id ? 'true' : undefined}
-            >
-              {translate(s.key)}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Hero intro */}
       <section className="about-hero">
         <div className="about-container">
@@ -190,6 +95,21 @@ const AboutInstitute = () => {
           <p className="about-intro-text">{translate("about.tagline")}</p>
         </div>
       </section>
+
+      <SectionChips
+        items={chipItems}
+        ariaLabel={translate('menu.aboutUs')}
+        className="about-section-chips"
+        getOffset={() => {
+          const isDesktop = window.innerWidth >= 1024;
+          const headerH = isDesktop ? 124 : 60;
+          const chipsH = isDesktop ? 0 : 56;
+          return headerH + chipsH + 12;
+        }}
+        onActiveChange={() => {
+          try { window.dispatchEvent(new Event('about:section')); } catch { /* ignore */ }
+        }}
+      />
 
       {/* Founder */}
       <section className="about-section about-section--surface about-anchor-section" id="founder">

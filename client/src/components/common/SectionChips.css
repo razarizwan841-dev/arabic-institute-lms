@@ -1,0 +1,91 @@
+.section-chips-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-chips-bar.is-sticky {
+  position: sticky;
+  top: var(--section-chips-top, 60px);
+  z-index: 80;
+}
+
+.section-chips-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  padding-block: 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+
+.section-chips-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.section-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-chip.is-active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #022c22;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.12);
+}
+
+[data-theme='dark'] .section-chips-bar {
+  background: var(--bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme='dark'] .section-chip {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .section-chip.is-active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #10b981;
+  color: #d1fae5;
+}
+
+@media (hover: hover) {
+  .section-chip:hover {
+    border-color: #10b981;
+    color: #065f46;
+  }
+  [data-theme='dark'] .section-chip:hover {
+    border-color: #10b981;
+    color: #ecfdf5;
+  }
+}
+
+/* Chips bar: mobile/tablet only (desktop uses page nav/dropdowns) */
+@media (min-width: 1024px) {
+  .section-chips-bar {
+    display: none;
+  }
+}

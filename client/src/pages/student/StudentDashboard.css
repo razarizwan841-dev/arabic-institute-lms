@@ -963,3 +963,17 @@
 /* Reorder: feedback above fee (revert by removing this block) */
 .student-dashboard-fee-card { order: 20; }
 .student-dashboard-feedback-card { order: 10; }
+
+.student-dashboard-feedback-video-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.student-dashboard-feedback-video-hint .student-dashboard-link {
+  color: #047857;
+  font-weight: 600;
+  text-decoration: none;
+}
+.student-dashboard-feedback-video-hint .student-dashboard-link:hover { text-decoration: underline; }
+[data-theme='dark'] .student-dashboard-feedback-video-hint .student-dashboard-link { color: #6ee7b7; }

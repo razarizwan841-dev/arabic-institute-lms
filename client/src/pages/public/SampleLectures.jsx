@@ -2,6 +2,7 @@
 import { useTranslate } from '../../hooks/useTranslate';
 import { Banner } from '../../components/common/Banner';
 import { Loader } from '../../components/common/Loader';
+import { SectionChips } from '../../components/common/SectionChips';
 import { useLanguageContext } from '../../context/LanguageContext';
 import { getSampleLectures } from '../../services/publicService';
 import '../../components/common/Banner.css';
@@ -13,7 +14,18 @@ const pickLang = (v, lang) => (v && typeof v === 'object')
   : (v ?? '');
 
 const getTitle = (lecture, lang, t) => pickLang(lecture?.title, lang) || (typeof lecture?.title === 'string' ? lecture.title : '') || (t ? t('public.sample.fallbackTitle') : 'Sample lecture');
-const getLevel = (lecture) => lecture?.level || lecture?.levelNumber || lecture?.category || '';
+const getLevelValue = (lecture) => lecture?.level ?? lecture?.levelNumber ?? lecture?.category ?? '';
+const getLevelLabel = (lecture, lang) => {
+  const v = getLevelValue(lecture);
+  if (v && typeof v === 'object' && !Array.isArray(v)) return String(pickLang(v, lang) || pickLang(v, 'en') || '');
+  if (v === null || v === undefined) return '';
+  return String(v);
+};
+const getLevelKey = (lecture) => {
+  const label = getLevelLabel(lecture, 'en').trim().toLowerCase();
+  if (!label) return 'other';
+  return `level-${label.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other'}`;
+};
 const getVideoUrl = (lecture) => lecture?.videoUrl || lecture?.url || lecture?.link || '';
 
 const toEmbedUrl = (url) => {
@@ -42,7 +54,6 @@ const SampleLectures = () => {
   const [lectures, setLectures] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [filter, setFilter] = useState('all');
   const [activeLecture, setActiveLecture] = useState(null);
 
   useEffect(() => {
@@ -74,19 +85,25 @@ const SampleLectures = () => {
     };
   }, []);
 
-  const levels = useMemo(() => {
-    const set = new Set();
-    lectures.forEach((l) => {
-      const level = getLevel(l);
-      if (level) set.add(String(level));
+  const levelGroups = useMemo(() => {
+    const groups = [];
+    const seen = new Map();
+    lectures.forEach((lecture) => {
+      const key = getLevelKey(lecture);
+      if (!seen.has(key)) {
+        const isOther = key === 'other';
+        const label = isOther ? '' : (getLevelLabel(lecture, activeLang) || t('public.courses.levelOther'));
+        seen.set(key, { key, id: `sample-${key}`, label, lectures: [], isOther });
+        groups.push(seen.get(key));
+      }
+      seen.get(key).lectures.push(lecture);
     });
-    return Array.from(set);
-  }, [lectures]);
+    const named = groups.filter((g) => !g.isOther);
+    const other = groups.filter((g) => g.isOther);
+    return [...named, ...other];
+  }, [lectures, activeLang, t]);
 
-  const filtered = useMemo(() => {
-    if (filter === 'all') return lectures;
-    return lectures.filter((l) => String(getLevel(l)) === filter);
-  }, [lectures, filter]);
+  const chips = useMemo(() => levelGroups.filter((g) => !g.isOther).map((g) => ({ id: g.id, label: g.label })), [levelGroups]);
 
   return (
     <section className="sample-lectures">
@@ -96,17 +113,21 @@ const SampleLectures = () => {
           <h1 className="sample-lectures-title">{t('public.sample.title')}</h1>
           <p className="sample-lectures-sub">{t('public.sample.subtitle')}</p>
         </div>
+      </div>
 
-        {levels.length > 0 ? (
-          <div className="sample-lectures-filters" aria-label={t('public.sample.filterAria')}>
-            <button type="button" className={`sample-lectures-chip${filter === 'all' ? ' is-active' : ''}`} onClick={() => setFilter('all')} >{t('public.sample.all')}</button>
-            {levels.map((level) => (
-              <button key={level} type="button" className={`sample-lectures-chip${filter === level ? ' is-active' : ''}`} onClick={() => setFilter(level)}>
-                {level}
-              </button>
-            ))}
-          </div>
-        ) : null}
+      <SectionChips
+        items={chips}
+        ariaLabel={t('public.sample.levelsAria')}
+        className="sample-lectures-section-chips"
+        getOffset={() => {
+          const isDesktop = window.innerWidth >= 1024;
+          const headerH = isDesktop ? 112 : 60;
+          const chipsH = isDesktop ? 0 : 56;
+          return headerH + chipsH + 12;
+        }}
+      />
+
+      <div className="sample-lectures-container">
 
         {loading ? <Loader /> : null}
 
@@ -120,35 +141,42 @@ const SampleLectures = () => {
           </div>
         ) : null}
 
-        {!loading && !error && filtered.length > 0 ? (
-          <div className="sample-lectures-grid">
-            {filtered.map((lecture) => {
-              const title = getTitle(lecture, activeLang, t);
-              const level = getLevel(lecture);
-              const thumb = lecture?.thumbnail || lecture?.thumbnailUrl || lecture?.image || '';
-              const isActive = activeLecture?._id === lecture._id || (activeLecture && activeLecture === lecture);
-              return (
-                <article key={lecture._id || title} className={`sample-lectures-card${isActive ? ' is-active' : ''}`}>
-                  <button type="button" className="sample-lectures-media" onClick={() => setActiveLecture(lecture)} aria-label={t('public.sample.play', { title })}>
-                    {thumb ? (
-                      <img className="sample-lectures-thumb" src={thumb} alt="" loading="lazy" />
-                    ) : (
-                      <div className="sample-lectures-thumb sample-lectures-thumb--placeholder" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                      </div>
-                    )}
-                    <span className="sample-lectures-play" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                    </span>
-                  </button>
-                  <div className="sample-lectures-card-body">
-                    {level ? <span className="sample-lectures-level">{level}</span> : null}
-                    <h2 className="sample-lectures-card-title">{title}</h2>
-                    {pickLang(lecture?.description, activeLang) ? <p className="sample-lectures-card-description">{pickLang(lecture?.description, activeLang)}</p> : null}
-                  </div>
-                </article>
-              );
-            })}
+        {!loading && !error && levelGroups.length > 0 ? (
+          <div className="sample-lectures-groups">
+            {levelGroups.map((group) => (
+              <section key={group.key} id={group.id} className="sample-lectures-level-section" aria-label={group.label || t('public.sample.title')}>
+                {group.label ? <h2 className="sample-lectures-level-heading">{group.label}</h2> : null}
+                <div className="sample-lectures-grid">
+                  {group.lectures.map((lecture) => {
+                    const title = getTitle(lecture, activeLang, t);
+                    const level = getLevelLabel(lecture, activeLang);
+                    const thumb = lecture?.thumbnail || lecture?.thumbnailUrl || lecture?.image || '';
+                    const isActive = activeLecture?._id === lecture._id || (activeLecture && activeLecture === lecture);
+                    return (
+                      <article key={lecture._id || title} className={`sample-lectures-card${isActive ? ' is-active' : ''}`}>
+                        <button type="button" className="sample-lectures-media" onClick={() => setActiveLecture(lecture)} aria-label={t('public.sample.play', { title })}>
+                          {thumb ? (
+                            <img className="sample-lectures-thumb" src={thumb} alt="" loading="lazy" />
+                          ) : (
+                            <div className="sample-lectures-thumb sample-lectures-thumb--placeholder" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                            </div>
+                          )}
+                          <span className="sample-lectures-play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                          </span>
+                        </button>
+                        <div className="sample-lectures-card-body">
+                          {level ? <span className="sample-lectures-level">{level}</span> : null}
+                          <h2 className="sample-lectures-card-title">{title}</h2>
+                          {pickLang(lecture?.description, activeLang) ? <p className="sample-lectures-card-description">{pickLang(lecture?.description, activeLang)}</p> : null}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
           </div>
         ) : null}
 

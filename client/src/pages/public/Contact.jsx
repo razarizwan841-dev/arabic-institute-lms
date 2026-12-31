@@ -1,6 +1,7 @@
-﻿import { useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Button } from '../../components/common/Button';
 import { Banner } from '../../components/common/Banner';
+import { SectionChips } from '../../components/common/SectionChips';
 import { createContactMessage } from '../../services/publicService';
 import { useTranslate } from '../../hooks/useTranslate';
 import { emailValidationError, emailTypoSuggestion } from '../../utils/validators';
@@ -36,6 +37,11 @@ const Contact = () => {
   const [submitError, setSubmitError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  const chips = useMemo(() => ([
+    { id: 'details', label: t('public.contact.detailsChip') },
+    { id: 'form', label: t('public.contact.formChip') },
+  ]), [t]);
 
   const validateForm = (current) => {
     const errors = {};
@@ -114,9 +120,23 @@ const Contact = () => {
           <h1 className="contact-title">{t('public.contact.title')}</h1>
           <p className="contact-sub">{t('public.contact.subtitle')}</p>
         </div>
+      </div>
 
+      <SectionChips
+        items={chips}
+        ariaLabel={t('public.contact.chipsAria')}
+        className="contact-section-chips"
+        getOffset={() => {
+          const isDesktop = window.innerWidth >= 1024;
+          const headerH = isDesktop ? 124 : 60;
+          const chipsH = isDesktop ? 0 : 56;
+          return headerH + chipsH + 12;
+        }}
+      />
+
+      <div className="contact-container">
         <div className="contact-grid">
-          <div className="contact-info">
+          <div id="details" className="contact-info contact-anchor-section">
             <div className="contact-info-card">
               <Icon><path d="M12 21s-7-4.4-7-10a7 7 0 1 1 14 0c0 5.6-7 10-7 10z" /><circle cx="12" cy="11" r="2.5" /></Icon>
               <div className="contact-info-body">
@@ -159,7 +179,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="contact-form-card">
+          <div id="form" className="contact-form-card contact-anchor-section">
             <h2 className="contact-form-title">{t('public.contact.formTitle')}</h2>
 
             {successMessage ? <Banner type="success">{successMessage}</Banner> : null}

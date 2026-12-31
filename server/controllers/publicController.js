@@ -13,6 +13,8 @@ import { ADMISSION_INQUIRY_STATUS } from '../config/constants.js';
 import { verifyTurnstileToken } from '../services/turnstileService.js';
 import AppError from '../utils/AppError.js';
 import * as notificationService from '../services/notificationService.js';
+import r2Service from '../services/r2Service.js';
+import * as usageService from '../services/usageService.js';
 
 function toPublicLevel(level) {
   const data = level.toObject ? level.toObject() : { ...level };
@@ -79,15 +81,42 @@ async function getTeam(req, res) {
 
 async function getReviews(req, res) {
   const reviews = await Review.find({ isApprovedForSite: true }).sort({ createdAt: -1 });
-  res.status(200).json({
-    data: reviews.map((review) => ({
+
+  const videoReviews = reviews.filter((r) => r.type === 'video' && r.videoProvider === 'r2' && r.videoKey);
+  if (videoReviews.length > 0) {
+    await usageService.assertSignedUrlAllowed();
+  }
+
+  const data = await Promise.all(reviews.map(async (review) => {
+    const base = {
       _id: review._id,
+      type: review.type || 'text',
       studentName: review.studentName,
       rating: review.rating,
-      comment: review.comment,
-      isApprovedForSite: review.isApprovedForSite
-    }))
-  });
+      comment: review.comment || '',
+      caption: review.caption || review.comment || '',
+      levelLabel: review.levelLabel || '',
+      isApprovedForSite: review.isApprovedForSite,
+      videoProvider: review.videoProvider || '',
+    };
+
+    if (review.type === 'video') {
+      if (review.videoProvider === 'r2' && review.videoKey) {
+        await usageService.incrementClassB();
+        const url = await r2Service.getPresignedGetUrl(review.videoKey, 300);
+        base.playbackUrl = url;
+      } else if (review.videoProvider === 'youtube' || review.videoProvider === 'drive') {
+        base.playbackUrl = review.videoUrl || '';
+      } else {
+        base.playbackUrl = review.videoUrl || '';
+      }
+    }
+
+    return base;
+  }));
+
+  res.set('Cache-Control', 'private, no-store');
+  res.status(200).json({ data });
 }
 
 function toPublicUpcomingBatch(batch) {

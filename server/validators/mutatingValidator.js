@@ -86,6 +86,23 @@ export const bookHiddenSchema = z.object({
   isHidden: z.boolean(),
 }).strict();
 
+export const reviewVideoPresignSchema = z.object({
+  fileName: z.string().min(1).optional(),
+  contentType: z.string().min(1),
+  sizeBytes: z.number().int().positive(),
+  durationSeconds: z.number().min(0).optional(),
+}).strict();
+
+export const reviewVideoConfirmSchema = z.object({
+  uploadKey: z.string().min(1),
+  studentName: z.string().trim().min(1),
+  caption: z.string().optional(),
+  levelLabel: z.string().optional(),
+  contentType: z.string().min(1),
+  sizeBytes: z.number().int().positive(),
+  durationSeconds: z.number().min(0).optional(),
+}).strict();
+
 export const studentLeaveCreateSchema = z.object({
   date: z.string().optional(),
   startDate: z.string().optional(),
