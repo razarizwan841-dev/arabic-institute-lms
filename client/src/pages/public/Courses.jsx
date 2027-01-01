@@ -45,41 +45,26 @@ const pickLang = (v, lang) => {
 const getCourseName = (course, lang) => pickLang(course?.title, lang) || pickLang(course?.name, lang) || 'Course';
 const getCourseDesc = (course, lang) => pickLang(course?.description, lang) || (typeof course?.description === 'string' ? course.description : '');
 const getDuration = (course, lang) => pickLang(course?.duration, lang) || pickLang(course?.durationLabel, lang) || course?.durationWeeks || '';
-const getLevelNumber = (course) => {
-  const v = course?.levelNumber ?? course?.level ?? course?.selectedLevel ?? null;
-  return (typeof v === 'string' || typeof v === 'number') ? v : null;
+
+const LEVEL_ORDER = ['basic', 'intermediate', 'advanced'];
+const LEVEL_CATEGORY_SET = new Set(LEVEL_ORDER);
+
+const numberToCategory = (n) => {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return null;
+  if (num >= 1 && num <= 3) return 'basic';
+  if (num >= 4 && num <= 6) return 'intermediate';
+  if (num >= 7) return 'advanced';
+  return null;
 };
 
 const getLevelKey = (course) => {
-  const ln = course?.levelNumber ?? course?.level?.number ?? course?.level?.levelNumber ?? course?.selectedLevel;
-  if (typeof ln === 'number' || (typeof ln === 'string' && String(ln).trim() !== '')) {
-    return `n-${String(ln).trim()}`;
-  }
-  const name = pickLang(course?.levelName, 'en') || pickLang(course?.level?.name, 'en') || pickLang(course?.level?.title, 'en');
-  if (name && typeof name === 'string') return `name-${name.toLowerCase().trim()}`;
-  const lv = course?.level;
-  if (lv && typeof lv === 'object' && !Array.isArray(lv)) {
-    const picked = pickLang(lv, 'en');
-    if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) return `name-${picked.toLowerCase().trim()}`;
-  }
-  if (typeof lv === 'string' && lv.trim() && !/^-?\d+(\.\d+)?$/.test(lv.trim())) return `name-${lv.trim().toLowerCase()}`;
+  const cat = String(course?.category || '').trim().toLowerCase();
+  if (LEVEL_CATEGORY_SET.has(cat)) return cat;
+  const num = course?.number ?? course?.levelNumber ?? course?.level?.number ?? course?.level?.levelNumber ?? course?.selectedLevel;
+  const mapped = numberToCategory(num);
+  if (mapped) return mapped;
   return 'other';
-};
-
-const getLevelLabel = (course, lang, t) => {
-  const name = pickLang(course?.levelName, lang) || pickLang(course?.level?.name, lang) || pickLang(course?.level?.title, lang);
-  if (name) return String(name);
-  const lv = course?.level;
-  if (lv && typeof lv === 'object' && !Array.isArray(lv)) {
-    const picked = pickLang(lv, lang);
-    if (picked && typeof picked === 'string' && !/^-?\d+(\.\d+)?$/.test(picked.trim())) return picked;
-  }
-  if (typeof lv === 'string' && lv.trim() && !/^-?\d+(\.\d+)?$/.test(lv.trim())) return lv.trim();
-  const ln = getLevelNumber(course);
-  if (ln !== null && ln !== undefined && ln !== '') {
-    return t('public.courses.level', { level: new Intl.NumberFormat(lang || 'en').format(Number(ln)) });
-  }
-  return t('public.courses.levelOther');
 };
 
 const LOCALE_MAP = { en: 'en-US', ur: 'ur-PK', ar: 'ar-SA' };
@@ -172,33 +157,33 @@ const Courses = () => {
   }, [courses, filter]);
 
   const levelGroups = useMemo(() => {
-    const groups = [];
-    const seen = new Map();
+    const buckets = new Map();
+    LEVEL_ORDER.forEach((k) => {
+      buckets.set(k, { key: k, label: t(`public.courses.category.${k}`), courses: [], isOther: false });
+    });
+    const other = { key: 'other', label: t('public.courses.levelOther'), courses: [], isOther: true };
+
     filteredCourses.forEach((course) => {
       const key = getLevelKey(course);
-      if (!seen.has(key)) {
-        const group = { key, label: getLevelLabel(course, activeLang, t), courses: [] };
-        seen.set(key, group);
-        groups.push(group);
-      }
-      seen.get(key).courses.push(course);
+      if (buckets.has(key)) buckets.get(key).courses.push(course);
+      else other.courses.push(course);
     });
-    return groups;
-  }, [filteredCourses, activeLang, t]);
 
-  const showLevelChips = levelGroups.length > 0;
+    const result = LEVEL_ORDER.map((k) => buckets.get(k)).filter((g) => g.courses.length > 0);
+    if (other.courses.length > 0) result.push(other);
+    return result;
+  }, [filteredCourses, t]);
+
   const sectionChips = useMemo(() => {
     const items = [];
-    if (showLevelChips) {
-      levelGroups.forEach((group) => {
-        items.push({ id: `course-level-${group.key}`, label: group.label });
-      });
-    }
+    levelGroups.forEach((group) => {
+      if (!group.isOther) items.push({ id: `course-level-${group.key}`, label: group.label });
+    });
     if (upcomingBatches.length > 0) {
       items.push({ id: 'upcoming-batches', label: t('public.courses.upcomingChip') });
     }
     return items;
-  }, [showLevelChips, levelGroups, upcomingBatches.length, t]);
+  }, [levelGroups, upcomingBatches.length, t]);
 
   return (
     <section className="courses">
@@ -264,7 +249,7 @@ const Courses = () => {
                 className="courses-level-section"
                 aria-label={group.label}
               >
-                {showLevelChips ? <h2 className="courses-level-heading">{group.label}</h2> : null}
+                <h2 className="courses-level-heading">{group.label}</h2>
                 <div className="courses-grid">
                   {group.courses.map((course) => {
                     const categoryKey = `category.${course.category}`;
@@ -276,7 +261,7 @@ const Courses = () => {
                           ? String(course.category).charAt(0).toUpperCase() + String(course.category).slice(1)
                           : '';
                     const mode = normalizeMode(course);
-                    const levelNumber = getLevelNumber(course);
+                    const levelNumber = course?.number ?? course?.levelNumber ?? null;
                     const duration = getDuration(course, activeLang);
                     const name = getCourseName(course, activeLang);
                     const desc = getCourseDesc(course, activeLang);

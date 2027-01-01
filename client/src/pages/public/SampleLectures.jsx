@@ -14,18 +14,72 @@ const pickLang = (v, lang) => (v && typeof v === 'object')
   : (v ?? '');
 
 const getTitle = (lecture, lang, t) => pickLang(lecture?.title, lang) || (typeof lecture?.title === 'string' ? lecture.title : '') || (t ? t('public.sample.fallbackTitle') : 'Sample lecture');
-const getLevelValue = (lecture) => lecture?.level ?? lecture?.levelNumber ?? lecture?.category ?? '';
-const getLevelLabel = (lecture, lang) => {
-  const v = getLevelValue(lecture);
-  if (v && typeof v === 'object' && !Array.isArray(v)) return String(pickLang(v, lang) || pickLang(v, 'en') || '');
-  if (v === null || v === undefined) return '';
-  return String(v);
+
+const LEVEL_ORDER = ['basic', 'intermediate', 'advanced'];
+const LEVEL_CATEGORY_SET = new Set(LEVEL_ORDER);
+
+const numberToCategory = (n) => {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return null;
+  if (num >= 1 && num <= 3) return 'basic';
+  if (num >= 4 && num <= 6) return 'intermediate';
+  if (num >= 7) return 'advanced';
+  return null;
 };
-const getLevelKey = (lecture) => {
-  const label = getLevelLabel(lecture, 'en').trim().toLowerCase();
-  if (!label) return 'other';
-  return `level-${label.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other'}`;
+
+const normalizeLevelToken = (value) => {
+  const raw = String(value || '').trim().toLowerCase();
+  if (!raw) return null;
+  if (LEVEL_CATEGORY_SET.has(raw)) return raw;
+  // match common labels like "Basic Level 1", "intermediate", "Advanced Level 7"
+  if (/\bbasic\b/.test(raw) || /\bبنیادی\b/.test(raw) || /أساسي/.test(raw)) return 'basic';
+  if (/\bintermediate\b/.test(raw) || /\bدرمیانی\b/.test(raw) || /متوسط/.test(raw)) return 'intermediate';
+  if (/\badvanced\b/.test(raw) || /\bایڈوانسڈ\b/.test(raw) || /متقدم/.test(raw)) return 'advanced';
+  const numMatch = raw.match(/\b([1-8])\b/);
+  if (numMatch) return numberToCategory(numMatch[1]);
+  return null;
 };
+
+const getLectureLevelKey = (lecture) => {
+  // explicit fields first (future-proof / admin-provided)
+  const candidates = [
+    lecture?.category,
+    lecture?.level,
+    lecture?.levelNumber,
+    lecture?.level?.category,
+    lecture?.level?.number,
+    lecture?.level?.name?.en,
+    lecture?.level?.title?.en,
+    lecture?.levelId?.category,
+    lecture?.levelId?.number,
+  ];
+  for (const c of candidates) {
+    if (c === null || c === undefined || c === '') continue;
+    if (typeof c === 'number' || (typeof c === 'string' && /^-?\d+(\.\d+)?$/.test(c.trim()))) {
+      const mapped = numberToCategory(c);
+      if (mapped) return mapped;
+      continue;
+    }
+    if (typeof c === 'object') {
+      const en = pickLang(c, 'en');
+      const mapped = normalizeLevelToken(en);
+      if (mapped) return mapped;
+      continue;
+    }
+    const mapped = normalizeLevelToken(c);
+    if (mapped) return mapped;
+  }
+
+  // infer from title (en then any)
+  const titleEn = pickLang(lecture?.title, 'en');
+  const titleAny = titleEn || pickLang(lecture?.title, 'ur') || pickLang(lecture?.title, 'ar') || (typeof lecture?.title === 'string' ? lecture.title : '');
+  const fromTitle = normalizeLevelToken(titleAny);
+  if (fromTitle) return fromTitle;
+
+  // unmapped -> Basic (no "Other" chip)
+  return 'basic';
+};
+
 const getVideoUrl = (lecture) => lecture?.videoUrl || lecture?.url || lecture?.link || '';
 
 const toEmbedUrl = (url) => {
@@ -86,24 +140,21 @@ const SampleLectures = () => {
   }, []);
 
   const levelGroups = useMemo(() => {
-    const groups = [];
-    const seen = new Map();
-    lectures.forEach((lecture) => {
-      const key = getLevelKey(lecture);
-      if (!seen.has(key)) {
-        const isOther = key === 'other';
-        const label = isOther ? '' : (getLevelLabel(lecture, activeLang) || t('public.courses.levelOther'));
-        seen.set(key, { key, id: `sample-${key}`, label, lectures: [], isOther });
-        groups.push(seen.get(key));
-      }
-      seen.get(key).lectures.push(lecture);
+    const buckets = new Map();
+    LEVEL_ORDER.forEach((k) => {
+      buckets.set(k, { key: k, id: `sample-level-${k}`, label: t(`public.courses.category.${k}`), lectures: [] });
     });
-    const named = groups.filter((g) => !g.isOther);
-    const other = groups.filter((g) => g.isOther);
-    return [...named, ...other];
-  }, [lectures, activeLang, t]);
 
-  const chips = useMemo(() => levelGroups.filter((g) => !g.isOther).map((g) => ({ id: g.id, label: g.label })), [levelGroups]);
+    lectures.forEach((lecture) => {
+      const key = getLectureLevelKey(lecture);
+      const bucket = buckets.get(key) || buckets.get('basic');
+      bucket.lectures.push(lecture);
+    });
+
+    return LEVEL_ORDER.map((k) => buckets.get(k)).filter((g) => g.lectures.length > 0);
+  }, [lectures, t]);
+
+  const chips = useMemo(() => levelGroups.map((g) => ({ id: g.id, label: g.label })), [levelGroups]);
 
   return (
     <section className="sample-lectures">
@@ -145,11 +196,11 @@ const SampleLectures = () => {
           <div className="sample-lectures-groups">
             {levelGroups.map((group) => (
               <section key={group.key} id={group.id} className="sample-lectures-level-section" aria-label={group.label || t('public.sample.title')}>
-                {group.label ? <h2 className="sample-lectures-level-heading">{group.label}</h2> : null}
                 <div className="sample-lectures-grid">
+                  {group.label ? <h2 className="sample-lectures-level-heading">{group.label}</h2> : null}
                   {group.lectures.map((lecture) => {
                     const title = getTitle(lecture, activeLang, t);
-                    const level = getLevelLabel(lecture, activeLang);
+                    const level = group.label;
                     const thumb = lecture?.thumbnail || lecture?.thumbnailUrl || lecture?.image || '';
                     const isActive = activeLecture?._id === lecture._id || (activeLecture && activeLecture === lecture);
                     return (

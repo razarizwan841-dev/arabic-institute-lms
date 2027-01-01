@@ -157,22 +157,24 @@
 
 /* 2) Upcoming batches */
 .home-upcoming-scroll {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(86%, 420px);
-  gap: 16px;
+  display: flex;
+  gap: 20px;
   overflow-x: auto;
   padding-bottom: 4px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  align-items: stretch;
 }
 
 .home-upcoming-card {
+  flex: 0 0 min(320px, 86vw);
+  max-width: 340px;
+  min-width: 0;
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -180,10 +182,11 @@
 
 .home-upcoming-name {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .home-upcoming-meta {
@@ -206,8 +209,9 @@
 }
 
 .home-upcoming-apply {
-  align-self: flex-start;
-  min-height: 44px;
+  margin-top: auto;
+  width: 100%;
+  min-height: 48px;
   padding: 0 16px;
   border-radius: 10px;
   border: 1px solid var(--emerald);
