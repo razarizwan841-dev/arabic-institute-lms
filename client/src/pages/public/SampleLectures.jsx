@@ -196,8 +196,8 @@ const SampleLectures = () => {
           <div className="sample-lectures-groups">
             {levelGroups.map((group) => (
               <section key={group.key} id={group.id} className="sample-lectures-level-section" aria-label={group.label || t('public.sample.title')}>
+                {group.label ? <h2 className="sample-lectures-level-heading">{group.label}</h2> : null}
                 <div className="sample-lectures-grid">
-                  {group.label ? <h2 className="sample-lectures-level-heading">{group.label}</h2> : null}
                   {group.lectures.map((lecture) => {
                     const title = getTitle(lecture, activeLang, t);
                     const level = group.label;
